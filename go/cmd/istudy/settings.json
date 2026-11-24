@@ -1,0 +1,60 @@
+{
+  "description": "Royal Dutch Shell (RDSA) daily indicator study",
+  "data": {
+    "file": "../../../to-convert/indicator-study/input/xams_rdsa_gb00b03mlx29.csv",
+    "type": "ohlcv",
+    "delimiter": ";",
+    "hasHeader": false,
+    "key": "rdsa",
+    "mnemonic": "RDSA@XAMS, GB00B03MLX29, 1D",
+    "description": "Royal Dutch Shell Class A daily OHLCV",
+    "from": null,
+    "to": null,
+    "last": null,
+    "warmup": true
+  },
+  "layout": {
+    "width": "100%",
+    "widthMin": 600,
+    "axisLeft": true,
+    "axisRight": false,
+    "crosshair": true,
+    "volumeInPricePane": true,
+    "nav": true,
+    "timeTicksFormat": "%Y-%m-%d",
+    "timeAnnotationFormat": "%Y-%m-%d",
+    "pricePaneHeight": 300,
+    "indicatorPaneHeight": 80,
+    "heatmapPaneHeight": 120,
+    "interpolation": "linear"
+  },
+  "indicators": [
+    {
+      "identifier": "bollingerBands",
+      "params": { "length": 20, "upperMultiplier": 2.0, "lowerMultiplier": 2.0 }
+    },
+    {
+      "identifier": "exponentialMovingAverage",
+      "params": { "length": 50 }
+    },
+    {
+      "identifier": "relativeStrengthIndex",
+      "params": { "length": 14 },
+      "horizontals": [
+        { "value": 70, "color": "#ef5350", "width": 0.5, "dash": "3,3" },
+        { "value": 30, "color": "#26a69a", "width": 0.5, "dash": "3,3" }
+      ]
+    },
+    {
+      "identifier": "movingAverageConvergenceDivergence",
+      "params": { "fastLength": 12, "slowLength": 26, "signalLength": 9 }
+    },
+    {
+      "identifier": "goertzelSpectrum",
+      "params": { "length": 64, "minPeriod": 2, "maxPeriod": 28, "spectrumResolution": 1 },
+      "outputs": {
+        "0": { "gradient": "viridis" }
+      }
+    }
+  ]
+}

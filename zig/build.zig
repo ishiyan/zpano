@@ -250,6 +250,32 @@ pub fn build(b: *std.Build) void {
     const run_iconf_step = b.step("iconf", "Run the iconf chart configuration generator");
     run_iconf_step.dependOn(&run_iconf.step);
 
+    const istudy_exe = b.addExecutable(.{
+        .name = "istudy",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/cmd/istudy/main.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{
+                .{ .name = "indicators", .module = indicators_mod },
+                .{ .name = "entities", .module = entities_mod },
+            },
+        }),
+    });
+    const install_istudy = b.addInstallArtifact(istudy_exe, .{});
+    b.getInstallStep().dependOn(&install_istudy.step);
+
+    const build_istudy_step = b.step("istudy-exe", "Build and install the istudy executable");
+    build_istudy_step.dependOn(&install_istudy.step);
+
+    const run_istudy = b.addRunArtifact(istudy_exe);
+    run_istudy.step.dependOn(b.getInstallStep());
+    if (b.args) |args| {
+        run_istudy.addArgs(args);
+    }
+    const run_istudy_step = b.step("istudy", "Run the istudy indicator study generator");
+    run_istudy_step.dependOn(&run_istudy.step);
+
     // --- Symbology library modules (no dependencies) ---
     _ = b.addModule("isin", .{
         .root_source_file = b.path("src/symbology/isin.zig"),
@@ -728,6 +754,16 @@ pub fn build(b: *std.Build) void {
     const raw_moments_klein_kbn_tests = b.addTest(.{ .root_module = raw_moments_klein_kbn_test_mod, .filters = filters });
     const central_moments_klein_kbn_tests = b.addTest(.{ .root_module = central_moments_klein_kbn_test_mod, .filters = filters });
     const linear_regression_klein_kbn_tests = b.addTest(.{ .root_module = linear_regression_klein_kbn_test_mod, .filters = filters });
+    const istudy_test_mod = b.createModule(.{
+        .root_source_file = b.path("src/cmd/istudy/main.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{
+            .{ .name = "indicators", .module = indicators_mod },
+            .{ .name = "entities", .module = entities_mod },
+        },
+    });
+    const istudy_tests = b.addTest(.{ .root_module = istudy_test_mod, .filters = filters });
 
     const run_conventions_tests = b.addRunArtifact(conventions_tests);
     const run_daycounting_tests = b.addRunArtifact(daycounting_tests);
@@ -763,6 +799,7 @@ pub fn build(b: *std.Build) void {
     const run_raw_moments_klein_kbn_tests = b.addRunArtifact(raw_moments_klein_kbn_tests);
     const run_central_moments_klein_kbn_tests = b.addRunArtifact(central_moments_klein_kbn_tests);
     const run_linear_regression_klein_kbn_tests = b.addRunArtifact(linear_regression_klein_kbn_tests);
+    const run_istudy_tests = b.addRunArtifact(istudy_tests);
 
     const test_step = b.step("test", "Run all tests");
     test_step.dependOn(&run_conventions_tests.step);
@@ -799,6 +836,7 @@ pub fn build(b: *std.Build) void {
     test_step.dependOn(&run_raw_moments_klein_kbn_tests.step);
     test_step.dependOn(&run_central_moments_klein_kbn_tests.step);
     test_step.dependOn(&run_linear_regression_klein_kbn_tests.step);
+    test_step.dependOn(&run_istudy_tests.step);
 
     const fmt_check = b.addFmt(.{
         .paths = &.{ "src", "build.zig" },

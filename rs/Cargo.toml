@@ -20,3 +20,7 @@ path = "src/cmd/ifres/main.rs"
 [[bin]]
 name = "lvt"
 path = "src/cmd/lvt/main.rs"
+
+[[bin]]
+name = "istudy"
+path = "src/cmd/istudy/main.rs"

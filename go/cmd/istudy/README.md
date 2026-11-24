@@ -1,0 +1,250 @@
+# `istudy` — `settings.json` Configuration Reference
+
+`istudy` reads a JSON study configuration file, loads historical market data from a CSV file, evaluates the configured technical indicators, and writes two JSON files (`study-data.json` and `study-layout.json`) compatible with `indicator-study/index.html`.
+
+## CLI Usage
+
+```bash
+istudy <settings.json> [output-prefix-or-dir]
+```
+
+- **1 argument (`istudy settings.json`)**: writes `./study-data.json` and `./study-layout.json` in the current working directory.
+- **Directory 2nd argument (`istudy settings.json ./out/` or existing directory `./out`)**: writes `./out/study-data.json` and `./out/study-layout.json` (creating parent directories if needed).
+- **Prefix 2nd argument (`istudy settings.json ./out/rdsa`)**: writes `./out/rdsa-data.json` and `./out/rdsa-layout.json` (any trailing `-data.json`, `-layout.json`, `.data.json`, `.layout.json`, or `.json` suffix is stripped automatically).
+
+**Running per language:**
+- **Go**: `cd go && go run ./cmd/istudy cmd/istudy/settings.json cmd/istudy/`
+- **Python**: `PYTHONPATH=. python3 -m py.cmd.istudy py/cmd/istudy/settings.json py/cmd/istudy/`
+- **TypeScript**: `cd ts && npm run build && node --loader ./loader.js dist/cmd/istudy/main.js cmd/istudy/settings.json cmd/istudy/`
+- **Zig**: `cd zig && zig build istudy -- src/cmd/istudy/settings.json src/cmd/istudy/`
+- **Rust**: `cd rs && cargo run --release --bin istudy -- src/cmd/istudy/settings.json src/cmd/istudy/`
+
+> **Strict JSON parsing**: `settings.json` is validated against the known schema in all five implementations. Unknown property names or trailing JSON tokens fail fast with an error.
+
+---
+
+## Top-Level Structure
+
+```json
+{
+  "description": "Optional study description",
+  "data": { ... },
+  "layout": { ... },
+  "indicators": [ ... ]
+}
+```
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `description` | `string` | No | `""` | Study description copied to `study-data.json` and `study-layout.json`. |
+| `data` | `object` | **Yes** | — | Input CSV path, entity type, series metadata, and optional windowing. |
+| `layout` | `object` | No | `{}` | Chart-level presentation defaults and pane heights. |
+| `indicators` | `array` | **Yes** | — | Ordered list of indicators to evaluate (`[]` is valid; `null` or omitted is rejected). |
+
+---
+
+## `data` Object
+
+Configures the primary market data series read from CSV.
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `file` | `string` | **Yes** | — | Path to the CSV file. Relative paths resolve relative to the directory containing `settings.json` first, falling back to the current working directory. |
+| `type` | `string` | **Yes** | — | Case-insensitive entity kind: `"ohlcv"` (alias `"bar"`), `"trade"`, `"quote"`, or `"scalar"`. |
+| `delimiter` | `string` | No | `";"` | Single UTF-8 character used to split CSV columns (e.g. `";"`, `","`, `"\t"`). |
+| `hasHeader` | `boolean` | No | `false` | When `true`, skips the first non-empty, non-comment row. |
+| `key` | `string` | No | CSV filename stem | Identifier used as the primary series key in `study-data.json` and `pricePane.series` (fallback `"price"`). |
+| `mnemonic` | `string` | No | `data.key` | Display label shown in chart legends (e.g. `"RDSA@XAMS, GB00B03MLX29, 1D"`). |
+| `description` | `string` | No | `""` | Series description shown in the viewer's Series Info panel. |
+| `from` | `string \| null` | No | `null` | Inclusive start timestamp filter using the CSV timestamp syntax below. |
+| `to` | `string \| null` | No | `null` | Inclusive end timestamp filter. If date-only (no `' '` or `'T'`), includes the entire day through `23:59:59.999999999Z`. |
+| `last` | `integer \| null` | No | `null` | Positive integer (`> 0`). Keeps only the final `last` records after applying `from`/`to`. |
+| `warmup` | `boolean \| null` | No | `true` | When `true`, CSV rows before the emitted `[from, to]` / `last` window still feed indicators so outputs are primed at the left edge of the chart. When `false`, indicators are fed only the emitted window. |
+
+### CSV Row Formats
+
+- Leading UTF-8 BOM (`\uFEFF`), blank lines, and comment lines starting with `#` or `//` are ignored.
+- All numeric fields must be finite floating-point numbers (`NaN` and `±Inf` are rejected).
+
+| `data.type` | Columns | Column Order | Emitted `series[key].type` |
+|-------------|---------|--------------|----------------------------|
+| `"ohlcv"` / `"bar"` | 5 or 6 | `time;open;high;low;close[;volume]` | `"bar"` |
+| `"trade"` | 2 or 3 | `time;price[;volume]` | `"trade"` |
+| `"quote"` | 3 or 5 | `time;askPrice;bidPrice[;askSize;bidSize]` | `"quote"` |
+| `"scalar"` | 2 | `time;value` | `"scalar"` |
+
+> **Note on `"quote"` column order**: Column 2 is `askPrice` (`Quote.Ask`) and column 3 is `bidPrice` (`Quote.Bid`), followed optionally by `askSize` and `bidSize` (both present or both empty).
+
+### Timestamp Syntax (`column 1`, `data.from`, `data.to`)
+
+```text
+YYYY{/|-|}MM{/|-|}DD[{ |T}hh{:|}mm[{:|}ss[.d..ddddddd]][Z|±hh|±hh:mm|±hhmm]]
+```
+
+- **Date**: `YYYY/MM/DD`, `YYYY-MM-DD`, or `YYYYMMDD` (date separators must match; mixed forms like `1999/01-04` are rejected).
+- **Date/time separator**: single space `' '` or `'T'` when a time component is present.
+- **Time**: `hh:mm` or `hhmm`, optionally followed by `:ss` or `ss` (colon usage must be consistent between minutes and seconds).
+- **Fractional seconds**: optional `.` followed by `1` to `7` digits after seconds (e.g. `.5`, `.125`, `.0000000`). Fractional minutes such as `04:30.5` are rejected.
+- **Timezone**: optional `Z`, `±hh`, `±hh:mm`, or `±hhmm`. Timestamps without an explicit timezone are interpreted as `UTC`. All output timestamps are normalized to UTC ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.fffffffZ`).
+
+---
+
+## `layout` Object
+
+Optional chart-wide defaults written to `study-layout.json`.
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `width` | `string \| number` | `"100%"` | Chart width (CSS percentage string or pixel width). |
+| `widthMin` | `integer \| null` | `600` | Minimum chart width in pixels (defaults to `600` only when both `widthMin` and `widthMax` are omitted). |
+| `widthMax` | `integer \| null` | omitted | Maximum chart width in pixels. |
+| `axisLeft` | `boolean \| null` | `true` | Show Y axis on the left side of panes. |
+| `axisRight` | `boolean \| null` | `false` | Show Y axis on the right side of panes. |
+| `crosshair` | `boolean \| null` | `true` | Enable interactive crosshair and axis readouts. |
+| `volumeInPricePane` | `boolean \| null` | `true` | Render volume bars in the price pane when volume data is present. |
+| `linearView` | `string` | omitted | Default view mode for non-bar or linear series: `"candlesticks"`, `"bars"`, `"line"`, `"area"`, or `"dots"`. |
+| `nav` | `boolean \| null` | `true` | Show the bottom navigation/brush zoom pane. Setting `false` emits `"nav": false` and omits `navigationPane`. |
+| `timeTicksFormat` | `string` | `"%Y-%m-%d"` | D3 time format string for X-axis tick labels. |
+| `timeAnnotationFormat` | `string` | `"%Y-%m-%d"` | D3 time format string for crosshair time labels. |
+| `timeTicks` | `integer \| null` | omitted | Target X-axis tick count (auto-computed by viewer when omitted). |
+| `pricePaneHeight` | `number \| string` | `300` | Height of `pricePane` (pixels or percentage string such as `"35%"`). |
+| `indicatorPaneHeight` | `number \| string` | `80` | Default height of standard `indicatorPanes` entries. |
+| `heatmapPaneHeight` | `number \| string` | `120` | Default height of `indicatorPanes` entries containing a heatmap. |
+| `interpolation` | `string` | `"linear"` | Default curve interpolation for lines, bands, and lineAreas: `"linear"`, `"step"`, `"stepBefore"`, `"stepAfter"`, `"natural"`, `"basis"`, `"catmullRom"`, or `"cardinal"`. |
+
+---
+
+## `indicators[]` Entries
+
+Each item in `indicators` instantiates one indicator from `zpano/indicators/factory` and maps its outputs into `study-data.json` and `study-layout.json`.
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `identifier` | `string` | **Yes** | — | camelCase indicator identifier (same identifiers used in `icalc` and `iconf`, e.g. `"simpleMovingAverage"`, `"bollingerBands"`, `"goertzelSpectrum"`). |
+| `params` | `object \| null` | No | `{}` | Indicator parameter object passed directly to `factory.New`. Omitted or `{}` uses the indicator's default parameters. |
+| `key` | `string` | No | auto-slugged | Series key (for single-output indicators) or prefix (`<key>-<outputSuffix>` for multi-output indicators). Collisions automatically append `-2`, `-3`, etc. |
+| `pane` | `string` | No | descriptor | Overrides target pane for all outputs of this indicator: `"price"`, `"own"`, or `"none"` (`"none"` suppresses both data and layout output). |
+| `horizontals` | `horizontal[]` | No | `[]` | Horizontal reference levels added to the indicator's first non-heatmap `"own"` pane (or `pricePane` if `pane` is `"price"`). |
+| `outputs` | `object` | No | `{}` | Map of 0-based output index strings (`"0"`, `"1"`, ...) to per-output overrides (see below). Invalid/out-of-range indices return an error. |
+
+### `horizontals[]` Item
+
+`horizontals` expand the pane's Y-axis domain so reference levels (such as RSI `30`/`70`) always remain visible.
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `value` | `number` | **Yes** | — | Y-axis reference level. |
+| `color` | `string` | No | viewer default (`"#999"`) | CSS stroke color (e.g. `"#ef5350"`). |
+| `width` | `number` | No | viewer default (`1`) | Stroke width in pixels. |
+| `dash` | `string` | No | `""` | SVG `stroke-dasharray` pattern (e.g. `"3,3"`). |
+
+### `indicators[].outputs["<index>"]` Override Object
+
+Fine-grained overrides for an individual output of a single- or multi-output indicator (keyed by `"0"`, `"1"`, ... matching `Metadata().Outputs` order).
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `enabled` | `boolean \| null` | `true` | Set `false` to exclude this output from `study-data.json` and `study-layout.json`. |
+| `key` | `string` | auto-derived | Explicit series key for this specific output. |
+| `mnemonic` | `string` | indicator mnemonic | Overrides the legend label for this output. |
+| `pane` | `string` | `indicators[].pane` or descriptor | Per-output pane placement: `"price"`, `"own"`, or `"none"`. |
+| `group` | `string` | role-based auto group | Custom group tag for `"own"` pane outputs. All `"own"` outputs (even from different indicators) with the same non-empty `group` share one indicator pane. |
+| `renderAs` | `string` | `"lineArea"` for `Histogram`, else `"line"` | For scalar outputs: `"line"` or `"lineArea"`. |
+| `baseline` | `number \| null` | `0` | Baseline Y value used when `renderAs` resolves to `"lineArea"`. |
+| `color` | `string` | palette rotation | CSS stroke/fill color for the line, band, lineArea, or annotation. |
+| `width` | `number \| null` | `1.5` | Stroke width (`> 0`) for lines and annotations. |
+| `dash` | `string` | `""` | SVG `stroke-dasharray` for lines and annotations. |
+| `interpolation` | `string` | `layout.interpolation` | Curve interpolation override for this output. |
+| `gradient` | `string \| string[]` | `"viridis"` | Heatmap color scheme name (e.g. `"viridis"`, `"inferno"`, `"magma"`, `"plasma"`, `"cool"`, `"greys"`) or custom array of CSS colors (e.g. `["#000000", "#0000ff", "#00ffff", "#ffffff"]`). |
+| `invertGradient` | `boolean \| null` | `false` | Reverses the heatmap color gradient when `true`. |
+| `horizontals` | `horizontal[]` | `[]` | Horizontal reference lines added specifically to this output's pane. |
+
+---
+
+## Auto-Layout & Output Shape Mapping
+
+When no overrides are supplied, `istudy` uses `core.DescriptorOf(identifier)` to map each output automatically:
+
+1. **Output Shapes → `study-data.json` Series Types**:
+   - `Scalar` → `"type": "scalar"` (`{ time, value }`, warmup `NaN` → `null`; rendered in `lines` or `lineAreas` when `Role == Histogram`).
+   - `Band` → `"type": "band"` (`{ time, upper, lower }`, warmup → `null` bounds; rendered in `bands`).
+   - `Heatmap` → `"type": "heatmap"` (`{ time, parameterFirst, parameterLast, parameterResolution, valueMin, valueMax, values }`, warmup → `valueMin: null, valueMax: null, values: []`; rendered in `heatmap`).
+   - `Levels` → `"type": "annotation"`, `"annotationType": "hline-multi"` from the latest non-empty bar (`[{ value }]`).
+   - `Polyline` → `"type": "annotation"`, `"annotationType": "line"` from the latest non-empty bar (`[{ time1, value1, time2, value2 }]`).
+2. **Automatic `"own"` Pane Grouping**:
+   - Outputs with `Pane == Price` (e.g. moving averages, Bollinger upper/middle/lower/band, support/resistance levels) are overlaid on `pricePane`.
+   - Companion `Own`-pane outputs of an indicator stay together (e.g. `Oscillator` + `Signal` + `Histogram` + `Envelope` in MACD/SineWave, or `BoundedOscillator` + `Signal` in Stochastic).
+   - Incompatible `Own`-pane roles on the same indicator (such as Bollinger `bandWidth` (`Volatility`) vs `percentBand` (`BoundedOscillator`), or `CyclePeriod` vs `CyclePhase`) are split into separate `indicatorPanes` so their Y-axes do not clash.
+   - If an indicator has **one** `Own` `Heatmap` and one or more `Own` `Scalar` outputs (e.g. `coronaSignalToNoiseRatio`, `autoCorrelationPeriodogram`), the scalar line(s) are overlaid directly on the heatmap pane. If an indicator has **multiple** `Heatmap` outputs (e.g. `completeCycleScanner`, `goertzelCycleSpectrum`), each heatmap receives its own pane.
+
+---
+
+## Examples
+
+### 1. Minimal Configuration
+
+```json
+{
+  "data": {
+    "file": "../../../to-convert/indicator-study/input/xams_rdsa_gb00b03mlx29.csv",
+    "type": "ohlcv"
+  },
+  "indicators": [
+    { "identifier": "exponentialMovingAverage", "params": { "length": 20 } },
+    { "identifier": "relativeStrengthIndex", "params": { "length": 14 } }
+  ]
+}
+```
+
+### 2. Windowed Study with Full-History Warmup and Output Overrides
+
+```json
+{
+  "description": "RDSA 2021 study (252 bars, primed on 2000–2020 history)",
+  "data": {
+    "file": "../../../to-convert/indicator-study/input/xams_rdsa_gb00b03mlx29.csv",
+    "type": "ohlcv",
+    "key": "rdsa",
+    "mnemonic": "RDSA@XAMS, GB00B03MLX29, 1D",
+    "to": "2021-12-31",
+    "last": 252,
+    "warmup": true
+  },
+  "layout": {
+    "interpolation": "natural",
+    "pricePaneHeight": 320
+  },
+  "indicators": [
+    {
+      "identifier": "bollingerBands",
+      "params": { "length": 20, "upperMultiplier": 2.0, "lowerMultiplier": 2.0 },
+      "key": "bb20",
+      "outputs": {
+        "0": { "enabled": false },
+        "2": { "enabled": false },
+        "3": {
+          "horizontals": [
+            { "value": 0.1, "color": "#ef5350", "width": 0.5 },
+            { "value": 0.3, "color": "#ef5350", "width": 0.5 }
+          ]
+        },
+        "4": {
+          "horizontals": [
+            { "value": 0.5, "color": "#26a69a", "width": 0.5, "dash": "3,3" }
+          ]
+        }
+      }
+    },
+    {
+      "identifier": "goertzelSpectrum",
+      "params": { "length": 64, "minPeriod": 2, "maxPeriod": 28, "spectrumResolution": 10 },
+      "outputs": {
+        "0": {
+          "gradient": ["#000000", "#0000ff", "#00ffff", "#ffffff"],
+          "invertGradient": false
+        }
+      }
+    }
+  ]
+}
+```

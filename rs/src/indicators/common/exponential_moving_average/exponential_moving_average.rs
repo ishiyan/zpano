@@ -35,7 +35,7 @@ impl Default for ExponentialMovingAverageLengthParams {
     fn default() -> Self {
         Self {
             length: 20,
-            first_is_average: true,
+            first_is_average: false,
             bar_component: None,
             quote_component: None,
             trade_component: None,
@@ -61,7 +61,7 @@ impl Default for ExponentialMovingAverageSmoothingFactorParams {
     fn default() -> Self {
         Self {
             smoothing_factor: 0.0952,
-            first_is_average: true,
+            first_is_average: false,
             bar_component: None,
             quote_component: None,
             trade_component: None,

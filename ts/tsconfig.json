@@ -29,6 +29,7 @@
     "entities/**/*.ts",
     "indicators/**/*.ts",
     "cmd/**/main.ts",
+    "cmd/istudy/**/*.ts",
     "fuzzy/**/*.ts",
     "signals/**/*.ts",
     "candlestick-patterns/**/*.ts",
