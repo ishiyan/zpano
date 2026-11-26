@@ -68,6 +68,7 @@ import (
 	"zpano/indicators/johnehlers/dominantcycle"
 	"zpano/indicators/johnehlers/filterbankspectrum"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
+	"zpano/indicators/johnehlers/griffithsdominantcycle"
 	"zpano/indicators/johnehlers/griffithsspectrum"
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
@@ -835,6 +836,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return griffithsspectrum.NewGriffithsSpectrumParams(params)
+
+	case core.GriffithsDominantCycle:
+		if isEmptyObject(b) {
+			return griffithsdominantcycle.NewGriffithsDominantCycleDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"lowerBound":     {},
+			"upperBound":     {},
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := griffithsdominantcycle.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return griffithsdominantcycle.NewGriffithsDominantCycleParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

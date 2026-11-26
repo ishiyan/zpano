@@ -134,6 +134,8 @@ pub const Identifier = enum(u8) {
     filter_bank_spectrum = 141,
     /// Identifies Ehlers' Griffiths Spectrum (GS) indicator.
     griffiths_spectrum = 142,
+    /// Identifies Ehlers' Griffiths Dominant Cycle (GDC) indicator.
+    griffiths_dominant_cycle = 143,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -433,6 +435,7 @@ pub const Identifier = enum(u8) {
             .roofed_auto_correlation_heatmap => "roofedAutoCorrelationHeatmap",
             .filter_bank_spectrum => "filterBankSpectrum",
             .griffiths_spectrum => "griffithsSpectrum",
+            .griffiths_dominant_cycle => "griffithsDominantCycle",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -629,6 +632,7 @@ pub const Identifier = enum(u8) {
             .{ "roofedAutoCorrelationHeatmap", Identifier.roofed_auto_correlation_heatmap },
             .{ "filterBankSpectrum", Identifier.filter_bank_spectrum },
             .{ "griffithsSpectrum", Identifier.griffiths_spectrum },
+            .{ "griffithsDominantCycle", Identifier.griffiths_dominant_cycle },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

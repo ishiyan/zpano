@@ -385,6 +385,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 2 /* InstantaneousPeriod */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
 		},
 	},
+	GriffithsDominantCycle: {
+		Identifier: GriffithsDominantCycle, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

@@ -158,6 +158,7 @@ import { AutoCorrelationHeatmap } from '../john-ehlers/auto-correlation-heatmap/
 import { RoofedAutoCorrelationHeatmap } from '../john-ehlers/roofed-auto-correlation-heatmap/roofed-auto-correlation-heatmap.js';
 import { FilterBankSpectrum } from '../john-ehlers/filter-bank-spectrum/filter-bank-spectrum.js';
 import { GriffithsSpectrum } from '../john-ehlers/griffiths-spectrum/griffiths-spectrum.js';
+import { GriffithsDominantCycle } from '../john-ehlers/griffiths-dominant-cycle/griffiths-dominant-cycle.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -579,6 +580,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.GriffithsSpectrum:
             if (isEmpty(p)) return GriffithsSpectrum.default();
             return GriffithsSpectrum.fromParams(p as any);
+
+        case IndicatorIdentifier.GriffithsDominantCycle:
+            if (isEmpty(p)) return GriffithsDominantCycle.default();
+            return GriffithsDominantCycle.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

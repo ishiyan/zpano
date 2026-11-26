@@ -109,6 +109,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'roofedAutoCorrelationHeatmap': Identifier.ROOFED_AUTO_CORRELATION_HEATMAP,
     'filterBankSpectrum': Identifier.FILTER_BANK_SPECTRUM,
     'griffithsSpectrum': Identifier.GRIFFITHS_SPECTRUM,
+    'griffithsDominantCycle': Identifier.GRIFFITHS_DOMINANT_CYCLE,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

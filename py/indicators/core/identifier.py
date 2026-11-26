@@ -193,6 +193,10 @@ class Identifier(IntEnum):
     # adaptive LMS all-pole power spectrum with instantaneous peak period.
     GRIFFITHS_SPECTRUM = 142
 
+    # Identifies Ehlers' Griffiths Dominant Cycle (GDC) indicator, the
+    # slew-limited peak period of the unsmoothed adaptive LMS all-pole spectrum.
+    GRIFFITHS_DOMINANT_CYCLE = 143
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

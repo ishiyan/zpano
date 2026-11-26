@@ -251,6 +251,9 @@ _descriptors: dict[Id, Descriptor] = {
         Id.GRIFFITHS_SPECTRUM, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.HEATMAP, R.SPECTRUM, P.OWN),
          _o(1, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
+    Id.GRIFFITHS_DOMINANT_CYCLE: _d(
+        Id.GRIFFITHS_DOMINANT_CYCLE, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

@@ -86,6 +86,7 @@ const ach_mod = @import("../john_ehlers/auto_correlation_heatmap/auto_correlatio
 const rach_mod = @import("../john_ehlers/roofed_auto_correlation_heatmap/roofed_auto_correlation_heatmap.zig");
 const fbs_mod = @import("../john_ehlers/filter_bank_spectrum/filter_bank_spectrum.zig");
 const gs_mod = @import("../john_ehlers/griffiths_spectrum/griffiths_spectrum.zig");
+const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_dominant_cycle.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1426,6 +1427,57 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(gs_mod.GriffithsSpectrum) };
         },
 
+        .griffiths_dominant_cycle => blk: {
+            var options = gdc_mod.defaultParams();
+            for (obj.keys(), obj.values()) |key, raw| {
+                if (std.mem.eql(u8, key, "lowerBound")) {
+                    options.lower_bound = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "upperBound")) {
+                    options.upper_bound = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = gdc_mod.GriffithsDominantCycle.init(allocator, options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(gdc_mod.GriffithsDominantCycle, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(gdc_mod.GriffithsDominantCycle) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -2761,6 +2813,34 @@ test "create auto correlation periodogram strict params" {
     try std.testing.expectError(
         FactoryError.IndicatorInitFailed,
         create(allocator, .griffiths_spectrum,
+            \\{"lowerBound": 2}
+        ),
+    );
+
+    const gdc_default = try create(allocator, .griffiths_dominant_cycle, "{}");
+    defer gdc_default.deinit(allocator);
+    var md_gdc_default: metadata_mod.Metadata = undefined;
+    gdc_default.indicator.metadata(&md_gdc_default);
+    try std.testing.expectEqualStrings("gdc(18, 40, 40)", md_gdc_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 1), md_gdc_default.outputs_len);
+
+    const gdc_custom = try create(allocator, .griffiths_dominant_cycle,
+        \\{"lowerBound": 12, "upperBound": 24, "length": 24, "barComponent": 5}
+    );
+    defer gdc_custom.deinit(allocator);
+    var md_gdc_custom: metadata_mod.Metadata = undefined;
+    gdc_custom.indicator.metadata(&md_gdc_custom);
+    try std.testing.expectEqualStrings("gdc(12, 24, 24, hl/2)", md_gdc_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .griffiths_dominant_cycle,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .griffiths_dominant_cycle,
             \\{"lowerBound": 2}
         ),
     );

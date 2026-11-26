@@ -140,6 +140,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Griffiths Spectrum (GS) indicator, an all-pole LMS adaptive
     /// power spectrum across `[lower_bound, upper_bound]` with instantaneous peak period.
     GriffithsSpectrum = 142,
+    /// Identifies Ehlers' Griffiths Dominant Cycle (GDC) indicator, the slew-limited
+    /// peak period of the unsmoothed adaptive LMS all-pole spectrum.
+    GriffithsDominantCycle = 143,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -427,6 +430,7 @@ impl Identifier {
             Self::RoofedAutoCorrelationHeatmap => "roofedAutoCorrelationHeatmap",
             Self::FilterBankSpectrum => "filterBankSpectrum",
             Self::GriffithsSpectrum => "griffithsSpectrum",
+            Self::GriffithsDominantCycle => "griffithsDominantCycle",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -587,6 +591,7 @@ impl Identifier {
             "roofedAutoCorrelationHeatmap" => Some(Self::RoofedAutoCorrelationHeatmap),
             "filterBankSpectrum" => Some(Self::FilterBankSpectrum),
             "griffithsSpectrum" => Some(Self::GriffithsSpectrum),
+            "griffithsDominantCycle" => Some(Self::GriffithsDominantCycle),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

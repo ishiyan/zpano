@@ -71,6 +71,7 @@ func TestIdentifierString(t *testing.T) {
 		{RoofedAutoCorrelationHeatmap, roofedAutoCorrelationHeatmap},
 		{FilterBankSpectrum, filterBankSpectrum},
 		{GriffithsSpectrum, griffithsSpectrum},
+		{GriffithsDominantCycle, griffithsDominantCycle},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -254,6 +255,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{RoofedAutoCorrelationHeatmap, true},
 		{FilterBankSpectrum, true},
 		{GriffithsSpectrum, true},
+		{GriffithsDominantCycle, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -441,6 +443,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{RoofedAutoCorrelationHeatmap, dqs + roofedAutoCorrelationHeatmap + dqs, true},
 		{FilterBankSpectrum, dqs + filterBankSpectrum + dqs, true},
 		{GriffithsSpectrum, dqs + griffithsSpectrum + dqs, true},
+		{GriffithsDominantCycle, dqs + griffithsDominantCycle + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -641,6 +644,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{RoofedAutoCorrelationHeatmap, dqs + roofedAutoCorrelationHeatmap + dqs, true},
 		{FilterBankSpectrum, dqs + filterBankSpectrum + dqs, true},
 		{GriffithsSpectrum, dqs + griffithsSpectrum + dqs, true},
+		{GriffithsDominantCycle, dqs + griffithsDominantCycle + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
