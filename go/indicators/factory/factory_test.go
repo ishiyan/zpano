@@ -361,3 +361,48 @@ func TestFactoryRoofedAutoCorrelationHeatmapStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryFilterBankSpectrumStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.FilterBankSpectrum, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "fbs(8, 50, 10, 40, 10, 0.15)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "fbs(8, 50, 10, 40, 10, 0.15)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 4 {
+		t.Fatalf("len(outputs) = %d, want 4", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.FilterBankSpectrum,
+		`{"minPeriod": 10, "maxPeriod": 30, "centroidMinPeriod": 12, "highpassPeriod": 40.5, "medianLength": 5, "bandwidth": 0.10, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "fbs(10, 30, 12, 40.5, 5, 0.1, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "fbs(10, 30, 12, 40.5, 5, 0.1, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"minPeriod": null}`,
+		`{"minPeriod": 7}`,
+		`{"minPeriod": 20, "maxPeriod": 19}`,
+		`{"centroidMinPeriod": 7}`,
+		`{"centroidMinPeriod": 51}`,
+		`{"highpassPeriod": 4.0}`,
+		`{"medianLength": 0}`,
+		`{"medianLength": 2.5}`,
+		`{"bandwidth": 0.0}`,
+		`{"bandwidth": 0.51}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.FilterBankSpectrum, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

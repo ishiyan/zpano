@@ -134,6 +134,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Roofed Autocorrelation Heatmap (RACH) indicator, a `[0, 1]` mapped
     /// Pearson lag-correlation map of Roofing-Filter prices across `[min_lag, max_lag]`.
     RoofedAutoCorrelationHeatmap = 140,
+    /// Identifies Ehlers' Filter Bank Spectrum (FBS) indicator, a channelized bandpass
+    /// dB spectrum across `[min_period, max_period]` with dominant cycle and tuned sine/cosine.
+    FilterBankSpectrum = 141,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -419,6 +422,7 @@ impl Identifier {
             }
             Self::AutoCorrelationHeatmap => "autoCorrelationHeatmap",
             Self::RoofedAutoCorrelationHeatmap => "roofedAutoCorrelationHeatmap",
+            Self::FilterBankSpectrum => "filterBankSpectrum",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -577,6 +581,7 @@ impl Identifier {
             }
             "autoCorrelationHeatmap" => Some(Self::AutoCorrelationHeatmap),
             "roofedAutoCorrelationHeatmap" => Some(Self::RoofedAutoCorrelationHeatmap),
+            "filterBankSpectrum" => Some(Self::FilterBankSpectrum),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

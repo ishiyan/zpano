@@ -69,6 +69,7 @@ func TestIdentifierString(t *testing.T) {
 		{TransformedDiscreteFourierTransformSpectrum, transformedDiscreteFourierTransformSpectrum},
 		{AutoCorrelationHeatmap, autoCorrelationHeatmap},
 		{RoofedAutoCorrelationHeatmap, roofedAutoCorrelationHeatmap},
+		{FilterBankSpectrum, filterBankSpectrum},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -250,6 +251,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{TransformedDiscreteFourierTransformSpectrum, true},
 		{AutoCorrelationHeatmap, true},
 		{RoofedAutoCorrelationHeatmap, true},
+		{FilterBankSpectrum, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -435,6 +437,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{TransformedDiscreteFourierTransformSpectrum, dqs + transformedDiscreteFourierTransformSpectrum + dqs, true},
 		{AutoCorrelationHeatmap, dqs + autoCorrelationHeatmap + dqs, true},
 		{RoofedAutoCorrelationHeatmap, dqs + roofedAutoCorrelationHeatmap + dqs, true},
+		{FilterBankSpectrum, dqs + filterBankSpectrum + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -633,6 +636,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{TransformedDiscreteFourierTransformSpectrum, dqs + transformedDiscreteFourierTransformSpectrum + dqs, true},
 		{AutoCorrelationHeatmap, dqs + autoCorrelationHeatmap + dqs, true},
 		{RoofedAutoCorrelationHeatmap, dqs + roofedAutoCorrelationHeatmap + dqs, true},
+		{FilterBankSpectrum, dqs + filterBankSpectrum + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

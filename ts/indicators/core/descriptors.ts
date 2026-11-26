@@ -199,6 +199,12 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.RoofedAutoCorrelationHeatmap, desc(IndicatorIdentifier.RoofedAutoCorrelationHeatmap, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Heatmap, R.Correlation, P.Own),
   ])],
+  [IndicatorIdentifier.FilterBankSpectrum, desc(IndicatorIdentifier.FilterBankSpectrum, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
+    out(0, S.Heatmap, R.Spectrum, P.Own),
+    out(1, S.Scalar, R.CyclePeriod, P.Own),
+    out(2, S.Scalar, R.Oscillator, P.Own),
+    out(3, S.Scalar, R.Signal, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

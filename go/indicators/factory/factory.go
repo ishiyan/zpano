@@ -66,6 +66,7 @@ import (
 	"zpano/indicators/johnehlers/cybercycle"
 	"zpano/indicators/johnehlers/discretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/dominantcycle"
+	"zpano/indicators/johnehlers/filterbankspectrum"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
@@ -790,6 +791,29 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return roofedautocorrelationheatmap.NewRoofedAutoCorrelationHeatmapParams(p)
+
+	case core.FilterBankSpectrum:
+		if isEmptyObject(b) {
+			return filterbankspectrum.NewFilterBankSpectrumDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"minPeriod":         {},
+			"maxPeriod":         {},
+			"centroidMinPeriod": {},
+			"highpassPeriod":    {},
+			"medianLength":      {},
+			"bandwidth":         {},
+			"barComponent":      {},
+			"quoteComponent":    {},
+			"tradeComponent":    {},
+		}
+		params := filterbankspectrum.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return filterbankspectrum.NewFilterBankSpectrumParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

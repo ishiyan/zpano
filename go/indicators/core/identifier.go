@@ -185,10 +185,13 @@ const (
 	// RoofedAutoCorrelationHeatmap identifies Ehlers' Roofed Autocorrelation Heatmap (RACH) indicator.
 	RoofedAutoCorrelationHeatmap Identifier = 141
 
+	// FilterBankSpectrum identifies Ehlers' Filter Bank Spectrum (FBS) indicator.
+	FilterBankSpectrum Identifier = 142
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 2
+	OnBalanceVolume Identifier = iota - 3
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -239,7 +242,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 20
+	NewMovingAverage Identifier = iota - 21
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -490,7 +493,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 142
+	last Identifier = 143
 )
 
 const (
@@ -562,6 +565,7 @@ const (
 	transformedDiscreteFourierTransformSpectrum    = "transformedDiscreteFourierTransformSpectrum"
 	autoCorrelationHeatmap                         = "autoCorrelationHeatmap"
 	roofedAutoCorrelationHeatmap                   = "roofedAutoCorrelationHeatmap"
+	filterBankSpectrum                             = "filterBankSpectrum"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -797,6 +801,8 @@ func (i Identifier) String() string {
 		return autoCorrelationHeatmap
 	case RoofedAutoCorrelationHeatmap:
 		return roofedAutoCorrelationHeatmap
+	case FilterBankSpectrum:
+		return filterBankSpectrum
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1146,6 +1152,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = AutoCorrelationHeatmap
 	case roofedAutoCorrelationHeatmap:
 		*i = RoofedAutoCorrelationHeatmap
+	case filterBankSpectrum:
+		*i = FilterBankSpectrum
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

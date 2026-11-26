@@ -134,6 +134,9 @@ use crate::indicators::john_ehlers::auto_correlation_heatmap::auto_correlation_h
 use crate::indicators::john_ehlers::roofed_auto_correlation_heatmap::roofed_auto_correlation_heatmap::{
     RoofedAutoCorrelationHeatmap, RoofedAutoCorrelationHeatmapParams,
 };
+use crate::indicators::john_ehlers::filter_bank_spectrum::{
+    FilterBankSpectrum, FilterBankSpectrumParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -1753,6 +1756,105 @@ pub fn create_indicator(
             }
             Ok(Box::new(RoofedAutoCorrelationHeatmap::new(&options)?))
         }
+        Identifier::FilterBankSpectrum => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(FilterBankSpectrum::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = FilterBankSpectrumParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "minPeriod" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.min_period = *number as i32;
+                        }
+                        _ => return Err("minPeriod must be an integer >= 8".to_string()),
+                    },
+                    "maxPeriod" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.max_period = *number as i32;
+                        }
+                        _ => return Err("maxPeriod must be an integer >= minPeriod".to_string()),
+                    },
+                    "centroidMinPeriod" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.centroid_min_period = *number as i32;
+                        }
+                        _ => {
+                            return Err(
+                                "centroidMinPeriod must be an integer in [minPeriod, maxPeriod]"
+                                    .to_string(),
+                            );
+                        }
+                    },
+                    "highpassPeriod" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.highpass_period = *number;
+                        }
+                        _ => return Err("highpassPeriod must be a finite number".to_string()),
+                    },
+                    "medianLength" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.median_length = *number as i32;
+                        }
+                        _ => return Err("medianLength must be an integer >= 1".to_string()),
+                    },
+                    "bandwidth" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.bandwidth = *number;
+                        }
+                        _ => return Err("bandwidth must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(FilterBankSpectrum::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -2903,6 +3005,7 @@ mod tests {
             Identifier::TransformedDiscreteFourierTransformSpectrum,
             Identifier::AutoCorrelationHeatmap,
             Identifier::RoofedAutoCorrelationHeatmap,
+            Identifier::FilterBankSpectrum,
             Identifier::CombBandPassSpectrum,
             Identifier::AutoCorrelationIndicator,
             Identifier::AutoCorrelationPeriodogram,
@@ -3248,6 +3351,44 @@ mod tests {
             assert!(
                 create_indicator(Identifier::AutoCorrelationPeriodogram, bad_acp_json).is_err(),
                 "expected error for {bad_acp_json}"
+            );
+        }
+
+        let fbs_default = create_indicator(Identifier::FilterBankSpectrum, "{}").unwrap();
+        assert_eq!(
+            fbs_default.metadata().mnemonic,
+            "fbs(8, 50, 10, 40, 10, 0.15)"
+        );
+        assert_eq!(fbs_default.metadata().outputs.len(), 4);
+
+        let fbs_custom = create_indicator(
+            Identifier::FilterBankSpectrum,
+            r#"{"minPeriod": 10, "maxPeriod": 30, "centroidMinPeriod": 12, "highpassPeriod": 40.5, "medianLength": 5, "bandwidth": 0.10, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            fbs_custom.metadata().mnemonic,
+            "fbs(10, 30, 12, 40.5, 5, 0.1, hl/2)"
+        );
+
+        for bad_fbs_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"minPeriod": null}"#,
+            r#"{"minPeriod": 7}"#,
+            r#"{"minPeriod": 8.5}"#,
+            r#"{"minPeriod": 20, "maxPeriod": 19}"#,
+            r#"{"centroidMinPeriod": 7}"#,
+            r#"{"centroidMinPeriod": 51}"#,
+            r#"{"highpassPeriod": 4.0}"#,
+            r#"{"medianLength": 0}"#,
+            r#"{"medianLength": 2.5}"#,
+            r#"{"bandwidth": 0.0}"#,
+            r#"{"bandwidth": 0.51}"#,
+            r#"{"bandwidth": "0.15"}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::FilterBankSpectrum, bad_fbs_json).is_err(),
+                "expected error for {bad_fbs_json}"
             );
         }
     }

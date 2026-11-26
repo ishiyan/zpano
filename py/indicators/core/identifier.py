@@ -185,6 +185,10 @@ class Identifier(IntEnum):
     # roofed Pearson lag-correlation map rescaled to [0, 1] across [min_lag, max_lag].
     ROOFED_AUTO_CORRELATION_HEATMAP = 140
 
+    # Identifies Ehlers' Filter Bank Spectrum (FBS) indicator, a channelized
+    # bandpass dB spectrum with dominant cycle and tuned sine/cosine outputs.
+    FILTER_BANK_SPECTRUM = 141
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

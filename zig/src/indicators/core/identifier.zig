@@ -130,6 +130,8 @@ pub const Identifier = enum(u8) {
     auto_correlation_heatmap = 139,
     /// Identifies Ehlers' Roofed Autocorrelation Heatmap (RACH) indicator.
     roofed_auto_correlation_heatmap = 140,
+    /// Identifies Ehlers' Filter Bank Spectrum (FBS) indicator.
+    filter_bank_spectrum = 141,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -427,6 +429,7 @@ pub const Identifier = enum(u8) {
             .transformed_discrete_fourier_transform_spectrum => "transformedDiscreteFourierTransformSpectrum",
             .auto_correlation_heatmap => "autoCorrelationHeatmap",
             .roofed_auto_correlation_heatmap => "roofedAutoCorrelationHeatmap",
+            .filter_bank_spectrum => "filterBankSpectrum",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -621,6 +624,7 @@ pub const Identifier = enum(u8) {
             .{ "transformedDiscreteFourierTransformSpectrum", Identifier.transformed_discrete_fourier_transform_spectrum },
             .{ "autoCorrelationHeatmap", Identifier.auto_correlation_heatmap },
             .{ "roofedAutoCorrelationHeatmap", Identifier.roofed_auto_correlation_heatmap },
+            .{ "filterBankSpectrum", Identifier.filter_bank_spectrum },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

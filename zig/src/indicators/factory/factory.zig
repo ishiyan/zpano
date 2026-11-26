@@ -84,6 +84,7 @@ const dfts_mod = @import("../john_ehlers/discrete_fourier_transform_spectrum/dis
 const tdfts_mod = @import("../john_ehlers/transformed_discrete_fourier_transform_spectrum/transformed_discrete_fourier_transform_spectrum.zig");
 const ach_mod = @import("../john_ehlers/auto_correlation_heatmap/auto_correlation_heatmap.zig");
 const rach_mod = @import("../john_ehlers/roofed_auto_correlation_heatmap/roofed_auto_correlation_heatmap.zig");
+const fbs_mod = @import("../john_ehlers/filter_bank_spectrum/filter_bank_spectrum.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1302,6 +1303,75 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ind = rach_mod.RoofedAutoCorrelationHeatmap.init(allocator, p) catch return FactoryError.IndicatorInitFailed;
             const ptr = heapAlloc(rach_mod.RoofedAutoCorrelationHeatmap, allocator, ind) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(rach_mod.RoofedAutoCorrelationHeatmap) };
+        },
+
+        .filter_bank_spectrum => blk: {
+            var options = fbs_mod.defaultParams();
+            for (obj.keys(), obj.values()) |key, raw| {
+                if (std.mem.eql(u8, key, "minPeriod")) {
+                    options.min_period = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "maxPeriod")) {
+                    options.max_period = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "centroidMinPeriod")) {
+                    options.centroid_min_period = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "medianLength")) {
+                    options.median_length = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= @as(f64, @floatFromInt(std.math.minInt(i32))) and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "highpassPeriod")) {
+                    options.highpass_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "bandwidth")) {
+                    options.bandwidth = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = fbs_mod.FilterBankSpectrum.init(allocator, options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(fbs_mod.FilterBankSpectrum, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(fbs_mod.FilterBankSpectrum) };
         },
 
         // ── joseph granville ─────────────────────────────────────────────
@@ -2584,6 +2654,34 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .roofed_auto_correlation_heatmap,
             \\{"minLag": -1}
+        ),
+    );
+
+    const fbs_default = try create(allocator, .filter_bank_spectrum, "{}");
+    defer fbs_default.deinit(allocator);
+    var md_fbs_default: metadata_mod.Metadata = undefined;
+    fbs_default.indicator.metadata(&md_fbs_default);
+    try std.testing.expectEqualStrings("fbs(8, 50, 10, 40, 10, 0.15)", md_fbs_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 4), md_fbs_default.outputs_len);
+
+    const fbs_custom = try create(allocator, .filter_bank_spectrum,
+        \\{"minPeriod": 10, "maxPeriod": 30, "centroidMinPeriod": 12, "highpassPeriod": 40.5, "medianLength": 5, "bandwidth": 0.2, "barComponent": 5}
+    );
+    defer fbs_custom.deinit(allocator);
+    var md_fbs_custom: metadata_mod.Metadata = undefined;
+    fbs_custom.indicator.metadata(&md_fbs_custom);
+    try std.testing.expectEqualStrings("fbs(10, 30, 12, 40.5, 5, 0.2, hl/2)", md_fbs_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .filter_bank_spectrum,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .filter_bank_spectrum,
+            \\{"minPeriod": 7}
         ),
     );
 }

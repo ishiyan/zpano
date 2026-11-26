@@ -174,6 +174,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Roofed Autocorrelation Heatmap__ (RACH) indicator. */
     RoofedAutoCorrelationHeatmap = 140,
 
+    /** Identifies Ehlers' __Filter Bank Spectrum__ (FBS) indicator. */
+    FilterBankSpectrum = 141,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

@@ -24,3 +24,4 @@ pub mod discrete_fourier_transform_spectrum;
 pub mod transformed_discrete_fourier_transform_spectrum;
 pub mod auto_correlation_heatmap;
 pub mod roofed_auto_correlation_heatmap;
+pub mod filter_bank_spectrum;

@@ -241,6 +241,12 @@ _descriptors: dict[Id, Descriptor] = {
     Id.ROOFED_AUTO_CORRELATION_HEATMAP: _d(
         Id.ROOFED_AUTO_CORRELATION_HEATMAP, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.HEATMAP, R.CORRELATION, P.OWN)]),
+    Id.FILTER_BANK_SPECTRUM: _d(
+        Id.FILTER_BANK_SPECTRUM, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.HEATMAP, R.SPECTRUM, P.OWN),
+         _o(1, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
+         _o(2, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(3, S.SCALAR, R.SIGNAL, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 
