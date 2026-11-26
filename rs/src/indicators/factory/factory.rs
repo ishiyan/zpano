@@ -137,6 +137,9 @@ use crate::indicators::john_ehlers::roofed_auto_correlation_heatmap::roofed_auto
 use crate::indicators::john_ehlers::filter_bank_spectrum::{
     FilterBankSpectrum, FilterBankSpectrumParams,
 };
+use crate::indicators::john_ehlers::griffiths_spectrum::{
+    GriffithsSpectrum, GriffithsSpectrumParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -1855,6 +1858,77 @@ pub fn create_indicator(
             }
             Ok(Box::new(FilterBankSpectrum::new(&options)?))
         }
+        Identifier::GriffithsSpectrum => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(GriffithsSpectrum::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = GriffithsSpectrumParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "lowerBound" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.lower_bound = *number as i32;
+                        }
+                        _ => return Err("lowerBound must be an integer in [3, 99]".to_string()),
+                    },
+                    "upperBound" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.upper_bound = *number as i32;
+                        }
+                        _ => return Err("upperBound must be an integer in [4, 99]".to_string()),
+                    },
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be an integer in [2, 99]".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(GriffithsSpectrum::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -3006,6 +3080,7 @@ mod tests {
             Identifier::AutoCorrelationHeatmap,
             Identifier::RoofedAutoCorrelationHeatmap,
             Identifier::FilterBankSpectrum,
+            Identifier::GriffithsSpectrum,
             Identifier::CombBandPassSpectrum,
             Identifier::AutoCorrelationIndicator,
             Identifier::AutoCorrelationPeriodogram,
@@ -3389,6 +3464,35 @@ mod tests {
             assert!(
                 create_indicator(Identifier::FilterBankSpectrum, bad_fbs_json).is_err(),
                 "expected error for {bad_fbs_json}"
+            );
+        }
+
+        let gs_default = create_indicator(Identifier::GriffithsSpectrum, "{}").unwrap();
+        assert_eq!(gs_default.metadata().mnemonic, "gs(10, 40, 40)");
+        assert_eq!(gs_default.metadata().outputs.len(), 2);
+
+        let gs_custom = create_indicator(
+            Identifier::GriffithsSpectrum,
+            r#"{"lowerBound": 12, "upperBound": 24, "length": 24, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(gs_custom.metadata().mnemonic, "gs(12, 24, 24, hl/2)");
+
+        for bad_gs_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"lowerBound": null}"#,
+            r#"{"lowerBound": 2}"#,
+            r#"{"lowerBound": 100}"#,
+            r#"{"lowerBound": 10.5}"#,
+            r#"{"lowerBound": 40, "upperBound": 40}"#,
+            r#"{"upperBound": 100}"#,
+            r#"{"length": 1}"#,
+            r#"{"length": 100}"#,
+            r#"{"length": "40"}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::GriffithsSpectrum, bad_gs_json).is_err(),
+                "expected error for {bad_gs_json}"
             );
         }
     }

@@ -377,6 +377,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 4 /* Cosine */, Shape: shape.Scalar, Role: Signal, Pane: Own},
 		},
 	},
+	GriffithsSpectrum: {
+		Identifier: GriffithsSpectrum, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Heatmap, Role: Spectrum, Pane: Own},
+			{Kind: 2 /* InstantaneousPeriod */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

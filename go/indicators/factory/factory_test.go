@@ -406,3 +406,45 @@ func TestFactoryFilterBankSpectrumStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryGriffithsSpectrumStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.GriffithsSpectrum, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "gs(10, 40, 40)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "gs(10, 40, 40)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 2 {
+		t.Fatalf("len(outputs) = %d, want 2", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.GriffithsSpectrum,
+		`{"lowerBound": 12, "upperBound": 24, "length": 24, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "gs(12, 24, 24, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "gs(12, 24, 24, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"lowerBound": null}`,
+		`{"lowerBound": 2}`,
+		`{"lowerBound": 40, "upperBound": 40}`,
+		`{"upperBound": 100}`,
+		`{"length": 1}`,
+		`{"length": 100}`,
+		`{"length": 10.5}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.GriffithsSpectrum, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

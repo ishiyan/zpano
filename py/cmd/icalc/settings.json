@@ -75,6 +75,7 @@
   { "identifier": "autoCorrelationHeatmap", "params": {} },
   { "identifier": "roofedAutoCorrelationHeatmap", "params": {} },
   { "identifier": "filterBankSpectrum", "params": {} },
+  { "identifier": "griffithsSpectrum", "params": {} },
   { "identifier": "jurikRelativeTrendStrengthIndex", "params": { "length": 14 } },
   { "identifier": "jurikCompositeFractalBehaviorIndex", "params": { "fractalType": 2, "smooth": 10 } },
   { "identifier": "jurikZeroLagVelocity", "params": { "depth": 10 } },

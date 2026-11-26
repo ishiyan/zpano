@@ -177,6 +177,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Filter Bank Spectrum__ (FBS) indicator. */
     FilterBankSpectrum = 141,
 
+    /** Identifies Ehlers' __Griffiths Spectrum__ (GS) indicator. */
+    GriffithsSpectrum = 142,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

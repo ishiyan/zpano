@@ -137,6 +137,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Filter Bank Spectrum (FBS) indicator, a channelized bandpass
     /// dB spectrum across `[min_period, max_period]` with dominant cycle and tuned sine/cosine.
     FilterBankSpectrum = 141,
+    /// Identifies Ehlers' Griffiths Spectrum (GS) indicator, an all-pole LMS adaptive
+    /// power spectrum across `[lower_bound, upper_bound]` with instantaneous peak period.
+    GriffithsSpectrum = 142,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -423,6 +426,7 @@ impl Identifier {
             Self::AutoCorrelationHeatmap => "autoCorrelationHeatmap",
             Self::RoofedAutoCorrelationHeatmap => "roofedAutoCorrelationHeatmap",
             Self::FilterBankSpectrum => "filterBankSpectrum",
+            Self::GriffithsSpectrum => "griffithsSpectrum",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -582,6 +586,7 @@ impl Identifier {
             "autoCorrelationHeatmap" => Some(Self::AutoCorrelationHeatmap),
             "roofedAutoCorrelationHeatmap" => Some(Self::RoofedAutoCorrelationHeatmap),
             "filterBankSpectrum" => Some(Self::FilterBankSpectrum),
+            "griffithsSpectrum" => Some(Self::GriffithsSpectrum),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

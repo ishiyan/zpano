@@ -189,6 +189,10 @@ class Identifier(IntEnum):
     # bandpass dB spectrum with dominant cycle and tuned sine/cosine outputs.
     FILTER_BANK_SPECTRUM = 141
 
+    # Identifies Ehlers' Griffiths Spectrum (GS) indicator, a normalized
+    # adaptive LMS all-pole power spectrum with instantaneous peak period.
+    GRIFFITHS_SPECTRUM = 142
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
