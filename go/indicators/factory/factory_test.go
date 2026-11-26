@@ -490,3 +490,49 @@ func TestFactoryGriffithsDominantCycleStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryGriffithsPredictorStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.GriffithsPredictor, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "gp(18, 40, 18, 2)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "gp(18, 40, 18, 2)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 2 {
+		t.Fatalf("len(outputs) = %d, want 2", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.GriffithsPredictor,
+		`{"lowerBound": 12, "upperBound": 24, "length": 24, "barsForward": 3, "predictorMode": "tradestation", "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "gp(12, 24, 24, 3, tradestation, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "gp(12, 24, 24, 3, tradestation, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"lowerBound": null}`,
+		`{"lowerBound": 2}`,
+		`{"lowerBound": 40, "upperBound": 40}`,
+		`{"upperBound": 201}`,
+		`{"length": 1}`,
+		`{"length": 201}`,
+		`{"length": 10.5}`,
+		`{"barsForward": 0}`,
+		`{"barsForward": 201}`,
+		`{"predictorMode": "invalid"}`,
+		`{"predictorMode": 1}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.GriffithsPredictor, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

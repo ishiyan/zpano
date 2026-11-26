@@ -392,6 +392,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
 		},
 	},
+	GriffithsPredictor: {
+		Identifier: GriffithsPredictor, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Signal */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* Prediction */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

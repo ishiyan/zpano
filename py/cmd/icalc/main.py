@@ -110,6 +110,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'filterBankSpectrum': Identifier.FILTER_BANK_SPECTRUM,
     'griffithsSpectrum': Identifier.GRIFFITHS_SPECTRUM,
     'griffithsDominantCycle': Identifier.GRIFFITHS_DOMINANT_CYCLE,
+    'griffithsPredictor': Identifier.GRIFFITHS_PREDICTOR,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

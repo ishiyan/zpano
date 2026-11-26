@@ -27,3 +27,4 @@ pub mod roofed_auto_correlation_heatmap;
 pub mod filter_bank_spectrum;
 pub mod griffiths_spectrum;
 pub mod griffiths_dominant_cycle;
+pub mod griffiths_predictor;

@@ -136,6 +136,8 @@ pub const Identifier = enum(u8) {
     griffiths_spectrum = 142,
     /// Identifies Ehlers' Griffiths Dominant Cycle (GDC) indicator.
     griffiths_dominant_cycle = 143,
+    /// Identifies Ehlers' Griffiths Predictor (GP) indicator.
+    griffiths_predictor = 144,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -436,6 +438,7 @@ pub const Identifier = enum(u8) {
             .filter_bank_spectrum => "filterBankSpectrum",
             .griffiths_spectrum => "griffithsSpectrum",
             .griffiths_dominant_cycle => "griffithsDominantCycle",
+            .griffiths_predictor => "griffithsPredictor",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -633,6 +636,7 @@ pub const Identifier = enum(u8) {
             .{ "filterBankSpectrum", Identifier.filter_bank_spectrum },
             .{ "griffithsSpectrum", Identifier.griffiths_spectrum },
             .{ "griffithsDominantCycle", Identifier.griffiths_dominant_cycle },
+            .{ "griffithsPredictor", Identifier.griffiths_predictor },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

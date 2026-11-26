@@ -183,6 +183,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Griffiths Dominant Cycle__ (GDC) indicator. */
     GriffithsDominantCycle = 143,
 
+    /** Identifies Ehlers' __Griffiths Predictor__ (GP) indicator. */
+    GriffithsPredictor = 144,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

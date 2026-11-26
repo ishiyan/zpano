@@ -806,6 +806,60 @@ def create_indicator(
             normalized[mapped] = item
         return GriffithsDominantCycle.create(_apply(default_params(), normalized))
 
+    if identifier == Identifier.GRIFFITHS_PREDICTOR:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.griffiths_predictor.params import default_params
+        from ..john_ehlers.griffiths_predictor.griffiths_predictor import (
+            GriffithsPredictor,
+        )
+        if _is_empty(params):
+            return GriffithsPredictor.create_default()
+        assert params is not None
+        alias_map = {
+            "lowerBound": "lower_bound",
+            "upperBound": "upper_bound",
+            "barsForward": "bars_forward",
+            "predictorMode": "predictor_mode",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        allowed_keys = {
+            "lower_bound",
+            "upper_bound",
+            "length",
+            "bars_forward",
+            "predictor_mode",
+            "bar_component",
+            "quote_component",
+            "trade_component",
+        }
+        normalized: dict[str, Any] = {}
+        for key, item in params.items():
+            mapped = alias_map.get(key, key)
+            if mapped not in allowed_keys:
+                raise ValueError(
+                    f"invalid griffiths predictor parameters: unsupported key {key!r}"
+                )
+            if mapped in normalized:
+                raise ValueError(
+                    f"invalid griffiths predictor parameters: duplicate key {key!r}"
+                )
+            if item is None:
+                raise ValueError(
+                    f"invalid griffiths predictor parameters: {key!r} cannot be None"
+                )
+            if mapped == "bar_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = BarComponent(item)
+            elif mapped == "quote_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = QuoteComponent(item)
+            elif mapped == "trade_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = TradeComponent(item)
+            normalized[mapped] = item
+        return GriffithsPredictor.create(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

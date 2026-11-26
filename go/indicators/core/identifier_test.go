@@ -72,6 +72,7 @@ func TestIdentifierString(t *testing.T) {
 		{FilterBankSpectrum, filterBankSpectrum},
 		{GriffithsSpectrum, griffithsSpectrum},
 		{GriffithsDominantCycle, griffithsDominantCycle},
+		{GriffithsPredictor, griffithsPredictor},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -256,6 +257,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{FilterBankSpectrum, true},
 		{GriffithsSpectrum, true},
 		{GriffithsDominantCycle, true},
+		{GriffithsPredictor, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -444,6 +446,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{FilterBankSpectrum, dqs + filterBankSpectrum + dqs, true},
 		{GriffithsSpectrum, dqs + griffithsSpectrum + dqs, true},
 		{GriffithsDominantCycle, dqs + griffithsDominantCycle + dqs, true},
+		{GriffithsPredictor, dqs + griffithsPredictor + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -645,6 +648,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{FilterBankSpectrum, dqs + filterBankSpectrum + dqs, true},
 		{GriffithsSpectrum, dqs + griffithsSpectrum + dqs, true},
 		{GriffithsDominantCycle, dqs + griffithsDominantCycle + dqs, true},
+		{GriffithsPredictor, dqs + griffithsPredictor + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

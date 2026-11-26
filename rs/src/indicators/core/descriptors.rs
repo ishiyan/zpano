@@ -1001,6 +1001,27 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             pane: Own,
         }],
     },
+    Descriptor {
+        identifier: GriffithsPredictor,
+        family: "John Ehlers",
+        adaptivity: Adaptive,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor {
+                kind: 1,
+                shape: Scalar,
+                role: Oscillator,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 2,
+                shape: Scalar,
+                role: Signal,
+                pane: Own,
+            },
+        ],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

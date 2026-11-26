@@ -197,6 +197,10 @@ class Identifier(IntEnum):
     # slew-limited peak period of the unsmoothed adaptive LMS all-pole spectrum.
     GRIFFITHS_DOMINANT_CYCLE = 143
 
+    # Identifies Ehlers' Griffiths Predictor (GP) indicator, a band-limited
+    # AGC-normalized adaptive LMS signal with multi-step linear prediction.
+    GRIFFITHS_PREDICTOR = 144
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

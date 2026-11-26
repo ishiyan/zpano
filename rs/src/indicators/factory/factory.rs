@@ -143,6 +143,9 @@ use crate::indicators::john_ehlers::griffiths_spectrum::{
 use crate::indicators::john_ehlers::griffiths_dominant_cycle::{
     GriffithsDominantCycle, GriffithsDominantCycleParams,
 };
+use crate::indicators::john_ehlers::griffiths_predictor::{
+    GriffithsPredictor, GriffithsPredictorMode, GriffithsPredictorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2003,6 +2006,102 @@ pub fn create_indicator(
             }
             Ok(Box::new(GriffithsDominantCycle::new(&options)?))
         }
+        Identifier::GriffithsPredictor => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(GriffithsPredictor::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = GriffithsPredictorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "lowerBound" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.lower_bound = *number as i32;
+                        }
+                        _ => return Err("lowerBound must be an integer in [3, 199]".to_string()),
+                    },
+                    "upperBound" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.upper_bound = *number as i32;
+                        }
+                        _ => return Err("upperBound must be an integer in [4, 200]".to_string()),
+                    },
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be an integer in [2, 200]".to_string()),
+                    },
+                    "barsForward" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.bars_forward = *number as i32;
+                        }
+                        _ => return Err("barsForward must be an integer in [1, 200]".to_string()),
+                    },
+                    "predictorMode" => match raw {
+                        JsonValue::Str(mode_text) => {
+                            options.predictor_mode = GriffithsPredictorMode::from_str(mode_text)
+                                .ok_or_else(|| {
+                                    r#"predictorMode must be "article" or "tradestation""#
+                                        .to_string()
+                                })?;
+                        }
+                        _ => {
+                            return Err(
+                                r#"predictorMode must be "article" or "tradestation""#.to_string(),
+                            )
+                        }
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(GriffithsPredictor::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -3156,6 +3255,7 @@ mod tests {
             Identifier::FilterBankSpectrum,
             Identifier::GriffithsSpectrum,
             Identifier::GriffithsDominantCycle,
+            Identifier::GriffithsPredictor,
             Identifier::CombBandPassSpectrum,
             Identifier::AutoCorrelationIndicator,
             Identifier::AutoCorrelationPeriodogram,
@@ -3597,6 +3697,38 @@ mod tests {
             assert!(
                 create_indicator(Identifier::GriffithsDominantCycle, bad_gdc_json).is_err(),
                 "expected error for {bad_gdc_json}"
+            );
+        }
+
+        let gp_default = create_indicator(Identifier::GriffithsPredictor, "{}").unwrap();
+        assert_eq!(gp_default.metadata().mnemonic, "gp(18, 40, 18, 2)");
+        assert_eq!(gp_default.metadata().outputs.len(), 2);
+
+        let gp_custom = create_indicator(
+            Identifier::GriffithsPredictor,
+            r#"{"lowerBound": 12, "upperBound": 24, "length": 24, "barsForward": 3, "predictorMode": "tradestation", "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(gp_custom.metadata().mnemonic, "gp(12, 24, 24, 3, tradestation, hl/2)");
+
+        for bad_gp_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"lowerBound": null}"#,
+            r#"{"lowerBound": 2}"#,
+            r#"{"lowerBound": 200}"#,
+            r#"{"lowerBound": 10.5}"#,
+            r#"{"lowerBound": 40, "upperBound": 40}"#,
+            r#"{"upperBound": 201}"#,
+            r#"{"length": 1}"#,
+            r#"{"length": 201}"#,
+            r#"{"barsForward": 0}"#,
+            r#"{"barsForward": 201}"#,
+            r#"{"predictorMode": "invalid"}"#,
+            r#"{"predictorMode": 1}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::GriffithsPredictor, bad_gp_json).is_err(),
+                "expected error for {bad_gp_json}"
             );
         }
     }

@@ -143,6 +143,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Griffiths Dominant Cycle (GDC) indicator, the slew-limited
     /// peak period of the unsmoothed adaptive LMS all-pole spectrum.
     GriffithsDominantCycle = 143,
+    /// Identifies Ehlers' Griffiths Predictor (GP) indicator, a band-limited
+    /// AGC-normalized adaptive LMS signal with multi-step linear prediction.
+    GriffithsPredictor = 144,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -431,6 +434,7 @@ impl Identifier {
             Self::FilterBankSpectrum => "filterBankSpectrum",
             Self::GriffithsSpectrum => "griffithsSpectrum",
             Self::GriffithsDominantCycle => "griffithsDominantCycle",
+            Self::GriffithsPredictor => "griffithsPredictor",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -592,6 +596,7 @@ impl Identifier {
             "filterBankSpectrum" => Some(Self::FilterBankSpectrum),
             "griffithsSpectrum" => Some(Self::GriffithsSpectrum),
             "griffithsDominantCycle" => Some(Self::GriffithsDominantCycle),
+            "griffithsPredictor" => Some(Self::GriffithsPredictor),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

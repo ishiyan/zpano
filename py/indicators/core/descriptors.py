@@ -254,6 +254,10 @@ _descriptors: dict[Id, Descriptor] = {
     Id.GRIFFITHS_DOMINANT_CYCLE: _d(
         Id.GRIFFITHS_DOMINANT_CYCLE, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
+    Id.GRIFFITHS_PREDICTOR: _d(
+        Id.GRIFFITHS_PREDICTOR, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 
