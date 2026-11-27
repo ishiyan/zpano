@@ -75,6 +75,7 @@ func TestIdentifierString(t *testing.T) {
 		{GriffithsPredictor, griffithsPredictor},
 		{BandPassIndicator, bandPassIndicator},
 		{Decycler, decycler},
+		{DecyclerOscillator, decyclerOscillator},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -262,6 +263,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{GriffithsPredictor, true},
 		{BandPassIndicator, true},
 		{Decycler, true},
+		{DecyclerOscillator, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -453,6 +455,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{GriffithsPredictor, dqs + griffithsPredictor + dqs, true},
 		{BandPassIndicator, dqs + bandPassIndicator + dqs, true},
 		{Decycler, dqs + decycler + dqs, true},
+		{DecyclerOscillator, dqs + decyclerOscillator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -657,6 +660,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{GriffithsPredictor, dqs + griffithsPredictor + dqs, true},
 		{BandPassIndicator, dqs + bandPassIndicator + dqs, true},
 		{Decycler, dqs + decycler + dqs, true},
+		{DecyclerOscillator, dqs + decyclerOscillator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

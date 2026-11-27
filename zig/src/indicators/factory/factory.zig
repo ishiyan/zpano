@@ -90,6 +90,7 @@ const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_domin
 const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
+const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1627,6 +1628,51 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dccl_mod.Decycler) };
         },
 
+        .decycler_oscillator => blk: {
+            var options = dcclosc_mod.defaultParams();
+            for (obj.keys(), obj.values()) |key, raw| {
+                if (std.mem.eql(u8, key, "highpassPeriod1")) {
+                    options.highpass_period1 = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "highpassPeriod2")) {
+                    options.highpass_period2 = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = dcclosc_mod.DecyclerOscillator.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(dcclosc_mod.DecyclerOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dcclosc_mod.DecyclerOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3105,6 +3151,46 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .decycler,
             \\{"cutoff": 4}
+        ),
+    );
+
+    const dcclosc_default = try create(allocator, .decycler_oscillator, "{}");
+    defer dcclosc_default.deinit(allocator);
+    var md_dcclosc_default: metadata_mod.Metadata = undefined;
+    dcclosc_default.indicator.metadata(&md_dcclosc_default);
+    try std.testing.expectEqualStrings("dcclosc(30, 60)", md_dcclosc_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 1), md_dcclosc_default.outputs_len);
+
+    const dcclosc_custom = try create(allocator, .decycler_oscillator,
+        \\{"highpassPeriod1": 30.5, "highpassPeriod2": 60.5, "barComponent": 5}
+    );
+    defer dcclosc_custom.deinit(allocator);
+    var md_dcclosc_custom: metadata_mod.Metadata = undefined;
+    dcclosc_custom.indicator.metadata(&md_dcclosc_custom);
+    try std.testing.expectEqualStrings("dcclosc(30.5, 60.5, hl/2)", md_dcclosc_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .decycler_oscillator,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .decycler_oscillator,
+            \\{"highpassPeriod1": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .decycler_oscillator,
+            \\{"highpassPeriod1": 4}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .decycler_oscillator,
+            \\{"highpassPeriod2": 4}
         ),
     );
 }

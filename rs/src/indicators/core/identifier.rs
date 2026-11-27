@@ -152,6 +152,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Decycler (DCCL) indicator, a single-pole low-pass
     /// trend filter formed by high-pass cancellation.
     Decycler = 146,
+    /// Identifies Ehlers' Decycler Oscillator (DCCLOSC) indicator, an oscillator
+    /// subtracting two two-pole high-pass filters.
+    DecyclerOscillator = 147,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -443,6 +446,7 @@ impl Identifier {
             Self::GriffithsPredictor => "griffithsPredictor",
             Self::BandPassIndicator => "bandPassIndicator",
             Self::Decycler => "decycler",
+            Self::DecyclerOscillator => "decyclerOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -607,6 +611,7 @@ impl Identifier {
             "griffithsPredictor" => Some(Self::GriffithsPredictor),
             "bandPassIndicator" => Some(Self::BandPassIndicator),
             "decycler" => Some(Self::Decycler),
+            "decyclerOscillator" => Some(Self::DecyclerOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

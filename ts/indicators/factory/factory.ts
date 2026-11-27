@@ -162,6 +162,7 @@ import { GriffithsDominantCycle } from '../john-ehlers/griffiths-dominant-cycle/
 import { GriffithsPredictor } from '../john-ehlers/griffiths-predictor/griffiths-predictor.js';
 import { BandPassIndicator } from '../john-ehlers/band-pass-indicator/band-pass-indicator.js';
 import { Decycler } from '../john-ehlers/decycler/decycler.js';
+import { DecyclerOscillator } from '../john-ehlers/decycler-oscillator/decycler-oscillator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -599,6 +600,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.Decycler:
             if (isEmpty(p)) return Decycler.default();
             return Decycler.fromParams(p as any);
+
+        case IndicatorIdentifier.DecyclerOscillator:
+            if (isEmpty(p)) return DecyclerOscillator.default();
+            return DecyclerOscillator.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

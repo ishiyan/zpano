@@ -223,6 +223,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.Decycler, desc(IndicatorIdentifier.Decycler, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Smoother, P.Price),
   ])],
+  [IndicatorIdentifier.DecyclerOscillator, desc(IndicatorIdentifier.DecyclerOscillator, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

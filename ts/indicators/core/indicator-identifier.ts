@@ -192,6 +192,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Decycler__ (DCCL) indicator. */
     Decycler = 146,
 
+    /** Identifies Ehlers' __Decycler Oscillator__ (DCCLOSC) indicator. */
+    DecyclerOscillator = 147,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

@@ -66,6 +66,7 @@ import (
 	"zpano/indicators/johnehlers/coronatrendvigor"
 	"zpano/indicators/johnehlers/cybercycle"
 	"zpano/indicators/johnehlers/decycler"
+	"zpano/indicators/johnehlers/decycleroscillator"
 	"zpano/indicators/johnehlers/discretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/dominantcycle"
 	"zpano/indicators/johnehlers/filterbankspectrum"
@@ -918,6 +919,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return decycler.NewDecyclerParams(params)
+
+	case core.DecyclerOscillator:
+		if isEmptyObject(b) {
+			return decycleroscillator.NewDecyclerOscillatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"highpassPeriod1": {},
+			"highpassPeriod2": {},
+			"barComponent":    {},
+			"quoteComponent":  {},
+			"tradeComponent":  {},
+		}
+		params := decycleroscillator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return decycleroscillator.NewDecyclerOscillatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

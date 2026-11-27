@@ -265,6 +265,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.DECYCLER: _d(
         Id.DECYCLER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
+    Id.DECYCLER_OSCILLATOR: _d(
+        Id.DECYCLER_OSCILLATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

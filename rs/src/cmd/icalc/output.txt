@@ -2436,7 +2436,27 @@
       ]
     }
 
-[91] alma(9, 6, 0.85)
+[91] dcclosc(30, 60)
+  Identifier:  decyclerOscillator
+  Description: Decycler Oscillator dcclosc(30, 60)
+  Outputs (1):
+    [0] kind=1 shape=scalar mnemonic="dcclosc(30, 60)" description="Decycler Oscillator dcclosc(30, 60)"
+  Full metadata JSON:
+  {
+      "identifier": 147,
+      "mnemonic": "dcclosc(30, 60)",
+      "description": "Decycler Oscillator dcclosc(30, 60)",
+      "outputs": [
+        {
+          "kind": 1,
+          "shape": 1,
+          "mnemonic": "dcclosc(30, 60)",
+          "description": "Decycler Oscillator dcclosc(30, 60)"
+        }
+      ]
+    }
+
+[92] alma(9, 6, 0.85)
   Identifier:  arnaudLegouxMovingAverage
   Description: Arnaud Legoux moving average alma(9, 6, 0.85)
   Outputs (1):
@@ -2456,7 +2476,7 @@
       ]
     }
 
-[92] nma(32, 8, 3)
+[93] nma(32, 8, 3)
   Identifier:  newMovingAverage
   Description: New moving average nma(32, 8, 3)
   Outputs (1):
@@ -2476,7 +2496,7 @@
       ]
     }
 
-[93] fdi(30)
+[94] fdi(30)
   Identifier:  fractalDimensionIndex
   Description: Fractal dimension index fdi(30)
   Outputs (1):
@@ -2496,7 +2516,7 @@
       ]
     }
 
-[94] rsfrasma(64,30,1.0)
+[95] rsfrasma(64,30,1.0)
   Identifier:  rescaledFractalAdaptiveSimpleMovingAverage
   Description: RS fractal adaptive simple moving average rsfrasma(64,30,1.0)
   Outputs (1):
@@ -2516,7 +2536,7 @@
       ]
     }
 
-[95] fgdi(30)
+[96] fgdi(30)
   Identifier:  fractalGraphDimensionIndex
   Description: Fractal graph dimension index fgdi(30)
   Outputs (5):
@@ -2564,7 +2584,7 @@
       ]
     }
 
-[96] frasma(30,20)
+[97] frasma(30,20)
   Identifier:  fractalAdaptiveSimpleMovingAverage
   Description: Fractal adaptive simple moving average frasma(30,20)
   Outputs (1):
@@ -2584,7 +2604,7 @@
       ]
     }
 
-[97] frasma2(30,20)
+[98] frasma2(30,20)
   Identifier:  fractalAdaptiveSimpleMovingAverage2
   Description: Fractal adaptive simple moving average 2 frasma2(30,20)
   Outputs (1):
@@ -2604,7 +2624,7 @@
       ]
     }
 
-[98] fban(30,20,2)
+[99] fban(30,20,2)
   Identifier:  fractalBands
   Description: Fractal bands fban(30,20,2)
   Outputs (4):
@@ -2645,7 +2665,7 @@
       ]
     }
 
-[99] fbanha(30,30,2,0.5,0.07)
+[100] fbanha(30,30,2,0.5,0.07)
   Identifier:  fractalBandsHybrideAdaptive
   Description: Fractal bands hybride adaptive fbanha(30,30,2,0.5,0.07)
   Outputs (4):
@@ -2686,7 +2706,7 @@
       ]
     }
 
-[100] fctban(30,1)
+[101] fctban(30,1)
   Identifier:  fractionalBands
   Description: Fractional bands fctban(30,1)
   Outputs (4):
@@ -2727,7 +2747,7 @@
       ]
     }
 
-[101] hurdif(30)
+[102] hurdif(30)
   Identifier:  hurstDifference
   Description: Hurst difference hurdif(30)
   Outputs (2):
@@ -2754,7 +2774,7 @@
       ]
     }
 
-[102] stc(23,50,10,0.50)
+[103] stc(23,50,10,0.50)
   Identifier:  schaffTrendCycle
   Description: Schaff Trend Cycle stc(23,50,10,0.50)
   Outputs (3):
@@ -2788,7 +2808,7 @@
       ]
     }
 
-[103] aema(0.50,0.05,1.00,3)
+[104] aema(0.50,0.05,1.00,3)
   Identifier:  adaptiveExponentialMovingAverage
   Description: Adaptive Exponential Moving Average aema(0.50,0.05,1.00,3)
   Outputs (3):
@@ -2822,7 +2842,7 @@
       ]
     }
 
-[104] iswp(0,4.00,50.00,20.00,0.01)
+[105] iswp(0,4.00,50.00,20.00,0.01)
   Identifier:  instantaneousSineWavePeriod
   Description: Instantaneous Sine Wave Period iswp(0,4.00,50.00,20.00,0.01)
   Outputs (7):
@@ -2884,7 +2904,7 @@
       ]
     }
 
-[105] pfd(3,1,6)
+[106] pfd(3,1,6)
   Identifier:  polynomialFitDerivative
   Description: Polynomial fit derivative pfd(3,1,6)
   Outputs (1):
@@ -2904,7 +2924,7 @@
       ]
     }
 
-[106] mhw(mid)
+[107] mhw(mid)
   Identifier:  mexicanHatWavelet
   Description: Mexican hat wavelet mhw(mid)
   Outputs (1):
@@ -2924,7 +2944,7 @@
       ]
     }
 
-[107] swb(mid)
+[108] swb(mid)
   Identifier:  sincWaveletBandpass
   Description: Sinc wavelet band-pass swb(mid)
   Outputs (1):
@@ -2944,7 +2964,7 @@
       ]
     }
 
-[108] mema(6,3,1)
+[109] mema(6,3,1)
   Identifier:  modifiedExponentialMovingAverage
   Description: Modified exponential moving average mema(6,3,1)
   Outputs (1):
@@ -2964,7 +2984,7 @@
       ]
     }
 
-[109] vcema(6,3)
+[110] vcema(6,3)
   Identifier:  velocityCorrectedExponentialMovingAverage
   Description: Velocity-corrected exponential moving average vcema(6,3)
   Outputs (1):
@@ -2984,7 +3004,7 @@
       ]
     }
 
-[110] pof(3,1,0)
+[111] pof(3,1,0)
   Identifier:  polynomialForecast
   Description: Polynomial forecast pof(3,1,0)
   Outputs (1):
@@ -3004,7 +3024,7 @@
       ]
     }
 
-[111] pvtx
+[112] pvtx
   Identifier:  parabolicVertex
   Description: Parabolic vertex pvtx
   Outputs (1):
@@ -3024,7 +3044,7 @@
       ]
     }
 
-[112] cvtx
+[113] cvtx
   Identifier:  cubicVertex
   Description: Cubic vertex cvtx
   Outputs (2):
@@ -3051,7 +3071,7 @@
       ]
     }
 
-[113] qpl(100,21,100,0.21)
+[114] qpl(100,21,100,0.21)
   Identifier:  quantumPriceLevels
   Description: Quantum price levels qpl(100,21,100,0.21)
   Outputs (5):
@@ -3099,7 +3119,7 @@
       ]
     }
 
-[114] mmm(5,50,3)
+[115] mmm(5,50,3)
   Identifier:  movingMiniMax
   Description: Moving mini-max mmm(5,50,3)
   Outputs (6):
@@ -3154,7 +3174,7 @@
       ]
     }
 
-[115] tsi(2,20,5,3)
+[116] tsi(2,20,5,3)
   Identifier:  trueStrengthIndex
   Description: True Strength Index tsi(2,20,5,3)
   Outputs (2):
@@ -3181,7 +3201,7 @@
       ]
     }
 
-[116] ergodic(2,20,5,3,3)
+[117] ergodic(2,20,5,3,3)
   Identifier:  ergodicOscillator
   Description: Ergodic Oscillator ergodic(2,20,5,3,3)
   Outputs (2):
@@ -3208,7 +3228,7 @@
       ]
     }
 
-[117] mdi(20,5,3)
+[118] mdi(20,5,3)
   Identifier:  meanDeviationIndex
   Description: Mean Deviation Index mdi(20,5,3)
   Outputs (2):
@@ -3235,7 +3255,7 @@
       ]
     }
 
-[118] macdi(20,5,3)
+[119] macdi(20,5,3)
   Identifier:  macdIndex
   Description: MACD Index macdi(20,5,3)
   Outputs (2):
@@ -3262,7 +3282,7 @@
       ]
     }
 
-[119] dm(2,2,14)
+[120] dm(2,2,14)
   Identifier:  doubleSmoothedMomenta
   Description: Double-Smoothed Momenta dm(2,2,14)
   Outputs (1):
@@ -3282,7 +3302,7 @@
       ]
     }
 
-[120] cmi(20,5,3,3)
+[121] cmi(20,5,3,3)
   Identifier:  candlestickMomentumIndex
   Description: Candlestick Momentum Index cmi(20,5,3,3)
   Outputs (2):
@@ -3309,7 +3329,7 @@
       ]
     }
 
-[121] csi(20,5,3,3)
+[122] csi(20,5,3,3)
   Identifier:  candlestickStrengthIndex
   Description: Candlestick Strength Index csi(20,5,3,3)
   Outputs (2):
@@ -3336,7 +3356,7 @@
       ]
     }
 
-[122] smi(5,20,5,3,3)
+[123] smi(5,20,5,3,3)
   Identifier:  stochasticMomentumIndex
   Description: Stochastic Momentum Index smi(5,20,5,3,3)
   Outputs (2):
@@ -3363,7 +3383,7 @@
       ]
     }
 
-[123] dss(5,7,3,3)
+[124] dss(5,7,3,3)
   Identifier:  doubleSmoothedStochastic
   Description: Double Smoothed Stochastic dss(5,7,3,3)
   Outputs (2):
@@ -3390,7 +3410,7 @@
       ]
     }
 
-[124] dti(2,20,5,3,3)
+[125] dti(2,20,5,3,3)
   Identifier:  directionalTrendIndex
   Description: Directional Trend Index dti(2,20,5,3,3)
   Outputs (2):
@@ -3417,7 +3437,7 @@
       ]
     }
 
-[125] tvi(12,12,1)
+[126] tvi(12,12,1)
   Identifier:  tickVolumeIndicator
   Description: Tick Volume Indicator tvi(12,12,1)
   Outputs (1):
@@ -3437,7 +3457,7 @@
       ]
     }
 
-[126] sdtsi(2,32,32,7,32,7)
+[127] sdtsi(2,32,32,7,32,7)
   Identifier:  slopeDivergenceTsiFilter
   Description: Slope Divergence TSI Filter sdtsi(2,32,32,7,32,7)
   Outputs (1):
@@ -3457,7 +3477,7 @@
       ]
     }
 
-[127] atf.tsi(2,32,32)
+[128] atf.tsi(2,32,32)
   Identifier:  adxTypeFilter
   Description: ADX-Type Filter atf.tsi(2,32,32)
   Outputs (1):
@@ -3477,7 +3497,7 @@
       ]
     }
 
-[128] atf.smi(32,32,32)
+[129] atf.smi(32,32,32)
   Identifier:  adxTypeFilter
   Description: ADX-Type Filter atf.smi(32,32,32)
   Outputs (1):
@@ -3497,7 +3517,7 @@
       ]
     }
 
-[129] ntf.tsi(2,32,13,3)
+[130] ntf.tsi(2,32,13,3)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tsi(2,32,13,3)
   Outputs (1):
@@ -3517,7 +3537,7 @@
       ]
     }
 
-[130] ntf.smi(32,64,7,1)
+[131] ntf.smi(32,64,7,1)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.smi(32,64,7,1)
   Outputs (1):
@@ -3537,7 +3557,7 @@
       ]
     }
 
-[131] ntf.dti(2,28,28,5)
+[132] ntf.dti(2,28,28,5)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.dti(2,28,28,5)
   Outputs (1):
@@ -3557,7 +3577,7 @@
       ]
     }
 
-[132] ntf.tvi(32,32,5)
+[133] ntf.tvi(32,32,5)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tvi(32,32,5)
   Outputs (1):
@@ -3577,7 +3597,7 @@
       ]
     }
 
-[133] bps(20,5,0)
+[134] bps(20,5,0)
   Identifier:  bartelsPeriodicityScore
   Description: Bartels periodicity score bps(20,5,0)
   Outputs (3):
@@ -3611,7 +3631,7 @@
       ]
     }
 
-[134] cscan(200,5,80,1600,49,2,3,2,5)
+[135] cscan(200,5,80,1600,49,2,3,2,5)
   Identifier:  completeCycleScanner
   Description: Complete cycle scanner cscan(200,5,80,1600,49,2,3,2,5)
   Outputs (4):
@@ -3652,7 +3672,7 @@
       ]
     }
 
-[135] ccyc(100,20_40,1600)
+[136] ccyc(100,20_40,1600)
   Identifier:  compositeCycle
   Description: Composite cycle ccyc(100,20_40,1600)
   Outputs (3):
@@ -3686,7 +3706,7 @@
       ]
     }
 
-[136] cphase(200,5,80,1600,49,2,3,2,5)
+[137] cphase(200,5,80,1600,49,2,3,2,5)
   Identifier:  cyclePhaseScore
   Description: Cycle phase score cphase(200,5,80,1600,49,2,3,2,5)
   Outputs (3):
@@ -3720,7 +3740,7 @@
       ]
     }
 
-[137] cpol(100,20,40,1600,0)
+[138] cpol(100,20,40,1600,0)
   Identifier:  cyclePolarity
   Description: Cycle polarity cpol(100,20,40,1600,0)
   Outputs (5):
@@ -3768,7 +3788,7 @@
       ]
     }
 
-[138] cstr(100,20,1600)
+[139] cstr(100,20,1600)
   Identifier:  cycleStrength
   Description: Cycle strength cstr(100,20,1600)
   Outputs (3):
@@ -3802,7 +3822,7 @@
       ]
     }
 
-[139] csmo(50,160,1600,34,10)
+[140] csmo(50,160,1600,34,10)
   Identifier:  cycleSwingMomentum
   Description: Cycle swing momentum csmo(50,160,1600,34,10)
   Outputs (5):
@@ -3850,7 +3870,7 @@
       ]
     }
 
-[140] crsi(20,10,10)
+[141] crsi(20,10,10)
   Identifier:  cyclicSmoothedRelativeStrengthIndex
   Description: Cyclic smoothed relative strength index crsi(20,10,10)
   Outputs (4):
@@ -3891,7 +3911,7 @@
       ]
     }
 
-[141] dro(3,50,30,15,1)
+[142] dro(3,50,30,15,1)
   Identifier:  detrendedRhythmOscillators
   Description: Detrended rhythm oscillators dro(3,50,30,15,1)
   Outputs (5):
@@ -3939,7 +3959,7 @@
       ]
     }
 
-[142] dmv(200,5,80,1600,49,2,3,2,5)
+[143] dmv(200,5,80,1600,49,2,3,2,5)
   Identifier:  dominantMarketVibration
   Description: Dominant market vibration dmv(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4015,7 +4035,7 @@
       ]
     }
 
-[143] dce(200,5,80,1600,49,2,3,2,5)
+[144] dce(200,5,80,1600,49,2,3,2,5)
   Identifier:  dynamicCycleExplorer
   Description: Dynamic cycle explorer dce(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4091,7 +4111,7 @@
       ]
     }
 
-[144] gcs(128,5,50,1,1600)
+[145] gcs(128,5,50,1,1600)
   Identifier:  goertzelCycleSpectrum
   Description: Goertzel cycle spectrum gcs(128,5,50,1,1600)
   Outputs (6):
@@ -4146,7 +4166,7 @@
       ]
     }
 
-[145] hpsd(50,1600)
+[146] hpsd(50,1600)
   Identifier:  hodrickPrescottSmoothingAndDetrending
   Description: Hodrick prescott smoothing and detrending hpsd(50,1600)
   Outputs (2):
@@ -4173,7 +4193,7 @@
       ]
     }
 
-[146] mrsi(13,6939,4016,2922)
+[147] mrsi(13,6939,4016,2922)
   Identifier:  metonicRelativeStrengthIndex
   Description: Metonic relative strength index mrsi(13,6939,4016,2922)
   Outputs (2):
@@ -4200,7 +4220,7 @@
       ]
     }
 
-[147] msent(13,6939,4016,2922,0)
+[148] msent(13,6939,4016,2922,0)
   Identifier:  metonicSentimentIndex
   Description: Metonic sentiment index msent(13,6939,4016,2922,0)
   Outputs (4):
@@ -4241,7 +4261,7 @@
       ]
     }
 
-[148] mwillr(13,6939,4016,2922)
+[149] mwillr(13,6939,4016,2922)
   Identifier:  metonicWilliamsPercentR
   Description: Metonic williams percent r mwillr(13,6939,4016,2922)
   Outputs (2):
@@ -4268,7 +4288,7 @@
       ]
     }
 
-[149] phosc(200,5,30,31,80,1600,49,2)
+[150] phosc(200,5,30,31,80,1600,49,2)
   Identifier:  phasingOscillator
   Description: Phasing oscillator phosc(200,5,30,31,80,1600,49,2)
   Outputs (5):
@@ -4316,7 +4336,7 @@
       ]
     }
 
-[150] lzlema(13)
+[151] lzlema(13)
   Identifier:  larsVonThienenZeroLagExponentialMovingAverage
   Description: Zero lag exponential moving average lzlema(13)
   Outputs (1):
@@ -4431,6 +4451,7 @@ Bar[  0] 2020-01-02  O=91.5000 H=93.2500 L=90.7500 C=91.5000 V=4077500
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=false bpi(20, 0.3)=NaN bpi-trig(20, 0.3)=NaN 
   dccl(60)                                      primed=false dccl(60)=NaN 
+  dcclosc(30, 60)                               primed=false dcclosc(30, 60)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -4584,6 +4605,7 @@ Bar[  1] 2020-01-03  O=91.5000 H=94.9400 L=91.4050 C=94.8150 V=4955900
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=false bpi(20, 0.3)=NaN bpi-trig(20, 0.3)=NaN 
   dccl(60)                                      primed=true  dccl(60)=13.3808 
+  dcclosc(30, 60)                               primed=false dcclosc(30, 60)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -4737,6 +4759,7 @@ Bar[  2] 2020-01-04  O=94.8150 H=96.3750 L=94.2500 C=94.3750 V=4775300
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=false bpi(20, 0.3)=NaN bpi-trig(20, 0.3)=NaN 
   dccl(60)                                      primed=true  dccl(60)=21.4694 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=22.5810 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -4890,6 +4913,7 @@ Bar[  3] 2020-01-05  O=94.3750 H=96.1900 L=93.5000 C=95.0950 V=4155300
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.9251 
   dccl(60)                                      primed=true  dccl(60)=28.7664 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=26.8055 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5043,6 +5067,7 @@ Bar[  4] 2020-01-06  O=95.0950 H=96.0000 L=92.8150 C=93.7800 V=4593100
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.8028 
   dccl(60)                                      primed=true  dccl(60)=35.3070 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=28.9565 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5196,6 +5221,7 @@ Bar[  5] 2020-01-07  O=93.7800 H=94.7200 L=93.5000 C=94.6250 V=3631300
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.6966 
   dccl(60)                                      primed=true  dccl(60)=41.1727 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=29.5428 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5349,6 +5375,7 @@ Bar[  6] 2020-01-08  O=94.6250 H=95.0000 L=92.0000 C=92.5300 V=3382800
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.6045 
   dccl(60)                                      primed=true  dccl(60)=46.3920 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=28.9156 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5502,6 +5529,7 @@ Bar[  7] 2020-01-09  O=92.5300 H=93.7200 L=89.7500 C=92.7500 V=4954200
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.5246 
   dccl(60)                                      primed=true  dccl(60)=50.9981 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=27.3717 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5655,6 +5683,7 @@ Bar[  8] 2020-01-10  O=92.7500 H=92.4700 L=89.4400 C=90.3150 V=4500000
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.4552 
   dccl(60)                                      primed=true  dccl(60)=55.0352 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=25.1694 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.5191 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5808,6 +5837,7 @@ Bar[  9] 2020-01-11  O=90.3150 H=92.7500 L=90.6250 C=92.4700 V=3397500
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.3950 
   dccl(60)                                      primed=true  dccl(60)=58.6562 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=22.6583 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.0399 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5961,6 +5991,7 @@ Bar[ 10] 2020-01-12  O=92.4700 H=96.2500 L=92.7500 C=96.1250 V=4204500
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.3428 
   dccl(60)                                      primed=true  dccl(60)=62.2060 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=20.3623 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.7821 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6114,6 +6145,7 @@ Bar[ 11] 2020-01-13  O=96.1250 H=99.6250 L=96.3150 C=97.2500 V=6321400
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8917 bpi-trig(20, 0.3)=-0.1820 
   dccl(60)                                      primed=true  dccl(60)=65.6402 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=18.2025 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.3251 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6267,6 +6299,7 @@ Bar[ 12] 2020-01-14  O=97.2500 H=99.1250 L=96.0300 C=98.5000 V=10203600
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7237 bpi-trig(20, 0.3)=0.0212 
   dccl(60)                                      primed=true  dccl(60)=68.8506 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=16.0336 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.0899 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6420,6 +6453,7 @@ Bar[ 13] 2020-01-15  O=98.5000 H=92.7500 L=88.8150 C=89.8750 V=19043900
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6482 bpi-trig(20, 0.3)=0.0989 
   dccl(60)                                      primed=true  dccl(60)=71.3741 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=13.2897 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.4857 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6573,6 +6607,7 @@ Bar[ 14] 2020-01-16  O=89.8750 H=91.3150 L=86.7500 C=91.0000 V=11692000
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6649 bpi-trig(20, 0.3)=0.0680 
   dccl(60)                                      primed=true  dccl(60)=73.2727 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=10.1927 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=93.8500 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6726,6 +6761,7 @@ Bar[ 15] 2020-01-17  O=91.0000 H=93.2500 L=90.9400 C=92.8150 V=9553300
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6193 bpi-trig(20, 0.3)=0.1076 
   dccl(60)                                      primed=true  dccl(60)=75.1287 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=7.5824 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.6100 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6879,6 +6915,7 @@ Bar[ 16] 2020-01-18  O=92.8150 H=93.4050 L=88.9050 C=89.1550 V=8920300
   gp(18, 40, 18, 2)                             primed=false gp(18, 40, 18, 2)=NaN gp-pred(18, 40, 18, 2)=NaN 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5868 bpi-trig(20, 0.3)=0.1280 
   dccl(60)                                      primed=true  dccl(60)=76.7079 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.0860 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.4582 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7032,6 +7069,7 @@ Bar[ 17] 2020-01-19  O=89.1550 H=90.6550 L=88.7800 C=89.3450 V=5970900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1678 gp-pred(18, 40, 18, 2)=0.3004 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5915 bpi-trig(20, 0.3)=0.1061 
   dccl(60)                                      primed=true  dccl(60)=77.9570 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.6355 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.6023 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7185,6 +7223,7 @@ Bar[ 18] 2020-01-20  O=89.3450 H=91.9700 L=89.2500 C=91.6250 V=5062300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0713 gp-pred(18, 40, 18, 2)=0.0162 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5445 bpi-trig(20, 0.3)=0.1422 
   dccl(60)                                      primed=true  dccl(60)=79.2048 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.6610 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4230 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7338,6 +7377,7 @@ Bar[ 19] 2020-01-21  O=91.6250 H=92.2500 L=89.7500 C=89.8750 V=3705600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2070 gp-pred(18, 40, 18, 2)=-0.1937 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4817 bpi-trig(20, 0.3)=0.1903 
   dccl(60)                                      primed=true  dccl(60)=80.3546 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.0391 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.3273 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7491,6 +7531,7 @@ Bar[ 20] 2020-01-22  O=89.8750 H=90.3450 L=87.5000 C=88.3750 V=5865600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.3339 gp-pred(18, 40, 18, 2)=-0.3756 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4645 bpi-trig(20, 0.3)=0.1836 
   dccl(60)                                      primed=true  dccl(60)=81.2281 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.7321 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.9268 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7644,6 +7685,7 @@ Bar[ 21] 2020-01-23  O=88.3750 H=88.5000 L=86.5300 C=87.6250 V=5603000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4726 gp-pred(18, 40, 18, 2)=-0.5463 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4751 bpi-trig(20, 0.3)=0.1479 
   dccl(60)                                      primed=true  dccl(60)=81.9026 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.3056 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.1547 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7797,6 +7839,7 @@ Bar[ 22] 2020-01-24  O=87.6250 H=88.2500 L=84.6250 C=84.7800 V=5811900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6618 gp-pred(18, 40, 18, 2)=-0.7212 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5294 bpi-trig(20, 0.3)=0.0705 
   dccl(60)                                      primed=true  dccl(60)=82.3308 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.8297 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7653 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7950,6 +7993,7 @@ Bar[ 23] 2020-01-25  O=84.7800 H=85.5000 L=82.2800 C=83.0000 V=8483800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9340 gp-pred(18, 40, 18, 2)=-0.9151 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6330 bpi-trig(20, 0.3)=-0.0493 
   dccl(60)                                      primed=true  dccl(60)=82.4861 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-7.3343 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.0321 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8103,6 +8147,7 @@ Bar[ 24] 2020-01-26  O=83.0000 H=84.4400 L=81.5650 C=83.5000 V=5995200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.9726 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7212 bpi-trig(20, 0.3)=-0.1368 
   dccl(60)                                      primed=true  dccl(60)=82.5622 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.5638 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.6495 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8256,6 +8301,7 @@ Bar[ 25] 2020-01-27  O=83.5000 H=84.7500 L=80.8750 C=81.3750 V=5408800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.9378 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7911 bpi-trig(20, 0.3)=-0.1932 
   dccl(60)                                      primed=true  dccl(60)=82.5498 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.5750 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=83.3811 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8409,6 +8455,7 @@ Bar[ 26] 2020-01-28  O=81.3750 H=84.4400 L=81.2500 C=84.4400 V=5430500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.8388 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7977 bpi-trig(20, 0.3)=-0.1747 
   dccl(60)                                      primed=true  dccl(60)=82.5854 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-10.2301 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=83.1226 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8562,6 +8609,7 @@ Bar[ 27] 2020-01-29  O=84.4400 H=89.4050 L=84.0650 C=89.2500 V=6283800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8080 gp-pred(18, 40, 18, 2)=-0.5675 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6380 bpi-trig(20, 0.3)=0.0186 
   dccl(60)                                      primed=true  dccl(60)=83.0096 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-10.1639 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.4884 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8715,6 +8763,7 @@ Bar[ 28] 2020-01-30  O=89.2500 H=88.1250 L=85.5950 C=86.3750 V=5834800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4530 gp-pred(18, 40, 18, 2)=-0.1779 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4328 bpi-trig(20, 0.3)=0.2349 
   dccl(60)                                      primed=true  dccl(60)=83.4880 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.9494 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.7947 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8868,6 +8917,7 @@ Bar[ 29] 2020-01-31  O=86.3750 H=89.1250 L=85.9700 C=86.2500 V=4515500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0968 gp-pred(18, 40, 18, 2)=0.1771 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2819 bpi-trig(20, 0.3)=0.3647 
   dccl(60)                                      primed=true  dccl(60)=83.7693 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.9375 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.5111 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9021,6 +9071,7 @@ Bar[ 30] 2020-02-01  O=86.2500 H=87.1550 L=84.4050 C=85.2500 V=4493300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2050 gp-pred(18, 40, 18, 2)=0.4431 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1647 bpi-trig(20, 0.3)=0.4414 
   dccl(60)                                      primed=true  dccl(60)=83.9666 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.9437 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.3442 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4932 
@@ -9174,6 +9225,7 @@ Bar[ 31] 2020-02-02  O=85.2500 H=87.2500 L=85.0950 C=87.1250 V=4346100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4628 gp-pred(18, 40, 18, 2)=0.6330 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0570 bpi-trig(20, 0.3)=0.4979 
   dccl(60)                                      primed=true  dccl(60)=84.1878 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.8270 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.2884 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4879 
@@ -9327,6 +9379,7 @@ Bar[ 32] 2020-02-03  O=87.1250 H=87.3750 L=85.5000 C=85.8150 V=3700300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6762 gp-pred(18, 40, 18, 2)=0.7640 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0270 bpi-trig(20, 0.3)=0.5216 
   dccl(60)                                      primed=true  dccl(60)=84.4151 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.6364 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.1933 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4906 
@@ -9480,6 +9533,7 @@ Bar[ 33] 2020-02-04  O=85.8150 H=88.9700 L=85.5300 C=88.9700 V=4600200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8701 gp-pred(18, 40, 18, 2)=0.8566 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1023 bpi-trig(20, 0.3)=0.5330 
   dccl(60)                                      primed=true  dccl(60)=84.7116 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-9.3086 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.8081 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4992 
@@ -9633,6 +9687,7 @@ Bar[ 34] 2020-02-05  O=88.9700 H=90.0000 L=87.8750 C=88.4700 V=4557200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.8861 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1759 bpi-trig(20, 0.3)=0.5409 
   dccl(60)                                      primed=true  dccl(60)=85.1108 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.8324 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.5203 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4967 
@@ -9786,6 +9841,7 @@ Bar[ 35] 2020-02-06  O=88.4700 H=89.8450 L=86.5650 C=86.8750 V=4323600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.7858 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1620 bpi-trig(20, 0.3)=0.4546 
   dccl(60)                                      primed=true  dccl(60)=85.3660 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.5556 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7423 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4992 
@@ -9939,6 +9995,7 @@ Bar[ 36] 2020-02-07  O=86.8750 H=86.9700 L=84.6550 C=86.8150 V=5237500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.6340 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0769 bpi-trig(20, 0.3)=0.3037 
   dccl(60)                                      primed=true  dccl(60)=85.5133 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.3939 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.5351 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4932 
@@ -10092,6 +10149,7 @@ Bar[ 37] 2020-02-08  O=86.8150 H=85.9400 L=83.2500 C=84.8750 V=7404100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9129 gp-pred(18, 40, 18, 2)=0.4178 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0714 bpi-trig(20, 0.3)=0.1054 
   dccl(60)                                      primed=true  dccl(60)=85.5463 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.3333 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.7503 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4985 
@@ -10245,6 +10303,7 @@ Bar[ 38] 2020-02-09  O=84.8750 H=84.7500 L=82.5650 C=84.1900 V=4798400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.7328 gp-pred(18, 40, 18, 2)=0.1392 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2741 bpi-trig(20, 0.3)=-0.1246 
   dccl(60)                                      primed=true  dccl(60)=85.4453 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.3787 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.7740 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=84.7775 
   fdi(30)                                       primed=true  fdi(30)=1.4925 
@@ -10398,6 +10457,7 @@ Bar[ 39] 2020-02-10  O=84.1900 H=85.4700 L=83.4400 C=83.8750 V=4372800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5054 gp-pred(18, 40, 18, 2)=-0.1469 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4792 bpi-trig(20, 0.3)=-0.3268 
   dccl(60)                                      primed=true  dccl(60)=85.3046 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.3883 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.8932 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=84.1984 
   fdi(30)                                       primed=true  fdi(30)=1.4864 
@@ -10551,6 +10611,7 @@ Bar[ 40] 2020-02-11  O=83.8750 H=84.4700 L=82.5300 C=83.3750 V=3872300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2688 gp-pred(18, 40, 18, 2)=-0.3965 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6636 bpi-trig(20, 0.3)=-0.4801 
   dccl(60)                                      primed=true  dccl(60)=85.1373 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.3525 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.1979 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=83.6489 
   fdi(30)                                       primed=true  fdi(30)=1.4747 
@@ -10704,6 +10765,7 @@ Bar[ 41] 2020-02-12  O=83.3750 H=88.5000 L=85.0650 C=85.5000 V=10750800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.0904 gp-pred(18, 40, 18, 2)=-0.5618 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7683 bpi-trig(20, 0.3)=-0.5283 
   dccl(60)                                      primed=true  dccl(60)=85.0676 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-8.1235 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.2249 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=83.8288 
   fdi(30)                                       primed=true  fdi(30)=1.4785 
@@ -10857,6 +10919,7 @@ Bar[ 42] 2020-02-13  O=85.5000 H=89.4700 L=86.8750 C=89.1900 V=5804800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.0708 gp-pred(18, 40, 18, 2)=-0.5828 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7156 bpi-trig(20, 0.3)=-0.4022 
   dccl(60)                                      primed=true  dccl(60)=85.2945 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-7.4903 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.4391 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.0085 
   fdi(30)                                       primed=true  fdi(30)=1.4878 
@@ -11010,6 +11073,7 @@ Bar[ 43] 2020-02-14  O=89.1900 H=90.0000 L=88.5300 C=89.4400 V=3785500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2038 gp-pred(18, 40, 18, 2)=-0.4802 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5564 bpi-trig(20, 0.3)=-0.1794 
   dccl(60)                                      primed=true  dccl(60)=85.6949 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-6.6977 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.0617 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.0479 
   fdi(30)                                       primed=true  fdi(30)=1.5425 
@@ -11163,6 +11227,7 @@ Bar[ 44] 2020-02-15  O=89.4400 H=92.4400 L=89.2800 C=91.0950 V=5014800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4232 gp-pred(18, 40, 18, 2)=-0.2978 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3507 bpi-trig(20, 0.3)=0.0637 
   dccl(60)                                      primed=true  dccl(60)=86.1503 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.9360 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.7557 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.3387 
   fdi(30)                                       primed=true  fdi(30)=1.5448 
@@ -11316,6 +11381,7 @@ Bar[ 45] 2020-02-16  O=91.0950 H=91.4400 L=90.1250 C=90.7500 V=3507700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6652 gp-pred(18, 40, 18, 2)=-0.0480 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1320 bpi-trig(20, 0.3)=0.2885 
   dccl(60)                                      primed=true  dccl(60)=86.6256 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.2506 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.8950 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.2721 
   fdi(30)                                       primed=true  fdi(30)=1.5386 
@@ -11469,6 +11535,7 @@ Bar[ 46] 2020-02-17  O=90.7500 H=92.9700 L=90.7500 C=91.4400 V=4298800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8702 gp-pred(18, 40, 18, 2)=0.2518 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0608 bpi-trig(20, 0.3)=0.4558 
   dccl(60)                                      primed=true  dccl(60)=87.0707 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.6956 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.6374 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.1223 
   fdi(30)                                       primed=true  fdi(30)=1.5492 
@@ -11622,6 +11689,7 @@ Bar[ 47] 2020-02-18  O=91.4400 H=91.7200 L=89.0000 C=89.0000 V=4842500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9695 gp-pred(18, 40, 18, 2)=0.5282 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1732 bpi-trig(20, 0.3)=0.5153 
   dccl(60)                                      primed=true  dccl(60)=87.3844 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.3779 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.5231 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.0767 
   fdi(30)                                       primed=true  fdi(30)=1.5594 
@@ -11775,6 +11843,7 @@ Bar[ 48] 2020-02-19  O=89.0000 H=91.1550 L=88.5650 C=91.0000 V=3952200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9648 gp-pred(18, 40, 18, 2)=0.7047 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2257 bpi-trig(20, 0.3)=0.5033 
   dccl(60)                                      primed=true  dccl(60)=87.6449 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.1524 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4587 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.5618 
   fdi(30)                                       primed=true  fdi(30)=1.5580 
@@ -11928,6 +11997,7 @@ Bar[ 49] 2020-02-20  O=91.0000 H=91.7500 L=90.0950 C=90.5000 V=3304700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9073 gp-pred(18, 40, 18, 2)=0.7842 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2550 bpi-trig(20, 0.3)=0.4679 
   dccl(60)                                      primed=true  dccl(60)=87.9541 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.8730 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4127 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.7959 
   fdi(30)                                       primed=true  fdi(30)=1.5564 
@@ -12081,6 +12151,7 @@ Bar[ 50] 2020-02-21  O=90.5000 H=90.0000 L=89.0000 C=89.0300 V=3462000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.7665 gp-pred(18, 40, 18, 2)=0.7472 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1940 bpi-trig(20, 0.3)=0.3410 
   dccl(60)                                      primed=true  dccl(60)=88.1345 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.7786 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.1398 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.6012 
   fdi(30)                                       primed=true  fdi(30)=1.5562 
@@ -12234,6 +12305,7 @@ Bar[ 51] 2020-02-22  O=89.0300 H=88.8750 L=86.4700 C=88.8150 V=7253900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5475 gp-pred(18, 40, 18, 2)=0.6038 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0616 bpi-trig(20, 0.3)=0.1548 
   dccl(60)                                      primed=true  dccl(60)=88.2130 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.7979 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.6923 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.4408 
   fdi(30)                                       primed=true  fdi(30)=1.5541 
@@ -12387,6 +12459,7 @@ Bar[ 52] 2020-02-23  O=88.8150 H=89.0000 L=84.0000 C=84.2800 V=9753100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2114 gp-pred(18, 40, 18, 2)=0.3568 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1829 bpi-trig(20, 0.3)=-0.1264 
   dccl(60)                                      primed=true  dccl(60)=88.0471 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.0881 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.2444 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.1456 
   fdi(30)                                       primed=true  fdi(30)=1.5624 
@@ -12540,6 +12613,7 @@ Bar[ 53] 2020-02-24  O=84.2800 H=85.2500 L=83.3150 C=83.5000 V=5953000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2463 gp-pred(18, 40, 18, 2)=0.0410 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5178 bpi-trig(20, 0.3)=-0.4667 
   dccl(60)                                      primed=true  dccl(60)=87.6331 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.5960 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.4274 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.9727 
   fdi(30)                                       primed=true  fdi(30)=1.5577 
@@ -12693,6 +12767,7 @@ Bar[ 54] 2020-02-25  O=83.5000 H=83.8150 L=82.0000 C=82.6900 V=5011700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7264 gp-pred(18, 40, 18, 2)=-0.2719 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8300 bpi-trig(20, 0.3)=-0.7379 
   dccl(60)                                      primed=true  dccl(60)=87.1811 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.0053 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.7069 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.9008 
   fdi(30)                                       primed=true  fdi(30)=1.5591 
@@ -12846,6 +12921,7 @@ Bar[ 55] 2020-02-26  O=82.6900 H=85.2500 L=83.2500 C=84.7500 V=5910800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.4737 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.8215 
   dccl(60)                                      primed=true  dccl(60)=86.8364 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.1482 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.0116 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.6641 
   fdi(30)                                       primed=true  fdi(30)=1.5587 
@@ -12999,6 +13075,7 @@ Bar[ 56] 2020-02-27  O=84.7500 H=86.6250 L=84.7500 C=85.6550 V=4916900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.5080 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.7129 
   dccl(60)                                      primed=true  dccl(60)=86.6737 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.9832 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.2559 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.7642 
   fdi(30)                                       primed=true  fdi(30)=1.5798 
@@ -13152,6 +13229,7 @@ Bar[ 57] 2020-02-28  O=85.6550 H=87.9400 L=85.2800 C=86.1900 V=4135000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.5718 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9422 bpi-trig(20, 0.3)=-0.5570 
   dccl(60)                                      primed=true  dccl(60)=86.5988 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.6942 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.9713 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.0096 
   fdi(30)                                       primed=true  fdi(30)=1.5569 
@@ -13305,6 +13383,7 @@ Bar[ 58] 2020-02-29  O=86.1900 H=89.3750 L=87.1900 C=88.9400 V=4054200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8648 gp-pred(18, 40, 18, 2)=-0.5839 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7574 bpi-trig(20, 0.3)=-0.2863 
   dccl(60)                                      primed=true  dccl(60)=86.6951 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.2039 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.2205 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.9165 
   fdi(30)                                       primed=true  fdi(30)=1.5562 
@@ -13458,6 +13537,7 @@ Bar[ 59] 2020-03-01  O=88.9400 H=90.6250 L=88.4400 C=89.2800 V=3735300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6103 gp-pred(18, 40, 18, 2)=-0.4656 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4764 bpi-trig(20, 0.3)=0.0512 
   dccl(60)                                      primed=true  dccl(60)=86.9356 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.5919 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.4951 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.6840 
   fdi(30)                                       primed=true  fdi(30)=1.5569 
@@ -13611,6 +13691,7 @@ Bar[ 60] 2020-03-02  O=89.2800 H=90.7500 L=88.2500 C=88.6250 V=2921900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.3251 gp-pred(18, 40, 18, 2)=-0.2785 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1981 bpi-trig(20, 0.3)=0.3410 
   dccl(60)                                      primed=true  dccl(60)=87.1365 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.1222 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.3281 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.0728 
   fdi(30)                                       primed=true  fdi(30)=1.5551 
@@ -13764,6 +13845,7 @@ Bar[ 61] 2020-03-03  O=88.6250 H=88.8450 L=87.3450 C=88.5000 V=2658400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0718 gp-pred(18, 40, 18, 2)=-0.1146 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0429 bpi-trig(20, 0.3)=0.5530 
   dccl(60)                                      primed=true  dccl(60)=87.2785 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.7945 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.6425 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.2778 
   fdi(30)                                       primed=true  fdi(30)=1.5458 
@@ -13917,6 +13999,7 @@ Bar[ 62] 2020-03-04  O=88.5000 H=91.9700 L=89.2800 C=91.9700 V=4624400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1817 gp-pred(18, 40, 18, 2)=0.0353 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3077 bpi-trig(20, 0.3)=0.7621 
   dccl(60)                                      primed=true  dccl(60)=87.5729 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.3145 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.4024 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.3141 
   fdi(30)                                       primed=true  fdi(30)=1.5451 
@@ -14070,6 +14153,7 @@ Bar[ 63] 2020-03-05  O=91.9700 H=93.3750 L=91.0950 C=91.5000 V=4372200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4401 gp-pred(18, 40, 18, 2)=0.1707 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.5622 bpi-trig(20, 0.3)=0.9326 
   dccl(60)                                      primed=true  dccl(60)=87.9875 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.7589 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.2663 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.9457 
   fdi(30)                                       primed=true  fdi(30)=1.5299 
@@ -14223,6 +14307,7 @@ Bar[ 64] 2020-03-06  O=91.5000 H=93.8150 L=89.5300 C=93.2500 V=5831600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6708 gp-pred(18, 40, 18, 2)=0.2597 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7487 bpi-trig(20, 0.3)=1.0082 
   dccl(60)                                      primed=true  dccl(60)=88.4245 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.2723 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.3805 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.8753 
   fdi(30)                                       primed=true  fdi(30)=1.5084 
@@ -14376,6 +14461,7 @@ Bar[ 65] 2020-03-07  O=93.2500 H=94.0300 L=91.1550 C=93.5000 V=4268600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8667 gp-pred(18, 40, 18, 2)=0.3151 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.8692 bpi-trig(20, 0.3)=1.0033 
   dccl(60)                                      primed=true  dccl(60)=88.9175 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.8022 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.3377 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.6274 
   fdi(30)                                       primed=true  fdi(30)=1.4963 
@@ -14529,6 +14615,7 @@ Bar[ 66] 2020-03-08  O=93.5000 H=94.0300 L=92.0000 C=93.1550 V=3059200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9893 gp-pred(18, 40, 18, 2)=0.3342 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.8748 bpi-trig(20, 0.3)=0.8766 
   dccl(60)                                      primed=true  dccl(60)=89.3567 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.4892 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.9102 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.1119 
   fdi(30)                                       primed=true  fdi(30)=1.4971 
@@ -14682,6 +14769,7 @@ Bar[ 67] 2020-03-09  O=93.1550 H=91.8150 L=90.5300 C=91.7200 V=4495500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9986 gp-pred(18, 40, 18, 2)=0.2941 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7395 bpi-trig(20, 0.3)=0.6164 
   dccl(60)                                      primed=true  dccl(60)=89.6636 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.4037 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.8317 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.0869 
   fdi(30)                                       primed=true  fdi(30)=1.4942 
@@ -14835,6 +14923,7 @@ Bar[ 68] 2020-03-10  O=91.7200 H=92.0000 L=89.9700 C=90.0000 V=3425000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8670 gp-pred(18, 40, 18, 2)=0.1509 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4589 bpi-trig(20, 0.3)=0.2358 
   dccl(60)                                      primed=true  dccl(60)=89.7827 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.5698 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.0603 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5794 
   fdi(30)                                       primed=true  fdi(30)=1.5000 
@@ -14988,6 +15077,7 @@ Bar[ 69] 2020-03-11  O=90.0000 H=91.9400 L=88.8150 C=89.6900 V=3630800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6233 gp-pred(18, 40, 18, 2)=-0.1043 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0946 bpi-trig(20, 0.3)=-0.1839 
   dccl(60)                                      primed=true  dccl(60)=89.7889 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.8398 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.0799 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.0963 
   fdi(30)                                       primed=true  fdi(30)=1.4999 
@@ -15141,6 +15231,7 @@ Bar[ 70] 2020-03-12  O=89.6900 H=89.7500 L=86.7500 C=88.8750 V=4168100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3193 gp-pred(18, 40, 18, 2)=-0.4254 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2936 bpi-trig(20, 0.3)=-0.5733 
   dccl(60)                                      primed=true  dccl(60)=89.7385 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.1183 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.1297 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.5123 
   fdi(30)                                       primed=true  fdi(30)=1.5015 
@@ -15294,6 +15385,7 @@ Bar[ 71] 2020-03-13  O=88.8750 H=88.7500 L=85.0650 C=85.1900 V=5966900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0603 gp-pred(18, 40, 18, 2)=-0.7942 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7379 bpi-trig(20, 0.3)=-0.9712 
   dccl(60)                                      primed=true  dccl(60)=89.4690 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.6071 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.6564 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.0805 
   fdi(30)                                       primed=true  fdi(30)=1.5104 
@@ -15447,6 +15539,7 @@ Bar[ 72] 2020-03-14  O=85.1900 H=86.1550 L=82.0300 C=83.3750 V=7692800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5195 gp-pred(18, 40, 18, 2)=-1.1656 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-1.1222 
   dccl(60)                                      primed=true  dccl(60)=88.9524 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.2942 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.7772 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.5054 
   fdi(30)                                       primed=true  fdi(30)=1.4997 
@@ -15600,6 +15693,7 @@ Bar[ 73] 2020-03-15  O=83.3750 H=84.8750 L=81.5000 C=84.8750 V=7362500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9465 gp-pred(18, 40, 18, 2)=-1.4209 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.9738 
   dccl(60)                                      primed=true  dccl(60)=88.4716 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.7736 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.4305 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.7200 
   fdi(30)                                       primed=true  fdi(30)=1.5061 
@@ -15753,6 +15847,7 @@ Bar[ 74] 2020-03-16  O=84.8750 H=85.9400 L=82.5650 C=85.9400 V=6581300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.2177 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.8450 
   dccl(60)                                      primed=true  dccl(60)=88.1665 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.9061 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.0436 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.4518 
   fdi(30)                                       primed=true  fdi(30)=1.5028 
@@ -15906,6 +16001,7 @@ Bar[ 75] 2020-03-17  O=85.9400 H=99.3750 L=96.3450 C=97.2500 V=19587700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9338 gp-pred(18, 40, 18, 2)=-0.7909 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8250 bpi-trig(20, 0.3)=-0.5467 
   dccl(60)                                      primed=true  dccl(60)=88.5079 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.1638 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7777 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.3589 
   fdi(30)                                       primed=true  fdi(30)=1.4929 
@@ -16059,6 +16155,7 @@ Bar[ 76] 2020-03-18  O=97.2500 H=103.2800 L=96.4700 C=99.8750 V=10378600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5069 gp-pred(18, 40, 18, 2)=-0.0746 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4147 bpi-trig(20, 0.3)=-0.0370 
   dccl(60)                                      primed=true  dccl(60)=89.5093 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.7159 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.1189 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.3658 
   fdi(30)                                       primed=true  fdi(30)=1.4658 
@@ -16212,6 +16309,7 @@ Bar[ 77] 2020-03-19  O=99.8750 H=105.3750 L=101.1550 C=104.9400 V=9334700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1567 gp-pred(18, 40, 18, 2)=0.6833 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0904 bpi-trig(20, 0.3)=0.5064 
   dccl(60)                                      primed=true  dccl(60)=90.7939 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.8015 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=97.2123 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=96.0491 
   fdi(30)                                       primed=true  fdi(30)=1.4238 
@@ -16365,6 +16463,7 @@ Bar[ 78] 2020-03-20  O=104.9400 H=107.6250 L=104.2500 C=106.0000 V=10467200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9180 gp-pred(18, 40, 18, 2)=1.2560 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6139 bpi-trig(20, 0.3)=0.9976 
   dccl(60)                                      primed=true  dccl(60)=92.2556 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.2254 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=101.4041 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=99.1069 
   fdi(30)                                       primed=true  fdi(30)=1.4116 
@@ -16518,6 +16617,7 @@ Bar[ 79] 2020-03-21  O=106.0000 H=105.2500 L=101.7500 C=102.5000 V=5671400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.9834 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.9896 bpi-trig(20, 0.3)=1.2662 
   dccl(60)                                      primed=true  dccl(60)=93.4502 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.9982 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.2902 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=100.3910 
   fdi(30)                                       primed=true  fdi(30)=1.4217 
@@ -16671,6 +16771,7 @@ Bar[ 80] 2020-03-22  O=102.5000 H=104.5000 L=101.7200 C=102.4050 V=5645000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.4340 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=1.0000 bpi-trig(20, 0.3)=1.1098 
   dccl(60)                                      primed=true  dccl(60)=94.3468 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.2069 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5242 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.1826 
   fdi(30)                                       primed=true  fdi(30)=1.4184 
@@ -16824,6 +16925,7 @@ Bar[ 81] 2020-03-23  O=102.4050 H=105.5000 L=101.7200 C=104.5950 V=4518600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.0302 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=1.0000 bpi-trig(20, 0.3)=0.9630 
   dccl(60)                                      primed=true  dccl(60)=95.2584 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.3624 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5355 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.2746 
   fdi(30)                                       primed=true  fdi(30)=1.4240 
@@ -16977,6 +17079,7 @@ Bar[ 82] 2020-03-24  O=104.5950 H=106.1250 L=103.1550 C=106.1250 V=4519500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=-0.1516 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.9902 bpi-trig(20, 0.3)=0.8252 
   dccl(60)                                      primed=true  dccl(60)=96.2645 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.5749 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.1148 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=103.4888 
   fdi(30)                                       primed=true  fdi(30)=1.4121 
@@ -17130,6 +17233,7 @@ Bar[ 83] 2020-03-25  O=106.1250 H=107.9400 L=105.6900 C=106.0000 V=5569700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9448 gp-pred(18, 40, 18, 2)=-0.2675 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.8895 bpi-trig(20, 0.3)=0.6088 
   dccl(60)                                      primed=true  dccl(60)=97.2403 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.6727 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.9471 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=104.4208 
   fdi(30)                                       primed=true  fdi(30)=1.4109 
@@ -17283,6 +17387,7 @@ Bar[ 84] 2020-03-26  O=106.0000 H=106.2500 L=103.6550 C=106.0650 V=4239700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8350 gp-pred(18, 40, 18, 2)=-0.4112 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6978 bpi-trig(20, 0.3)=0.3239 
   dccl(60)                                      primed=true  dccl(60)=98.1160 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.5896 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.6053 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.2020 
   fdi(30)                                       primed=true  fdi(30)=1.4096 
@@ -17436,6 +17541,7 @@ Bar[ 85] 2020-03-27  O=106.0650 H=107.0000 L=104.0000 C=104.6250 V=4175300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6713 gp-pred(18, 40, 18, 2)=-0.5708 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4250 bpi-trig(20, 0.3)=-0.0098 
   dccl(60)                                      primed=true  dccl(60)=98.8360 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.2930 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.6097 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.4366 
   fdi(30)                                       primed=true  fdi(30)=1.4131 
@@ -17589,6 +17695,7 @@ Bar[ 86] 2020-03-28  O=104.6250 H=108.7500 L=105.5300 C=108.6250 V=4995300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4957 gp-pred(18, 40, 18, 2)=-0.6432 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1479 bpi-trig(20, 0.3)=-0.3040 
   dccl(60)                                      primed=true  dccl(60)=99.6117 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.0977 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=106.1644 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=106.6909 
   fdi(30)                                       primed=true  fdi(30)=1.4041 
@@ -17742,6 +17849,7 @@ Bar[ 87] 2020-03-29  O=108.6250 H=110.9400 L=108.5300 C=109.3150 V=4776600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3510 gp-pred(18, 40, 18, 2)=-0.5612 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0830 bpi-trig(20, 0.3)=-0.5099 
   dccl(60)                                      primed=true  dccl(60)=100.5438 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.1124 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.1666 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.8228 
   fdi(30)                                       primed=true  fdi(30)=1.3994 
@@ -17895,6 +18003,7 @@ Bar[ 88] 2020-03-30  O=109.3150 H=110.9400 L=108.7500 C=110.5000 V=4190000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2345 gp-pred(18, 40, 18, 2)=-0.3833 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2828 bpi-trig(20, 0.3)=-0.6554 
   dccl(60)                                      primed=true  dccl(60)=101.4764 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.0961 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.4813 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=109.0019 
   fdi(30)                                       primed=true  fdi(30)=1.3859 
@@ -18048,6 +18157,7 @@ Bar[ 89] 2020-03-31  O=110.5000 H=114.2200 L=107.7500 C=112.7500 V=6035300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1549 gp-pred(18, 40, 18, 2)=-0.1978 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4167 bpi-trig(20, 0.3)=-0.7116 
   dccl(60)                                      primed=true  dccl(60)=102.4871 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.1540 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=110.0311 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=110.5126 
   fdi(30)                                       primed=true  fdi(30)=1.3766 
@@ -18201,6 +18311,7 @@ Bar[ 90] 2020-04-01  O=112.7500 H=123.0000 L=117.0000 C=123.0000 V=12168900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1853 gp-pred(18, 40, 18, 2)=0.0306 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3704 bpi-trig(20, 0.3)=-0.5681 
   dccl(60)                                      primed=true  dccl(60)=104.0197 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.8333 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.5773 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.4293 
   fdi(30)                                       primed=true  fdi(30)=1.3532 
@@ -18354,6 +18465,7 @@ Bar[ 91] 2020-04-02  O=123.0000 H=121.7500 L=118.0000 C=119.6250 V=9040800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2986 gp-pred(18, 40, 18, 2)=0.2546 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2304 bpi-trig(20, 0.3)=-0.3437 
   dccl(60)                                      primed=true  dccl(60)=105.7420 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=4.5788 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.7686 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.5412 
   fdi(30)                                       primed=true  fdi(30)=1.3598 
@@ -18507,6 +18619,7 @@ Bar[ 92] 2020-04-03  O=119.6250 H=119.8150 L=116.0000 C=118.7500 V=5780300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3738 gp-pred(18, 40, 18, 2)=0.3498 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1515 bpi-trig(20, 0.3)=-0.2141 
   dccl(60)                                      primed=true  dccl(60)=107.0811 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=4.6432 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.6706 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.8736 
   fdi(30)                                       primed=true  fdi(30)=1.3537 
@@ -18660,6 +18773,7 @@ Bar[ 93] 2020-04-04  O=118.7500 H=120.3150 L=118.5000 C=119.2500 V=4320800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3852 gp-pred(18, 40, 18, 2)=0.3406 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0885 bpi-trig(20, 0.3)=-0.1186 
   dccl(60)                                      primed=true  dccl(60)=108.2682 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=4.4587 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.2795 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.9533 
   fdi(30)                                       primed=true  fdi(30)=1.3538 
@@ -18813,6 +18927,7 @@ Bar[ 94] 2020-04-05  O=119.2500 H=119.3750 L=116.5300 C=117.9400 V=3899100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3253 gp-pred(18, 40, 18, 2)=0.2770 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0511 bpi-trig(20, 0.3)=-0.0630 
   dccl(60)                                      primed=true  dccl(60)=109.2967 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=4.0696 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.9869 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.3722 
   fdi(30)                                       primed=true  fdi(30)=1.3528 
@@ -18966,6 +19081,7 @@ Bar[ 95] 2020-04-06  O=117.9400 H=118.1900 L=116.2500 C=116.4400 V=3221400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1855 gp-pred(18, 40, 18, 2)=0.1226 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0652 bpi-trig(20, 0.3)=-0.0697 
   dccl(60)                                      primed=true  dccl(60)=110.0828 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.4153 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.2149 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.2712 
   fdi(30)                                       primed=true  fdi(30)=1.3547 
@@ -19119,6 +19235,7 @@ Bar[ 96] 2020-04-07  O=116.4400 H=116.6900 L=114.5950 C=115.1900 V=3455500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0226 gp-pred(18, 40, 18, 2)=-0.1400 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1242 bpi-trig(20, 0.3)=-0.1234 
   dccl(60)                                      primed=true  dccl(60)=110.6537 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.5905 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.1479 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.8646 
   fdi(30)                                       primed=true  fdi(30)=1.3560 
@@ -19272,6 +19389,7 @@ Bar[ 97] 2020-04-08  O=115.1900 H=115.3450 L=110.8750 C=111.8750 V=4304200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2930 gp-pred(18, 40, 18, 2)=-0.4752 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2414 bpi-trig(20, 0.3)=-0.2320 
   dccl(60)                                      primed=true  dccl(60)=110.9404 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.5503 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.4637 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.7242 
   fdi(30)                                       primed=true  fdi(30)=1.3606 
@@ -19425,6 +19543,7 @@ Bar[ 98] 2020-04-09  O=111.8750 H=113.0000 L=110.5000 C=110.5950 V=4703900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6062 gp-pred(18, 40, 18, 2)=-0.8438 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4008 bpi-trig(20, 0.3)=-0.3714 
   dccl(60)                                      primed=true  dccl(60)=110.9698 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.3824 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.5674 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.6080 
   fdi(30)                                       primed=true  fdi(30)=1.3597 
@@ -19578,6 +19697,7 @@ Bar[ 99] 2020-04-10  O=110.5950 H=118.3150 L=110.7200 C=118.1250 V=8316300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8430 gp-pred(18, 40, 18, 2)=-1.1284 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4444 bpi-trig(20, 0.3)=-0.3687 
   dccl(60)                                      primed=true  dccl(60)=111.3074 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.1583 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.6895 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.8645 
   fdi(30)                                       primed=true  fdi(30)=1.3768 
@@ -19731,6 +19851,7 @@ Bar[100] 2020-04-11  O=118.1250 H=116.8700 L=112.6200 C=116.0000 V=10553900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9553 gp-pred(18, 40, 18, 2)=-1.2516 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3884 bpi-trig(20, 0.3)=-0.2602 
   dccl(60)                                      primed=true  dccl(60)=111.8806 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.2878 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.5728 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.3433 
   fdi(30)                                       primed=true  fdi(30)=1.3793 
@@ -19884,6 +20005,7 @@ Bar[101] 2020-04-12  O=116.0000 H=116.7500 L=114.1900 C=116.0000 V=6384800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.2446 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3445 bpi-trig(20, 0.3)=-0.1790 
   dccl(60)                                      primed=true  dccl(60)=112.2909 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.5947 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.5328 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.7300 
   fdi(30)                                       primed=true  fdi(30)=1.3724 
@@ -20037,6 +20159,7 @@ Bar[102] 2020-04-13  O=116.0000 H=113.8700 L=111.1900 C=112.0000 V=7163300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.1549 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3400 bpi-trig(20, 0.3)=-0.1505 
   dccl(60)                                      primed=true  dccl(60)=112.4611 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.1378 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.0928 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.9240 
   fdi(30)                                       primed=true  fdi(30)=1.3777 
@@ -20190,6 +20313,7 @@ Bar[103] 2020-04-14  O=112.0000 H=114.6200 L=109.4400 C=113.7500 V=7007800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.0535 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3481 bpi-trig(20, 0.3)=-0.1393 
   dccl(60)                                      primed=true  dccl(60)=112.5023 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.7228 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.3393 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.7007 
   fdi(30)                                       primed=true  fdi(30)=1.3852 
@@ -20343,6 +20467,7 @@ Bar[104] 2020-04-15  O=113.7500 H=115.3100 L=111.5600 C=112.9400 V=5114100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.9741 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3238 bpi-trig(20, 0.3)=-0.0950 
   dccl(60)                                      primed=true  dccl(60)=112.5863 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.1178 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.6103 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.2004 
   fdi(30)                                       primed=true  fdi(30)=1.3901 
@@ -20496,6 +20621,7 @@ Bar[105] 2020-04-16  O=112.9400 H=116.0000 L=112.4400 C=116.0000 V=5263800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9535 gp-pred(18, 40, 18, 2)=-0.8771 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2540 bpi-trig(20, 0.3)=-0.0079 
   dccl(60)                                      primed=true  dccl(60)=112.7739 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.2808 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.8983 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.4980 
   fdi(30)                                       primed=true  fdi(30)=1.4374 
@@ -20649,6 +20775,7 @@ Bar[106] 2020-04-17  O=116.0000 H=121.6900 L=117.5000 C=120.5000 V=6666100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8087 gp-pred(18, 40, 18, 2)=-0.6711 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0761 bpi-trig(20, 0.3)=0.1827 
   dccl(60)                                      primed=true  dccl(60)=113.3193 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.9353 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.6413 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.8260 
   fdi(30)                                       primed=true  fdi(30)=1.4654 
@@ -20802,6 +20929,7 @@ Bar[107] 2020-04-18  O=120.5000 H=119.8700 L=116.0600 C=116.6200 V=7398400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6186 gp-pred(18, 40, 18, 2)=-0.3889 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0881 bpi-trig(20, 0.3)=0.3336 
   dccl(60)                                      primed=true  dccl(60)=113.8412 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.6725 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.8700 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.7132 
   fdi(30)                                       primed=true  fdi(30)=1.4863 
@@ -20955,6 +21083,7 @@ Bar[108] 2020-04-19  O=116.6200 H=120.8700 L=116.5600 C=117.0000 V=5575000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4567 gp-pred(18, 40, 18, 2)=-0.1525 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1672 bpi-trig(20, 0.3)=0.3739 
   dccl(60)                                      primed=true  dccl(60)=114.1369 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.7354 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.3946 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.6668 
   fdi(30)                                       primed=true  fdi(30)=1.4847 
@@ -21108,6 +21237,7 @@ Bar[109] 2020-04-20  O=117.0000 H=116.7500 L=113.3100 C=115.2500 V=4852300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.3399 gp-pred(18, 40, 18, 2)=-0.0139 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1909 bpi-trig(20, 0.3)=0.3496 
   dccl(60)                                      primed=true  dccl(60)=114.3349 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.8933 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.9216 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.1021 
   fdi(30)                                       primed=true  fdi(30)=1.4792 
@@ -21261,6 +21391,7 @@ Bar[110] 2020-04-21  O=115.2500 H=116.5000 L=112.5600 C=114.3100 V=4298100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2833 gp-pred(18, 40, 18, 2)=0.0233 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1427 bpi-trig(20, 0.3)=0.2521 
   dccl(60)                                      primed=true  dccl(60)=114.3792 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.1966 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.9900 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.3764 
   fdi(30)                                       primed=true  fdi(30)=1.4807 
@@ -21414,6 +21545,7 @@ Bar[111] 2020-04-22  O=114.3100 H=116.0000 L=114.0000 C=115.5000 V=4900500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2591 gp-pred(18, 40, 18, 2)=0.0161 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0753 bpi-trig(20, 0.3)=0.1469 
   dccl(60)                                      primed=true  dccl(60)=114.4316 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.4073 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.4191 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.1276 
   fdi(30)                                       primed=true  fdi(30)=1.5019 
@@ -21567,6 +21699,7 @@ Bar[112] 2020-04-23  O=115.5000 H=118.3100 L=114.7500 C=115.8700 V=4887700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2362 gp-pred(18, 40, 18, 2)=0.0198 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0154 bpi-trig(20, 0.3)=0.0636 
   dccl(60)                                      primed=true  dccl(60)=114.5564 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.4607 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.3338 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.0113 
   fdi(30)                                       primed=true  fdi(30)=1.4990 
@@ -21720,6 +21853,7 @@ Bar[113] 2020-04-24  O=115.8700 H=121.5000 L=118.8700 C=120.6900 V=6964800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.1649 gp-pred(18, 40, 18, 2)=0.0925 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0207 bpi-trig(20, 0.3)=0.0609 
   dccl(60)                                      primed=true  dccl(60)=114.9273 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.1684 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.5877 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.2081 
   fdi(30)                                       primed=true  fdi(30)=1.5132 
@@ -21873,6 +22007,7 @@ Bar[114] 2020-04-25  O=120.6900 H=122.0000 L=119.0000 C=120.1900 V=4679200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0372 gp-pred(18, 40, 18, 2)=0.2308 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0724 bpi-trig(20, 0.3)=0.1079 
   dccl(60)                                      primed=true  dccl(60)=115.4763 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.6899 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.1299 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.0012 
   fdi(30)                                       primed=true  fdi(30)=1.5138 
@@ -22026,6 +22161,7 @@ Bar[115] 2020-04-26  O=120.1900 H=121.4400 L=119.7500 C=120.7500 V=9165000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.0990 gp-pred(18, 40, 18, 2)=0.3630 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0982 bpi-trig(20, 0.3)=0.1212 
   dccl(60)                                      primed=true  dccl(60)=115.9737 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.3596 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.4756 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.7200 
   fdi(30)                                       primed=true  fdi(30)=1.5114 
@@ -22179,6 +22315,7 @@ Bar[116] 2020-04-27  O=120.7500 H=125.7500 L=122.6200 C=124.7500 V=6469800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2575 gp-pred(18, 40, 18, 2)=0.5036 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1653 bpi-trig(20, 0.3)=0.1766 
   dccl(60)                                      primed=true  dccl(60)=116.6486 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.8592 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.1390 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2827 
   fdi(30)                                       primed=true  fdi(30)=1.5403 
@@ -22332,6 +22469,7 @@ Bar[117] 2020-04-28  O=124.7500 H=127.7500 L=123.0000 C=123.3700 V=6792000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4192 gp-pred(18, 40, 18, 2)=0.6476 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2342 bpi-trig(20, 0.3)=0.2267 
   dccl(60)                                      primed=true  dccl(60)=117.3867 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.3732 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.3749 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.0289 
   fdi(30)                                       primed=true  fdi(30)=1.5521 
@@ -22485,6 +22623,7 @@ Bar[118] 2020-04-29  O=123.3700 H=124.1900 L=121.7500 C=122.9400 V=4423800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5263 gp-pred(18, 40, 18, 2)=0.7375 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2306 bpi-trig(20, 0.3)=0.1930 
   dccl(60)                                      primed=true  dccl(60)=117.9612 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.1912 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.0344 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.3662 
   fdi(30)                                       primed=true  fdi(30)=1.5681 
@@ -22638,6 +22777,7 @@ Bar[119] 2020-04-30  O=122.9400 H=124.4400 L=121.5600 C=122.5600 V=5231900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5644 gp-pred(18, 40, 18, 2)=0.7455 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1763 bpi-trig(20, 0.3)=0.1095 
   dccl(60)                                      primed=true  dccl(60)=118.4382 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.1686 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.0814 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.4432 
   fdi(30)                                       primed=true  fdi(30)=1.5639 
@@ -22791,6 +22931,7 @@ Bar[120] 2020-05-01  O=122.5600 H=125.7500 L=123.1200 C=123.1200 V=4565600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5450 gp-pred(18, 40, 18, 2)=0.6749 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0957 bpi-trig(20, 0.3)=0.0091 
   dccl(60)                                      primed=true  dccl(60)=118.8766 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.1980 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9928 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5953 
   fdi(30)                                       primed=true  fdi(30)=1.5288 
@@ -22944,6 +23085,7 @@ Bar[121] 2020-05-02  O=123.1200 H=124.6900 L=122.1900 C=122.5600 V=6235200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4807 gp-pred(18, 40, 18, 2)=0.5475 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0043 bpi-trig(20, 0.3)=-0.0987 
   dccl(60)                                      primed=true  dccl(60)=119.2713 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.2751 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.8509 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5426 
   fdi(30)                                       primed=true  fdi(30)=1.5180 
@@ -23097,6 +23239,7 @@ Bar[122] 2020-05-03  O=122.5600 H=125.3100 L=122.7500 C=124.6200 V=5225900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4005 gp-pred(18, 40, 18, 2)=0.4088 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0889 bpi-trig(20, 0.3)=-0.1758 
   dccl(60)                                      primed=true  dccl(60)=119.7014 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.2890 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.1954 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.0569 
   fdi(30)                                       primed=true  fdi(30)=1.5225 
@@ -23250,6 +23393,7 @@ Bar[123] 2020-05-04  O=124.6200 H=132.0000 L=124.3700 C=129.2500 V=8261400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3756 gp-pred(18, 40, 18, 2)=0.3281 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0688 bpi-trig(20, 0.3)=-0.1312 
   dccl(60)                                      primed=true  dccl(60)=120.4219 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.0710 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7441 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.8008 
   fdi(30)                                       primed=true  fdi(30)=1.4779 
@@ -23403,6 +23547,7 @@ Bar[124] 2020-05-05  O=129.2500 H=131.3100 L=128.0000 C=131.0000 V=5912500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4299 gp-pred(18, 40, 18, 2)=0.3373 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0401 bpi-trig(20, 0.3)=0.0023 
   dccl(60)                                      primed=true  dccl(60)=121.3883 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.6687 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=127.0072 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.6971 
   fdi(30)                                       primed=true  fdi(30)=1.4605 
@@ -23556,6 +23701,7 @@ Bar[125] 2020-05-06  O=131.0000 H=132.2500 L=129.5000 C=132.2500 V=3545600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5260 gp-pred(18, 40, 18, 2)=0.4182 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1651 bpi-trig(20, 0.3)=0.1352 
   dccl(60)                                      primed=true  dccl(60)=122.4078 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.2051 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.3096 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.5262 
   fdi(30)                                       primed=true  fdi(30)=1.4473 
@@ -23709,6 +23855,7 @@ Bar[126] 2020-05-07  O=132.2500 H=133.8800 L=130.8100 C=131.0000 V=5714500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6038 gp-pred(18, 40, 18, 2)=0.5150 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2438 bpi-trig(20, 0.3)=0.2013 
   dccl(60)                                      primed=true  dccl(60)=123.3258 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.4916 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=130.6589 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.6015 
   fdi(30)                                       primed=true  fdi(30)=1.4473 
@@ -23862,6 +24009,7 @@ Bar[127] 2020-05-08  O=131.0000 H=133.5000 L=130.6300 C=132.8100 V=6653900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6387 gp-pred(18, 40, 18, 2)=0.5786 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2818 bpi-trig(20, 0.3)=0.2151 
   dccl(60)                                      primed=true  dccl(60)=124.1802 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.6250 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.5402 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.8853 
   fdi(30)                                       primed=true  fdi(30)=1.4369 
@@ -24015,6 +24163,7 @@ Bar[128] 2020-05-09  O=132.8100 H=135.5000 L=132.1300 C=134.0000 V=6094500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6489 gp-pred(18, 40, 18, 2)=0.6001 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3193 bpi-trig(20, 0.3)=0.2267 
   dccl(60)                                      primed=true  dccl(60)=125.0990 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.7976 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.3563 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.1558 
   fdi(30)                                       primed=true  fdi(30)=1.4261 
@@ -24168,6 +24317,7 @@ Bar[129] 2020-05-10  O=134.0000 H=137.4400 L=133.8800 C=137.3800 V=4799200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6630 gp-pred(18, 40, 18, 2)=0.6059 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3790 bpi-trig(20, 0.3)=0.2603 
   dccl(60)                                      primed=true  dccl(60)=126.1538 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.0909 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.8482 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=134.0024 
   fdi(30)                                       primed=true  fdi(30)=1.3949 
@@ -24321,6 +24471,7 @@ Bar[130] 2020-05-11  O=137.3800 H=138.6900 L=135.3800 C=137.8100 V=5050800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6850 gp-pred(18, 40, 18, 2)=0.6174 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4398 bpi-trig(20, 0.3)=0.2908 
   dccl(60)                                      primed=true  dccl(60)=127.2933 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.4122 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=135.4939 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=135.4961 
   fdi(30)                                       primed=true  fdi(30)=1.3866 
@@ -24474,6 +24625,7 @@ Bar[131] 2020-05-12  O=137.8100 H=139.1900 L=135.7500 C=137.8800 V=5648900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6777 gp-pred(18, 40, 18, 2)=0.6058 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4388 bpi-trig(20, 0.3)=0.2512 
   dccl(60)                                      primed=true  dccl(60)=128.3442 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.5330 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.7884 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=136.6200 
   fdi(30)                                       primed=true  fdi(30)=1.3861 
@@ -24627,6 +24779,7 @@ Bar[132] 2020-05-13  O=137.8800 H=138.5000 L=136.1900 C=137.2500 V=4726300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6141 gp-pred(18, 40, 18, 2)=0.5311 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3624 bpi-trig(20, 0.3)=0.1366 
   dccl(60)                                      primed=true  dccl(60)=129.2626 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.4375 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=137.3667 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.3276 
   fdi(30)                                       primed=true  fdi(30)=1.3740 
@@ -24780,6 +24933,7 @@ Bar[133] 2020-05-14  O=137.2500 H=138.1300 L=134.5000 C=136.3100 V=5585600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4786 gp-pred(18, 40, 18, 2)=0.3732 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2063 bpi-trig(20, 0.3)=-0.0479 
   dccl(60)                                      primed=true  dccl(60)=130.0113 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.1238 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=137.2493 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.6099 
   fdi(30)                                       primed=true  fdi(30)=1.3780 
@@ -24933,6 +25087,7 @@ Bar[134] 2020-05-15  O=136.3100 H=137.5000 L=135.3800 C=136.2500 V=5124800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2830 gp-pred(18, 40, 18, 2)=0.1519 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0017 bpi-trig(20, 0.3)=-0.2597 
   dccl(60)                                      primed=true  dccl(60)=130.6356 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.6969 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.8644 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.8016 
   fdi(30)                                       primed=true  fdi(30)=1.3766 
@@ -25086,6 +25241,7 @@ Bar[135] 2020-05-16  O=136.2500 H=138.8800 L=133.6900 C=134.6300 V=7630200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.0392 gp-pred(18, 40, 18, 2)=-0.1051 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2402 bpi-trig(20, 0.3)=-0.4832 
   dccl(60)                                      primed=true  dccl(60)=131.1141 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.1569 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.1639 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.4920 
   fdi(30)                                       primed=true  fdi(30)=1.3812 
@@ -25239,6 +25395,7 @@ Bar[136] 2020-05-17  O=134.6300 H=132.1300 L=126.0600 C=128.2500 V=14311600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.3058 gp-pred(18, 40, 18, 2)=-0.4368 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6065 bpi-trig(20, 0.3)=-0.8099 
   dccl(60)                                      primed=true  dccl(60)=131.1466 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.1509 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=134.0837 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=135.5425 
   fdi(30)                                       primed=true  fdi(30)=1.3892 
@@ -25392,6 +25549,7 @@ Bar[137] 2020-05-18  O=128.2500 H=129.7500 L=126.8700 C=129.0000 V=8793600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7271 gp-pred(18, 40, 18, 2)=-0.8473 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-1.1223 
   dccl(60)                                      primed=true  dccl(60)=130.8954 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.0102 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.8361 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=134.2555 
   fdi(30)                                       primed=true  fdi(30)=1.3768 
@@ -25545,6 +25703,7 @@ Bar[138] 2020-05-19  O=129.0000 H=128.5000 L=123.5000 C=123.8700 V=8874200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.1600 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.9739 
   dccl(60)                                      primed=true  dccl(60)=130.4512 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.1690 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.9953 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=131.9473 
   fdi(30)                                       primed=true  fdi(30)=1.3952 
@@ -25698,6 +25857,7 @@ Bar[139] 2020-05-20  O=123.8700 H=125.4400 L=122.6200 C=124.8100 V=6966600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.1572 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.8451 
   dccl(60)                                      primed=true  dccl(60)=129.8425 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.2788 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.8247 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.5226 
   fdi(30)                                       primed=true  fdi(30)=1.3923 
@@ -25851,6 +26011,7 @@ Bar[140] 2020-05-21  O=124.8100 H=125.1200 L=122.7500 C=123.0000 V=5525500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-1.0397 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.7333 
   dccl(60)                                      primed=true  dccl(60)=129.2512 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.1089 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.1088 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.0206 
   fdi(30)                                       primed=true  fdi(30)=1.3954 
@@ -26004,6 +26165,7 @@ Bar[141] 2020-05-22  O=123.0000 H=126.5000 L=123.5600 C=126.2500 V=6515500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-1.0000 gp-pred(18, 40, 18, 2)=-0.9269 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9744 bpi-trig(20, 0.3)=-0.6090 
   dccl(60)                                      primed=true  dccl(60)=128.7904 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.5651 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7288 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.8102 
   fdi(30)                                       primed=true  fdi(30)=1.4131 
@@ -26157,6 +26319,7 @@ Bar[142] 2020-05-23  O=126.2500 H=128.6900 L=125.8100 C=128.3800 V=5291900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9874 gp-pred(18, 40, 18, 2)=-0.8455 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8100 bpi-trig(20, 0.3)=-0.3533 
   dccl(60)                                      primed=true  dccl(60)=128.6435 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.4874 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.5632 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.2640 
   fdi(30)                                       primed=true  fdi(30)=1.4221 
@@ -26310,6 +26473,7 @@ Bar[143] 2020-05-24  O=128.3800 H=126.6200 L=124.6200 C=125.3700 V=5711700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9093 gp-pred(18, 40, 18, 2)=-0.7167 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5982 bpi-trig(20, 0.3)=-0.0807 
   dccl(60)                                      primed=true  dccl(60)=128.4674 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.4212 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.1163 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.7827 
   fdi(30)                                       primed=true  fdi(30)=1.4593 
@@ -26463,6 +26627,7 @@ Bar[144] 2020-05-25  O=125.3700 H=126.6900 L=124.3700 C=125.6900 V=4327700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8043 gp-pred(18, 40, 18, 2)=-0.5593 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3808 bpi-trig(20, 0.3)=0.1617 
   dccl(60)                                      primed=true  dccl(60)=128.1748 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.4755 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.2284 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.4139 
   fdi(30)                                       primed=true  fdi(30)=1.4589 
@@ -26616,6 +26781,7 @@ Bar[145] 2020-05-26  O=125.6900 H=126.0000 L=121.8100 C=122.2500 V=4568000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6997 gp-pred(18, 40, 18, 2)=-0.4202 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1828 bpi-trig(20, 0.3)=0.3514 
   dccl(60)                                      primed=true  dccl(60)=127.7560 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.6375 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.2397 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.1068 
   fdi(30)                                       primed=true  fdi(30)=1.4768 
@@ -26769,6 +26935,7 @@ Bar[146] 2020-05-27  O=122.2500 H=123.1200 L=118.1900 C=119.3700 V=6859200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6290 gp-pred(18, 40, 18, 2)=-0.3456 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0547 bpi-trig(20, 0.3)=0.4415 
   dccl(60)                                      primed=true  dccl(60)=127.0642 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.0700 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.3590 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.2372 
   fdi(30)                                       primed=true  fdi(30)=1.4560 
@@ -26922,6 +27089,7 @@ Bar[147] 2020-05-28  O=119.3700 H=121.8700 L=118.0600 C=118.5000 V=5757500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5892 gp-pred(18, 40, 18, 2)=-0.3207 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0253 bpi-trig(20, 0.3)=0.4684 
   dccl(60)                                      primed=true  dccl(60)=126.2546 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.5166 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.3134 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.4928 
   fdi(30)                                       primed=true  fdi(30)=1.4446 
@@ -27075,6 +27243,7 @@ Bar[148] 2020-05-29  O=118.5000 H=124.0000 L=117.5600 C=123.1900 V=7367000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5282 gp-pred(18, 40, 18, 2)=-0.2599 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1359 bpi-trig(20, 0.3)=0.5244 
   dccl(60)                                      primed=true  dccl(60)=125.7158 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.4771 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.8033 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.3728 
   fdi(30)                                       primed=true  fdi(30)=1.4603 
@@ -27228,6 +27397,7 @@ Bar[149] 2020-05-30  O=123.1900 H=127.0000 L=121.0000 C=123.5000 V=6144100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4164 gp-pred(18, 40, 18, 2)=-0.1089 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2770 bpi-trig(20, 0.3)=0.6055 
   dccl(60)                                      primed=true  dccl(60)=125.4797 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.0111 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.4442 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.3975 
   fdi(30)                                       primed=true  fdi(30)=1.4602 
@@ -27381,6 +27551,7 @@ Bar[150] 2020-05-31  O=123.5000 H=124.4400 L=121.1200 C=122.1900 V=4052700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2851 gp-pred(18, 40, 18, 2)=0.0898 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3661 bpi-trig(20, 0.3)=0.6204 
   dccl(60)                                      primed=true  dccl(60)=125.2173 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.6277 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.1600 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.0648 
   fdi(30)                                       primed=true  fdi(30)=1.4625 
@@ -27534,6 +27705,7 @@ Bar[151] 2020-06-01  O=122.1900 H=122.5000 L=118.9400 C=119.3100 V=5849700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.1753 gp-pred(18, 40, 18, 2)=0.2601 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3633 bpi-trig(20, 0.3)=0.5354 
   dccl(60)                                      primed=true  dccl(60)=124.7724 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.5118 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.8178 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9841 
   fdi(30)                                       primed=true  fdi(30)=1.4703 
@@ -27687,6 +27859,7 @@ Bar[152] 2020-06-02  O=119.3100 H=123.7500 L=119.8100 C=123.3100 V=5544700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0736 gp-pred(18, 40, 18, 2)=0.3774 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3361 bpi-trig(20, 0.3)=0.4356 
   dccl(60)                                      primed=true  dccl(60)=124.4275 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.2511 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.7667 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.1513 
   fdi(30)                                       primed=true  fdi(30)=1.4772 
@@ -27840,6 +28013,7 @@ Bar[153] 2020-06-03  O=123.3100 H=123.8100 L=121.0000 C=121.1200 V=5032200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.0301 gp-pred(18, 40, 18, 2)=0.4270 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2966 bpi-trig(20, 0.3)=0.3358 
   dccl(60)                                      primed=true  dccl(60)=124.2072 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.8466 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.6074 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6070 
   fdi(30)                                       primed=true  fdi(30)=1.4685 
@@ -27993,6 +28167,7 @@ Bar[154] 2020-06-04  O=121.1200 H=124.5000 L=122.0000 C=123.3700 V=4400600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1272 gp-pred(18, 40, 18, 2)=0.4236 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2290 bpi-trig(20, 0.3)=0.2194 
   dccl(60)                                      primed=true  dccl(60)=124.0117 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.4579 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.0147 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6849 
   fdi(30)                                       primed=true  fdi(30)=1.4702 
@@ -28146,6 +28321,7 @@ Bar[155] 2020-06-05  O=123.3700 H=127.8700 L=124.5000 C=127.3700 V=4894100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2513 gp-pred(18, 40, 18, 2)=0.4750 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2133 bpi-trig(20, 0.3)=0.1736 
   dccl(60)                                      primed=true  dccl(60)=124.1470 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.6974 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.4202 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.7501 
   fdi(30)                                       primed=true  fdi(30)=1.4797 
@@ -28299,6 +28475,7 @@ Bar[156] 2020-06-06  O=127.3700 H=128.5600 L=126.5600 C=128.5000 V=5140000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4047 gp-pred(18, 40, 18, 2)=0.5984 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2332 bpi-trig(20, 0.3)=0.1719 
   dccl(60)                                      primed=true  dccl(60)=124.5243 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.7607 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.3171 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.8624 
   fdi(30)                                       primed=true  fdi(30)=1.4794 
@@ -28452,6 +28629,7 @@ Bar[157] 2020-06-07  O=128.5000 H=129.6300 L=123.5000 C=123.8700 V=6610900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5235 gp-pred(18, 40, 18, 2)=0.6936 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1818 bpi-trig(20, 0.3)=0.0943 
   dccl(60)                                      primed=true  dccl(60)=124.6897 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.2687 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.9496 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.4465 
   fdi(30)                                       primed=true  fdi(30)=1.4889 
@@ -28605,6 +28783,7 @@ Bar[158] 2020-06-08  O=123.8700 H=124.8700 L=121.2500 C=122.9400 V=7585200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5638 gp-pred(18, 40, 18, 2)=0.6914 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0454 bpi-trig(20, 0.3)=-0.0636 
   dccl(60)                                      primed=true  dccl(60)=124.5617 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.2380 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.3395 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.8252 
   fdi(30)                                       primed=true  fdi(30)=1.4882 
@@ -28758,6 +28937,7 @@ Bar[159] 2020-06-09  O=122.9400 H=124.3700 L=121.0600 C=121.7500 V=5963100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5363 gp-pred(18, 40, 18, 2)=0.6065 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1148 bpi-trig(20, 0.3)=-0.2259 
   dccl(60)                                      primed=true  dccl(60)=124.3410 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.3200 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.9818 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9758 
   fdi(30)                                       primed=true  fdi(30)=1.4809 
@@ -28911,6 +29091,7 @@ Bar[160] 2020-06-10  O=121.7500 H=124.8700 L=122.3100 C=124.4400 V=6045500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4810 gp-pred(18, 40, 18, 2)=0.5011 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2377 bpi-trig(20, 0.3)=-0.3271 
   dccl(60)                                      primed=true  dccl(60)=124.2169 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.2503 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.4005 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.0489 
   fdi(30)                                       primed=true  fdi(30)=1.4878 
@@ -29064,6 +29245,7 @@ Bar[161] 2020-06-11  O=124.4400 H=123.6200 L=121.0000 C=122.0000 V=8443300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4144 gp-pred(18, 40, 18, 2)=0.4100 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3302 bpi-trig(20, 0.3)=-0.3825 
   dccl(60)                                      primed=true  dccl(60)=124.1176 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.1519 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9965 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.4856 
   fdi(30)                                       primed=true  fdi(30)=1.4942 
@@ -29217,6 +29399,7 @@ Bar[162] 2020-06-12  O=122.0000 H=124.0600 L=120.8700 C=122.3700 V=6464700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3318 gp-pred(18, 40, 18, 2)=0.3276 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4143 bpi-trig(20, 0.3)=-0.4215 
   dccl(60)                                      primed=true  dccl(60)=123.9251 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.1811 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.7729 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2362 
   fdi(30)                                       primed=true  fdi(30)=1.5009 
@@ -29370,6 +29553,7 @@ Bar[163] 2020-06-13  O=122.3700 H=125.8700 L=122.0600 C=122.9400 V=6248300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2551 gp-pred(18, 40, 18, 2)=0.2525 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4450 bpi-trig(20, 0.3)=-0.3985 
   dccl(60)                                      primed=true  dccl(60)=123.7986 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.1097 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.6820 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.3105 
   fdi(30)                                       primed=true  fdi(30)=1.5113 
@@ -29523,6 +29707,7 @@ Bar[164] 2020-06-14  O=122.9400 H=125.1900 L=122.7500 C=124.0000 V=4357200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2006 gp-pred(18, 40, 18, 2)=0.1912 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.4147 bpi-trig(20, 0.3)=-0.3135 
   dccl(60)                                      primed=true  dccl(60)=123.7659 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.9236 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9500 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.7572 
   fdi(30)                                       primed=true  fdi(30)=1.5141 
@@ -29676,6 +29861,7 @@ Bar[165] 2020-06-15  O=124.0000 H=125.6200 L=122.6900 C=123.1900 V=4774700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1642 gp-pred(18, 40, 18, 2)=0.1484 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3485 bpi-trig(20, 0.3)=-0.2015 
   dccl(60)                                      primed=true  dccl(60)=123.7489 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.7471 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.1961 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9537 
   fdi(30)                                       primed=true  fdi(30)=1.5330 
@@ -29829,6 +30015,7 @@ Bar[166] 2020-06-16  O=123.1900 H=126.0000 L=122.8700 C=124.5600 V=6216900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1437 gp-pred(18, 40, 18, 2)=0.1262 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2514 bpi-trig(20, 0.3)=-0.0713 
   dccl(60)                                      primed=true  dccl(60)=123.7614 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.5622 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.6122 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5271 
   fdi(30)                                       primed=true  fdi(30)=1.6139 
@@ -29982,6 +30169,7 @@ Bar[167] 2020-06-17  O=124.5600 H=128.5000 L=125.5000 C=127.2500 V=6266900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1606 gp-pred(18, 40, 18, 2)=0.1341 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0895 bpi-trig(20, 0.3)=0.1108 
   dccl(60)                                      primed=true  dccl(60)=123.9749 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.1549 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.5918 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.7503 
   fdi(30)                                       primed=true  fdi(30)=1.6209 
@@ -30135,6 +30323,7 @@ Bar[168] 2020-06-18  O=127.2500 H=126.7500 L=124.2500 C=125.8700 V=5584800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1994 gp-pred(18, 40, 18, 2)=0.1614 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0808 bpi-trig(20, 0.3)=0.2776 
   dccl(60)                                      primed=true  dccl(60)=124.2324 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.2262 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.4018 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.3737 
   fdi(30)                                       primed=true  fdi(30)=1.6183 
@@ -30288,6 +30477,7 @@ Bar[169] 2020-06-19  O=125.8700 H=129.7500 L=128.0000 C=128.8600 V=5284500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2497 gp-pred(18, 40, 18, 2)=0.1938 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2466 bpi-trig(20, 0.3)=0.4177 
   dccl(60)                                      primed=true  dccl(60)=124.5444 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.5965 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.5277 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.6352 
   fdi(30)                                       primed=true  fdi(30)=1.6177 
@@ -30441,6 +30631,7 @@ Bar[170] 2020-06-20  O=128.8600 H=132.6900 L=128.3800 C=132.0000 V=7554500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3357 gp-pred(18, 40, 18, 2)=0.2393 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4524 bpi-trig(20, 0.3)=0.5819 
   dccl(60)                                      primed=true  dccl(60)=125.1306 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.2334 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.2188 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.4463 
   fdi(30)                                       primed=true  fdi(30)=1.5611 
@@ -30594,6 +30785,7 @@ Bar[171] 2020-06-21  O=132.0000 H=133.9400 L=130.6900 C=130.7500 V=7209500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4304 gp-pred(18, 40, 18, 2)=0.2904 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6183 bpi-trig(20, 0.3)=0.6818 
   dccl(60)                                      primed=true  dccl(60)=125.7525 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.7739 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.6302 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.4576 
   fdi(30)                                       primed=true  fdi(30)=1.5539 
@@ -30747,6 +30939,7 @@ Bar[172] 2020-06-22  O=130.7500 H=136.5000 L=131.6300 C=134.7500 V=8424800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5219 gp-pred(18, 40, 18, 2)=0.3496 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7430 bpi-trig(20, 0.3)=0.7245 
   dccl(60)                                      primed=true  dccl(60)=126.4494 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.2825 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.3668 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.2623 
   fdi(30)                                       primed=true  fdi(30)=1.5187 
@@ -30900,6 +31093,7 @@ Bar[173] 2020-06-23  O=134.7500 H=137.6900 L=134.3800 C=135.0000 V=5094500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6129 gp-pred(18, 40, 18, 2)=0.4260 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.8378 bpi-trig(20, 0.3)=0.7298 
   dccl(60)                                      primed=true  dccl(60)=127.2886 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.8463 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.9076 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=131.6619 
   fdi(30)                                       primed=true  fdi(30)=1.5063 
@@ -31053,6 +31247,7 @@ Bar[174] 2020-06-24  O=135.0000 H=135.5600 L=132.0000 C=132.3800 V=4443600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6515 gp-pred(18, 40, 18, 2)=0.4815 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.8046 bpi-trig(20, 0.3)=0.5979 
   dccl(60)                                      primed=true  dccl(60)=127.9261 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.0127 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.4756 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.0057 
   fdi(30)                                       primed=true  fdi(30)=1.5138 
@@ -31206,6 +31401,7 @@ Bar[175] 2020-06-25  O=132.3800 H=133.5600 L=131.9400 C=133.3100 V=4591100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6229 gp-pred(18, 40, 18, 2)=0.4825 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6658 bpi-trig(20, 0.3)=0.3709 
   dccl(60)                                      primed=true  dccl(60)=128.4160 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.9298 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.5264 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.5179 
   fdi(30)                                       primed=true  fdi(30)=1.5049 
@@ -31359,6 +31555,7 @@ Bar[176] 2020-06-26  O=133.3100 H=135.0000 L=131.9400 C=131.9400 V=5658400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5391 gp-pred(18, 40, 18, 2)=0.4268 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4602 bpi-trig(20, 0.3)=0.1026 
   dccl(60)                                      primed=true  dccl(60)=128.8352 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.7473 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.0547 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.5361 
   fdi(30)                                       primed=true  fdi(30)=1.4994 
@@ -31512,6 +31709,7 @@ Bar[177] 2020-06-27  O=131.9400 H=132.3800 L=129.5600 C=130.0000 V=6094100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3937 gp-pred(18, 40, 18, 2)=0.3148 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1716 bpi-trig(20, 0.3)=-0.2186 
   dccl(60)                                      primed=true  dccl(60)=129.0478 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.3147 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.1331 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.0526 
   fdi(30)                                       primed=true  fdi(30)=1.5032 
@@ -31665,6 +31863,7 @@ Bar[178] 2020-06-28  O=130.0000 H=131.4400 L=123.7500 C=125.3700 V=14862200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.1701 gp-pred(18, 40, 18, 2)=0.1378 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.2124 bpi-trig(20, 0.3)=-0.5991 
   dccl(60)                                      primed=true  dccl(60)=128.9121 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.5076 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=130.1760 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.4538 
   fdi(30)                                       primed=true  fdi(30)=1.5141 
@@ -31818,6 +32017,7 @@ Bar[179] 2020-06-29  O=125.3700 H=130.8800 L=126.0000 C=130.1300 V=7544700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0699 gp-pred(18, 40, 18, 2)=-0.0586 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5513 bpi-trig(20, 0.3)=-0.8811 
   dccl(60)                                      primed=true  dccl(60)=128.7964 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.8774 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.1371 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.5107 
   fdi(30)                                       primed=true  fdi(30)=1.5295 
@@ -31971,6 +32171,7 @@ Bar[180] 2020-06-30  O=130.1300 H=129.6300 L=126.2500 C=127.1200 V=6985600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2738 gp-pred(18, 40, 18, 2)=-0.2200 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7931 bpi-trig(20, 0.3)=-1.0224 
   dccl(60)                                      primed=true  dccl(60)=128.7793 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.4936 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.3337 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.7922 
   fdi(30)                                       primed=true  fdi(30)=1.5353 
@@ -32124,6 +32325,7 @@ Bar[181] 2020-07-01  O=127.1200 H=127.2500 L=124.3700 C=125.1900 V=8093000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4694 gp-pred(18, 40, 18, 2)=-0.3547 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-1.1078 
   dccl(60)                                      primed=true  dccl(60)=128.5179 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.1259 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=127.4531 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.7834 
   fdi(30)                                       primed=true  fdi(30)=1.5320 
@@ -32277,6 +32479,7 @@ Bar[182] 2020-07-02  O=125.1900 H=127.8100 L=121.4400 C=122.0000 V=7590000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6682 gp-pred(18, 40, 18, 2)=-0.4895 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.9613 
   dccl(60)                                      primed=true  dccl(60)=128.0276 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.9077 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.8074 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.1998 
   fdi(30)                                       primed=true  fdi(30)=1.5571 
@@ -32430,6 +32633,7 @@ Bar[183] 2020-07-03  O=122.0000 H=125.0000 L=120.4400 C=125.0000 V=7451300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8292 gp-pred(18, 40, 18, 2)=-0.6132 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-1.0000 bpi-trig(20, 0.3)=-0.8342 
   dccl(60)                                      primed=true  dccl(60)=127.5767 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.4708 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7482 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.8292 
   fdi(30)                                       primed=true  fdi(30)=1.5600 
@@ -32583,6 +32787,7 @@ Bar[184] 2020-07-04  O=125.0000 H=126.8100 L=121.3700 C=123.0000 V=7078000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9225 gp-pred(18, 40, 18, 2)=-0.6939 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9470 bpi-trig(20, 0.3)=-0.6674 
   dccl(60)                                      primed=true  dccl(60)=127.2205 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.7846 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.9743 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.0236 
   fdi(30)                                       primed=true  fdi(30)=1.5698 
@@ -32736,6 +32941,7 @@ Bar[185] 2020-07-05  O=123.0000 H=124.7500 L=121.6900 C=123.5000 V=7105300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9606 gp-pred(18, 40, 18, 2)=-0.7251 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8285 bpi-trig(20, 0.3)=-0.4528 
   dccl(60)                                      primed=true  dccl(60)=126.8250 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.0673 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.6696 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.5602 
   fdi(30)                                       primed=true  fdi(30)=1.5575 
@@ -32889,6 +33095,7 @@ Bar[186] 2020-07-06  O=123.5000 H=122.8100 L=120.0000 C=120.0600 V=8778800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9681 gp-pred(18, 40, 18, 2)=-0.7277 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6772 bpi-trig(20, 0.3)=-0.2316 
   dccl(60)                                      primed=true  dccl(60)=126.3226 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.4086 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.7803 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.2677 
   fdi(30)                                       primed=true  fdi(30)=1.5384 
@@ -33042,6 +33249,7 @@ Bar[187] 2020-07-07  O=120.0600 H=122.2500 L=119.6200 C=121.0000 V=6643900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9564 gp-pred(18, 40, 18, 2)=-0.7219 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5039 bpi-trig(20, 0.3)=-0.0163 
   dccl(60)                                      primed=true  dccl(60)=125.7456 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.7522 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.9048 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.5368 
   fdi(30)                                       primed=true  fdi(30)=1.5251 
@@ -33195,6 +33403,7 @@ Bar[188] 2020-07-08  O=121.0000 H=121.0600 L=115.5000 C=117.7500 V=10563900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.9313 gp-pred(18, 40, 18, 2)=-0.7141 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3237 bpi-trig(20, 0.3)=0.1780 
   dccl(60)                                      primed=true  dccl(60)=125.1112 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.0729 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.5634 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.1292 
   fdi(30)                                       primed=true  fdi(30)=1.5012 
@@ -33348,6 +33557,7 @@ Bar[189] 2020-07-09  O=117.7500 H=120.0000 L=116.7500 C=119.8700 V=7043100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8863 gp-pred(18, 40, 18, 2)=-0.6815 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1392 bpi-trig(20, 0.3)=0.3512 
   dccl(60)                                      primed=true  dccl(60)=124.4836 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.2908 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.7989 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6395 
   fdi(30)                                       primed=true  fdi(30)=1.5044 
@@ -33501,6 +33711,7 @@ Bar[190] 2020-07-10  O=119.8700 H=123.2500 L=119.0600 C=122.0000 V=6438900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7736 gp-pred(18, 40, 18, 2)=-0.5439 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0987 bpi-trig(20, 0.3)=0.5584 
   dccl(60)                                      primed=true  dccl(60)=124.1302 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.0856 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.0095 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.8302 
   fdi(30)                                       primed=true  fdi(30)=1.5024 
@@ -33654,6 +33865,7 @@ Bar[191] 2020-07-11  O=122.0000 H=122.7500 L=119.0600 C=119.1900 V=8057700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6244 gp-pred(18, 40, 18, 2)=-0.3371 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3016 bpi-trig(20, 0.3)=0.7009 
   dccl(60)                                      primed=true  dccl(60)=123.7781 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.8923 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.1174 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2141 
   fdi(30)                                       primed=true  fdi(30)=1.5037 
@@ -33807,6 +34019,7 @@ Bar[192] 2020-07-12  O=119.1900 H=119.1900 L=115.0600 C=116.3700 V=14240000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5065 gp-pred(18, 40, 18, 2)=-0.1767 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3910 bpi-trig(20, 0.3)=0.7035 
   dccl(60)                                      primed=true  dccl(60)=123.1807 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.0232 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.3568 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.9289 
   fdi(30)                                       primed=true  fdi(30)=1.4943 
@@ -33960,6 +34173,7 @@ Bar[193] 2020-07-13  O=116.3700 H=115.0600 L=111.0600 C=113.5000 V=17872300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4515 gp-pred(18, 40, 18, 2)=-0.1283 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3672 bpi-trig(20, 0.3)=0.5850 
   dccl(60)                                      primed=true  dccl(60)=122.3595 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.3834 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.5241 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.1276 
   fdi(30)                                       primed=true  fdi(30)=1.4698 
@@ -34113,6 +34327,7 @@ Bar[194] 2020-07-14  O=113.5000 H=116.6900 L=113.1200 C=114.2500 V=7831100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4337 gp-pred(18, 40, 18, 2)=-0.1628 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2873 bpi-trig(20, 0.3)=0.4225 
   dccl(60)                                      primed=true  dccl(60)=121.5144 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.6688 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.8013 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.8782 
   fdi(30)                                       primed=true  fdi(30)=1.4690 
@@ -34266,6 +34481,7 @@ Bar[195] 2020-07-15  O=114.2500 H=114.8700 L=110.0000 C=110.0000 V=8277700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4462 gp-pred(18, 40, 18, 2)=-0.2501 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1455 bpi-trig(20, 0.3)=0.2155 
   dccl(60)                                      primed=true  dccl(60)=120.5793 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.9762 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.7974 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.7373 
   fdi(30)                                       primed=true  fdi(30)=1.4469 
@@ -34419,6 +34635,7 @@ Bar[196] 2020-07-16  O=110.0000 H=110.8700 L=105.0000 C=105.0600 V=15017800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5323 gp-pred(18, 40, 18, 2)=-0.4266 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1139 bpi-trig(20, 0.3)=-0.0896 
   dccl(60)                                      primed=true  dccl(60)=119.2796 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.6464 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=111.0224 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.7272 
   fdi(30)                                       primed=true  fdi(30)=1.4193 
@@ -34572,6 +34789,7 @@ Bar[197] 2020-07-17  O=105.0600 H=107.2500 L=104.6900 C=107.0000 V=14183300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6415 gp-pred(18, 40, 18, 2)=-0.6252 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3751 bpi-trig(20, 0.3)=-0.3561 
   dccl(60)                                      primed=true  dccl(60)=117.9600 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.1617 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.7632 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=109.9408 
   fdi(30)                                       primed=true  fdi(30)=1.4173 
@@ -34725,6 +34943,7 @@ Bar[198] 2020-07-18  O=107.0000 H=108.8700 L=103.8700 C=107.8700 V=13921100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6863 gp-pred(18, 40, 18, 2)=-0.7058 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5358 bpi-trig(20, 0.3)=-0.4804 
   dccl(60)                                      primed=true  dccl(60)=116.9118 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.1794 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.6087 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=108.8347 
   fdi(30)                                       primed=true  fdi(30)=1.4161 
@@ -34878,6 +35097,7 @@ Bar[199] 2020-07-19  O=107.8700 H=109.0000 L=104.6900 C=107.0000 V=9683000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6569 gp-pred(18, 40, 18, 2)=-0.6371 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6267 bpi-trig(20, 0.3)=-0.5138 
   dccl(60)                                      primed=true  dccl(60)=115.9679 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.0132 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.2371 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.7745 
   fdi(30)                                       primed=true  fdi(30)=1.4107 
@@ -35031,6 +35251,7 @@ Bar[200] 2020-07-20  O=107.0000 H=108.5000 L=105.4400 C=107.1200 V=9187300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5666 gp-pred(18, 40, 18, 2)=-0.4631 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6548 bpi-trig(20, 0.3)=-0.4758 
   dccl(60)                                      primed=true  dccl(60)=115.0807 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.7628 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.2036 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.0085 
   fdi(30)                                       primed=true  fdi(30)=1.4036 
@@ -35184,6 +35405,7 @@ Bar[201] 2020-07-21  O=107.1200 H=113.0600 L=107.0000 C=107.0000 V=11380500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4255 gp-pred(18, 40, 18, 2)=-0.2321 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.6116 bpi-trig(20, 0.3)=-0.3669 
   dccl(60)                                      primed=true  dccl(60)=114.2819 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.4077 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.1476 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=106.3708 
   fdi(30)                                       primed=true  fdi(30)=1.4017 
@@ -35337,6 +35559,7 @@ Bar[202] 2020-07-22  O=107.0000 H=93.0000 L=89.0000 C=91.0000 V=69447300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4063 gp-pred(18, 40, 18, 2)=-0.1946 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7284 bpi-trig(20, 0.3)=-0.4428 
   dccl(60)                                      primed=true  dccl(60)=112.7599 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.0023 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5474 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.5622 
   fdi(30)                                       primed=true  fdi(30)=1.3626 
@@ -35490,6 +35713,7 @@ Bar[203] 2020-07-23  O=91.0000 H=94.6200 L=92.5000 C=93.9400 V=26673600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5468 gp-pred(18, 40, 18, 2)=-0.4209 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9368 bpi-trig(20, 0.3)=-0.6064 
   dccl(60)                                      primed=true  dccl(60)=110.7391 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-6.0618 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=99.3338 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=98.6168 
   fdi(30)                                       primed=true  fdi(30)=1.3671 
@@ -35643,6 +35867,7 @@ Bar[204] 2020-07-24  O=93.9400 H=95.1200 L=92.1200 C=93.8700 V=13768400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6787 gp-pred(18, 40, 18, 2)=-0.6872 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9851 bpi-trig(20, 0.3)=-0.5778 
   dccl(60)                                      primed=true  dccl(60)=109.0625 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-6.4115 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.9690 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=96.3558 
   fdi(30)                                       primed=true  fdi(30)=1.3703 
@@ -35796,6 +36021,7 @@ Bar[205] 2020-07-25  O=93.8700 H=96.0000 L=94.6200 C=95.5000 V=11371600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7267 gp-pred(18, 40, 18, 2)=-0.8355 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9000 bpi-trig(20, 0.3)=-0.4106 
   dccl(60)                                      primed=true  dccl(60)=107.6305 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-6.3199 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.7107 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=95.1680 
   fdi(30)                                       primed=true  fdi(30)=1.3715 
@@ -35949,6 +36175,7 @@ Bar[206] 2020-07-26  O=95.5000 H=95.5600 L=92.8100 C=93.0000 V=9872200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6880 gp-pred(18, 40, 18, 2)=-0.8243 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7343 bpi-trig(20, 0.3)=-0.1796 
   dccl(60)                                      primed=true  dccl(60)=106.2979 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-6.0626 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.2140 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.7195 
   fdi(30)                                       primed=true  fdi(30)=1.3799 
@@ -36102,6 +36329,7 @@ Bar[207] 2020-07-27  O=93.0000 H=95.3100 L=94.2500 C=94.9400 V=9450500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5715 gp-pred(18, 40, 18, 2)=-0.6703 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5050 bpi-trig(20, 0.3)=0.0885 
   dccl(60)                                      primed=true  dccl(60)=105.0701 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-5.6690 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.2681 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.2250 
   fdi(30)                                       primed=true  fdi(30)=1.3884 
@@ -36255,6 +36483,7 @@ Bar[208] 2020-07-28  O=94.9400 H=99.0000 L=96.2500 C=98.2500 V=11083300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.3355 gp-pred(18, 40, 18, 2)=-0.3524 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1542 bpi-trig(20, 0.3)=0.4509 
   dccl(60)                                      primed=true  dccl(60)=104.2260 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-4.8167 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.1675 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.8260 
   fdi(30)                                       primed=true  fdi(30)=1.3852 
@@ -36408,6 +36637,7 @@ Bar[209] 2020-07-29  O=98.2500 H=98.8100 L=96.3700 C=96.7500 V=9552800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0186 gp-pred(18, 40, 18, 2)=0.0726 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2249 bpi-trig(20, 0.3)=0.7954 
   dccl(60)                                      primed=true  dccl(60)=103.5561 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.8735 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.0627 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.9170 
   fdi(30)                                       primed=true  fdi(30)=1.3775 
@@ -36561,6 +36791,7 @@ Bar[210] 2020-07-30  O=96.7500 H=96.8100 L=93.6900 C=94.8100 V=11108400
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2849 gp-pred(18, 40, 18, 2)=0.4843 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.5164 bpi-trig(20, 0.3)=1.0010 
   dccl(60)                                      primed=true  dccl(60)=102.7817 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-3.2206 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.2293 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.3940 
   fdi(30)                                       primed=true  fdi(30)=1.3900 
@@ -36714,6 +36945,7 @@ Bar[211] 2020-07-31  O=94.8100 H=95.9400 L=93.5000 C=94.3700 V=10374200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5328 gp-pred(18, 40, 18, 2)=0.8128 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7159 bpi-trig(20, 0.3)=1.0812 
   dccl(60)                                      primed=true  dccl(60)=101.9658 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.7242 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.7181 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.7909 
   fdi(30)                                       primed=true  fdi(30)=1.3977 
@@ -36867,6 +37099,7 @@ Bar[212] 2020-08-01  O=94.3700 H=94.4400 L=90.0000 C=91.5600 V=16701900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6967 gp-pred(18, 40, 18, 2)=1.0001 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7986 bpi-trig(20, 0.3)=1.0265 
   dccl(60)                                      primed=true  dccl(60)=101.0694 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.4067 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.4291 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5538 
   fdi(30)                                       primed=true  fdi(30)=1.3977 
@@ -37020,6 +37253,7 @@ Bar[213] 2020-08-02  O=91.5600 H=92.9400 L=90.1900 C=90.2500 V=13741900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.7609 gp-pred(18, 40, 18, 2)=1.0015 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7528 bpi-trig(20, 0.3)=0.8419 
   dccl(60)                                      primed=true  dccl(60)=100.0570 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-2.2790 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.8560 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.2367 
   fdi(30)                                       primed=true  fdi(30)=1.3894 
@@ -37173,6 +37407,7 @@ Bar[214] 2020-08-03  O=90.2500 H=93.9400 L=90.5000 C=93.9400 V=8523600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8010 gp-pred(18, 40, 18, 2)=0.9083 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6924 bpi-trig(20, 0.3)=0.6662 
   dccl(60)                                      primed=true  dccl(60)=99.2640 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.8781 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.3550 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.2205 
   fdi(30)                                       primed=true  fdi(30)=1.4023 
@@ -37326,6 +37561,7 @@ Bar[215] 2020-08-04  O=93.9400 H=95.5000 L=92.1200 C=93.6200 V=9551900
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8674 gp-pred(18, 40, 18, 2)=0.8380 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6388 bpi-trig(20, 0.3)=0.5209 
   dccl(60)                                      primed=true  dccl(60)=98.7179 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-1.2287 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.5853 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.1546 
   fdi(30)                                       primed=true  fdi(30)=1.4021 
@@ -37479,6 +37715,7 @@ Bar[216] 2020-08-05  O=93.6200 H=97.0600 L=94.1200 C=97.0000 V=8680500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9750 gp-pred(18, 40, 18, 2)=0.8640 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.5906 bpi-trig(20, 0.3)=0.4007 
   dccl(60)                                      primed=true  dccl(60)=98.3784 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.4386 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=93.8538 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.0835 
   fdi(30)                                       primed=true  fdi(30)=1.4109 
@@ -37632,6 +37869,7 @@ Bar[217] 2020-08-06  O=97.0000 H=97.5000 L=94.8700 C=95.0000 V=7151700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.8797 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.5247 bpi-trig(20, 0.3)=0.2774 
   dccl(60)                                      primed=true  dccl(60)=98.1416 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.3238 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.7858 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.3045 
   fdi(30)                                       primed=true  fdi(30)=1.4133 
@@ -37785,6 +38023,7 @@ Bar[218] 2020-08-07  O=95.0000 H=96.2500 L=93.0000 C=95.8700 V=9673100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.9015 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4080 bpi-trig(20, 0.3)=0.1163 
   dccl(60)                                      primed=true  dccl(60)=97.8720 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.8857 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.3936 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.7292 
   fdi(30)                                       primed=true  fdi(30)=1.4075 
@@ -37938,6 +38177,7 @@ Bar[219] 2020-08-08  O=95.8700 H=96.3700 L=93.8700 C=94.0600 V=6264700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.9245 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2585 bpi-trig(20, 0.3)=-0.0585 
   dccl(60)                                      primed=true  dccl(60)=97.5825 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.2989 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.2545 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5607 
   fdi(30)                                       primed=true  fdi(30)=1.4067 
@@ -38091,6 +38331,7 @@ Bar[220] 2020-08-09  O=94.0600 H=95.0000 L=93.0000 C=94.6200 V=8541600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9900 gp-pred(18, 40, 18, 2)=0.9147 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.0875 bpi-trig(20, 0.3)=-0.2330 
   dccl(60)                                      primed=true  dccl(60)=97.2595 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.5733 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.9491 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5779 
   fdi(30)                                       primed=true  fdi(30)=1.4032 
@@ -38244,6 +38485,7 @@ Bar[221] 2020-08-10  O=94.6200 H=94.8700 L=92.6200 C=93.7500 V=8358000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9420 gp-pred(18, 40, 18, 2)=0.8298 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0719 bpi-trig(20, 0.3)=-0.3722 
   dccl(60)                                      primed=true  dccl(60)=96.9533 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.7982 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.5129 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.3578 
   fdi(30)                                       primed=true  fdi(30)=1.4163 
@@ -38397,6 +38639,7 @@ Bar[222] 2020-08-11  O=93.7500 H=98.2500 L=93.5600 C=98.0000 V=18720800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9014 gp-pred(18, 40, 18, 2)=0.7344 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1450 bpi-trig(20, 0.3)=-0.4008 
   dccl(60)                                      primed=true  dccl(60)=96.8459 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.2129 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.0959 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.3915 
   fdi(30)                                       primed=true  fdi(30)=1.4410 
@@ -38550,6 +38793,7 @@ Bar[223] 2020-08-12  O=98.0000 H=105.1200 L=98.3700 C=103.9400 V=19683100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9533 gp-pred(18, 40, 18, 2)=0.7745 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0189 bpi-trig(20, 0.3)=-0.2135 
   dccl(60)                                      primed=true  dccl(60)=97.2567 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.1798 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=97.4495 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=94.8945 
   fdi(30)                                       primed=true  fdi(30)=1.4676 
@@ -38703,6 +38947,7 @@ Bar[224] 2020-08-13  O=103.9400 H=108.4400 L=104.4400 C=107.8700 V=13682500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.8249 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2718 bpi-trig(20, 0.3)=0.1247 
   dccl(60)                                      primed=true  dccl(60)=98.1180 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=4.4912 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=101.1031 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=97.9784 
   fdi(30)                                       primed=true  fdi(30)=1.4762 
@@ -38856,6 +39101,7 @@ Bar[225] 2020-08-14  O=107.8700 H=109.8700 L=106.0000 C=106.0600 V=10668100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.8064 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.5543 bpi-trig(20, 0.3)=0.4094 
   dccl(60)                                      primed=true  dccl(60)=98.9991 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.5176 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.0366 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=99.9039 
   fdi(30)                                       primed=true  fdi(30)=1.5110 
@@ -39009,6 +39255,7 @@ Bar[226] 2020-08-15  O=106.0600 H=105.0000 L=101.8100 C=104.5000 V=9710600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.8098 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7082 bpi-trig(20, 0.3)=0.5194 
   dccl(60)                                      primed=true  dccl(60)=99.6247 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.9586 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.2769 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=100.9450 
   fdi(30)                                       primed=true  fdi(30)=1.5258 
@@ -39162,6 +39409,7 @@ Bar[227] 2020-08-16  O=104.5000 H=106.0000 L=104.1200 C=105.0000 V=3113100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=1.0000 gp-pred(18, 40, 18, 2)=0.8553 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7694 bpi-trig(20, 0.3)=0.5159 
   dccl(60)                                      primed=true  dccl(60)=100.1351 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=6.1083 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.3883 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.8560 
   fdi(30)                                       primed=true  fdi(30)=1.5217 
@@ -39315,6 +39563,7 @@ Bar[228] 2020-08-17  O=105.0000 H=104.9400 L=103.3700 C=104.1900 V=5682000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.9375 gp-pred(18, 40, 18, 2)=0.7947 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7521 bpi-trig(20, 0.3)=0.4293 
   dccl(60)                                      primed=true  dccl(60)=100.5793 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=6.0869 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.9712 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.3103 
   fdi(30)                                       primed=true  fdi(30)=1.5215 
@@ -39468,6 +39717,7 @@ Bar[229] 2020-08-18  O=104.1900 H=104.5000 L=102.1200 C=103.0600 V=5763600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.8092 gp-pred(18, 40, 18, 2)=0.5894 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6352 bpi-trig(20, 0.3)=0.2478 
   dccl(60)                                      primed=true  dccl(60)=100.8827 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.8352 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.3430 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.3251 
   fdi(30)                                       primed=true  fdi(30)=1.5222 
@@ -39621,6 +39871,7 @@ Bar[230] 2020-08-19  O=103.0600 H=104.4400 L=102.2500 C=103.4200 V=5340000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.6362 gp-pred(18, 40, 18, 2)=0.3026 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4580 bpi-trig(20, 0.3)=0.0262 
   dccl(60)                                      primed=true  dccl(60)=101.1174 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.4943 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.8459 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.4854 
   fdi(30)                                       primed=true  fdi(30)=1.5225 
@@ -39774,6 +40025,7 @@ Bar[231] 2020-08-20  O=103.4200 H=106.3100 L=103.3700 C=105.2700 V=6220800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4600 gp-pred(18, 40, 18, 2)=0.0604 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2951 bpi-trig(20, 0.3)=-0.1510 
   dccl(60)                                      primed=true  dccl(60)=101.4389 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.2828 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.9497 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=103.2258 
   fdi(30)                                       primed=true  fdi(30)=1.5269 
@@ -39927,6 +40179,7 @@ Bar[232] 2020-08-21  O=105.2700 H=112.8700 L=107.9400 C=111.8700 V=14680500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3499 gp-pred(18, 40, 18, 2)=0.0078 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.2724 bpi-trig(20, 0.3)=-0.1552 
   dccl(60)                                      primed=true  dccl(60)=102.1491 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.5593 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.8493 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.7071 
   fdi(30)                                       primed=true  fdi(30)=1.4510 
@@ -40080,6 +40333,7 @@ Bar[233] 2020-08-22  O=111.8700 H=116.5000 L=112.5000 C=116.0000 V=9933000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.3487 gp-pred(18, 40, 18, 2)=0.1681 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4211 bpi-trig(20, 0.3)=0.0238 
   dccl(60)                                      primed=true  dccl(60)=103.3229 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=6.3164 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2171 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=108.8520 
   fdi(30)                                       primed=true  fdi(30)=1.4192 
@@ -40233,6 +40487,7 @@ Bar[234] 2020-08-23  O=116.0000 H=119.1900 L=115.4400 C=116.6200 V=11329500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4170 gp-pred(18, 40, 18, 2)=0.3951 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.6020 bpi-trig(20, 0.3)=0.2135 
   dccl(60)                                      primed=true  dccl(60)=104.6164 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=7.0119 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=112.6121 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5226 
   fdi(30)                                       primed=true  fdi(30)=1.4151 
@@ -40386,6 +40641,7 @@ Bar[235] 2020-08-24  O=116.6200 H=121.0000 L=115.5000 C=118.2800 V=8145300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5032 gp-pred(18, 40, 18, 2)=0.5888 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7488 bpi-trig(20, 0.3)=0.3419 
   dccl(60)                                      primed=true  dccl(60)=105.8946 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=7.4810 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.3284 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=113.9320 
   fdi(30)                                       primed=true  fdi(30)=1.4031 
@@ -40539,6 +40795,7 @@ Bar[236] 2020-08-25  O=118.2800 H=122.1200 L=112.2500 C=113.3700 V=16644700
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.5347 gp-pred(18, 40, 18, 2)=0.6379 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.7465 bpi-trig(20, 0.3)=0.2942 
   dccl(60)                                      primed=true  dccl(60)=106.8836 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=7.4180 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.8932 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.3636 
   fdi(30)                                       primed=true  fdi(30)=1.4107 
@@ -40692,6 +40949,7 @@ Bar[237] 2020-08-26  O=113.3700 H=111.9400 L=107.5600 C=109.0000 V=12593800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.4364 gp-pred(18, 40, 18, 2)=0.4373 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4933 bpi-trig(20, 0.3)=-0.0147 
   dccl(60)                                      primed=true  dccl(60)=107.3120 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=6.5882 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.2849 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=113.3981 
   fdi(30)                                       primed=true  fdi(30)=1.4181 
@@ -40845,6 +41103,7 @@ Bar[238] 2020-08-27  O=109.0000 H=112.7500 L=106.5600 C=109.7000 V=7138100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=0.2347 gp-pred(18, 40, 18, 2)=0.0642 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1409 bpi-trig(20, 0.3)=-0.3885 
   dccl(60)                                      primed=true  dccl(60)=107.5150 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=5.5816 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=112.1723 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=112.7757 
   fdi(30)                                       primed=true  fdi(30)=1.4109 
@@ -40998,6 +41257,7 @@ Bar[239] 2020-08-28  O=109.7000 H=110.1900 L=106.8700 C=109.2500 V=7442300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.0069 gp-pred(18, 40, 18, 2)=-0.3218 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.1942 bpi-trig(20, 0.3)=-0.6944 
   dccl(60)                                      primed=true  dccl(60)=107.7102 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=4.7200 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=110.5117 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=112.1690 
   fdi(30)                                       primed=true  fdi(30)=1.4085 
@@ -41151,6 +41411,7 @@ Bar[240] 2020-08-29  O=109.2500 H=107.9400 L=104.5000 C=107.0000 V=9442300
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.2669 gp-pred(18, 40, 18, 2)=-0.6591 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5392 bpi-trig(20, 0.3)=-0.9703 
   dccl(60)                                      primed=true  dccl(60)=107.7515 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.7962 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.1799 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.1748 
   fdi(30)                                       primed=true  fdi(30)=1.4094 
@@ -41304,6 +41565,7 @@ Bar[241] 2020-08-30  O=107.0000 H=109.6900 L=105.7500 C=109.1900 V=7123600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5047 gp-pred(18, 40, 18, 2)=-0.9272 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8085 bpi-trig(20, 0.3)=-1.1291 
   dccl(60)                                      primed=true  dccl(60)=107.7857 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=3.0178 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.6811 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.1308 
   fdi(30)                                       primed=true  fdi(30)=1.4138 
@@ -41457,6 +41719,7 @@ Bar[242] 2020-08-31  O=109.1900 H=111.0600 L=108.6200 C=110.0000 V=7680600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6728 gp-pred(18, 40, 18, 2)=-1.0888 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9222 bpi-trig(20, 0.3)=-1.1010 
   dccl(60)                                      primed=true  dccl(60)=107.9659 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.5563 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.8347 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4382 
   fdi(30)                                       primed=true  fdi(30)=1.4082 
@@ -41610,6 +41873,7 @@ Bar[243] 2020-09-01  O=110.0000 H=110.4400 L=107.7500 C=109.2000 V=4839800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7766 gp-pred(18, 40, 18, 2)=-1.1403 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.9414 bpi-trig(20, 0.3)=-0.9759 
   dccl(60)                                      primed=true  dccl(60)=108.1287 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=2.1438 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.1222 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5345 
   fdi(30)                                       primed=true  fdi(30)=1.4069 
@@ -41763,6 +42027,7 @@ Bar[244] 2020-09-02  O=109.2000 H=110.1200 L=108.0600 C=110.1200 V=4775500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8243 gp-pred(18, 40, 18, 2)=-1.0978 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.8692 bpi-trig(20, 0.3)=-0.7698 
   dccl(60)                                      primed=true  dccl(60)=108.2812 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.7831 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.4966 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.8651 
   fdi(30)                                       primed=true  fdi(30)=1.4237 
@@ -41916,6 +42181,7 @@ Bar[245] 2020-09-03  O=110.1200 H=110.3100 L=108.0000 C=108.0000 V=4008800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8368 gp-pred(18, 40, 18, 2)=-1.0047 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.7457 bpi-trig(20, 0.3)=-0.5364 
   dccl(60)                                      primed=true  dccl(60)=108.3587 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=1.3848 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.3032 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5015 
   fdi(30)                                       primed=true  fdi(30)=1.4285 
@@ -42069,6 +42335,7 @@ Bar[246] 2020-09-04  O=108.0000 H=110.4400 L=108.1900 C=108.6200 V=4533600
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.8309 gp-pred(18, 40, 18, 2)=-0.9030 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.5921 bpi-trig(20, 0.3)=-0.3017 
   dccl(60)                                      primed=true  dccl(60)=108.3539 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.9507 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.9917 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.3155 
   fdi(30)                                       primed=true  fdi(30)=1.4210 
@@ -42222,6 +42489,7 @@ Bar[247] 2020-09-05  O=108.6200 H=110.0000 L=108.1200 C=109.7500 V=3741100
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7899 gp-pred(18, 40, 18, 2)=-0.7983 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.3574 bpi-trig(20, 0.3)=-0.0116 
   dccl(60)                                      primed=true  dccl(60)=108.4367 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.7079 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.9761 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4309 
   fdi(30)                                       primed=true  fdi(30)=1.4183 
@@ -42375,6 +42643,7 @@ Bar[248] 2020-09-06  O=109.7500 H=110.7500 L=109.0600 C=109.8100 V=4084800
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.7150 gp-pred(18, 40, 18, 2)=-0.6958 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=-0.0818 bpi-trig(20, 0.3)=0.2838 
   dccl(60)                                      primed=true  dccl(60)=108.5705 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.5731 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2202 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4836 
   fdi(30)                                       primed=true  fdi(30)=1.4169 
@@ -42528,6 +42797,7 @@ Bar[249] 2020-09-07  O=109.8100 H=110.5000 L=108.7500 C=109.0000 V=2685200
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.6288 gp-pred(18, 40, 18, 2)=-0.6096 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.1649 bpi-trig(20, 0.3)=0.5093 
   dccl(60)                                      primed=true  dccl(60)=108.6536 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.3962 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.3462 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.2872 
   fdi(30)                                       primed=true  fdi(30)=1.4139 
@@ -42681,6 +42951,7 @@ Bar[250] 2020-09-08  O=109.0000 H=110.5000 L=108.5600 C=108.7500 V=3438000
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.5477 gp-pred(18, 40, 18, 2)=-0.5433 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.3553 bpi-trig(20, 0.3)=0.6449 
   dccl(60)                                      primed=true  dccl(60)=108.6756 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=0.1743 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2387 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.0248 
   fdi(30)                                       primed=true  fdi(30)=1.4134 
@@ -42834,6 +43105,7 @@ Bar[251] 2020-09-09  O=108.7500 H=109.5000 L=106.6200 C=107.8700 V=2870500
   gp(18, 40, 18, 2)                             primed=true  gp(18, 40, 18, 2)=-0.4807 gp-pred(18, 40, 18, 2)=-0.4865 
   bpi(20, 0.3)                                  primed=true  bpi(20, 0.3)=0.4745 bpi-trig(20, 0.3)=0.6867 
   dccl(60)                                      primed=true  dccl(60)=108.6392 
+  dcclosc(30, 60)                               primed=true  dcclosc(30, 60)=-0.0780 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.8289 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=110.5389 
   fdi(30)                                       primed=true  fdi(30)=1.4134 

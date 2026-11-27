@@ -209,6 +209,10 @@ class Identifier(IntEnum):
     # trend filter formed by high-pass cancellation.
     DECYCLER = 146
 
+    # Identifies Ehlers' Decycler Oscillator (DCCLOSC) indicator, subtracting
+    # two two-pole high-pass filters to display trend transitions as an oscillator.
+    DECYCLER_OSCILLATOR = 147
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
