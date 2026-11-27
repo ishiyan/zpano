@@ -138,6 +138,7 @@ pub const filter_bank_spectrum = @import("john_ehlers/filter_bank_spectrum/filte
 pub const griffiths_spectrum = @import("john_ehlers/griffiths_spectrum/griffiths_spectrum.zig");
 pub const griffiths_dominant_cycle = @import("john_ehlers/griffiths_dominant_cycle/griffiths_dominant_cycle.zig");
 pub const griffiths_predictor = @import("john_ehlers/griffiths_predictor/griffiths_predictor.zig");
+pub const band_pass_indicator = @import("john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -289,6 +290,7 @@ comptime {
     _ = griffiths_spectrum;
     _ = griffiths_dominant_cycle;
     _ = griffiths_predictor;
+    _ = band_pass_indicator;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

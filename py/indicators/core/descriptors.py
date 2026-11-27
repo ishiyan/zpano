@@ -258,6 +258,10 @@ _descriptors: dict[Id, Descriptor] = {
         Id.GRIFFITHS_PREDICTOR, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
          _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
+    Id.BAND_PASS_INDICATOR: _d(
+        Id.BAND_PASS_INDICATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

@@ -186,6 +186,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Griffiths Predictor__ (GP) indicator. */
     GriffithsPredictor = 144,
 
+    /** Identifies Ehlers' __Band-Pass Indicator__ (BPI). */
+    BandPassIndicator = 145,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

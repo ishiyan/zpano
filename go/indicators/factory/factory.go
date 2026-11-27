@@ -57,6 +57,7 @@ import (
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
 	"zpano/indicators/johnehlers/autocorrelationindicator"
 	"zpano/indicators/johnehlers/autocorrelationperiodogram"
+	"zpano/indicators/johnehlers/bandpassindicator"
 	"zpano/indicators/johnehlers/centerofgravityoscillator"
 	"zpano/indicators/johnehlers/combbandpassspectrum"
 	"zpano/indicators/johnehlers/coronasignaltonoiseratio"
@@ -879,6 +880,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return griffithspredictor.NewGriffithsPredictorParams(params)
+
+	case core.BandPassIndicator:
+		if isEmptyObject(b) {
+			return bandpassindicator.NewBandPassIndicatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"period":         {},
+			"bandwidth":      {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := bandpassindicator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return bandpassindicator.NewBandPassIndicatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

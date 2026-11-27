@@ -88,6 +88,7 @@ const fbs_mod = @import("../john_ehlers/filter_bank_spectrum/filter_bank_spectru
 const gs_mod = @import("../john_ehlers/griffiths_spectrum/griffiths_spectrum.zig");
 const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_dominant_cycle.zig");
 const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.zig");
+const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1541,6 +1542,51 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(gp_mod.GriffithsPredictor) };
         },
 
+        .band_pass_indicator => blk: {
+            var options = bpi_mod.defaultParams();
+            for (obj.keys(), obj.values()) |key, raw| {
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "bandwidth")) {
+                    options.bandwidth = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = bpi_mod.BandPassIndicator.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(bpi_mod.BandPassIndicator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(bpi_mod.BandPassIndicator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -2945,6 +2991,46 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .griffiths_predictor,
             \\{"barsForward": 0}
+        ),
+    );
+
+    const bpi_default = try create(allocator, .band_pass_indicator, "{}");
+    defer bpi_default.deinit(allocator);
+    var md_bpi_default: metadata_mod.Metadata = undefined;
+    bpi_default.indicator.metadata(&md_bpi_default);
+    try std.testing.expectEqualStrings("bpi(20, 0.3)", md_bpi_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 2), md_bpi_default.outputs_len);
+
+    const bpi_custom = try create(allocator, .band_pass_indicator,
+        \\{"period": 20.5, "bandwidth": 0.7, "barComponent": 5}
+    );
+    defer bpi_custom.deinit(allocator);
+    var md_bpi_custom: metadata_mod.Metadata = undefined;
+    bpi_custom.indicator.metadata(&md_bpi_custom);
+    try std.testing.expectEqualStrings("bpi(20.5, 0.7, hl/2)", md_bpi_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .band_pass_indicator,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .band_pass_indicator,
+            \\{"period": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .band_pass_indicator,
+            \\{"period": 5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .band_pass_indicator,
+            \\{"bandwidth": 0}
         ),
     );
 }

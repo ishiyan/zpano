@@ -146,6 +146,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Griffiths Predictor (GP) indicator, a band-limited
     /// AGC-normalized adaptive LMS signal with multi-step linear prediction.
     GriffithsPredictor = 144,
+    /// Identifies Ehlers' Band-Pass Indicator (BPI), a fixed-period band-pass
+    /// resonator with AGC peak normalization and high-passed leading trigger.
+    BandPassIndicator = 145,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -435,6 +438,7 @@ impl Identifier {
             Self::GriffithsSpectrum => "griffithsSpectrum",
             Self::GriffithsDominantCycle => "griffithsDominantCycle",
             Self::GriffithsPredictor => "griffithsPredictor",
+            Self::BandPassIndicator => "bandPassIndicator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -597,6 +601,7 @@ impl Identifier {
             "griffithsSpectrum" => Some(Self::GriffithsSpectrum),
             "griffithsDominantCycle" => Some(Self::GriffithsDominantCycle),
             "griffithsPredictor" => Some(Self::GriffithsPredictor),
+            "bandPassIndicator" => Some(Self::BandPassIndicator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

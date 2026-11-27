@@ -28,3 +28,4 @@ pub mod filter_bank_spectrum;
 pub mod griffiths_spectrum;
 pub mod griffiths_dominant_cycle;
 pub mod griffiths_predictor;
+pub mod band_pass_indicator;

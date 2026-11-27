@@ -536,3 +536,47 @@ func TestFactoryGriffithsPredictorStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryBandPassIndicatorStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.BandPassIndicator, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "bpi(20, 0.3)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "bpi(20, 0.3)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 2 {
+		t.Fatalf("len(outputs) = %d, want 2", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.BandPassIndicator,
+		`{"period": 20.5, "bandwidth": 0.7, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "bpi(20.5, 0.7, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "bpi(20.5, 0.7, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"period": null}`,
+		`{"bandwidth": null}`,
+		`{"period": 5}`,
+		`{"period": 0}`,
+		`{"bandwidth": 0}`,
+		`{"bandwidth": -0.1}`,
+		`{"period": 6, "bandwidth": 1}`,
+		`{"period": true}`,
+		`{"bandwidth": false}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.BandPassIndicator, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

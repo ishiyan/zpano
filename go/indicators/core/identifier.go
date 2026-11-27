@@ -197,10 +197,13 @@ const (
 	// GriffithsPredictor identifies Ehlers' Griffiths Predictor (GP) indicator.
 	GriffithsPredictor Identifier = 145
 
+	// BandPassIndicator identifies Ehlers' Band-Pass Indicator (BPI).
+	BandPassIndicator Identifier = 146
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 6
+	OnBalanceVolume Identifier = iota - 7
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -251,7 +254,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 24
+	NewMovingAverage Identifier = iota - 25
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -502,7 +505,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 146
+	last Identifier = 147
 )
 
 const (
@@ -578,6 +581,7 @@ const (
 	griffithsSpectrum                              = "griffithsSpectrum"
 	griffithsDominantCycle                         = "griffithsDominantCycle"
 	griffithsPredictor                             = "griffithsPredictor"
+	bandPassIndicator                              = "bandPassIndicator"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -821,6 +825,8 @@ func (i Identifier) String() string {
 		return griffithsDominantCycle
 	case GriffithsPredictor:
 		return griffithsPredictor
+	case BandPassIndicator:
+		return bandPassIndicator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1178,6 +1184,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = GriffithsDominantCycle
 	case griffithsPredictor:
 		*i = GriffithsPredictor
+	case bandPassIndicator:
+		*i = BandPassIndicator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

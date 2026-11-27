@@ -160,6 +160,7 @@ import { FilterBankSpectrum } from '../john-ehlers/filter-bank-spectrum/filter-b
 import { GriffithsSpectrum } from '../john-ehlers/griffiths-spectrum/griffiths-spectrum.js';
 import { GriffithsDominantCycle } from '../john-ehlers/griffiths-dominant-cycle/griffiths-dominant-cycle.js';
 import { GriffithsPredictor } from '../john-ehlers/griffiths-predictor/griffiths-predictor.js';
+import { BandPassIndicator } from '../john-ehlers/band-pass-indicator/band-pass-indicator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -589,6 +590,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.GriffithsPredictor:
             if (isEmpty(p)) return GriffithsPredictor.default();
             return GriffithsPredictor.fromParams(p as any);
+
+        case IndicatorIdentifier.BandPassIndicator:
+            if (isEmpty(p)) return BandPassIndicator.default();
+            return BandPassIndicator.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

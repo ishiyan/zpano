@@ -201,6 +201,10 @@ class Identifier(IntEnum):
     # AGC-normalized adaptive LMS signal with multi-step linear prediction.
     GRIFFITHS_PREDICTOR = 144
 
+    # Identifies Ehlers' Band-Pass Indicator (BPI), a fixed-period band-pass
+    # resonator with AGC peak normalization and high-passed leading trigger.
+    BAND_PASS_INDICATOR = 145
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

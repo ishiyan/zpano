@@ -400,6 +400,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 2 /* Prediction */, Shape: shape.Scalar, Role: Signal, Pane: Own},
 		},
 	},
+	BandPassIndicator: {
+		Identifier: BandPassIndicator, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Signal */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* Trigger */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

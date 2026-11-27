@@ -146,6 +146,9 @@ use crate::indicators::john_ehlers::griffiths_dominant_cycle::{
 use crate::indicators::john_ehlers::griffiths_predictor::{
     GriffithsPredictor, GriffithsPredictorMode, GriffithsPredictorParams,
 };
+use crate::indicators::john_ehlers::band_pass_indicator::{
+    BandPassIndicator, BandPassIndicatorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2102,6 +2105,56 @@ pub fn create_indicator(
             }
             Ok(Box::new(GriffithsPredictor::new(&options)?))
         }
+        Identifier::BandPassIndicator => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(BandPassIndicator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = BandPassIndicatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.period = *number;
+                        }
+                        _ => return Err("period must be a finite real >= 6".to_string()),
+                    },
+                    "bandwidth" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.bandwidth = *number;
+                        }
+                        _ => return Err("bandwidth must be a finite real > 0".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(BandPassIndicator::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -3729,6 +3782,36 @@ mod tests {
             assert!(
                 create_indicator(Identifier::GriffithsPredictor, bad_gp_json).is_err(),
                 "expected error for {bad_gp_json}"
+            );
+        }
+
+        let bpi_default = create_indicator(Identifier::BandPassIndicator, "{}").unwrap();
+        assert_eq!(bpi_default.metadata().mnemonic, "bpi(20, 0.3)");
+        assert_eq!(bpi_default.metadata().outputs.len(), 2);
+
+        let bpi_custom = create_indicator(
+            Identifier::BandPassIndicator,
+            r#"{"period": 20.5, "bandwidth": 0.7, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(bpi_custom.metadata().mnemonic, "bpi(20.5, 0.7, hl/2)");
+
+        for bad_bpi_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"period": null}"#,
+            r#"{"bandwidth": null}"#,
+            r#"{"period": 5}"#,
+            r#"{"period": 0}"#,
+            r#"{"bandwidth": 0}"#,
+            r#"{"bandwidth": -0.1}"#,
+            r#"{"period": 6, "bandwidth": 1}"#,
+            r#"{"period": true}"#,
+            r#"{"bandwidth": false}"#,
+            r#"{"period": "20"}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::BandPassIndicator, bad_bpi_json).is_err(),
+                "expected error for {bad_bpi_json}"
             );
         }
     }
