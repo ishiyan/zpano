@@ -205,6 +205,10 @@ class Identifier(IntEnum):
     # resonator with AGC peak normalization and high-passed leading trigger.
     BAND_PASS_INDICATOR = 145
 
+    # Identifies Ehlers' Decycler (DCCL) indicator, a single-pole low-pass
+    # trend filter formed by high-pass cancellation.
+    DECYCLER = 146
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

@@ -89,6 +89,7 @@
   { "identifier": "griffithsDominantCycle", "params": {} },
   { "identifier": "griffithsPredictor", "params": {} },
   { "identifier": "bandPassIndicator", "params": {} },
+  { "identifier": "decycler", "params": {} },
   { "identifier": "arnaudLegouxMovingAverage", "params": { "window": 9, "sigma": 6, "offset": 0.85 } },
   { "identifier": "newMovingAverage", "params": { "primary_period": 0, "secondary_period": 8, "ma_type": 3 } },
   { "identifier": "fractalDimensionIndex", "params": { "period": 30 } },

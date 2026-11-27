@@ -149,6 +149,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Band-Pass Indicator (BPI), a fixed-period band-pass
     /// resonator with AGC peak normalization and high-passed leading trigger.
     BandPassIndicator = 145,
+    /// Identifies Ehlers' Decycler (DCCL) indicator, a single-pole low-pass
+    /// trend filter formed by high-pass cancellation.
+    Decycler = 146,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -439,6 +442,7 @@ impl Identifier {
             Self::GriffithsDominantCycle => "griffithsDominantCycle",
             Self::GriffithsPredictor => "griffithsPredictor",
             Self::BandPassIndicator => "bandPassIndicator",
+            Self::Decycler => "decycler",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -602,6 +606,7 @@ impl Identifier {
             "griffithsDominantCycle" => Some(Self::GriffithsDominantCycle),
             "griffithsPredictor" => Some(Self::GriffithsPredictor),
             "bandPassIndicator" => Some(Self::BandPassIndicator),
+            "decycler" => Some(Self::Decycler),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

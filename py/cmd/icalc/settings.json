@@ -79,6 +79,7 @@
   { "identifier": "griffithsDominantCycle", "params": {} },
   { "identifier": "griffithsPredictor", "params": {} },
   { "identifier": "bandPassIndicator", "params": {} },
+  { "identifier": "decycler", "params": {} },
   { "identifier": "jurikRelativeTrendStrengthIndex", "params": { "length": 14 } },
   { "identifier": "jurikCompositeFractalBehaviorIndex", "params": { "fractalType": 2, "smooth": 10 } },
   { "identifier": "jurikZeroLagVelocity", "params": { "depth": 10 } },

@@ -140,6 +140,8 @@ pub const Identifier = enum(u8) {
     griffiths_predictor = 144,
     /// Identifies Ehlers' Band-Pass Indicator (BPI).
     band_pass_indicator = 145,
+    /// Identifies Ehlers' Decycler (DCCL) indicator.
+    decycler = 146,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -442,6 +444,7 @@ pub const Identifier = enum(u8) {
             .griffiths_dominant_cycle => "griffithsDominantCycle",
             .griffiths_predictor => "griffithsPredictor",
             .band_pass_indicator => "bandPassIndicator",
+            .decycler => "decycler",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -641,6 +644,7 @@ pub const Identifier = enum(u8) {
             .{ "griffithsDominantCycle", Identifier.griffiths_dominant_cycle },
             .{ "griffithsPredictor", Identifier.griffiths_predictor },
             .{ "bandPassIndicator", Identifier.band_pass_indicator },
+            .{ "decycler", Identifier.decycler },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

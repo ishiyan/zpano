@@ -262,6 +262,9 @@ _descriptors: dict[Id, Descriptor] = {
         Id.BAND_PASS_INDICATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
          _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
+    Id.DECYCLER: _d(
+        Id.DECYCLER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

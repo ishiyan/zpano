@@ -149,6 +149,7 @@ use crate::indicators::john_ehlers::griffiths_predictor::{
 use crate::indicators::john_ehlers::band_pass_indicator::{
     BandPassIndicator, BandPassIndicatorParams,
 };
+use crate::indicators::john_ehlers::decycler::{Decycler, DecyclerParams};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2155,6 +2156,50 @@ pub fn create_indicator(
             }
             Ok(Box::new(BandPassIndicator::new(&options)?))
         }
+        Identifier::Decycler => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(Decycler::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = DecyclerParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "cutoff" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.cutoff = *number;
+                        }
+                        _ => return Err("cutoff must be a finite real >= 5".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(Decycler::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -3812,6 +3857,32 @@ mod tests {
             assert!(
                 create_indicator(Identifier::BandPassIndicator, bad_bpi_json).is_err(),
                 "expected error for {bad_bpi_json}"
+            );
+        }
+
+        let dccl_default = create_indicator(Identifier::Decycler, "{}").unwrap();
+        assert_eq!(dccl_default.metadata().mnemonic, "dccl(60)");
+        assert_eq!(dccl_default.metadata().outputs.len(), 1);
+
+        let dccl_custom = create_indicator(
+            Identifier::Decycler,
+            r#"{"cutoff": 30.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(dccl_custom.metadata().mnemonic, "dccl(30.5, hl/2)");
+
+        for bad_dccl_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"cutoff": null}"#,
+            r#"{"cutoff": 4}"#,
+            r#"{"cutoff": 0}"#,
+            r#"{"cutoff": -5}"#,
+            r#"{"cutoff": true}"#,
+            r#"{"cutoff": "60"}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::Decycler, bad_dccl_json).is_err(),
+                "expected error for {bad_dccl_json}"
             );
         }
     }

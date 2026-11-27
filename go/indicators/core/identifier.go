@@ -200,10 +200,13 @@ const (
 	// BandPassIndicator identifies Ehlers' Band-Pass Indicator (BPI).
 	BandPassIndicator Identifier = 146
 
+	// Decycler identifies Ehlers' Decycler (DCCL) indicator.
+	Decycler Identifier = 147
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 7
+	OnBalanceVolume Identifier = iota - 8
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -254,7 +257,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 25
+	NewMovingAverage Identifier = iota - 26
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -505,7 +508,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 147
+	last Identifier = 148
 )
 
 const (
@@ -582,6 +585,7 @@ const (
 	griffithsDominantCycle                         = "griffithsDominantCycle"
 	griffithsPredictor                             = "griffithsPredictor"
 	bandPassIndicator                              = "bandPassIndicator"
+	decycler                                       = "decycler"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -827,6 +831,8 @@ func (i Identifier) String() string {
 		return griffithsPredictor
 	case BandPassIndicator:
 		return bandPassIndicator
+	case Decycler:
+		return decycler
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1186,6 +1192,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = GriffithsPredictor
 	case bandPassIndicator:
 		*i = BandPassIndicator
+	case decycler:
+		*i = Decycler
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

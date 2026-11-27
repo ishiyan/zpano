@@ -112,6 +112,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'griffithsDominantCycle': Identifier.GRIFFITHS_DOMINANT_CYCLE,
     'griffithsPredictor': Identifier.GRIFFITHS_PREDICTOR,
     'bandPassIndicator': Identifier.BAND_PASS_INDICATOR,
+    'decycler': Identifier.DECYCLER,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

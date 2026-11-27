@@ -89,6 +89,7 @@ const gs_mod = @import("../john_ehlers/griffiths_spectrum/griffiths_spectrum.zig
 const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_dominant_cycle.zig");
 const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
+const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1587,6 +1588,45 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(bpi_mod.BandPassIndicator) };
         },
 
+        .decycler => blk: {
+            var options = dccl_mod.defaultParams();
+            for (obj.keys(), obj.values()) |key, raw| {
+                if (std.mem.eql(u8, key, "cutoff")) {
+                    options.cutoff = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = dccl_mod.Decycler.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(dccl_mod.Decycler, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dccl_mod.Decycler) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3031,6 +3071,40 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .band_pass_indicator,
             \\{"bandwidth": 0}
+        ),
+    );
+
+    const dccl_default = try create(allocator, .decycler, "{}");
+    defer dccl_default.deinit(allocator);
+    var md_dccl_default: metadata_mod.Metadata = undefined;
+    dccl_default.indicator.metadata(&md_dccl_default);
+    try std.testing.expectEqualStrings("dccl(60)", md_dccl_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 1), md_dccl_default.outputs_len);
+
+    const dccl_custom = try create(allocator, .decycler,
+        \\{"cutoff": 30.5, "barComponent": 5}
+    );
+    defer dccl_custom.deinit(allocator);
+    var md_dccl_custom: metadata_mod.Metadata = undefined;
+    dccl_custom.indicator.metadata(&md_dccl_custom);
+    try std.testing.expectEqualStrings("dccl(30.5, hl/2)", md_dccl_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .decycler,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .decycler,
+            \\{"cutoff": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .decycler,
+            \\{"cutoff": 4}
         ),
     );
 }

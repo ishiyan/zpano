@@ -580,3 +580,45 @@ func TestFactoryBandPassIndicatorStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryDecyclerStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.Decycler, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "dccl(60)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "dccl(60)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 1 {
+		t.Fatalf("len(outputs) = %d, want 1", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.Decycler,
+		`{"cutoff": 30.5, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "dccl(30.5, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "dccl(30.5, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"cutoff": null}`,
+		`{"cutoff": 4}`,
+		`{"cutoff": 0}`,
+		`{"cutoff": -1}`,
+		`{"cutoff": true}`,
+		`{"cutoff": false}`,
+		`{"cutoff": "60"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.Decycler, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}
