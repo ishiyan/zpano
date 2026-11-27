@@ -206,10 +206,13 @@ const (
 	// DecyclerOscillator identifies Ehlers' Decycler Oscillator (DCCLOSC) indicator.
 	DecyclerOscillator Identifier = 148
 
+	// HurstCoefficient identifies Ehlers' Hurst Coefficient (HURST) indicator.
+	HurstCoefficient Identifier = 149
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 9
+	OnBalanceVolume Identifier = iota - 10
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -260,7 +263,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 27
+	NewMovingAverage Identifier = iota - 28
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -511,7 +514,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 149
+	last Identifier = 150
 )
 
 const (
@@ -590,6 +593,7 @@ const (
 	bandPassIndicator                              = "bandPassIndicator"
 	decycler                                       = "decycler"
 	decyclerOscillator                             = "decyclerOscillator"
+	hurstCoefficient                               = "hurstCoefficient"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -839,6 +843,8 @@ func (i Identifier) String() string {
 		return decycler
 	case DecyclerOscillator:
 		return decyclerOscillator
+	case HurstCoefficient:
+		return hurstCoefficient
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1202,6 +1208,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = Decycler
 	case decyclerOscillator:
 		*i = DecyclerOscillator
+	case hurstCoefficient:
+		*i = HurstCoefficient
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

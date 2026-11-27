@@ -666,3 +666,47 @@ func TestFactoryDecyclerOscillatorStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryHurstCoefficientStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.HurstCoefficient, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "hurst(30, 20)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "hurst(30, 20)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 1 {
+		t.Fatalf("len(outputs) = %d, want 1", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.HurstCoefficient,
+		`{"length": 20, "smoothingPeriod": 20.5, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "hurst(20, 20.5, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "hurst(20, 20.5, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"length": null}`,
+		`{"smoothingPeriod": null}`,
+		`{"length": 1}`,
+		`{"length": 3}`,
+		`{"length": 30.0}`,
+		`{"length": true}`,
+		`{"smoothingPeriod": 1}`,
+		`{"smoothingPeriod": true}`,
+		`{"smoothingPeriod": "20"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.HurstCoefficient, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

@@ -144,6 +144,8 @@ pub const Identifier = enum(u8) {
     decycler = 146,
     /// Identifies Ehlers' Decycler Oscillator (DCCLOSC) indicator.
     decycler_oscillator = 147,
+    /// Identifies Ehlers' Hurst Coefficient (HURST) indicator.
+    hurst_coefficient = 148,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -448,6 +450,7 @@ pub const Identifier = enum(u8) {
             .band_pass_indicator => "bandPassIndicator",
             .decycler => "decycler",
             .decycler_oscillator => "decyclerOscillator",
+            .hurst_coefficient => "hurstCoefficient",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -649,6 +652,7 @@ pub const Identifier = enum(u8) {
             .{ "bandPassIndicator", Identifier.band_pass_indicator },
             .{ "decycler", Identifier.decycler },
             .{ "decyclerOscillator", Identifier.decycler_oscillator },
+            .{ "hurstCoefficient", Identifier.hurst_coefficient },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

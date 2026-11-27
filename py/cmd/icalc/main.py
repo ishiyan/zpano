@@ -114,6 +114,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'bandPassIndicator': Identifier.BAND_PASS_INDICATOR,
     'decycler': Identifier.DECYCLER,
     'decyclerOscillator': Identifier.DECYCLER_OSCILLATOR,
+    'hurstCoefficient': Identifier.HURST_COEFFICIENT,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

@@ -268,6 +268,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.DECYCLER_OSCILLATOR: _d(
         Id.DECYCLER_OSCILLATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.HURST_COEFFICIENT: _d(
+        Id.HURST_COEFFICIENT, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.FRACTAL_DIMENSION, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

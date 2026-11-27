@@ -155,6 +155,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Decycler Oscillator (DCCLOSC) indicator, an oscillator
     /// subtracting two two-pole high-pass filters.
     DecyclerOscillator = 147,
+    /// Identifies Ehlers' Hurst Coefficient (HURST) indicator, estimating
+    /// market structure via half-window box-counting fractal dimension and SuperSmoother.
+    HurstCoefficient = 148,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -447,6 +450,7 @@ impl Identifier {
             Self::BandPassIndicator => "bandPassIndicator",
             Self::Decycler => "decycler",
             Self::DecyclerOscillator => "decyclerOscillator",
+            Self::HurstCoefficient => "hurstCoefficient",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -612,6 +616,7 @@ impl Identifier {
             "bandPassIndicator" => Some(Self::BandPassIndicator),
             "decycler" => Some(Self::Decycler),
             "decyclerOscillator" => Some(Self::DecyclerOscillator),
+            "hurstCoefficient" => Some(Self::HurstCoefficient),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

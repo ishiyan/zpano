@@ -31,3 +31,4 @@ pub mod griffiths_predictor;
 pub mod band_pass_indicator;
 pub mod decycler;
 pub mod decycler_oscillator;
+pub mod hurst_coefficient;

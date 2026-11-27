@@ -75,6 +75,7 @@ import (
 	"zpano/indicators/johnehlers/griffithspredictor"
 	"zpano/indicators/johnehlers/griffithsspectrum"
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
+	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
@@ -938,6 +939,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return decycleroscillator.NewDecyclerOscillatorParams(params)
+
+	case core.HurstCoefficient:
+		if isEmptyObject(b) {
+			return hurstcoefficient.NewHurstCoefficientDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"length":          {},
+			"smoothingPeriod": {},
+			"barComponent":    {},
+			"quoteComponent":  {},
+			"tradeComponent":  {},
+		}
+		params := hurstcoefficient.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return hurstcoefficient.NewHurstCoefficientParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

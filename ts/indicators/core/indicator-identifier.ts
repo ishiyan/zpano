@@ -195,6 +195,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Decycler Oscillator__ (DCCLOSC) indicator. */
     DecyclerOscillator = 147,
 
+    /** Identifies Ehlers' __Hurst Coefficient__ (HURST) indicator. */
+    HurstCoefficient = 148,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

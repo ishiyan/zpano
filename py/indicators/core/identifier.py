@@ -213,6 +213,10 @@ class Identifier(IntEnum):
     # two two-pole high-pass filters to display trend transitions as an oscillator.
     DECYCLER_OSCILLATOR = 147
 
+    # Identifies Ehlers' Hurst Coefficient (HURST) indicator, estimating
+    # market structure via half-window box-counting fractal dimension and SuperSmoother.
+    HURST_COEFFICIENT = 148
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

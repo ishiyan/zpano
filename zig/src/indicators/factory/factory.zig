@@ -91,6 +91,7 @@ const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.z
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
+const hurst_mod = @import("../john_ehlers/hurst_coefficient/hurst_coefficient.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1673,6 +1674,57 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dcclosc_mod.DecyclerOscillator) };
         },
 
+        .hurst_coefficient => blk: {
+            var options = hurst_mod.HurstCoefficientParams{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "smoothingPeriod")) {
+                    options.smoothing_period = switch (raw) {
+                        .float => |number| number,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = hurst_mod.HurstCoefficient.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(hurst_mod.HurstCoefficient, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(hurst_mod.HurstCoefficient) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3191,6 +3243,58 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .decycler_oscillator,
             \\{"highpassPeriod2": 4}
+        ),
+    );
+
+    const hurst_default = try create(allocator, .hurst_coefficient, "{}");
+    defer hurst_default.deinit(allocator);
+    var md_hurst_default: metadata_mod.Metadata = undefined;
+    hurst_default.indicator.metadata(&md_hurst_default);
+    try std.testing.expectEqualStrings("hurst(30, 20)", md_hurst_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 1), md_hurst_default.outputs_len);
+
+    const hurst_custom = try create(allocator, .hurst_coefficient,
+        \\{"length": 20, "smoothingPeriod": 20.5, "barComponent": 5}
+    );
+    defer hurst_custom.deinit(allocator);
+    var md_hurst_custom: metadata_mod.Metadata = undefined;
+    hurst_custom.indicator.metadata(&md_hurst_custom);
+    try std.testing.expectEqualStrings("hurst(20, 20.5, hl/2)", md_hurst_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .hurst_coefficient,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .hurst_coefficient,
+            \\{"length": 30.0}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .hurst_coefficient,
+            \\{"length": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .hurst_coefficient,
+            \\{"smoothingPeriod": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .hurst_coefficient,
+            \\{"length": 3}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .hurst_coefficient,
+            \\{"smoothingPeriod": 1}
         ),
     );
 }
