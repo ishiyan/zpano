@@ -50,7 +50,7 @@ pub fn clone(a: std.mem.Allocator, value: anytype) !@TypeOf(value) {
         },
         .@"struct" => |s| {
             var output = value;
-            inline for (s.fields) |f| @field(output, f.name) = try clone(a, @field(value, f.name));
+            inline for (s.field_names) |name| @field(output, name) = try clone(a, @field(value, name));
             return output;
         },
         .array => {

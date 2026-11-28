@@ -14,7 +14,7 @@ pub const max_ring_size: usize = 20;
 /// from the current bar. Each pattern decides which offset to use when querying.
 pub const CriterionState = struct {
     criterion: Criterion,
-    ring: [max_ring_size]f64 = [_]f64{0.0} ** max_ring_size,
+    ring: [max_ring_size]f64 = @splat(0.0),
     ring_size: usize,
     ring_start: usize = 0,
     ring_len: usize = 0,

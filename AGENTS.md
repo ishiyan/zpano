@@ -30,7 +30,7 @@ python -m unittest py.entities.test_entities                                # en
 ```
 
 ### Go
-Dependencies: Go 1.26+ (zero external deps). Run from the `go/` directory.
+Dependencies: Go 1.27+ (zero external deps). Run from the `go/` directory.
 ```bash
 cd go && go test ./...                                                      # all tests
 cd go && go test ./daycounting -run TestEur30360 -v                         # single test function
@@ -52,9 +52,9 @@ cd ts && npm run build                                                       # b
 ```
 
 ### Zig
-Dependencies: Zig 0.16.0-dev. Installed at `/usr/local/zig/` with `/usr/local/bin/zig` on PATH.
+Dependencies: Zig 0.17.1. Installed at `/usr/local/zig/` with `/usr/local/bin/zig` on PATH.
 ```bash
-cd zig && zig build test                        # all tests (1919 tests)
+cd zig && zig build test                        # all tests (2083 tests)
 cd zig && zig build test 2>&1 --summary all     # with per-module counts
 ```
 Zig has no built-in way to run a single named test from the build system. To filter, use the `zig test` command directly with `--test-filter`:
@@ -64,7 +64,7 @@ cd zig && zig test src/daycounting/daycounting.zig --test-filter "act365Fixed" \
 ```
 
 ### Rust
-Dependencies: Rust 1.75.0+ (installed via apt at `/usr/bin/rustc`, `/usr/bin/cargo`), zero external deps.
+Dependencies: Rust 1.100.0+ (installed via apt at `/usr/bin/rustc`, `/usr/bin/cargo`), zero external deps.
 ```bash
 cd rs && cargo test                                                       # all tests (1994 tests)
 cd rs && cargo test --lib daycounting                                     # daycounting tests only
@@ -287,6 +287,10 @@ Three CLI tools exercising the indicators module. Implemented in all five langua
 
 ### Zig-Specific Pitfalls
 - **ArrayList API (Zig 0.16):** `std.ArrayList(T)` resolves to `array_list.Aligned(T, null)`, the **unmanaged** type. It has no `.init(allocator)` method. Initialize with `.empty`, and pass the allocator to `.append(alloc, item)`, `.deinit(alloc)`, `.appendSlice(alloc, items)`. Only `.clearRetainingCapacity()` and `.shrinkRetainingCapacity()` take no allocator. The deprecated managed wrapper (`array_list.Managed`) should not be used.
+- **Zig 0.17.1 changes:**
+  - `std.Build` split configure and make phases and removed `b.args`; use `run_step.addPassthruArgs()` to forward CLI arguments after `--`, and pass `b.path(...)` (`LazyPath`) to `b.addFmt` `.paths`.
+  - The `**` array-repeat operator was removed; use `@splat(val)` (adding an explicit `[N]T` type or `@as([N]T, @splat(val))` when the destination type is not inferred).
+  - `@typeInfo` structs use struct-of-arrays slices (`.field_names`, `.field_types`, `.decl_names` instead of `.fields` / `.decls`), and `std.meta.fields` was removed in favor of `std.meta.tags(Enum)` / `std.meta.fieldNames(T)`.
 - **Module imports:** Use `@import("conventions")` (the build.zig module name), not `@import("conventions.zig")` (a file path). The build.zig wires modules by name.
 - **Large test data:** Writing Zig source files with many struct literals (backslash-heavy syntax) can cause JSON encoding issues in editor tools. If a file write fails, split the write into sections or use shell heredoc for the test data portion.
 - **The conventions enum uses lowercase snake_case** (`.raw`, `.thirty_360_us`, `.act_365_fixed`, etc.) NOT UPPER_SNAKE_CASE.
@@ -301,7 +305,7 @@ All commands run from the project root (`~/repos/zpano/`).
 | **Python** | Python 3.10+, `numpy`, `scipy`, symlink `ln -sf py accounts`, `touch py/__init__.py` | `PYTHONPATH=. python3 -m unittest discover -s py -p "test_*.py" -t .` | 339 tests |
 | **Go** | Go 1.26+ | `cd go && go test ./...&& cd ..`| 138 packages OK |
 | **TypeScript** | Node.js 20+, TypeScript 5.3+, Jasmine 5.1+ | `cd ts && npm install && npm test && cd ..` | 22967 specs |
-| **Zig** | Zig 0.16.0-dev | `cd zig && zig build test --summary all && cd ..` | 1919 tests |
+| **Zig** | Zig 0.17.1 | `cd zig && zig build test --summary all && cd ..` | 2083 tests |
 | **Rust** | Rust 1.75.0+ (apt) | `cd rs && cargo test && cd ..` | 1994 tests |
 
 ```bash
@@ -323,8 +327,24 @@ cd rs && cargo test && cd ..
 | **Rust** | `cd rs && cargo build` | Debug build; add `--release` for optimized |
 
 ```bash
+# default release build with debugging symbols
 cd go && go build ./... && cd ..
+# disable optimizations for debugging
+cd go && go build -gcflags="all=-N -l" ./... && cd ..
+
 cd ts && npm run build && cd ..
 cd zig && zig build && cd ..
 cd rs && cargo build && cd ..
+```
+
+Release build:
+
+```bash
+# stripped (without debug symbols) smaller release binary
+cd go && go build -ldflags "-s -w" ./... && cd ..
+# maximum speed (disabling runtime safety checks)
+cd zig && zig build -O ReleaseFast && cd ..
+# keep safety checks while optimizing
+cd zig && zig build -O ReleaseSafe && cd ..
+cd rs && cargo build --release && cd ..
 ```

@@ -86,7 +86,7 @@ pub const JurikTurningPointOscillator = struct {
             ),
             .primed = false,
             .length = length,
-            .buffer = [_]f64{0} ** 256,
+            .buffer = @splat(0),
             .buf_idx = 0,
             .count = 0,
             .f18 = 12.0 / (n * (n - 1.0) * (n + 1.0)),

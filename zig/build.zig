@@ -186,9 +186,7 @@ pub fn build(b: *std.Build) void {
 
     const run_icalc = b.addRunArtifact(icalc_exe);
     run_icalc.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_icalc.addArgs(args);
-    }
+    run_icalc.addPassthruArgs();
     const run_icalc_step = b.step("icalc", "Run the icalc indicator calculator");
     run_icalc_step.dependOn(&run_icalc.step);
 
@@ -203,7 +201,7 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(lvt_exe);
     const run_lvt = b.addRunArtifact(lvt_exe);
-    if (b.args) |args| run_lvt.addArgs(args);
+    run_lvt.addPassthruArgs();
     b.step("lvt", "Run Lars von Thienen research workflows").dependOn(&run_lvt.step);
 
     const ifres_exe = b.addExecutable(.{
@@ -222,9 +220,7 @@ pub fn build(b: *std.Build) void {
 
     const run_ifres = b.addRunArtifact(ifres_exe);
     run_ifres.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_ifres.addArgs(args);
-    }
+    run_ifres.addPassthruArgs();
     const run_ifres_step = b.step("ifres", "Run the ifres frequency response calculator");
     run_ifres_step.dependOn(&run_ifres.step);
 
@@ -244,9 +240,7 @@ pub fn build(b: *std.Build) void {
 
     const run_iconf = b.addRunArtifact(iconf_exe);
     run_iconf.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_iconf.addArgs(args);
-    }
+    run_iconf.addPassthruArgs();
     const run_iconf_step = b.step("iconf", "Run the iconf chart configuration generator");
     run_iconf_step.dependOn(&run_iconf.step);
 
@@ -270,9 +264,7 @@ pub fn build(b: *std.Build) void {
 
     const run_istudy = b.addRunArtifact(istudy_exe);
     run_istudy.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_istudy.addArgs(args);
-    }
+    run_istudy.addPassthruArgs();
     const run_istudy_step = b.step("istudy", "Run the istudy indicator study generator");
     run_istudy_step.dependOn(&run_istudy.step);
 
@@ -839,7 +831,7 @@ pub fn build(b: *std.Build) void {
     test_step.dependOn(&run_istudy_tests.step);
 
     const fmt_check = b.addFmt(.{
-        .paths = &.{ "src", "build.zig" },
+        .paths = &.{ b.path("src"), b.path("build.zig") },
         .check = true,
     });
 

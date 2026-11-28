@@ -120,10 +120,10 @@ pub const SpectrumState = struct {
     cleaned_data: f64,
     maximum_power: f64,
     dominant_cycle: f64,
-    cosine_parts_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    sine_parts_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    powers_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    decibels_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    cosine_parts_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    sine_parts_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    powers_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    decibels_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     bins_len: usize,
 
     pub fn decibelsSlice(self: *const SpectrumState) []const f64 {
@@ -163,12 +163,12 @@ pub const TransformedDiscreteFourierTransformSpectrum = struct {
     window: []f64,
     next_window: []f64,
     previous_price: f64 = 0.0,
-    hp_history: [6]f64 = [_]f64{0.0} ** 6,
+    hp_history: [6]f64 = @splat(0.0),
     cleaned: f64 = 0.0,
-    cosine_parts: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    sine_parts: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    powers: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    decibels: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    cosine_parts: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    sine_parts: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    powers: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    decibels: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     sample_count: usize = 0,
     maximum: f64 = 0.0,
     dominant: f64 = 0.0,
@@ -316,7 +316,7 @@ pub const TransformedDiscreteFourierTransformSpectrum = struct {
     pub fn reset(self: *TransformedDiscreteFourierTransformSpectrum) void {
         self.sample_count = 0;
         self.previous_price = 0.0;
-        self.hp_history = [_]f64{0.0} ** 6;
+        self.hp_history = @splat(0.0);
         self.cleaned = 0.0;
         @memset(self.window, 0.0);
         @memset(self.next_window, 0.0);

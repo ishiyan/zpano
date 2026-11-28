@@ -130,7 +130,7 @@ pub const SpectrumOutput = struct {
 pub const SpectrumState = struct {
     high_pass: f64,
     filtered: f64,
-    raw_power_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    raw_power_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     bins_len: usize,
     normalization_maximum: f64,
     internal_dominant_cycle: f64,
@@ -253,12 +253,12 @@ pub const CombBandPassSpectrum = struct {
     resolved: ResolvedParams,
     bins_len: usize,
     roof: RoofFilter,
-    alpha: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    beta: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    bp_offsets: [heatmap_mod.max_heatmap_values]usize = [_]usize{0} ** heatmap_mod.max_heatmap_values,
+    alpha: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    beta: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    bp_offsets: [heatmap_mod.max_heatmap_values]usize = @splat(0),
     bp: []f64,
     next_bp: []f64,
-    raw: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    raw: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     sample_count: usize = 0,
     maximum: f64 = 0.0,
     dominant: f64 = 0.0,
@@ -301,9 +301,9 @@ pub const CombBandPassSpectrum = struct {
         const max_period: usize = @intCast(params.max_period);
         const bins_len: usize = @intCast(span);
 
-        var alpha_table: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
-        var beta_table: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
-        var offsets: [heatmap_mod.max_heatmap_values]usize = [_]usize{0} ** heatmap_mod.max_heatmap_values;
+        var alpha_table: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
+        var beta_table: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
+        var offsets: [heatmap_mod.max_heatmap_values]usize = @splat(0);
         var total_bp_cells: usize = 0;
 
         for (0..bins_len) |bin_index| {
@@ -707,9 +707,9 @@ const ListingOracle = struct {
     resolved: ResolvedParams,
     stride: usize,
     bp: []f64,
-    prices: [252]f64 = [_]f64{0.0} ** 252,
-    hp: [252]f64 = [_]f64{0.0} ** 252,
-    filt: [252]f64 = [_]f64{0.0} ** 252,
+    prices: [252]f64 = @splat(0.0),
+    hp: [252]f64 = @splat(0.0),
+    filt: [252]f64 = @splat(0.0),
     count: usize = 0,
     max_power: f64 = 0.0,
     dominant: f64 = 0.0,

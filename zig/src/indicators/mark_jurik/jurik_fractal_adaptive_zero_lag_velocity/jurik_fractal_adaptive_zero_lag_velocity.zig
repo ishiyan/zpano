@@ -83,9 +83,9 @@ const CfbAux = struct {
         return .{
             .depth = depth,
             .bar = 0,
-            .int_a = [_]f64{0} ** MAX_CFB_DEPTH,
+            .int_a = @splat(0),
             .int_a_idx = 0,
-            .src = [_]f64{0} ** (MAX_CFB_DEPTH + 2),
+            .src = @splat(0),
             .src_idx = 0,
             .jrc04 = 0,
             .jrc05 = 0,
@@ -182,9 +182,9 @@ const Cfb = struct {
             .num_channels = n,
             .scales = scales,
             .auxs = undefined,
-            .aux_windows = [_][MAX_CFB_SMOOTH]f64{[_]f64{0} ** MAX_CFB_SMOOTH} ** MAX_CFB_CHANNELS,
+            .aux_windows = @splat(@splat(0)),
             .aux_win_idx = 0,
-            .er23 = [_]f64{0} ** MAX_CFB_CHANNELS,
+            .er23 = @splat(0),
             .smooth = smooth,
             .bar = 0,
             .cfb_value = 0,
@@ -238,7 +238,7 @@ const Cfb = struct {
         }
 
         if (ref_bar > 5) {
-            var er22: [MAX_CFB_CHANNELS]f64 = [_]f64{0} ** MAX_CFB_CHANNELS;
+            var er22: [MAX_CFB_CHANNELS]f64 = @splat(0);
 
             // Odd-indexed channels (descending).
             var er15: f64 = 1.0;
@@ -319,7 +319,7 @@ const VelSmooth = struct {
             .ema_factor = ema_factor,
             .damping = damping,
             .eps2 = eps2,
-            .buffer = [_]f64{0} ** SMOOTH_BUFFER_SIZE,
+            .buffer = @splat(0),
             .idx = 0,
             .length = 0,
             .velocity = 0,
@@ -469,7 +469,7 @@ pub const JurikFractalAdaptiveZeroLagVelocity = struct {
             .primed = false,
             .lo_depth = lo_depth,
             .hi_depth = hi_depth,
-            .prices = [_]f64{0} ** MAX_BARS,
+            .prices = @splat(0),
             .bar_count = 0,
             .cfb_inst = Cfb.init(fractal_type, smooth),
             .cfb_min = null,

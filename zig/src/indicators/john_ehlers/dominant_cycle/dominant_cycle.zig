@@ -190,7 +190,7 @@ pub const DominantCycle = struct {
             .description_period_len = description_period_len,
             .description_phase_buf = description_phase_buf,
             .description_phase_len = description_phase_len,
-            .smoothed_input_storage = [_]f64{0} ** 50,
+            .smoothed_input_storage = @splat(0),
         };
     }
 

@@ -782,8 +782,7 @@ test "identifier fromStr round-trip" {
 
 test "identifier fromStr all variants" {
     // Verify every variant round-trips through asStr/fromStr.
-    inline for (std.meta.fields(Identifier)) |field| {
-        const id: Identifier = @enumFromInt(field.value);
+    for (std.meta.tags(Identifier)) |id| {
         const str = id.asStr();
         const parsed = Identifier.fromStr(str);
         try testing.expectEqual(id, parsed.?);

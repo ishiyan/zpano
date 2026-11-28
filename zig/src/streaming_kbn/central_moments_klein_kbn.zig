@@ -437,7 +437,7 @@ test "minimum sample sizes" {
 
 test "constant data" {
     var m = CentralMomentsKleinKBN{ .ddof = 0 };
-    feed(&m, &([_]f64{3.0} ** 5));
+    feed(&m, &@as([5]f64, @splat(3.0)));
     try testing.expectEqual(@as(f64, 3.0), m.mean());
     try testing.expectEqual(@as(f64, 0.0), m.variance());
     try testing.expectEqual(@as(f64, 0.0), m.standardDeviation());

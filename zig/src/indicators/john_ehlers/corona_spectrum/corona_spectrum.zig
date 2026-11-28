@@ -57,8 +57,8 @@ pub const CoronaSpectrumSnapshot = struct {
     selected_bins: f64,
     has_cycle_estimate: f64,
     bank_length: usize,
-    power_storage: [corona_mod.max_bank_length]f64 = [_]f64{math.nan(f64)} ** corona_mod.max_bank_length,
-    relative_power_storage: [corona_mod.max_bank_length]f64 = [_]f64{math.nan(f64)} ** corona_mod.max_bank_length,
+    power_storage: [corona_mod.max_bank_length]f64 = @splat(math.nan(f64)),
+    relative_power_storage: [corona_mod.max_bank_length]f64 = @splat(math.nan(f64)),
 
     pub fn powerSlice(self: *const CoronaSpectrumSnapshot) []const f64 {
         return self.power_storage[0..self.bank_length];

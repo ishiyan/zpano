@@ -126,9 +126,9 @@ pub const CoronaSnapshot = struct {
     selected_bins: usize,
     has_cycle_estimate: bool,
     bank_length: usize,
-    power_storage: [max_bank_length]f64 = [_]f64{0.0} ** max_bank_length,
-    relative_power_storage: [max_bank_length]f64 = [_]f64{0.0} ** max_bank_length,
-    decibels_storage: [max_bank_length]f64 = [_]f64{0.0} ** max_bank_length,
+    power_storage: [max_bank_length]f64 = @splat(0.0),
+    relative_power_storage: [max_bank_length]f64 = @splat(0.0),
+    decibels_storage: [max_bank_length]f64 = @splat(0.0),
 
     pub fn powerSlice(self: *const CoronaSnapshot) []const f64 {
         return self.power_storage[0..self.bank_length];
@@ -245,10 +245,10 @@ pub const Corona = struct {
             .next_bank = next_bank,
             .sample_count = 0,
             .price_previous = 0.0,
-            .hp_history = [_]f64{0.0} ** 6,
+            .hp_history = @splat(0.0),
             .filtered_previous = 0.0,
             .dc = 0.0,
-            .dc_history = [_]f64{0.0} ** 5,
+            .dc_history = @splat(0.0),
             .last_snapshot = null,
         };
     }
@@ -263,12 +263,12 @@ pub const Corona = struct {
     pub fn reset(self: *Corona) void {
         self.sample_count = 0;
         self.price_previous = 0.0;
-        self.hp_history = [_]f64{0.0} ** 6;
+        self.hp_history = @splat(0.0);
         self.filtered_previous = 0.0;
         @memset(self.bank, Filter{});
         @memset(self.next_bank, Filter{});
         self.dc = 0.0;
-        self.dc_history = [_]f64{0.0} ** 5;
+        self.dc_history = @splat(0.0);
         self.last_snapshot = null;
     }
 

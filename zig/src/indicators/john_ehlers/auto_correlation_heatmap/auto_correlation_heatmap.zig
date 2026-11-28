@@ -91,7 +91,7 @@ pub fn mnemonic(buffer: []u8, params: AutoCorrelationHeatmapParams) Error![]cons
 pub const AutocorrelationState = struct {
     accepted_samples: usize,
     filtered: f64,
-    correlations_storage: [max_correlation_bins]f64 = [_]f64{0.0} ** max_correlation_bins,
+    correlations_storage: [max_correlation_bins]f64 = @splat(0.0),
     bins_len: usize,
 
     pub fn correlationsSlice(self: *const AutocorrelationState) []const f64 {
@@ -125,7 +125,7 @@ pub const AutoCorrelationHeatmap = struct {
     coeff_c3: f64,
     history: []f64,
     next_history: []f64,
-    correlations: [max_correlation_bins]f64 = [_]f64{0.0} ** max_correlation_bins,
+    correlations: [max_correlation_bins]f64 = @splat(0.0),
     sample_count: usize = 0,
     price1: f64 = 0.0,
     price2: f64 = 0.0,

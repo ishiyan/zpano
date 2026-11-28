@@ -545,8 +545,8 @@ const BatchRow = struct {
 
 fn articleBatch(prices: *const [252]f64, length_value: i64, gain_limit_value: i32) [252]BatchRow {
     const alpha_value = 2.0 / (@as(f64, @floatFromInt(length_value)) + 1.0);
-    var ema_series = [_]f64{0.0} ** 253;
-    var ec_series = [_]f64{0.0} ** 253;
+    var ema_series: [253]f64 = @splat(0.0);
+    var ec_series: [253]f64 = @splat(0.0);
     var best_gain: f64 = 0.0;
     var outputs: [252]BatchRow = undefined;
 

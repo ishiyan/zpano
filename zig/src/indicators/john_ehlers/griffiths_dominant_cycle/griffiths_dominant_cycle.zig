@@ -97,9 +97,9 @@ pub const DominantCycleState = struct {
     peak: f64,
     signal: f64,
     fitted_value: f64,
-    coefficients_storage: [array_limit + 2]f64 = [_]f64{0.0} ** (array_limit + 2),
+    coefficients_storage: [array_limit + 2]f64 = @splat(0.0),
     coefficients_len: usize = 0,
-    power_storage: [max_bins]f64 = [_]f64{0.0} ** max_bins,
+    power_storage: [max_bins]f64 = @splat(0.0),
     bins_len: usize = 0,
     cycle: f64,
 
@@ -145,9 +145,9 @@ pub const GriffithsDominantCycle = struct {
     peak: f64 = initial_peak,
     signal: f64 = 0.0,
     fitted_value: f64 = 0.0,
-    history: [array_limit]f64 = [_]f64{0.0} ** array_limit,
-    coefficients: [array_limit + 1]f64 = [_]f64{0.0} ** (array_limit + 1),
-    power: [max_bins]f64 = [_]f64{0.0} ** max_bins,
+    history: [array_limit]f64 = @splat(0.0),
+    coefficients: [array_limit + 1]f64 = @splat(0.0),
+    power: [max_bins]f64 = @splat(0.0),
     cycle: f64 = 0.0,
     current_value: f64 = math.nan(f64),
     mnemonic_storage: [mnemonic_buffer_size]u8 = undefined,
@@ -363,13 +363,13 @@ pub const GriffithsDominantCycle = struct {
         }
 
         const tap_count = self.resolved.length;
-        var next_history: [array_limit]f64 = [_]f64{0.0} ** array_limit;
+        var next_history: [array_limit]f64 = @splat(0.0);
         next_history[0] = next_signal;
         if (tap_count > 1) {
             @memcpy(next_history[1..tap_count], self.history[0 .. tap_count - 1]);
         }
 
-        var window: [array_limit + 1]f64 = [_]f64{0.0} ** (array_limit + 1);
+        var window: [array_limit + 1]f64 = @splat(0.0);
         for (1..tap_count + 1) |tap| {
             window[tap] = next_history[tap_count - tap];
         }
@@ -387,7 +387,7 @@ pub const GriffithsDominantCycle = struct {
             }
         }
 
-        var raw_power: [max_bins]f64 = [_]f64{0.0} ** max_bins;
+        var raw_power: [max_bins]f64 = @splat(0.0);
         for (0..self.bins_len) |bin_index| {
             const row_offset = bin_index * self.row_stride;
             var real_part: f64 = 0.0;

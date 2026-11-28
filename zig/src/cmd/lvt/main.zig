@@ -39,7 +39,7 @@ fn value(a: std.mem.Allocator, input: anytype) !Value {
         },
         .@"struct" => |s| blk: {
             var object: std.json.ObjectMap = .empty;
-            inline for (s.fields) |f| try object.put(a, f.name, try value(a, @field(input, f.name)));
+            inline for (s.field_names) |name| try object.put(a, name, try value(a, @field(input, name)));
             break :blk .{ .object = object };
         },
         else => @compileError("unsupported JSON value"),
@@ -267,7 +267,7 @@ fn run(ctx: *Context, args: []const []const u8) !void {
     for (workflows) |w| known = known or eq(w, slug);
     if (!known) return error.UnknownWorkflow;
     const defaults = .{ .window = "200", .@"min-period" = "5", .@"max-period" = "80", .smoothing = "1600", .@"genuine-threshold" = "49", .@"phase-cycles" = "2", .@"top-k" = "3", .@"peak-distance" = "2", .@"max-segments" = "5", .@"candidate-pool" = "10", .@"max-components" = "7", .horizon = "0", .@"short-min" = "5", .@"short-max" = "30", .@"long-min" = "31", .@"long-max" = "80", .normalization = "rms", .@"calendar-policy" = "extend" };
-    inline for (@typeInfo(@TypeOf(defaults)).@"struct".fields) |f| try ctx.options.put(f.name, @field(defaults, f.name));
+    inline for (@typeInfo(@TypeOf(defaults)).@"struct".field_names) |name| try ctx.options.put(name, @field(defaults, name));
     if (eq(slug, "annual-cycle-pattern-decoder")) try ctx.options.put("max-period", "125");
     try ctx.options.put("as-of", try today(a, ctx.io));
     const flags = [_][]const u8{ "rolling", "invert", "confirm-complete-year", "confirm-complete-years" };

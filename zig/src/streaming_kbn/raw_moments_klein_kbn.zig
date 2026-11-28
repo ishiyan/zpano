@@ -598,7 +598,7 @@ test "minimum sample sizes" {
 
 test "constant data" {
     var m = RawMomentsKleinKBN{ .ddof = 0 };
-    feed(&m, &([_]f64{0.1} ** 5));
+    feed(&m, &@as([5]f64, @splat(0.1)));
     try testing.expect(almostEqual(m.mean(), 0.1, 1e-16));
     try testing.expect(almostEqual(m.variance(), 0.0, 1e-16));
     try testing.expect(math.isNan(m.skewness()));

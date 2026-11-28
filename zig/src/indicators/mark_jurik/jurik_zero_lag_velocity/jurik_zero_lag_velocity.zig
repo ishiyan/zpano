@@ -56,7 +56,7 @@ const VelAux1 = struct {
 
         return .{
             .depth = depth,
-            .win = [_]f64{0} ** 32,
+            .win = @splat(0),
             .idx = 0,
             .bar = 0,
             .jrc04 = jrc04,
@@ -138,8 +138,8 @@ const VelAux3State = struct {
             .beta = 0.86 - 0.55 / @sqrt(@as(f64, @floatFromInt(decay))),
             .alpha = 1.0 - @exp(-@log(@as(f64, 4.0)) / @as(f64, @floatFromInt(decay)) / 2.0),
             .max_win = length + 1,
-            .src_ring = [_]f64{0} ** 100,
-            .dev_ring = [_]f64{0} ** 100,
+            .src_ring = @splat(0),
+            .dev_ring = @splat(0),
             .src_idx = 0,
             .dev_idx = 0,
             .jr08 = 0,
@@ -158,7 +158,7 @@ const VelAux3State = struct {
             .jr23 = 0,
             .bar = 0,
             .init_done = false,
-            .history = [_]f64{0} ** 30,
+            .history = @splat(0),
             .hist_count = 0,
         };
     }

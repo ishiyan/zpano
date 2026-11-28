@@ -128,7 +128,7 @@ pub const SpectrumOutput = struct {
 pub const SpectrumState = struct {
     high_pass: f64,
     filtered: f64,
-    raw_power_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    raw_power_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     bins_len: usize,
     normalization_maximum: f64,
     internal_dominant_cycle: f64,
@@ -255,7 +255,7 @@ pub const DiscreteFourierTransformSpectrum = struct {
     sines: []f64,
     history: []f64,
     next_history: []f64,
-    raw: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    raw: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     sample_count: usize = 0,
     maximum: f64 = 0.0,
     dominant: f64 = 0.0,
@@ -680,9 +680,9 @@ fn expectSameOutput(actual: *const SpectrumOutput, expected: *const SpectrumOutp
 
 const ListingOracle = struct {
     resolved: ResolvedParams,
-    prices: [252]f64 = [_]f64{0.0} ** 252,
-    hp: [252]f64 = [_]f64{0.0} ** 252,
-    filt: [252]f64 = [_]f64{0.0} ** 252,
+    prices: [252]f64 = @splat(0.0),
+    hp: [252]f64 = @splat(0.0),
+    filt: [252]f64 = @splat(0.0),
     count: usize = 0,
     max_power: f64 = 0.0,
     dominant: f64 = 0.0,

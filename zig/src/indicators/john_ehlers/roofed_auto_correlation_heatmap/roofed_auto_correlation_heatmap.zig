@@ -100,7 +100,7 @@ pub fn mnemonic(buffer: []u8, params: RoofedAutoCorrelationHeatmapParams) Error!
 pub const AutocorrelationState = struct {
     high_pass: f64,
     filtered: f64,
-    correlations_storage: [max_state_correlations]f64 = [_]f64{0.0} ** max_state_correlations,
+    correlations_storage: [max_state_correlations]f64 = @splat(0.0),
     bins_len: usize,
 
     pub fn correlationsSlice(self: *const AutocorrelationState) []const f64 {

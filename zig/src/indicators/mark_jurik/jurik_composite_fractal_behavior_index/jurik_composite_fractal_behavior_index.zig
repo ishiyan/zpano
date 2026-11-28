@@ -72,9 +72,9 @@ const CfbAux = struct {
         return .{
             .depth = depth,
             .bar = 0,
-            .int_a = [_]f64{0} ** 192,
+            .int_a = @splat(0),
             .int_a_idx = 0,
-            .src = [_]f64{0} ** 194,
+            .src = @splat(0),
             .src_idx = 0,
             .jrc04 = 0,
             .jrc05 = 0,
@@ -213,7 +213,7 @@ pub const JurikCompositeFractalBehaviorIndex = struct {
 
         var aux_windows: [14][64]f64 = undefined;
         for (0..14) |i| {
-            aux_windows[i] = [_]f64{0} ** 64;
+            aux_windows[i] = @splat(0);
         }
 
         return .{
@@ -231,7 +231,7 @@ pub const JurikCompositeFractalBehaviorIndex = struct {
             .aux_instances = aux_instances,
             .aux_windows = aux_windows,
             .aux_win_idx = 0,
-            .er23 = [_]f64{0} ** 14,
+            .er23 = @splat(0),
             .bar = 0,
             .er19 = 20,
             .mnemonic_buf = mnemonic_buf,
@@ -296,7 +296,7 @@ pub const JurikCompositeFractalBehaviorIndex = struct {
         // Compute weighted composite (only when refBar > 5).
         if (ref_bar > 5) {
             const n = self.num_channels;
-            var er22: [14]f64 = [_]f64{0} ** 14;
+            var er22: [14]f64 = @splat(0);
 
             // Odd-indexed channels (descending).
             var er15: f64 = 1.0;

@@ -201,7 +201,7 @@ pub const CoronaSignalToNoiseRatio = struct {
             .average_price = 0.0,
             .signal = 0.0,
             .noise = 0.0,
-            .ranges = [_]f64{0.0} ** 5,
+            .ranges = @splat(0.0),
             .bar_func = bar_component.componentValue(bc),
             .quote_func = quote_component.componentValue(qc),
             .trade_func = trade_component.componentValue(tc),
@@ -228,7 +228,7 @@ pub const CoronaSignalToNoiseRatio = struct {
         self.average_price = 0.0;
         self.signal = 0.0;
         self.noise = 0.0;
-        self.ranges = [_]f64{0.0} ** 5;
+        self.ranges = @splat(0.0);
     }
 
     pub fn fixSlices(self: *CoronaSignalToNoiseRatio) void {

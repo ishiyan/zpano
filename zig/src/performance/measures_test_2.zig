@@ -236,9 +236,9 @@ test "TestCDaRBeta test_matches_performance_analytics_output" {
     }
 }
 
-const ones_001 = [_]f64{0.01} ** n_bacon;
-const ones_002 = [_]f64{0.02} ** n_bacon;
-const zeros = [_]f64{0.0} ** n_bacon;
+const ones_001: [n_bacon]f64 = @splat(0.01);
+const ones_002: [n_bacon]f64 = @splat(0.02);
+const zeros: [n_bacon]f64 = @splat(0.0);
 
 test "TestCDaRBeta test_mathematical_properties" {
     // With one selected episode, identical portfolio and benchmark returns
@@ -838,7 +838,7 @@ test "VaR/ES confidence outside the helper domain maps to NaN" {
     // the Zig port returns NaN; at the domain edges it returns Python's value.
     var m = try makeMeasures(.{});
     defer m.deinit();
-    try addBacon(&m, bp, &[_]f64{0.0} ** n_bacon);
+    try addBacon(&m, bp, &zeros);
     try expectFloat(try m.varHistorical(1.0), 0.065, .{}, "var historical 1.0", .{});
     try expectFloat(try m.varHistorical(0.0), -0.081, .{}, "var historical 0.0", .{});
     try expectFloat(try m.esHistorical(1.0), 0.065, .{}, "es historical 1.0", .{});

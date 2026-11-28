@@ -147,8 +147,8 @@ pub const SpectrumState = struct {
     tuned_period: f64,
     sine: f64,
     cosine: f64,
-    amplitudes_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    decibels_storage: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    amplitudes_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    decibels_storage: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     bins_len: usize,
 
     pub fn amplitudesSlice(self: *const SpectrumState) []const f64 {
@@ -203,24 +203,24 @@ pub const FilterBankSpectrum = struct {
     bins_len: usize,
     warmup_count: usize,
     highpass_alpha: f64,
-    betas: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    betas: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     centroid_history: []f64,
     next_centroid_history: []f64,
     ordered_centroids: []f64,
     sample_count: usize = 0,
     previous_price: f64 = 0.0,
-    highpass_history: [6]f64 = [_]f64{0.0} ** 6,
+    highpass_history: [6]f64 = @splat(0.0),
     smoothed_high_pass: f64 = 0.0,
-    old_inphase: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    older_inphase: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    old_quadrature: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    older_quadrature: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    old_real: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    older_real: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    old_imag: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    older_imag: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    amplitudes: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
-    decibels: [heatmap_mod.max_heatmap_values]f64 = [_]f64{0.0} ** heatmap_mod.max_heatmap_values,
+    old_inphase: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    older_inphase: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    old_quadrature: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    older_quadrature: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    old_real: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    older_real: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    old_imag: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    older_imag: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    amplitudes: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
+    decibels: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0),
     centroid: f64 = 0.0,
     tuned_period: f64 = 0.0,
     delta: f64 = initial_delta,
@@ -303,7 +303,7 @@ pub const FilterBankSpectrum = struct {
         @memset(next_centroid_history, 0.0);
         @memset(ordered_centroids, 0.0);
 
-        var betas = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
+        var betas: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
         for (0..bins_len) |channel_index| {
             const period_float: f64 = @floatFromInt(min_period + channel_index);
             betas[channel_index] = @cos(two_pi / period_float);
@@ -410,7 +410,7 @@ pub const FilterBankSpectrum = struct {
     pub fn reset(self: *FilterBankSpectrum) void {
         self.sample_count = 0;
         self.previous_price = 0.0;
-        self.highpass_history = [_]f64{0.0} ** 6;
+        self.highpass_history = @splat(0.0);
         self.smoothed_high_pass = 0.0;
         @memset(&self.old_inphase, 0.0);
         @memset(&self.older_inphase, 0.0);
@@ -557,11 +557,11 @@ pub const FilterBankSpectrum = struct {
         const bar_float: f64 = @floatFromInt(bar_number);
         const delta = @max(self.resolved.bandwidth, -0.015 * bar_float + 0.5);
 
-        var current_inphase = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
-        var current_quadrature = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
-        var real_parts = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
-        var imag_parts = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
-        var powers = [_]f64{0.0} ** heatmap_mod.max_heatmap_values;
+        var current_inphase: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
+        var current_quadrature: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
+        var real_parts: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
+        var imag_parts: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
+        var powers: [heatmap_mod.max_heatmap_values]f64 = @splat(0.0);
         var maximum: f64 = 0.0;
 
         if (bar_number > 6) {

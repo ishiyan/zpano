@@ -33,11 +33,11 @@ test {
 }
 
 test {
-    inline for (@typeInfo(rd).@"struct".decls) |d| {
-        const m = @field(rd, d.name);
+    inline for (@typeInfo(rd).@"struct".decl_names) |decl_name| {
+        const m = @field(rd, decl_name);
         if (@TypeOf(m) == type) {
-            inline for (@typeInfo(m).@"struct".decls) |d2| {
-                _ = @field(m, d2.name);
+            inline for (@typeInfo(m).@"struct".decl_names) |decl_name2| {
+                _ = @field(m, decl_name2);
             }
         }
     }
