@@ -153,6 +153,9 @@ use crate::indicators::john_ehlers::decycler::{Decycler, DecyclerParams};
 use crate::indicators::john_ehlers::decycler_oscillator::{
     DecyclerOscillator, DecyclerOscillatorParams,
 };
+use crate::indicators::john_ehlers::empirical_mode_decomposition::{
+    EmpiricalModeDecomposition, EmpiricalModeDecompositionParams,
+};
 use crate::indicators::john_ehlers::hurst_coefficient::{
     HurstCoefficient, HurstCoefficientParams,
 };
@@ -2311,6 +2314,67 @@ pub fn create_indicator(
             }
             Ok(Box::new(HurstCoefficient::new(&options)?))
         }
+        Identifier::EmpiricalModeDecomposition => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(EmpiricalModeDecomposition::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = EmpiricalModeDecompositionParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.period = *number as i32;
+                        }
+                        _ => return Err("period must be an integer >= 3".to_string()),
+                    },
+                    "delta" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.delta = *number;
+                        }
+                        _ => return Err("delta must be a finite real number".to_string()),
+                    },
+                    "fraction" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.fraction = *number;
+                        }
+                        _ => return Err("fraction must be a finite real number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(EmpiricalModeDecomposition::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4053,6 +4117,36 @@ mod tests {
             assert!(
                 create_indicator(Identifier::HurstCoefficient, bad_hurst_json).is_err(),
                 "expected error for {bad_hurst_json}"
+            );
+        }
+
+        let emd_default = create_indicator(Identifier::EmpiricalModeDecomposition, "{}").unwrap();
+        assert_eq!(emd_default.metadata().mnemonic, "emd(20, 0.5, 0.1)");
+        assert_eq!(emd_default.metadata().outputs.len(), 5);
+
+        let emd_custom = create_indicator(
+            Identifier::EmpiricalModeDecomposition,
+            r#"{"period": 10, "delta": 0.5, "fraction": 0.25, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(emd_custom.metadata().mnemonic, "emd(10, 0.5, 0.25, hl/2)");
+
+        for bad_emd_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"period": null}"#,
+            r#"{"delta": null}"#,
+            r#"{"fraction": null}"#,
+            r#"{"period": 2}"#,
+            r#"{"period": 20.5}"#,
+            r#"{"period": true}"#,
+            r#"{"delta": 0}"#,
+            r#"{"delta": 2.5}"#,
+            r#"{"fraction": -0.1}"#,
+            r#"{"fraction": 1.1}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::EmpiricalModeDecomposition, bad_emd_json).is_err(),
+                "expected error for {bad_emd_json}"
             );
         }
     }

@@ -92,6 +92,7 @@ const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
 const hurst_mod = @import("../john_ehlers/hurst_coefficient/hurst_coefficient.zig");
+const emd_mod = @import("../john_ehlers/empirical_mode_decomposition/empirical_mode_decomposition.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1725,6 +1726,63 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(hurst_mod.HurstCoefficient) };
         },
 
+        .empirical_mode_decomposition => blk: {
+            var options = emd_mod.EmpiricalModeDecompositionParams{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "delta")) {
+                    options.delta = switch (raw) {
+                        .float => |number| number,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "fraction")) {
+                    options.fraction = switch (raw) {
+                        .float => |number| number,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = emd_mod.EmpiricalModeDecomposition.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(emd_mod.EmpiricalModeDecomposition, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(emd_mod.EmpiricalModeDecomposition) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3295,6 +3353,40 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .hurst_coefficient,
             \\{"smoothingPeriod": 1}
+        ),
+    );
+
+    const emd_default = try create(allocator, .empirical_mode_decomposition, "{}");
+    defer emd_default.deinit(allocator);
+    var md_emd_default: metadata_mod.Metadata = undefined;
+    emd_default.indicator.metadata(&md_emd_default);
+    try std.testing.expectEqualStrings("emd(20, 0.5, 0.1)", md_emd_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 5), md_emd_default.outputs_len);
+
+    const emd_custom = try create(allocator, .empirical_mode_decomposition,
+        \\{"period": 10, "delta": 0.5, "fraction": 0.25, "barComponent": 5}
+    );
+    defer emd_custom.deinit(allocator);
+    var md_emd_custom: metadata_mod.Metadata = undefined;
+    emd_custom.indicator.metadata(&md_emd_custom);
+    try std.testing.expectEqualStrings("emd(10, 0.5, 0.25, hl/2)", md_emd_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .empirical_mode_decomposition,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .empirical_mode_decomposition,
+            \\{"period": 20.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .empirical_mode_decomposition,
+            \\{"period": 2}
         ),
     );
 }

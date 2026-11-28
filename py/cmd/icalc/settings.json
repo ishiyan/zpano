@@ -82,6 +82,7 @@
   { "identifier": "decycler", "params": {} },
   { "identifier": "decyclerOscillator", "params": {} },
   { "identifier": "hurstCoefficient", "params": {} },
+  { "identifier": "empiricalModeDecomposition", "params": {} },
   { "identifier": "jurikRelativeTrendStrengthIndex", "params": { "length": 14 } },
   { "identifier": "jurikCompositeFractalBehaviorIndex", "params": { "fractalType": 2, "smooth": 10 } },
   { "identifier": "jurikZeroLagVelocity", "params": { "depth": 10 } },

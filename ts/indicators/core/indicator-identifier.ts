@@ -198,6 +198,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Hurst Coefficient__ (HURST) indicator. */
     HurstCoefficient = 148,
 
+    /** Identifies Ehlers' __Empirical Mode Decomposition__ (EMD) indicator. */
+    EmpiricalModeDecomposition = 149,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

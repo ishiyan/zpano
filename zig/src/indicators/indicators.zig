@@ -142,6 +142,7 @@ pub const band_pass_indicator = @import("john_ehlers/band_pass_indicator/band_pa
 pub const decycler = @import("john_ehlers/decycler/decycler.zig");
 pub const decycler_oscillator = @import("john_ehlers/decycler_oscillator/decycler_oscillator.zig");
 pub const hurst_coefficient = @import("john_ehlers/hurst_coefficient/hurst_coefficient.zig");
+pub const empirical_mode_decomposition = @import("john_ehlers/empirical_mode_decomposition/empirical_mode_decomposition.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -297,6 +298,7 @@ comptime {
     _ = decycler;
     _ = decycler_oscillator;
     _ = hurst_coefficient;
+    _ = empirical_mode_decomposition;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

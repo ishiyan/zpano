@@ -209,10 +209,13 @@ const (
 	// HurstCoefficient identifies Ehlers' Hurst Coefficient (HURST) indicator.
 	HurstCoefficient Identifier = 149
 
+	// EmpiricalModeDecomposition identifies Ehlers' Empirical Mode Decomposition (EMD) indicator.
+	EmpiricalModeDecomposition Identifier = 150
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 10
+	OnBalanceVolume Identifier = iota - 11
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -263,7 +266,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 28
+	NewMovingAverage Identifier = iota - 29
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -514,7 +517,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 150
+	last Identifier = 151
 )
 
 const (
@@ -594,6 +597,7 @@ const (
 	decycler                                       = "decycler"
 	decyclerOscillator                             = "decyclerOscillator"
 	hurstCoefficient                               = "hurstCoefficient"
+	empiricalModeDecomposition                     = "empiricalModeDecomposition"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -845,6 +849,8 @@ func (i Identifier) String() string {
 		return decyclerOscillator
 	case HurstCoefficient:
 		return hurstCoefficient
+	case EmpiricalModeDecomposition:
+		return empiricalModeDecomposition
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1210,6 +1216,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = DecyclerOscillator
 	case hurstCoefficient:
 		*i = HurstCoefficient
+	case empiricalModeDecomposition:
+		*i = EmpiricalModeDecomposition
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -217,6 +217,10 @@ class Identifier(IntEnum):
     # market structure via half-window box-counting fractal dimension and SuperSmoother.
     HURST_COEFFICIENT = 148
 
+    # Identifies Ehlers' Empirical Mode Decomposition (EMD) indicator, separating
+    # cycle and trend modes via two-pole bandpass filtering and held-extremum envelopes.
+    EMPIRICAL_MODE_DECOMPOSITION = 149
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

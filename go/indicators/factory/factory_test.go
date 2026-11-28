@@ -710,3 +710,49 @@ func TestFactoryHurstCoefficientStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryEmpiricalModeDecompositionStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.EmpiricalModeDecomposition, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "emd(20, 0.5, 0.1)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "emd(20, 0.5, 0.1)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 5 {
+		t.Fatalf("len(outputs) = %d, want 5", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.EmpiricalModeDecomposition,
+		`{"period": 10, "delta": 0.5, "fraction": 0.25, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "emd(10, 0.5, 0.25, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "emd(10, 0.5, 0.25, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"period": null}`,
+		`{"delta": null}`,
+		`{"fraction": null}`,
+		`{"period": 2}`,
+		`{"period": 20.5}`,
+		`{"period": true}`,
+		`{"delta": 0}`,
+		`{"delta": 2.5}`,
+		`{"delta": true}`,
+		`{"fraction": -0.1}`,
+		`{"fraction": 1.1}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.EmpiricalModeDecomposition, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

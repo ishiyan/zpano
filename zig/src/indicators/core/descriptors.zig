@@ -193,6 +193,13 @@ pub const descriptors = [_]Descriptor{
     .{ .identifier = .decycler, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .smoother, .pane = .price }} },
     .{ .identifier = .decycler_oscillator, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .oscillator, .pane = .own }} },
     .{ .identifier = .hurst_coefficient, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .fractal_dimension, .pane = .own }} },
+    .{ .identifier = .empirical_mode_decomposition, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{
+        .{ .kind = 1, .shape = .scalar, .role = .oscillator, .pane = .own },
+        .{ .kind = 2, .shape = .scalar, .role = .envelope, .pane = .own },
+        .{ .kind = 3, .shape = .scalar, .role = .envelope, .pane = .own },
+        .{ .kind = 4, .shape = .scalar, .role = .envelope, .pane = .own },
+        .{ .kind = 5, .shape = .scalar, .role = .envelope, .pane = .own },
+    } },
     // ── joseph granville ──────────────────────────────────────────────────────────
     .{ .identifier = .on_balance_volume, .family = "Joseph Granville", .adaptivity = .static_, .input_requirement = .bar_input, .volume_usage = .aggregate_bar_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .volume_flow, .pane = .own }} },
     // ── larry williams ──────────────────────────────────────────────────────────

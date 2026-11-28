@@ -271,6 +271,13 @@ _descriptors: dict[Id, Descriptor] = {
     Id.HURST_COEFFICIENT: _d(
         Id.HURST_COEFFICIENT, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.FRACTAL_DIMENSION, P.OWN)]),
+    Id.EMPIRICAL_MODE_DECOMPOSITION: _d(
+        Id.EMPIRICAL_MODE_DECOMPOSITION, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.ENVELOPE, P.OWN),
+         _o(2, S.SCALAR, R.ENVELOPE, P.OWN),
+         _o(3, S.SCALAR, R.ENVELOPE, P.OWN),
+         _o(4, S.SCALAR, R.ENVELOPE, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

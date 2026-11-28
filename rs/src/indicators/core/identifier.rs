@@ -158,6 +158,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Hurst Coefficient (HURST) indicator, estimating
     /// market structure via half-window box-counting fractal dimension and SuperSmoother.
     HurstCoefficient = 148,
+    /// Identifies Ehlers' Empirical Mode Decomposition (EMD) indicator, separating
+    /// cycle and trend modes via two-pole bandpass filtering and held-extremum envelopes.
+    EmpiricalModeDecomposition = 149,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -451,6 +454,7 @@ impl Identifier {
             Self::Decycler => "decycler",
             Self::DecyclerOscillator => "decyclerOscillator",
             Self::HurstCoefficient => "hurstCoefficient",
+            Self::EmpiricalModeDecomposition => "empiricalModeDecomposition",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -617,6 +621,7 @@ impl Identifier {
             "decycler" => Some(Self::Decycler),
             "decyclerOscillator" => Some(Self::DecyclerOscillator),
             "hurstCoefficient" => Some(Self::HurstCoefficient),
+            "empiricalModeDecomposition" => Some(Self::EmpiricalModeDecomposition),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

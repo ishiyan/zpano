@@ -69,6 +69,7 @@ import (
 	"zpano/indicators/johnehlers/decycleroscillator"
 	"zpano/indicators/johnehlers/discretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/dominantcycle"
+	"zpano/indicators/johnehlers/empiricalmodedecomposition"
 	"zpano/indicators/johnehlers/filterbankspectrum"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
 	"zpano/indicators/johnehlers/griffithsdominantcycle"
@@ -958,6 +959,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return hurstcoefficient.NewHurstCoefficientParams(params)
+
+	case core.EmpiricalModeDecomposition:
+		if isEmptyObject(b) {
+			return empiricalmodedecomposition.NewEmpiricalModeDecompositionDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"period":         {},
+			"delta":          {},
+			"fraction":       {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := empiricalmodedecomposition.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return empiricalmodedecomposition.NewEmpiricalModeDecompositionParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

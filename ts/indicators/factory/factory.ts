@@ -164,6 +164,7 @@ import { BandPassIndicator } from '../john-ehlers/band-pass-indicator/band-pass-
 import { Decycler } from '../john-ehlers/decycler/decycler.js';
 import { DecyclerOscillator } from '../john-ehlers/decycler-oscillator/decycler-oscillator.js';
 import { HurstCoefficient } from '../john-ehlers/hurst-coefficient/hurst-coefficient.js';
+import { EmpiricalModeDecomposition } from '../john-ehlers/empirical-mode-decomposition/empirical-mode-decomposition.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -609,6 +610,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.HurstCoefficient:
             if (isEmpty(p)) return HurstCoefficient.default();
             return HurstCoefficient.fromParams(p as any);
+
+        case IndicatorIdentifier.EmpiricalModeDecomposition:
+            if (isEmpty(p)) return EmpiricalModeDecomposition.default();
+            return EmpiricalModeDecomposition.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

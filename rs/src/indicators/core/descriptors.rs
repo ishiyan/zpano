@@ -1082,6 +1082,45 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             pane: Own,
         }],
     },
+    Descriptor {
+        identifier: EmpiricalModeDecomposition,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor {
+                kind: 1,
+                shape: Scalar,
+                role: Oscillator,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 2,
+                shape: Scalar,
+                role: Envelope,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 3,
+                shape: Scalar,
+                role: Envelope,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 4,
+                shape: Scalar,
+                role: Envelope,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 5,
+                shape: Scalar,
+                role: Envelope,
+                pane: Own,
+            },
+        ],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

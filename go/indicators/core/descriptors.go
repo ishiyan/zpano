@@ -429,6 +429,17 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: FractalDimension, Pane: Own},
 		},
 	},
+	EmpiricalModeDecomposition: {
+		Identifier: EmpiricalModeDecomposition, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Trend */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* AveragePeak */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
+			{Kind: 3 /* FractionAveragePeak */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
+			{Kind: 4 /* AverageValley */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
+			{Kind: 5 /* FractionAverageValley */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 
