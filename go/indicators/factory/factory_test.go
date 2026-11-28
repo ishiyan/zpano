@@ -796,3 +796,43 @@ func TestFactoryDeviationScaledMovingAverageStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryDeviationScaledOscillatorStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.DeviationScaledOscillator, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "dsosc(40)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "dsosc(40)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 1 {
+		t.Fatalf("len(outputs) = %d, want 1", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.DeviationScaledOscillator,
+		`{"period": 14, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "dsosc(14, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "dsosc(14, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"period": null}`,
+		`{"period": 0}`,
+		`{"period": -1}`,
+		`{"period": 20.5}`,
+		`{"period": true}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.DeviationScaledOscillator, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

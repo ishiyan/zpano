@@ -447,6 +447,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
 		},
 	},
+	DeviationScaledOscillator: {
+		Identifier: DeviationScaledOscillator, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

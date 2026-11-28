@@ -164,6 +164,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Deviation-Scaled Moving Average (DSMA) indicator, an
     /// RMS-normalized SuperSmoother adaptive moving average.
     DeviationScaledMovingAverage = 150,
+    /// Identifies Ehlers' Deviation-Scaled Oscillator (DSOSC) indicator, an
+    /// RMS-normalized SuperSmoother oscillator.
+    DeviationScaledOscillator = 151,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -459,6 +462,7 @@ impl Identifier {
             Self::HurstCoefficient => "hurstCoefficient",
             Self::EmpiricalModeDecomposition => "empiricalModeDecomposition",
             Self::DeviationScaledMovingAverage => "deviationScaledMovingAverage",
+            Self::DeviationScaledOscillator => "deviationScaledOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -627,6 +631,7 @@ impl Identifier {
             "hurstCoefficient" => Some(Self::HurstCoefficient),
             "empiricalModeDecomposition" => Some(Self::EmpiricalModeDecomposition),
             "deviationScaledMovingAverage" => Some(Self::DeviationScaledMovingAverage),
+            "deviationScaledOscillator" => Some(Self::DeviationScaledOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

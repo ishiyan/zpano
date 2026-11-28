@@ -225,6 +225,10 @@ class Identifier(IntEnum):
     # RMS-normalized SuperSmoother adaptive moving average.
     DEVIATION_SCALED_MOVING_AVERAGE = 150
 
+    # Identifies Ehlers' Deviation-Scaled Oscillator (DSOSC) indicator, an
+    # RMS-normalized SuperSmoother oscillator.
+    DEVIATION_SCALED_OSCILLATOR = 151
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

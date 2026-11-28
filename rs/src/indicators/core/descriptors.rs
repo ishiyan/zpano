@@ -1134,6 +1134,19 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             pane: Price,
         }],
     },
+    Descriptor {
+        identifier: DeviationScaledOscillator,
+        family: "John Ehlers",
+        adaptivity: Adaptive,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[OutputDescriptor {
+            kind: 1,
+            shape: Scalar,
+            role: Oscillator,
+            pane: Own,
+        }],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

@@ -117,6 +117,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'hurstCoefficient': Identifier.HURST_COEFFICIENT,
     'empiricalModeDecomposition': Identifier.EMPIRICAL_MODE_DECOMPOSITION,
     'deviationScaledMovingAverage': Identifier.DEVIATION_SCALED_MOVING_AVERAGE,
+    'deviationScaledOscillator': Identifier.DEVIATION_SCALED_OSCILLATOR,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

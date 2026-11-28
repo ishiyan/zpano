@@ -94,6 +94,7 @@ const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscilla
 const hurst_mod = @import("../john_ehlers/hurst_coefficient/hurst_coefficient.zig");
 const emd_mod = @import("../john_ehlers/empirical_mode_decomposition/empirical_mode_decomposition.zig");
 const dsma_mod = @import("../john_ehlers/deviation_scaled_moving_average/deviation_scaled_moving_average.zig");
+const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1829,6 +1830,51 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dsma_mod.DeviationScaledMovingAverage) };
         },
 
+        .deviation_scaled_oscillator => blk: {
+            var options = dsosc_mod.DeviationScaledOscillatorParams{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = dsosc_mod.DeviationScaledOscillator.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(dsosc_mod.DeviationScaledOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dsosc_mod.DeviationScaledOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3472,6 +3518,46 @@ test "create auto correlation periodogram strict params" {
     try std.testing.expectError(
         FactoryError.IndicatorInitFailed,
         create(allocator, .deviation_scaled_moving_average,
+            \\{"period": 0}
+        ),
+    );
+
+    const dsosc_default = try create(allocator, .deviation_scaled_oscillator, "{}");
+    defer dsosc_default.deinit(allocator);
+    var md_dsosc_default: metadata_mod.Metadata = undefined;
+    dsosc_default.indicator.metadata(&md_dsosc_default);
+    try std.testing.expectEqualStrings("dsosc(40)", md_dsosc_default.mnemonic);
+    try std.testing.expectEqual(@as(usize, 1), md_dsosc_default.outputs_len);
+
+    const dsosc_custom = try create(allocator, .deviation_scaled_oscillator,
+        \\{"period": 14, "barComponent": 5}
+    );
+    defer dsosc_custom.deinit(allocator);
+    var md_dsosc_custom: metadata_mod.Metadata = undefined;
+    dsosc_custom.indicator.metadata(&md_dsosc_custom);
+    try std.testing.expectEqualStrings("dsosc(14, hl/2)", md_dsosc_custom.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .deviation_scaled_oscillator,
+            \\{"unknownKey": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .deviation_scaled_oscillator,
+            \\{"period": 20.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .deviation_scaled_oscillator,
+            \\{"period": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .deviation_scaled_oscillator,
             \\{"period": 0}
         ),
     );

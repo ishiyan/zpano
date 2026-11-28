@@ -68,6 +68,7 @@ import (
 	"zpano/indicators/johnehlers/decycler"
 	"zpano/indicators/johnehlers/decycleroscillator"
 	"zpano/indicators/johnehlers/deviationscaledmovingaverage"
+	"zpano/indicators/johnehlers/deviationscaledoscillator"
 	"zpano/indicators/johnehlers/discretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/dominantcycle"
 	"zpano/indicators/johnehlers/empiricalmodedecomposition"
@@ -998,6 +999,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return deviationscaledmovingaverage.NewDeviationScaledMovingAverageParams(params)
+
+	case core.DeviationScaledOscillator:
+		if isEmptyObject(b) {
+			return deviationscaledoscillator.NewDeviationScaledOscillatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"period":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := deviationscaledoscillator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return deviationscaledoscillator.NewDeviationScaledOscillatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

@@ -204,6 +204,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Deviation-Scaled Moving Average__ (DSMA) indicator. */
     DeviationScaledMovingAverage = 150,
 
+    /** Identifies Ehlers' __Deviation-Scaled Oscillator__ (DSOSC) indicator. */
+    DeviationScaledOscillator = 151,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

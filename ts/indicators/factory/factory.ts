@@ -166,6 +166,7 @@ import { DecyclerOscillator } from '../john-ehlers/decycler-oscillator/decycler-
 import { HurstCoefficient } from '../john-ehlers/hurst-coefficient/hurst-coefficient.js';
 import { EmpiricalModeDecomposition } from '../john-ehlers/empirical-mode-decomposition/empirical-mode-decomposition.js';
 import { DeviationScaledMovingAverage } from '../john-ehlers/deviation-scaled-moving-average/deviation-scaled-moving-average.js';
+import { DeviationScaledOscillator } from '../john-ehlers/deviation-scaled-oscillator/deviation-scaled-oscillator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -619,6 +620,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.DeviationScaledMovingAverage:
             if (isEmpty(p)) return DeviationScaledMovingAverage.default();
             return DeviationScaledMovingAverage.fromParams(p as any);
+
+        case IndicatorIdentifier.DeviationScaledOscillator:
+            if (isEmpty(p)) return DeviationScaledOscillator.default();
+            return DeviationScaledOscillator.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 
