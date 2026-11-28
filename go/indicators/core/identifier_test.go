@@ -78,6 +78,7 @@ func TestIdentifierString(t *testing.T) {
 		{DecyclerOscillator, decyclerOscillator},
 		{HurstCoefficient, hurstCoefficient},
 		{EmpiricalModeDecomposition, empiricalModeDecomposition},
+		{DeviationScaledMovingAverage, deviationScaledMovingAverage},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -268,6 +269,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{DecyclerOscillator, true},
 		{HurstCoefficient, true},
 		{EmpiricalModeDecomposition, true},
+		{DeviationScaledMovingAverage, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -462,6 +464,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{DecyclerOscillator, dqs + decyclerOscillator + dqs, true},
 		{HurstCoefficient, dqs + hurstCoefficient + dqs, true},
 		{EmpiricalModeDecomposition, dqs + empiricalModeDecomposition + dqs, true},
+		{DeviationScaledMovingAverage, dqs + deviationScaledMovingAverage + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -669,6 +672,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{DecyclerOscillator, dqs + decyclerOscillator + dqs, true},
 		{HurstCoefficient, dqs + hurstCoefficient + dqs, true},
 		{EmpiricalModeDecomposition, dqs + empiricalModeDecomposition + dqs, true},
+		{DeviationScaledMovingAverage, dqs + deviationScaledMovingAverage + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

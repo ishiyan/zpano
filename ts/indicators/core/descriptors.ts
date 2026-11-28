@@ -236,6 +236,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(3, S.Scalar, R.Envelope, P.Own),
     out(4, S.Scalar, R.Envelope, P.Own),
   ])],
+  [IndicatorIdentifier.DeviationScaledMovingAverage, desc(IndicatorIdentifier.DeviationScaledMovingAverage, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Smoother, P.Price),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

@@ -278,6 +278,9 @@ _descriptors: dict[Id, Descriptor] = {
          _o(2, S.SCALAR, R.ENVELOPE, P.OWN),
          _o(3, S.SCALAR, R.ENVELOPE, P.OWN),
          _o(4, S.SCALAR, R.ENVELOPE, P.OWN)]),
+    Id.DEVIATION_SCALED_MOVING_AVERAGE: _d(
+        Id.DEVIATION_SCALED_MOVING_AVERAGE, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

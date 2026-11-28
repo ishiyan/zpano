@@ -33,3 +33,4 @@ pub mod decycler;
 pub mod decycler_oscillator;
 pub mod hurst_coefficient;
 pub mod empirical_mode_decomposition;
+pub mod deviation_scaled_moving_average;

@@ -221,6 +221,10 @@ class Identifier(IntEnum):
     # cycle and trend modes via two-pole bandpass filtering and held-extremum envelopes.
     EMPIRICAL_MODE_DECOMPOSITION = 149
 
+    # Identifies Ehlers' Deviation-Scaled Moving Average (DSMA) indicator, an
+    # RMS-normalized SuperSmoother adaptive moving average.
+    DEVIATION_SCALED_MOVING_AVERAGE = 150
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

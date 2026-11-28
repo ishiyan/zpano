@@ -148,6 +148,8 @@ pub const Identifier = enum(u8) {
     hurst_coefficient = 148,
     /// Identifies Ehlers' Empirical Mode Decomposition (EMD) indicator.
     empirical_mode_decomposition = 149,
+    /// Identifies Ehlers' Deviation-Scaled Moving Average (DSMA) indicator.
+    deviation_scaled_moving_average = 150,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -454,6 +456,7 @@ pub const Identifier = enum(u8) {
             .decycler_oscillator => "decyclerOscillator",
             .hurst_coefficient => "hurstCoefficient",
             .empirical_mode_decomposition => "empiricalModeDecomposition",
+            .deviation_scaled_moving_average => "deviationScaledMovingAverage",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -657,6 +660,7 @@ pub const Identifier = enum(u8) {
             .{ "decyclerOscillator", Identifier.decycler_oscillator },
             .{ "hurstCoefficient", Identifier.hurst_coefficient },
             .{ "empiricalModeDecomposition", Identifier.empirical_mode_decomposition },
+            .{ "deviationScaledMovingAverage", Identifier.deviation_scaled_moving_average },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

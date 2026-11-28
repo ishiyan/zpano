@@ -161,6 +161,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Empirical Mode Decomposition (EMD) indicator, separating
     /// cycle and trend modes via two-pole bandpass filtering and held-extremum envelopes.
     EmpiricalModeDecomposition = 149,
+    /// Identifies Ehlers' Deviation-Scaled Moving Average (DSMA) indicator, an
+    /// RMS-normalized SuperSmoother adaptive moving average.
+    DeviationScaledMovingAverage = 150,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -455,6 +458,7 @@ impl Identifier {
             Self::DecyclerOscillator => "decyclerOscillator",
             Self::HurstCoefficient => "hurstCoefficient",
             Self::EmpiricalModeDecomposition => "empiricalModeDecomposition",
+            Self::DeviationScaledMovingAverage => "deviationScaledMovingAverage",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -622,6 +626,7 @@ impl Identifier {
             "decyclerOscillator" => Some(Self::DecyclerOscillator),
             "hurstCoefficient" => Some(Self::HurstCoefficient),
             "empiricalModeDecomposition" => Some(Self::EmpiricalModeDecomposition),
+            "deviationScaledMovingAverage" => Some(Self::DeviationScaledMovingAverage),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

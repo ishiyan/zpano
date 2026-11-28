@@ -201,6 +201,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Empirical Mode Decomposition__ (EMD) indicator. */
     EmpiricalModeDecomposition = 149,
 
+    /** Identifies Ehlers' __Deviation-Scaled Moving Average__ (DSMA) indicator. */
+    DeviationScaledMovingAverage = 150,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

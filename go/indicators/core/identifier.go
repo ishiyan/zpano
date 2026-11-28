@@ -212,10 +212,13 @@ const (
 	// EmpiricalModeDecomposition identifies Ehlers' Empirical Mode Decomposition (EMD) indicator.
 	EmpiricalModeDecomposition Identifier = 150
 
+	// DeviationScaledMovingAverage identifies Ehlers' Deviation-Scaled Moving Average (DSMA) indicator.
+	DeviationScaledMovingAverage Identifier = 151
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 11
+	OnBalanceVolume Identifier = iota - 12
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -266,7 +269,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 29
+	NewMovingAverage Identifier = iota - 30
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -517,7 +520,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 151
+	last Identifier = 152
 )
 
 const (
@@ -598,6 +601,7 @@ const (
 	decyclerOscillator                             = "decyclerOscillator"
 	hurstCoefficient                               = "hurstCoefficient"
 	empiricalModeDecomposition                     = "empiricalModeDecomposition"
+	deviationScaledMovingAverage                   = "deviationScaledMovingAverage"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -851,6 +855,8 @@ func (i Identifier) String() string {
 		return hurstCoefficient
 	case EmpiricalModeDecomposition:
 		return empiricalModeDecomposition
+	case DeviationScaledMovingAverage:
+		return deviationScaledMovingAverage
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1218,6 +1224,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = HurstCoefficient
 	case empiricalModeDecomposition:
 		*i = EmpiricalModeDecomposition
+	case deviationScaledMovingAverage:
+		*i = DeviationScaledMovingAverage
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

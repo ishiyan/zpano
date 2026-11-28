@@ -440,6 +440,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 5 /* FractionAverageValley */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
 		},
 	},
+	DeviationScaledMovingAverage: {
+		Identifier: DeviationScaledMovingAverage, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 
