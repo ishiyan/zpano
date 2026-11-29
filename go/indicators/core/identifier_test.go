@@ -81,6 +81,7 @@ func TestIdentifierString(t *testing.T) {
 		{DeviationScaledMovingAverage, deviationScaledMovingAverage},
 		{DeviationScaledOscillator, deviationScaledOscillator},
 		{UltimateSmoother, ultimateSmoother},
+		{UltimateOscillatorEhlers, ultimateOscillatorEhlers},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -274,6 +275,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{DeviationScaledMovingAverage, true},
 		{DeviationScaledOscillator, true},
 		{UltimateSmoother, true},
+		{UltimateOscillatorEhlers, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -471,6 +473,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{DeviationScaledMovingAverage, dqs + deviationScaledMovingAverage + dqs, true},
 		{DeviationScaledOscillator, dqs + deviationScaledOscillator + dqs, true},
 		{UltimateSmoother, dqs + ultimateSmoother + dqs, true},
+		{UltimateOscillatorEhlers, dqs + ultimateOscillatorEhlers + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -681,6 +684,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{DeviationScaledMovingAverage, dqs + deviationScaledMovingAverage + dqs, true},
 		{DeviationScaledOscillator, dqs + deviationScaledOscillator + dqs, true},
 		{UltimateSmoother, dqs + ultimateSmoother + dqs, true},
+		{UltimateOscillatorEhlers, dqs + ultimateOscillatorEhlers + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

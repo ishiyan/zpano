@@ -233,6 +233,10 @@ class Identifier(IntEnum):
     # low-pass filter formed by subtracting a two-pole high-pass response.
     ULTIMATE_SMOOTHER = 152
 
+    # Identifies Ehlers' Ultimate Oscillator (ULOSC) indicator, an RMS-normalized
+    # difference of two parallel second-order high-pass filters.
+    ULTIMATE_OSCILLATOR_EHLERS = 153
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

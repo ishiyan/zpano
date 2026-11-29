@@ -221,10 +221,13 @@ const (
 	// UltimateSmoother identifies Ehlers' Ultimate Smoother (ULSM) indicator.
 	UltimateSmoother Identifier = 153
 
+	// UltimateOscillatorEhlers identifies Ehlers' Ultimate Oscillator (ULOSC) indicator.
+	UltimateOscillatorEhlers Identifier = 154
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 14
+	OnBalanceVolume Identifier = iota - 15
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -275,7 +278,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 32
+	NewMovingAverage Identifier = iota - 33
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -526,7 +529,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 154
+	last Identifier = 155
 )
 
 const (
@@ -610,6 +613,7 @@ const (
 	deviationScaledMovingAverage                   = "deviationScaledMovingAverage"
 	deviationScaledOscillator                      = "deviationScaledOscillator"
 	ultimateSmoother                               = "ultimateSmoother"
+	ultimateOscillatorEhlers                       = "ultimateOscillatorEhlers"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -869,6 +873,8 @@ func (i Identifier) String() string {
 		return deviationScaledOscillator
 	case UltimateSmoother:
 		return ultimateSmoother
+	case UltimateOscillatorEhlers:
+		return ultimateOscillatorEhlers
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1242,6 +1248,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = DeviationScaledOscillator
 	case ultimateSmoother:
 		*i = UltimateSmoother
+	case ultimateOscillatorEhlers:
+		*i = UltimateOscillatorEhlers
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

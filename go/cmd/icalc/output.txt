@@ -2464,7 +2464,27 @@
     ]
   }
 
-[91] jccx(20)
+[91] ulosc(20, 2)
+  Identifier:  ultimateOscillatorEhlers
+  Description: Ultimate Oscillator ulosc(20, 2)
+  Outputs (1):
+    [0] kind=1 shape=scalar mnemonic="ulosc(20, 2)" description="Ultimate Oscillator ulosc(20, 2)"
+  Full metadata JSON:
+  {
+    "identifier": "ultimateOscillatorEhlers",
+    "mnemonic": "ulosc(20, 2)",
+    "description": "Ultimate Oscillator ulosc(20, 2)",
+    "outputs": [
+      {
+        "kind": 1,
+        "shape": "scalar",
+        "mnemonic": "ulosc(20, 2)",
+        "description": "Ultimate Oscillator ulosc(20, 2)"
+      }
+    ]
+  }
+
+[92] jccx(20)
   Identifier:  jurikCommodityChannelIndex
   Description: Jurik commodity channel index jccx(20)
   Outputs (1):
@@ -2484,7 +2504,7 @@
     ]
   }
 
-[92] jwav(12)
+[93] jwav(12)
   Identifier:  jurikWaveletSampler
   Description: Jurik wavelet sampler jwav(12)
   Outputs (1):
@@ -2504,7 +2524,7 @@
     ]
   }
 
-[93] javel(5, 30, 1, 3)
+[94] javel(5, 30, 1, 3)
   Identifier:  jurikAdaptiveZeroLagVelocity
   Description: Jurik adaptive zero lag velocity javel(5, 30, 1, 3)
   Outputs (1):
@@ -2524,7 +2544,7 @@
     ]
   }
 
-[94] jvelcfb(5, 30, 1, 10)
+[95] jvelcfb(5, 30, 1, 10)
   Identifier:  jurikFractalAdaptiveZeroLagVelocity
   Description: Jurik fractal adaptive zero lag velocity jvelcfb(5, 30, 1, 10)
   Outputs (1):
@@ -2544,7 +2564,7 @@
     ]
   }
 
-[95] jarsx(5, 30)
+[96] jarsx(5, 30)
   Identifier:  jurikAdaptiveRelativeTrendStrengthIndex
   Description: Jurik adaptive relative trend strength index jarsx(5, 30)
   Outputs (1):
@@ -2564,7 +2584,7 @@
     ]
   }
 
-[96] jtpo(14)
+[97] jtpo(14)
   Identifier:  jurikTurningPointOscillator
   Description: Jurik turning point oscillator jtpo(14)
   Outputs (1):
@@ -2584,7 +2604,7 @@
     ]
   }
 
-[97] alma(9, 6, 0.85)
+[98] alma(9, 6, 0.85)
   Identifier:  arnaudLegouxMovingAverage
   Description: Arnaud Legoux moving average alma(9, 6, 0.85)
   Outputs (1):
@@ -2604,7 +2624,7 @@
     ]
   }
 
-[98] nma(32, 8, 3)
+[99] nma(32, 8, 3)
   Identifier:  newMovingAverage
   Description: New moving average nma(32, 8, 3)
   Outputs (1):
@@ -2624,7 +2644,7 @@
     ]
   }
 
-[99] fdi(30)
+[100] fdi(30)
   Identifier:  fractalDimensionIndex
   Description: Fractal dimension index fdi(30)
   Outputs (1):
@@ -2644,7 +2664,7 @@
     ]
   }
 
-[100] rsfrasma(64,30,1.0)
+[101] rsfrasma(64,30,1.0)
   Identifier:  rescaledFractalAdaptiveSimpleMovingAverage
   Description: RS fractal adaptive simple moving average rsfrasma(64,30,1.0)
   Outputs (1):
@@ -2664,7 +2684,7 @@
     ]
   }
 
-[101] fgdi(30)
+[102] fgdi(30)
   Identifier:  fractalGraphDimensionIndex
   Description: Fractal graph dimension index fgdi(30)
   Outputs (5):
@@ -2712,7 +2732,7 @@
     ]
   }
 
-[102] frasma(30,20)
+[103] frasma(30,20)
   Identifier:  fractalAdaptiveSimpleMovingAverage
   Description: Fractal adaptive simple moving average frasma(30,20)
   Outputs (1):
@@ -2732,7 +2752,7 @@
     ]
   }
 
-[103] frasma2(30,20)
+[104] frasma2(30,20)
   Identifier:  fractalAdaptiveSimpleMovingAverage2
   Description: Fractal adaptive simple moving average 2 frasma2(30,20)
   Outputs (1):
@@ -2752,7 +2772,7 @@
     ]
   }
 
-[104] fban(30,20,2)
+[105] fban(30,20,2)
   Identifier:  fractalBands
   Description: Fractal bands fban(30,20,2)
   Outputs (4):
@@ -2793,7 +2813,7 @@
     ]
   }
 
-[105] fbanha(30,30,2,0.5,0.07)
+[106] fbanha(30,30,2,0.5,0.07)
   Identifier:  fractalBandsHybrideAdaptive
   Description: Fractal bands hybride adaptive fbanha(30,30,2,0.5,0.07)
   Outputs (4):
@@ -2834,7 +2854,7 @@
     ]
   }
 
-[106] fctban(30,1)
+[107] fctban(30,1)
   Identifier:  fractionalBands
   Description: Fractional bands fctban(30,1)
   Outputs (4):
@@ -2875,7 +2895,7 @@
     ]
   }
 
-[107] hurdif(30)
+[108] hurdif(30)
   Identifier:  hurstDifference
   Description: Hurst difference hurdif(30)
   Outputs (2):
@@ -2902,7 +2922,7 @@
     ]
   }
 
-[108] stc(23,50,10,0.50)
+[109] stc(23,50,10,0.50)
   Identifier:  schaffTrendCycle
   Description: Schaff Trend Cycle stc(23,50,10,0.50)
   Outputs (3):
@@ -2936,7 +2956,7 @@
     ]
   }
 
-[109] aema(0.50,0.05,1.00,3)
+[110] aema(0.50,0.05,1.00,3)
   Identifier:  adaptiveExponentialMovingAverage
   Description: Adaptive Exponential Moving Average aema(0.50,0.05,1.00,3)
   Outputs (3):
@@ -2970,7 +2990,7 @@
     ]
   }
 
-[110] iswp(0,4.00,50.00,20.00,0.01)
+[111] iswp(0,4.00,50.00,20.00,0.01)
   Identifier:  instantaneousSineWavePeriod
   Description: Instantaneous Sine Wave Period iswp(0,4.00,50.00,20.00,0.01)
   Outputs (7):
@@ -3032,7 +3052,7 @@
     ]
   }
 
-[111] pfd(3,1,6)
+[112] pfd(3,1,6)
   Identifier:  polynomialFitDerivative
   Description: Polynomial fit derivative pfd(3,1,6)
   Outputs (1):
@@ -3052,7 +3072,7 @@
     ]
   }
 
-[112] mhw(mid)
+[113] mhw(mid)
   Identifier:  mexicanHatWavelet
   Description: Mexican hat wavelet mhw(mid)
   Outputs (1):
@@ -3072,7 +3092,7 @@
     ]
   }
 
-[113] swb(mid)
+[114] swb(mid)
   Identifier:  sincWaveletBandpass
   Description: Sinc wavelet band-pass swb(mid)
   Outputs (1):
@@ -3092,7 +3112,7 @@
     ]
   }
 
-[114] mema(6,3,1)
+[115] mema(6,3,1)
   Identifier:  modifiedExponentialMovingAverage
   Description: Modified exponential moving average mema(6,3,1)
   Outputs (1):
@@ -3112,7 +3132,7 @@
     ]
   }
 
-[115] vcema(6,3)
+[116] vcema(6,3)
   Identifier:  velocityCorrectedExponentialMovingAverage
   Description: Velocity-corrected exponential moving average vcema(6,3)
   Outputs (1):
@@ -3132,7 +3152,7 @@
     ]
   }
 
-[116] pof(3,1,0)
+[117] pof(3,1,0)
   Identifier:  polynomialForecast
   Description: Polynomial forecast pof(3,1,0)
   Outputs (1):
@@ -3152,7 +3172,7 @@
     ]
   }
 
-[117] pvtx
+[118] pvtx
   Identifier:  parabolicVertex
   Description: Parabolic vertex pvtx
   Outputs (1):
@@ -3172,7 +3192,7 @@
     ]
   }
 
-[118] cvtx
+[119] cvtx
   Identifier:  cubicVertex
   Description: Cubic vertex cvtx
   Outputs (2):
@@ -3199,7 +3219,7 @@
     ]
   }
 
-[119] qpl(100,21,100,0.21)
+[120] qpl(100,21,100,0.21)
   Identifier:  quantumPriceLevels
   Description: Quantum price levels qpl(100,21,100,0.21)
   Outputs (5):
@@ -3247,7 +3267,7 @@
     ]
   }
 
-[120] mmm(5,50,3)
+[121] mmm(5,50,3)
   Identifier:  movingMiniMax
   Description: Moving mini-max mmm(5,50,3)
   Outputs (6):
@@ -3302,7 +3322,7 @@
     ]
   }
 
-[121] tsi(2,20,5,3)
+[122] tsi(2,20,5,3)
   Identifier:  trueStrengthIndex
   Description: True Strength Index tsi(2,20,5,3)
   Outputs (2):
@@ -3329,7 +3349,7 @@
     ]
   }
 
-[122] ergodic(2,20,5,3,3)
+[123] ergodic(2,20,5,3,3)
   Identifier:  ergodicOscillator
   Description: Ergodic Oscillator ergodic(2,20,5,3,3)
   Outputs (2):
@@ -3356,7 +3376,7 @@
     ]
   }
 
-[123] mdi(20,5,3)
+[124] mdi(20,5,3)
   Identifier:  meanDeviationIndex
   Description: Mean Deviation Index mdi(20,5,3)
   Outputs (2):
@@ -3383,7 +3403,7 @@
     ]
   }
 
-[124] macdi(20,5,3)
+[125] macdi(20,5,3)
   Identifier:  macdIndex
   Description: MACD Index macdi(20,5,3)
   Outputs (2):
@@ -3410,7 +3430,7 @@
     ]
   }
 
-[125] dm(2,2,14)
+[126] dm(2,2,14)
   Identifier:  doubleSmoothedMomenta
   Description: Double-Smoothed Momenta dm(2,2,14)
   Outputs (1):
@@ -3430,7 +3450,7 @@
     ]
   }
 
-[126] cmi(20,5,3,3)
+[127] cmi(20,5,3,3)
   Identifier:  candlestickMomentumIndex
   Description: Candlestick Momentum Index cmi(20,5,3,3)
   Outputs (2):
@@ -3457,7 +3477,7 @@
     ]
   }
 
-[127] csi(20,5,3,3)
+[128] csi(20,5,3,3)
   Identifier:  candlestickStrengthIndex
   Description: Candlestick Strength Index csi(20,5,3,3)
   Outputs (2):
@@ -3484,7 +3504,7 @@
     ]
   }
 
-[128] smi(5,20,5,3,3)
+[129] smi(5,20,5,3,3)
   Identifier:  stochasticMomentumIndex
   Description: Stochastic Momentum Index smi(5,20,5,3,3)
   Outputs (2):
@@ -3511,7 +3531,7 @@
     ]
   }
 
-[129] dss(5,7,3,3)
+[130] dss(5,7,3,3)
   Identifier:  doubleSmoothedStochastic
   Description: Double Smoothed Stochastic dss(5,7,3,3)
   Outputs (2):
@@ -3538,7 +3558,7 @@
     ]
   }
 
-[130] dti(2,20,5,3,3)
+[131] dti(2,20,5,3,3)
   Identifier:  directionalTrendIndex
   Description: Directional Trend Index dti(2,20,5,3,3)
   Outputs (2):
@@ -3565,7 +3585,7 @@
     ]
   }
 
-[131] tvi(12,12,1)
+[132] tvi(12,12,1)
   Identifier:  tickVolumeIndicator
   Description: Tick Volume Indicator tvi(12,12,1)
   Outputs (1):
@@ -3585,7 +3605,7 @@
     ]
   }
 
-[132] sdtsi(2,32,32,7,32,7)
+[133] sdtsi(2,32,32,7,32,7)
   Identifier:  slopeDivergenceTsiFilter
   Description: Slope Divergence TSI Filter sdtsi(2,32,32,7,32,7)
   Outputs (1):
@@ -3605,7 +3625,7 @@
     ]
   }
 
-[133] atf.tsi(2,32,32)
+[134] atf.tsi(2,32,32)
   Identifier:  adxTypeFilter
   Description: ADX-Type Filter atf.tsi(2,32,32)
   Outputs (1):
@@ -3625,7 +3645,7 @@
     ]
   }
 
-[134] atf.smi(32,32,32)
+[135] atf.smi(32,32,32)
   Identifier:  adxTypeFilter
   Description: ADX-Type Filter atf.smi(32,32,32)
   Outputs (1):
@@ -3645,7 +3665,7 @@
     ]
   }
 
-[135] ntf.tsi(2,32,13,3)
+[136] ntf.tsi(2,32,13,3)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tsi(2,32,13,3)
   Outputs (1):
@@ -3665,7 +3685,7 @@
     ]
   }
 
-[136] ntf.smi(32,64,7,1)
+[137] ntf.smi(32,64,7,1)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.smi(32,64,7,1)
   Outputs (1):
@@ -3685,7 +3705,7 @@
     ]
   }
 
-[137] ntf.dti(2,28,28,5)
+[138] ntf.dti(2,28,28,5)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.dti(2,28,28,5)
   Outputs (1):
@@ -3705,7 +3725,7 @@
     ]
   }
 
-[138] ntf.tvi(32,32,5)
+[139] ntf.tvi(32,32,5)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tvi(32,32,5)
   Outputs (1):
@@ -3725,7 +3745,7 @@
     ]
   }
 
-[139] bps(20,5,0)
+[140] bps(20,5,0)
   Identifier:  bartelsPeriodicityScore
   Description: Bartels periodicity score bps(20,5,0)
   Outputs (3):
@@ -3759,7 +3779,7 @@
     ]
   }
 
-[140] cscan(200,5,80,1600,49,2,3,2,5)
+[141] cscan(200,5,80,1600,49,2,3,2,5)
   Identifier:  completeCycleScanner
   Description: Complete cycle scanner cscan(200,5,80,1600,49,2,3,2,5)
   Outputs (4):
@@ -3800,7 +3820,7 @@
     ]
   }
 
-[141] ccyc(100,20_40,1600)
+[142] ccyc(100,20_40,1600)
   Identifier:  compositeCycle
   Description: Composite cycle ccyc(100,20_40,1600)
   Outputs (3):
@@ -3834,7 +3854,7 @@
     ]
   }
 
-[142] cphase(200,5,80,1600,49,2,3,2,5)
+[143] cphase(200,5,80,1600,49,2,3,2,5)
   Identifier:  cyclePhaseScore
   Description: Cycle phase score cphase(200,5,80,1600,49,2,3,2,5)
   Outputs (3):
@@ -3868,7 +3888,7 @@
     ]
   }
 
-[143] cpol(100,20,40,1600,0)
+[144] cpol(100,20,40,1600,0)
   Identifier:  cyclePolarity
   Description: Cycle polarity cpol(100,20,40,1600,0)
   Outputs (5):
@@ -3916,7 +3936,7 @@
     ]
   }
 
-[144] cstr(100,20,1600)
+[145] cstr(100,20,1600)
   Identifier:  cycleStrength
   Description: Cycle strength cstr(100,20,1600)
   Outputs (3):
@@ -3950,7 +3970,7 @@
     ]
   }
 
-[145] csmo(50,160,1600,34,10)
+[146] csmo(50,160,1600,34,10)
   Identifier:  cycleSwingMomentum
   Description: Cycle swing momentum csmo(50,160,1600,34,10)
   Outputs (5):
@@ -3998,7 +4018,7 @@
     ]
   }
 
-[146] crsi(20,10,10)
+[147] crsi(20,10,10)
   Identifier:  cyclicSmoothedRelativeStrengthIndex
   Description: Cyclic smoothed relative strength index crsi(20,10,10)
   Outputs (4):
@@ -4039,7 +4059,7 @@
     ]
   }
 
-[147] dro(3,50,30,15,1)
+[148] dro(3,50,30,15,1)
   Identifier:  detrendedRhythmOscillators
   Description: Detrended rhythm oscillators dro(3,50,30,15,1)
   Outputs (5):
@@ -4087,7 +4107,7 @@
     ]
   }
 
-[148] dmv(200,5,80,1600,49,2,3,2,5)
+[149] dmv(200,5,80,1600,49,2,3,2,5)
   Identifier:  dominantMarketVibration
   Description: Dominant market vibration dmv(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4163,7 +4183,7 @@
     ]
   }
 
-[149] dce(200,5,80,1600,49,2,3,2,5)
+[150] dce(200,5,80,1600,49,2,3,2,5)
   Identifier:  dynamicCycleExplorer
   Description: Dynamic cycle explorer dce(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4239,7 +4259,7 @@
     ]
   }
 
-[150] gcs(128,5,50,1,1600)
+[151] gcs(128,5,50,1,1600)
   Identifier:  goertzelCycleSpectrum
   Description: Goertzel cycle spectrum gcs(128,5,50,1,1600)
   Outputs (6):
@@ -4294,7 +4314,7 @@
     ]
   }
 
-[151] hpsd(50,1600)
+[152] hpsd(50,1600)
   Identifier:  hodrickPrescottSmoothingAndDetrending
   Description: Hodrick prescott smoothing and detrending hpsd(50,1600)
   Outputs (2):
@@ -4321,7 +4341,7 @@
     ]
   }
 
-[152] mrsi(13,6939,4016,2922)
+[153] mrsi(13,6939,4016,2922)
   Identifier:  metonicRelativeStrengthIndex
   Description: Metonic relative strength index mrsi(13,6939,4016,2922)
   Outputs (2):
@@ -4348,7 +4368,7 @@
     ]
   }
 
-[153] msent(13,6939,4016,2922,0)
+[154] msent(13,6939,4016,2922,0)
   Identifier:  metonicSentimentIndex
   Description: Metonic sentiment index msent(13,6939,4016,2922,0)
   Outputs (4):
@@ -4389,7 +4409,7 @@
     ]
   }
 
-[154] mwillr(13,6939,4016,2922)
+[155] mwillr(13,6939,4016,2922)
   Identifier:  metonicWilliamsPercentR
   Description: Metonic williams percent r mwillr(13,6939,4016,2922)
   Outputs (2):
@@ -4416,7 +4436,7 @@
     ]
   }
 
-[155] phosc(200,5,30,31,80,1600,49,2)
+[156] phosc(200,5,30,31,80,1600,49,2)
   Identifier:  phasingOscillator
   Description: Phasing oscillator phosc(200,5,30,31,80,1600,49,2)
   Outputs (5):
@@ -4464,7 +4484,7 @@
     ]
   }
 
-[156] lzlema(13)
+[157] lzlema(13)
   Identifier:  larsVonThienenZeroLagExponentialMovingAverage
   Description: Zero lag exponential moving average lzlema(13)
   Outputs (1):
@@ -4579,6 +4599,7 @@ Bar[  0] 2020-01-02  O=91.5000 H=93.2500 L=90.7500 C=91.5000 V=4077500
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=91.5000 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=NaN 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -4738,6 +4759,7 @@ Bar[  1] 2020-01-03  O=91.5000 H=94.9400 L=91.4050 C=94.8150 V=4955900
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=94.8150 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=91.5000 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -4897,6 +4919,7 @@ Bar[  2] 2020-01-04  O=94.8150 H=96.3750 L=94.2500 C=94.3750 V=4775300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=94.3750 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=94.8150 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -5056,6 +5079,7 @@ Bar[  3] 2020-01-05  O=94.3750 H=96.1900 L=93.5000 C=95.0950 V=4155300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=94.1660 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=94.3750 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -5215,6 +5239,7 @@ Bar[  4] 2020-01-06  O=95.0950 H=96.0000 L=92.8150 C=93.7800 V=4593100
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=93.9584 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=95.0950 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -5374,6 +5399,7 @@ Bar[  5] 2020-01-07  O=93.7800 H=94.7200 L=93.5000 C=94.6250 V=3631300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=93.7696 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=93.7800 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -5533,6 +5559,7 @@ Bar[  6] 2020-01-08  O=94.6250 H=95.0000 L=92.0000 C=92.5300 V=3382800
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=93.4338 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=94.6250 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -5692,6 +5719,7 @@ Bar[  7] 2020-01-09  O=92.5300 H=93.7200 L=89.7500 C=92.7500 V=4954200
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=92.8565 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=92.5300 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -5851,6 +5879,7 @@ Bar[  8] 2020-01-10  O=92.7500 H=92.4700 L=89.4400 C=90.3150 V=4500000
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=92.0281 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=92.7500 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6010,6 +6039,7 @@ Bar[  9] 2020-01-11  O=90.3150 H=92.7500 L=90.6250 C=92.4700 V=3397500
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=91.4020 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=90.3150 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6169,6 +6199,7 @@ Bar[ 10] 2020-01-12  O=92.4700 H=96.2500 L=92.7500 C=96.1250 V=4204500
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=92.1566 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=92.4700 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6328,6 +6359,7 @@ Bar[ 11] 2020-01-13  O=96.1250 H=99.6250 L=96.3150 C=97.2500 V=6321400
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=93.7615 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=96.1250 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6487,6 +6519,7 @@ Bar[ 12] 2020-01-14  O=97.2500 H=99.1250 L=96.0300 C=98.5000 V=10203600
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=95.4948 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=97.2500 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6646,6 +6679,7 @@ Bar[ 13] 2020-01-15  O=98.5000 H=92.7500 L=88.8150 C=89.8750 V=19043900
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=95.3260 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=98.5000 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6805,6 +6839,7 @@ Bar[ 14] 2020-01-16  O=89.8750 H=91.3150 L=86.7500 C=91.0000 V=11692000
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=93.6344 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=89.8750 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -6964,6 +6999,7 @@ Bar[ 15] 2020-01-17  O=91.0000 H=93.2500 L=90.9400 C=92.8150 V=9553300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=92.8823 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=91.0000 
   javel(5, 30, 1, 3)                            primed=false javel(5, 30, 1, 3)=NaN 
@@ -7123,6 +7159,7 @@ Bar[ 16] 2020-01-18  O=92.8150 H=93.4050 L=88.9050 C=89.1550 V=8920300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=91.9556 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=92.8150 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2239 
@@ -7282,6 +7319,7 @@ Bar[ 17] 2020-01-19  O=89.1550 H=90.6550 L=88.7800 C=89.3450 V=5970900
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=90.5937 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=89.1550 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3555 
@@ -7441,6 +7479,7 @@ Bar[ 18] 2020-01-20  O=89.3450 H=91.9700 L=89.2500 C=91.6250 V=5062300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=90.1059 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=89.3450 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4252 
@@ -7600,6 +7639,7 @@ Bar[ 19] 2020-01-21  O=91.6250 H=92.2500 L=89.7500 C=89.8750 V=3705600
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=89.9286 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=91.6250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4504 
@@ -7759,6 +7799,7 @@ Bar[ 20] 2020-01-22  O=89.8750 H=90.3450 L=87.5000 C=88.3750 V=5865600
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=89.2327 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=89.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4596 
@@ -7918,6 +7959,7 @@ Bar[ 21] 2020-01-23  O=88.3750 H=88.5000 L=86.5300 C=87.6250 V=5603000
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=88.3299 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=88.3750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4742 
@@ -8077,6 +8119,7 @@ Bar[ 22] 2020-01-24  O=87.6250 H=88.2500 L=84.6250 C=84.7800 V=5811900
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=87.0090 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=87.6250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.5874 
@@ -8236,6 +8279,7 @@ Bar[ 23] 2020-01-25  O=84.7800 H=85.5000 L=82.2800 C=83.0000 V=8483800
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=85.1773 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=84.7800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6707 
@@ -8395,6 +8439,7 @@ Bar[ 24] 2020-01-26  O=83.0000 H=84.4400 L=81.5650 C=83.5000 V=5995200
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=83.6461 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=83.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.7343 
@@ -8554,6 +8599,7 @@ Bar[ 25] 2020-01-27  O=83.5000 H=84.7500 L=80.8750 C=81.3750 V=5408800
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=82.3092 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=83.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8118 
@@ -8713,6 +8759,7 @@ Bar[ 26] 2020-01-28  O=81.3750 H=84.4400 L=81.2500 C=84.4400 V=5430500
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=81.6493 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=81.3750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8537 
@@ -8872,6 +8919,7 @@ Bar[ 27] 2020-01-29  O=84.4400 H=89.4050 L=84.0650 C=89.2500 V=6283800
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=82.8935 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=84.4400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.7368 
@@ -9031,6 +9079,7 @@ Bar[ 28] 2020-01-30  O=89.2500 H=88.1250 L=85.5950 C=86.3750 V=5834800
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=84.3891 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=89.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.5497 
@@ -9190,6 +9239,7 @@ Bar[ 29] 2020-01-31  O=86.3750 H=89.1250 L=85.9700 C=86.2500 V=4515500
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=85.0213 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=false jccx(20)=NaN 
   jwav(12)                                      primed=false jwav(12)=86.3750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4146 
@@ -9349,6 +9399,7 @@ Bar[ 30] 2020-02-01  O=86.2500 H=87.1550 L=84.4050 C=85.2500 V=4493300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=85.3048 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.0000 
   jwav(12)                                      primed=false jwav(12)=86.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3314 
@@ -9508,6 +9559,7 @@ Bar[ 31] 2020-02-02  O=85.2500 H=87.2500 L=85.0950 C=87.1250 V=4346100
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=85.6961 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.3333 
   jwav(12)                                      primed=false jwav(12)=85.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2544 
@@ -9667,6 +9719,7 @@ Bar[ 32] 2020-02-03  O=87.1250 H=87.3750 L=85.5000 C=85.8150 V=3700300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=86.0983 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.1996 
   jwav(12)                                      primed=false jwav(12)=87.1250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2002 
@@ -9826,6 +9879,7 @@ Bar[ 33] 2020-02-04  O=85.8150 H=88.9700 L=85.5300 C=88.9700 V=4600200
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=86.7530 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.4569 
   jwav(12)                                      primed=false jwav(12)=85.8150 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.1038 
@@ -9985,6 +10039,7 @@ Bar[ 34] 2020-02-05  O=88.9700 H=90.0000 L=87.8750 C=88.4700 V=4557200
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=87.7520 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.4062 
   jwav(12)                                      primed=false jwav(12)=88.9700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0159 
@@ -10144,6 +10199,7 @@ Bar[ 35] 2020-02-06  O=88.4700 H=89.8450 L=86.5650 C=86.8750 V=4323600
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=88.0520 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.1016 
   jwav(12)                                      primed=false jwav(12)=88.4700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1100 
@@ -10303,6 +10359,7 @@ Bar[ 36] 2020-02-07  O=86.8750 H=86.9700 L=84.6550 C=86.8150 V=5237500
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=87.8849 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.8178 
   jwav(12)                                      primed=false jwav(12)=86.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1611 
@@ -10462,6 +10519,7 @@ Bar[ 37] 2020-02-08  O=86.8150 H=85.9400 L=83.2500 C=84.8750 V=7404100
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=87.2973 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.3629 
   jwav(12)                                      primed=false jwav(12)=86.8150 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1696 
@@ -10621,6 +10679,7 @@ Bar[ 38] 2020-02-09  O=84.8750 H=84.7500 L=82.5650 C=84.1900 V=4798400
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=86.2830 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.1749 
   jwav(12)                                      primed=false jwav(12)=84.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1343 
@@ -10780,6 +10839,7 @@ Bar[ 39] 2020-02-10  O=84.1900 H=85.4700 L=83.4400 C=83.8750 V=4372800
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=85.2951 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.6029 
   jwav(12)                                      primed=false jwav(12)=84.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0821 
@@ -10939,6 +10999,7 @@ Bar[ 40] 2020-02-11  O=83.8750 H=84.4700 L=82.5300 C=83.3750 V=3872300
   dsma(40)                                      primed=false dsma(40)=NaN 
   dsosc(40)                                     primed=false dsosc(40)=NaN 
   ulsm(20)                                      primed=true  ulsm(20)=84.3995 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.8735 
   jwav(12)                                      primed=false jwav(12)=83.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0219 
@@ -11098,6 +11159,7 @@ Bar[ 41] 2020-02-12  O=83.3750 H=88.5000 L=85.0650 C=85.5000 V=10750800
   dsma(40)                                      primed=true  dsma(40)=85.6387 
   dsosc(40)                                     primed=true  dsosc(40)=-0.8752 
   ulsm(20)                                      primed=true  ulsm(20)=84.0875 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.6770 
   jwav(12)                                      primed=false jwav(12)=83.3750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0210 
@@ -11257,6 +11319,7 @@ Bar[ 42] 2020-02-13  O=85.5000 H=89.4700 L=86.8750 C=89.1900 V=5804800
   dsma(40)                                      primed=true  dsma(40)=85.8841 
   dsosc(40)                                     primed=true  dsosc(40)=-0.5529 
   ulsm(20)                                      primed=true  ulsm(20)=85.0730 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.4513 
   jwav(12)                                      primed=false jwav(12)=85.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0434 
@@ -11416,6 +11479,7 @@ Bar[ 43] 2020-02-14  O=89.1900 H=90.0000 L=88.5300 C=89.4400 V=3785500
   dsma(40)                                      primed=true  dsma(40)=85.9362 
   dsosc(40)                                     primed=true  dsosc(40)=0.1170 
   ulsm(20)                                      primed=true  ulsm(20)=86.6690 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.1369 
   jwav(12)                                      primed=false jwav(12)=89.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0348 
@@ -11575,6 +11639,7 @@ Bar[ 44] 2020-02-15  O=89.4400 H=92.4400 L=89.2800 C=91.0950 V=5014800
   dsma(40)                                      primed=true  dsma(40)=86.4432 
   dsosc(40)                                     primed=true  dsosc(40)=0.7863 
   ulsm(20)                                      primed=true  ulsm(20)=88.2810 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.5276 
   jwav(12)                                      primed=false jwav(12)=89.4400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0209 
@@ -11734,6 +11799,7 @@ Bar[ 45] 2020-02-16  O=91.0950 H=91.4400 L=90.1250 C=90.7500 V=3507700
   dsma(40)                                      primed=true  dsma(40)=87.1260 
   dsosc(40)                                     primed=true  dsosc(40)=1.2684 
   ulsm(20)                                      primed=true  ulsm(20)=89.7326 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.5018 
   jwav(12)                                      primed=false jwav(12)=91.0950 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1028 
@@ -11893,6 +11959,7 @@ Bar[ 46] 2020-02-17  O=90.7500 H=92.9700 L=90.7500 C=91.4400 V=4298800
   dsma(40)                                      primed=true  dsma(40)=87.9417 
   dsosc(40)                                     primed=true  dsosc(40)=1.5127 
   ulsm(20)                                      primed=true  ulsm(20)=90.8262 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.3826 
   jwav(12)                                      primed=false jwav(12)=90.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1908 
@@ -12052,6 +12119,7 @@ Bar[ 47] 2020-02-18  O=91.4400 H=91.7200 L=89.0000 C=89.0000 V=4842500
   dsma(40)                                      primed=true  dsma(40)=88.1366 
   dsosc(40)                                     primed=true  dsosc(40)=1.4733 
   ulsm(20)                                      primed=true  ulsm(20)=91.2003 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.9837 
   jwav(12)                                      primed=false jwav(12)=91.4400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2495 
@@ -12211,6 +12279,7 @@ Bar[ 48] 2020-02-19  O=89.0000 H=91.1550 L=88.5650 C=91.0000 V=3952200
   dsma(40)                                      primed=true  dsma(40)=88.5830 
   dsosc(40)                                     primed=true  dsosc(40)=1.2470 
   ulsm(20)                                      primed=true  ulsm(20)=91.2751 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.8112 
   jwav(12)                                      primed=false jwav(12)=89.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2963 
@@ -12370,6 +12439,7 @@ Bar[ 49] 2020-02-20  O=91.0000 H=91.7500 L=90.0950 C=90.5000 V=3304700
   dsma(40)                                      primed=true  dsma(40)=88.8349 
   dsosc(40)                                     primed=true  dsosc(40)=1.0514 
   ulsm(20)                                      primed=true  ulsm(20)=91.5210 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.6765 
   jwav(12)                                      primed=false jwav(12)=91.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3290 
@@ -12529,6 +12599,7 @@ Bar[ 50] 2020-02-21  O=90.5000 H=90.0000 L=89.0000 C=89.0300 V=3462000
   dsma(40)                                      primed=true  dsma(40)=88.8551 
   dsosc(40)                                     primed=true  dsosc(40)=0.8279 
   ulsm(20)                                      primed=true  ulsm(20)=91.2255 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.3941 
   jwav(12)                                      primed=false jwav(12)=90.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3474 
@@ -12688,6 +12759,7 @@ Bar[ 51] 2020-02-22  O=89.0300 H=88.8750 L=86.4700 C=88.8150 V=7253900
   dsma(40)                                      primed=true  dsma(40)=88.8527 
   dsosc(40)                                     primed=true  dsosc(40)=0.4812 
   ulsm(20)                                      primed=true  ulsm(20)=90.5850 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.1014 
   jwav(12)                                      primed=false jwav(12)=89.0300 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3503 
@@ -12847,6 +12919,7 @@ Bar[ 52] 2020-02-23  O=88.8150 H=89.0000 L=84.0000 C=84.2800 V=9753100
   dsma(40)                                      primed=true  dsma(40)=88.8385 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0249 
   ulsm(20)                                      primed=true  ulsm(20)=89.0971 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.8405 
   jwav(12)                                      primed=false jwav(12)=88.8150 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2742 
@@ -13006,6 +13079,7 @@ Bar[ 53] 2020-02-24  O=84.2800 H=85.2500 L=83.3150 C=83.5000 V=5953000
   dsma(40)                                      primed=true  dsma(40)=88.3457 
   dsosc(40)                                     primed=true  dsosc(40)=-0.7384 
   ulsm(20)                                      primed=true  ulsm(20)=86.8831 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.3713 
   jwav(12)                                      primed=false jwav(12)=84.2800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1123 
@@ -13165,6 +13239,7 @@ Bar[ 54] 2020-02-25  O=83.5000 H=83.8150 L=82.0000 C=82.6900 V=5011700
   dsma(40)                                      primed=true  dsma(40)=87.3759 
   dsosc(40)                                     primed=true  dsosc(40)=-1.3719 
   ulsm(20)                                      primed=true  ulsm(20)=84.9101 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.5137 
   jwav(12)                                      primed=false jwav(12)=83.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0692 
@@ -13324,6 +13399,7 @@ Bar[ 55] 2020-02-26  O=82.6900 H=85.2500 L=83.2500 C=84.7500 V=5910800
   dsma(40)                                      primed=true  dsma(40)=86.8384 
   dsosc(40)                                     primed=true  dsosc(40)=-1.6376 
   ulsm(20)                                      primed=true  ulsm(20)=83.7503 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.2516 
   jwav(12)                                      primed=false jwav(12)=82.6900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2179 
@@ -13483,6 +13559,7 @@ Bar[ 56] 2020-02-27  O=84.7500 H=86.6250 L=84.7500 C=85.6550 V=4916900
   dsma(40)                                      primed=true  dsma(40)=86.6143 
   dsosc(40)                                     primed=true  dsosc(40)=-1.5146 
   ulsm(20)                                      primed=true  ulsm(20)=83.5946 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.8453 
   jwav(12)                                      primed=true  jwav(12)=84.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3089 
@@ -13642,6 +13719,7 @@ Bar[ 57] 2020-02-28  O=85.6550 H=87.9400 L=85.2800 C=86.1900 V=4135000
   dsma(40)                                      primed=true  dsma(40)=86.5519 
   dsosc(40)                                     primed=true  dsosc(40)=-1.1760 
   ulsm(20)                                      primed=true  ulsm(20)=83.9085 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.4544 
   jwav(12)                                      primed=true  jwav(12)=85.6550 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3564 
@@ -13801,6 +13879,7 @@ Bar[ 58] 2020-02-29  O=86.1900 H=89.3750 L=87.1900 C=88.9400 V=4054200
   dsma(40)                                      primed=true  dsma(40)=86.7645 
   dsosc(40)                                     primed=true  dsosc(40)=-0.7121 
   ulsm(20)                                      primed=true  ulsm(20)=84.9231 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.1951 
   jwav(12)                                      primed=true  jwav(12)=86.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3588 
@@ -13960,6 +14039,7 @@ Bar[ 59] 2020-03-01  O=88.9400 H=90.6250 L=88.4400 C=89.2800 V=3735300
   dsma(40)                                      primed=true  dsma(40)=86.8047 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1279 
   ulsm(20)                                      primed=true  ulsm(20)=86.3978 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.6404 
   jwav(12)                                      primed=true  jwav(12)=88.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3131 
@@ -14119,6 +14199,7 @@ Bar[ 60] 2020-03-02  O=89.2800 H=90.7500 L=88.2500 C=88.6250 V=2921900
   dsma(40)                                      primed=true  dsma(40)=86.8878 
   dsosc(40)                                     primed=true  dsosc(40)=0.3650 
   ulsm(20)                                      primed=true  ulsm(20)=87.4952 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.7812 
   jwav(12)                                      primed=true  jwav(12)=89.2800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2424 
@@ -14278,6 +14359,7 @@ Bar[ 61] 2020-03-03  O=88.6250 H=88.8450 L=87.3450 C=88.5000 V=2658400
   dsma(40)                                      primed=true  dsma(40)=87.0125 
   dsosc(40)                                     primed=true  dsosc(40)=0.6189 
   ulsm(20)                                      primed=true  ulsm(20)=88.1588 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.7588 
   jwav(12)                                      primed=true  jwav(12)=88.6250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.1695 
@@ -14437,6 +14519,7 @@ Bar[ 62] 2020-03-04  O=88.5000 H=91.9700 L=89.2800 C=91.9700 V=4624400
   dsma(40)                                      primed=true  dsma(40)=87.5293 
   dsosc(40)                                     primed=true  dsosc(40)=0.8339 
   ulsm(20)                                      primed=true  ulsm(20)=89.2823 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.0129 
   jwav(12)                                      primed=true  jwav(12)=88.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0752 
@@ -14596,6 +14679,7 @@ Bar[ 63] 2020-03-05  O=91.9700 H=93.3750 L=91.0950 C=91.5000 V=4372200
   dsma(40)                                      primed=true  dsma(40)=88.1025 
   dsosc(40)                                     primed=true  dsosc(40)=1.1548 
   ulsm(20)                                      primed=true  ulsm(20)=90.6754 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.0807 
   jwav(12)                                      primed=true  jwav(12)=91.9700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0304 
@@ -14755,6 +14839,7 @@ Bar[ 64] 2020-03-06  O=91.5000 H=93.8150 L=89.5300 C=93.2500 V=5831600
   dsma(40)                                      primed=true  dsma(40)=89.0377 
   dsosc(40)                                     primed=true  dsosc(40)=1.4534 
   ulsm(20)                                      primed=true  ulsm(20)=91.9074 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.1349 
   jwav(12)                                      primed=true  jwav(12)=91.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1790 
@@ -14914,6 +14999,7 @@ Bar[ 65] 2020-03-07  O=93.2500 H=94.0300 L=91.1550 C=93.5000 V=4268600
   dsma(40)                                      primed=true  dsma(40)=89.9747 
   dsosc(40)                                     primed=true  dsosc(40)=1.6798 
   ulsm(20)                                      primed=true  ulsm(20)=93.1327 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.0880 
   jwav(12)                                      primed=true  jwav(12)=93.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2988 
@@ -15073,6 +15159,7 @@ Bar[ 66] 2020-03-08  O=93.5000 H=94.0300 L=92.0000 C=93.1550 V=3059200
   dsma(40)                                      primed=true  dsma(40)=90.6823 
   dsosc(40)                                     primed=true  dsosc(40)=1.7800 
   ulsm(20)                                      primed=true  ulsm(20)=93.9186 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.9426 
   jwav(12)                                      primed=true  jwav(12)=93.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3713 
@@ -15232,6 +15319,7 @@ Bar[ 67] 2020-03-09  O=93.1550 H=91.8150 L=90.5300 C=91.7200 V=4495500
   dsma(40)                                      primed=true  dsma(40)=90.8909 
   dsosc(40)                                     primed=true  dsosc(40)=1.6084 
   ulsm(20)                                      primed=true  ulsm(20)=94.0215 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.6340 
   jwav(12)                                      primed=true  jwav(12)=93.1550 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4185 
@@ -15391,6 +15479,7 @@ Bar[ 68] 2020-03-10  O=91.7200 H=92.0000 L=89.9700 C=90.0000 V=3425000
   dsma(40)                                      primed=true  dsma(40)=90.7618 
   dsosc(40)                                     primed=true  dsosc(40)=1.1595 
   ulsm(20)                                      primed=true  ulsm(20)=93.3341 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.1763 
   jwav(12)                                      primed=true  jwav(12)=91.7200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4420 
@@ -15550,6 +15639,7 @@ Bar[ 69] 2020-03-11  O=90.0000 H=91.9400 L=88.8150 C=89.6900 V=3630800
   dsma(40)                                      primed=true  dsma(40)=90.6839 
   dsosc(40)                                     primed=true  dsosc(40)=0.5812 
   ulsm(20)                                      primed=true  ulsm(20)=92.2935 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.2324 
   jwav(12)                                      primed=true  jwav(12)=90.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4431 
@@ -15709,6 +15799,7 @@ Bar[ 70] 2020-03-12  O=89.6900 H=89.7500 L=86.7500 C=88.8750 V=4168100
   dsma(40)                                      primed=true  dsma(40)=90.6745 
   dsosc(40)                                     primed=true  dsosc(40)=0.0419 
   ulsm(20)                                      primed=true  ulsm(20)=91.2086 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.5687 
   jwav(12)                                      primed=true  jwav(12)=89.6900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4201 
@@ -15868,6 +15959,7 @@ Bar[ 71] 2020-03-13  O=88.8750 H=88.7500 L=85.0650 C=85.1900 V=5966900
   dsma(40)                                      primed=true  dsma(40)=90.3118 
   dsosc(40)                                     primed=true  dsosc(40)=-0.5290 
   ulsm(20)                                      primed=true  ulsm(20)=89.4647 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.1787 
   jwav(12)                                      primed=true  jwav(12)=88.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2927 
@@ -16027,6 +16119,7 @@ Bar[ 72] 2020-03-14  O=85.1900 H=86.1550 L=82.0300 C=83.3750 V=7692800
   dsma(40)                                      primed=true  dsma(40)=89.2482 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2267 
   ulsm(20)                                      primed=true  ulsm(20)=87.0589 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.5102 
   jwav(12)                                      primed=true  jwav(12)=85.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0818 
@@ -16186,6 +16279,7 @@ Bar[ 73] 2020-03-15  O=83.3750 H=84.8750 L=81.5000 C=84.8750 V=7362500
   dsma(40)                                      primed=true  dsma(40)=88.2951 
   dsosc(40)                                     primed=true  dsosc(40)=-1.7434 
   ulsm(20)                                      primed=true  ulsm(20)=85.2340 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.3584 
   jwav(12)                                      primed=true  jwav(12)=83.3750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.1294 
@@ -16345,6 +16439,7 @@ Bar[ 74] 2020-03-16  O=84.8750 H=85.9400 L=82.5650 C=85.9400 V=6581300
   dsma(40)                                      primed=true  dsma(40)=87.7617 
   dsosc(40)                                     primed=true  dsosc(40)=-1.8121 
   ulsm(20)                                      primed=true  ulsm(20)=84.4868 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.9937 
   jwav(12)                                      primed=true  jwav(12)=84.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2800 
@@ -16504,6 +16599,7 @@ Bar[ 75] 2020-03-17  O=85.9400 H=99.3750 L=96.3450 C=97.2500 V=19587700
   dsma(40)                                      primed=true  dsma(40)=89.1861 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2010 
   ulsm(20)                                      primed=true  ulsm(20)=86.5445 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.1940 
   jwav(12)                                      primed=true  jwav(12)=85.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3595 
@@ -16663,6 +16759,7 @@ Bar[ 76] 2020-03-18  O=97.2500 H=103.2800 L=96.4700 C=99.8750 V=10378600
   dsma(40)                                      primed=true  dsma(40)=89.4691 
   dsosc(40)                                     primed=true  dsosc(40)=0.2118 
   ulsm(20)                                      primed=true  ulsm(20)=91.0380 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.7807 
   jwav(12)                                      primed=true  jwav(12)=97.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0328 
@@ -16822,6 +16919,7 @@ Bar[ 77] 2020-03-19  O=99.8750 H=105.3750 L=101.1550 C=104.9400 V=9334700
   dsma(40)                                      primed=true  dsma(40)=92.9570 
   dsosc(40)                                     primed=true  dsosc(40)=1.8036 
   ulsm(20)                                      primed=true  ulsm(20)=96.0455 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=2.0093 
   jwav(12)                                      primed=true  jwav(12)=99.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8213 
@@ -16981,6 +17079,7 @@ Bar[ 78] 2020-03-20  O=104.9400 H=107.6250 L=104.2500 C=106.0000 V=10467200
   dsma(40)                                      primed=true  dsma(40)=97.5684 
   dsosc(40)                                     primed=true  dsosc(40)=2.8284 
   ulsm(20)                                      primed=true  ulsm(20)=100.9791 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.5448 
   jwav(12)                                      primed=true  jwav(12)=104.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.6179 
@@ -17140,6 +17239,7 @@ Bar[ 79] 2020-03-21  O=106.0000 H=105.2500 L=101.7500 C=102.5000 V=5671400
   dsma(40)                                      primed=true  dsma(40)=99.4569 
   dsosc(40)                                     primed=true  dsosc(40)=3.0635 
   ulsm(20)                                      primed=true  ulsm(20)=104.0121 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.8182 
   jwav(12)                                      primed=true  jwav(12)=106.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=2.1267 
@@ -17299,6 +17399,7 @@ Bar[ 80] 2020-03-22  O=102.5000 H=104.5000 L=101.7200 C=102.4050 V=5645000
   dsma(40)                                      primed=true  dsma(40)=100.4675 
   dsosc(40)                                     primed=true  dsosc(40)=2.7423 
   ulsm(20)                                      primed=true  ulsm(20)=105.2600 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.2522 
   jwav(12)                                      primed=true  jwav(12)=102.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=2.3807 
@@ -17458,6 +17559,7 @@ Bar[ 81] 2020-03-23  O=102.4050 H=105.5000 L=101.7200 C=104.5950 V=4518600
   dsma(40)                                      primed=true  dsma(40)=101.6586 
   dsosc(40)                                     primed=true  dsosc(40)=2.3087 
   ulsm(20)                                      primed=true  ulsm(20)=106.2555 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.0501 
   jwav(12)                                      primed=true  jwav(12)=102.4050 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=2.3296 
@@ -17617,6 +17719,7 @@ Bar[ 82] 2020-03-24  O=104.5950 H=106.1250 L=103.1550 C=106.1250 V=4519500
   dsma(40)                                      primed=true  dsma(40)=102.7708 
   dsosc(40)                                     primed=true  dsosc(40)=1.9921 
   ulsm(20)                                      primed=true  ulsm(20)=107.4169 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.0961 
   jwav(12)                                      primed=true  jwav(12)=104.5950 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=2.1488 
@@ -17776,6 +17879,7 @@ Bar[ 83] 2020-03-25  O=106.1250 H=107.9400 L=105.6900 C=106.0000 V=5569700
   dsma(40)                                      primed=true  dsma(40)=103.4755 
   dsosc(40)                                     primed=true  dsosc(40)=1.7457 
   ulsm(20)                                      primed=true  ulsm(20)=108.2788 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.1185 
   jwav(12)                                      primed=true  jwav(12)=106.1250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.9314 
@@ -17935,6 +18039,7 @@ Bar[ 84] 2020-03-26  O=106.0000 H=106.2500 L=103.6550 C=106.0650 V=4239700
   dsma(40)                                      primed=true  dsma(40)=103.9568 
   dsosc(40)                                     primed=true  dsosc(40)=1.4871 
   ulsm(20)                                      primed=true  ulsm(20)=108.6445 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.1029 
   jwav(12)                                      primed=true  jwav(12)=106.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.7029 
@@ -18094,6 +18199,7 @@ Bar[ 85] 2020-03-27  O=106.0650 H=107.0000 L=104.0000 C=104.6250 V=4175300
   dsma(40)                                      primed=true  dsma(40)=104.0561 
   dsosc(40)                                     primed=true  dsosc(40)=1.1882 
   ulsm(20)                                      primed=true  ulsm(20)=108.3987 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.0674 
   jwav(12)                                      primed=true  jwav(12)=106.0650 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.4910 
@@ -18253,6 +18359,7 @@ Bar[ 86] 2020-03-28  O=104.6250 H=108.7500 L=105.5300 C=108.6250 V=4995300
   dsma(40)                                      primed=true  dsma(40)=104.5900 
   dsosc(40)                                     primed=true  dsosc(40)=0.9349 
   ulsm(20)                                      primed=true  ulsm(20)=108.5095 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.1122 
   jwav(12)                                      primed=true  jwav(12)=104.6250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.3491 
@@ -18412,6 +18519,7 @@ Bar[ 87] 2020-03-29  O=108.6250 H=110.9400 L=108.5300 C=109.3150 V=4776600
   dsma(40)                                      primed=true  dsma(40)=105.0884 
   dsosc(40)                                     primed=true  dsosc(40)=0.8439 
   ulsm(20)                                      primed=true  ulsm(20)=109.3655 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.3169 
   jwav(12)                                      primed=true  jwav(12)=108.6250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2672 
@@ -18571,6 +18679,7 @@ Bar[ 88] 2020-03-30  O=109.3150 H=110.9400 L=108.7500 C=110.5000 V=4190000
   dsma(40)                                      primed=true  dsma(40)=105.6612 
   dsosc(40)                                     primed=true  dsosc(40)=0.8468 
   ulsm(20)                                      primed=true  ulsm(20)=110.2565 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.4854 
   jwav(12)                                      primed=true  jwav(12)=109.3150 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2220 
@@ -18730,6 +18839,7 @@ Bar[ 89] 2020-03-31  O=110.5000 H=114.2200 L=107.7500 C=112.7500 V=6035300
   dsma(40)                                      primed=true  dsma(40)=106.4439 
   dsosc(40)                                     primed=true  dsosc(40)=0.8833 
   ulsm(20)                                      primed=true  ulsm(20)=111.4843 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.6787 
   jwav(12)                                      primed=true  jwav(12)=110.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1976 
@@ -18889,6 +18999,7 @@ Bar[ 90] 2020-04-01  O=112.7500 H=123.0000 L=117.0000 C=123.0000 V=12168900
   dsma(40)                                      primed=true  dsma(40)=108.7959 
   dsosc(40)                                     primed=true  dsosc(40)=1.1365 
   ulsm(20)                                      primed=true  ulsm(20)=114.7717 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.9831 
   jwav(12)                                      primed=true  jwav(12)=112.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1862 
@@ -19048,6 +19159,7 @@ Bar[ 91] 2020-04-02  O=123.0000 H=121.7500 L=118.0000 C=119.6250 V=9040800
   dsma(40)                                      primed=true  dsma(40)=110.8868 
   dsosc(40)                                     primed=true  dsosc(40)=1.5447 
   ulsm(20)                                      primed=true  ulsm(20)=118.4941 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=1.3475 
   jwav(12)                                      primed=true  jwav(12)=123.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2155 
@@ -19207,6 +19319,7 @@ Bar[ 92] 2020-04-03  O=119.6250 H=119.8150 L=116.0000 C=118.7500 V=5780300
   dsma(40)                                      primed=true  dsma(40)=112.5491 
   dsosc(40)                                     primed=true  dsosc(40)=1.6912 
   ulsm(20)                                      primed=true  ulsm(20)=120.2577 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.6690 
   jwav(12)                                      primed=true  jwav(12)=119.6250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2763 
@@ -19366,6 +19479,7 @@ Bar[ 93] 2020-04-04  O=118.7500 H=120.3150 L=118.5000 C=119.2500 V=4320800
   dsma(40)                                      primed=true  dsma(40)=113.8532 
   dsosc(40)                                     primed=true  dsosc(40)=1.5569 
   ulsm(20)                                      primed=true  ulsm(20)=121.2294 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=0.2087 
   jwav(12)                                      primed=true  jwav(12)=118.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.3419 
@@ -19525,6 +19639,7 @@ Bar[ 94] 2020-04-05  O=119.2500 H=119.3750 L=116.5300 C=117.9400 V=3899100
   dsma(40)                                      primed=true  dsma(40)=114.5352 
   dsosc(40)                                     primed=true  dsosc(40)=1.3350 
   ulsm(20)                                      primed=true  ulsm(20)=121.5151 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.1942 
   jwav(12)                                      primed=true  jwav(12)=119.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.3794 
@@ -19684,6 +19799,7 @@ Bar[ 95] 2020-04-06  O=117.9400 H=118.1900 L=116.2500 C=116.4400 V=3221400
   dsma(40)                                      primed=true  dsma(40)=114.7818 
   dsosc(40)                                     primed=true  dsosc(40)=1.0359 
   ulsm(20)                                      primed=true  ulsm(20)=120.9079 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.6134 
   jwav(12)                                      primed=true  jwav(12)=117.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.3725 
@@ -19843,6 +19959,7 @@ Bar[ 96] 2020-04-07  O=116.4400 H=116.6900 L=114.5950 C=115.1900 V=3455500
   dsma(40)                                      primed=true  dsma(40)=114.8161 
   dsosc(40)                                     primed=true  dsosc(40)=0.6728 
   ulsm(20)                                      primed=true  ulsm(20)=119.6772 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-0.9977 
   jwav(12)                                      primed=true  jwav(12)=116.4400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2586 
@@ -20002,6 +20119,7 @@ Bar[ 97] 2020-04-08  O=115.1900 H=115.3450 L=110.8750 C=111.8750 V=4304200
   dsma(40)                                      primed=true  dsma(40)=114.7200 
   dsosc(40)                                     primed=true  dsosc(40)=0.2614 
   ulsm(20)                                      primed=true  ulsm(20)=117.6737 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.4571 
   jwav(12)                                      primed=true  jwav(12)=115.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9093 
@@ -20161,6 +20279,7 @@ Bar[ 98] 2020-04-09  O=111.8750 H=113.0000 L=110.5000 C=110.5950 V=4703900
   dsma(40)                                      primed=true  dsma(40)=114.6260 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1824 
   ulsm(20)                                      primed=true  ulsm(20)=115.1466 
+  ulosc(20, 2)                                  primed=false ulosc(20, 2)=NaN 
   jccx(20)                                      primed=true  jccx(20)=-1.6059 
   jwav(12)                                      primed=true  jwav(12)=111.8750 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4336 
@@ -20320,6 +20439,7 @@ Bar[ 99] 2020-04-10  O=110.5950 H=118.3150 L=110.7200 C=118.1250 V=8316300
   dsma(40)                                      primed=true  dsma(40)=114.8111 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4232 
   ulsm(20)                                      primed=true  ulsm(20)=114.4614 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.3455 
   jccx(20)                                      primed=true  jccx(20)=-0.6859 
   jwav(12)                                      primed=true  jwav(12)=110.5950 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0757 
@@ -20479,6 +20599,7 @@ Bar[100] 2020-04-11  O=118.1250 H=116.8700 L=112.6200 C=116.0000 V=10553900
   dsma(40)                                      primed=true  dsma(40)=114.8622 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3437 
   ulsm(20)                                      primed=true  ulsm(20)=115.0902 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.0518 
   jccx(20)                                      primed=true  jccx(20)=-0.2637 
   jwav(12)                                      primed=true  jwav(12)=118.1250 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.1180 
@@ -20638,6 +20759,7 @@ Bar[101] 2020-04-12  O=116.0000 H=116.7500 L=114.1900 C=116.0000 V=6384800
   dsma(40)                                      primed=true  dsma(40)=114.8920 
   dsosc(40)                                     primed=true  dsosc(40)=-0.2096 
   ulsm(20)                                      primed=true  ulsm(20)=115.2262 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.8687 
   jccx(20)                                      primed=true  jccx(20)=-0.0701 
   jwav(12)                                      primed=true  jwav(12)=116.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2022 
@@ -20797,6 +20919,7 @@ Bar[102] 2020-04-13  O=116.0000 H=113.8700 L=111.1900 C=112.0000 V=7163300
   dsma(40)                                      primed=true  dsma(40)=114.8152 
   dsosc(40)                                     primed=true  dsosc(40)=-0.2125 
   ulsm(20)                                      primed=true  ulsm(20)=114.5781 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.8459 
   jccx(20)                                      primed=true  jccx(20)=-0.3728 
   jwav(12)                                      primed=true  jwav(12)=116.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2479 
@@ -20956,6 +21079,7 @@ Bar[103] 2020-04-14  O=112.0000 H=114.6200 L=109.4400 C=113.7500 V=7007800
   dsma(40)                                      primed=true  dsma(40)=114.7745 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3056 
   ulsm(20)                                      primed=true  ulsm(20)=113.6688 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.8463 
   jccx(20)                                      primed=true  jccx(20)=-0.4451 
   jwav(12)                                      primed=true  jwav(12)=112.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2737 
@@ -21115,6 +21239,7 @@ Bar[104] 2020-04-15  O=113.7500 H=115.3100 L=111.5600 C=112.9400 V=5114100
   dsma(40)                                      primed=true  dsma(40)=114.6908 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3648 
   ulsm(20)                                      primed=true  ulsm(20)=113.2101 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.7188 
   jccx(20)                                      primed=true  jccx(20)=-0.4689 
   jwav(12)                                      primed=true  jwav(12)=113.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2915 
@@ -21274,6 +21399,7 @@ Bar[105] 2020-04-16  O=112.9400 H=116.0000 L=112.4400 C=116.0000 V=5263800
   dsma(40)                                      primed=true  dsma(40)=114.7432 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3198 
   ulsm(20)                                      primed=true  ulsm(20)=113.3746 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.4528 
   jccx(20)                                      primed=true  jccx(20)=-0.2164 
   jwav(12)                                      primed=true  jwav(12)=112.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3009 
@@ -21433,6 +21559,7 @@ Bar[106] 2020-04-17  O=116.0000 H=121.6900 L=117.5000 C=120.5000 V=6666100
   dsma(40)                                      primed=true  dsma(40)=114.8110 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0942 
   ulsm(20)                                      primed=true  ulsm(20)=115.0720 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.8840 
   jccx(20)                                      primed=true  jccx(20)=0.6265 
   jwav(12)                                      primed=true  jwav(12)=116.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2307 
@@ -21592,6 +21719,7 @@ Bar[107] 2020-04-18  O=120.5000 H=119.8700 L=116.0600 C=116.6200 V=7398400
   dsma(40)                                      primed=true  dsma(40)=114.8571 
   dsosc(40)                                     primed=true  dsosc(40)=0.2040 
   ulsm(20)                                      primed=true  ulsm(20)=116.5352 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4271 
   jccx(20)                                      primed=true  jccx(20)=0.7062 
   jwav(12)                                      primed=true  jwav(12)=120.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0894 
@@ -21751,6 +21879,7 @@ Bar[108] 2020-04-19  O=116.6200 H=120.8700 L=116.5600 C=117.0000 V=5575000
   dsma(40)                                      primed=true  dsma(40)=114.9453 
   dsosc(40)                                     primed=true  dsosc(40)=0.3293 
   ulsm(20)                                      primed=true  ulsm(20)=116.9366 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.2518 
   jccx(20)                                      primed=true  jccx(20)=0.5920 
   jwav(12)                                      primed=true  jwav(12)=116.6200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0732 
@@ -21910,6 +22039,7 @@ Bar[109] 2020-04-20  O=117.0000 H=116.7500 L=113.3100 C=115.2500 V=4852300
   dsma(40)                                      primed=true  dsma(40)=114.9566 
   dsosc(40)                                     primed=true  dsosc(40)=0.2972 
   ulsm(20)                                      primed=true  ulsm(20)=116.9112 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.1952 
   jccx(20)                                      primed=true  jccx(20)=0.3239 
   jwav(12)                                      primed=true  jwav(12)=117.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1642 
@@ -22069,6 +22199,7 @@ Bar[110] 2020-04-21  O=115.2500 H=116.5000 L=112.5600 C=114.3100 V=4298100
   dsma(40)                                      primed=true  dsma(40)=114.9420 
   dsosc(40)                                     primed=true  dsosc(40)=0.1814 
   ulsm(20)                                      primed=true  ulsm(20)=116.2972 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.2765 
   jccx(20)                                      primed=true  jccx(20)=0.0186 
   jwav(12)                                      primed=true  jwav(12)=115.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2089 
@@ -22228,6 +22359,7 @@ Bar[111] 2020-04-22  O=114.3100 H=116.0000 L=114.0000 C=115.5000 V=4900500
   dsma(40)                                      primed=true  dsma(40)=114.9454 
   dsosc(40)                                     primed=true  dsosc(40)=0.0499 
   ulsm(20)                                      primed=true  ulsm(20)=115.8333 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.3202 
   jccx(20)                                      primed=true  jccx(20)=-0.0934 
   jwav(12)                                      primed=true  jwav(12)=114.3100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2247 
@@ -22387,6 +22519,7 @@ Bar[112] 2020-04-23  O=115.5000 H=118.3100 L=114.7500 C=115.8700 V=4887700
   dsma(40)                                      primed=true  dsma(40)=114.9462 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0066 
   ulsm(20)                                      primed=true  ulsm(20)=115.7730 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.2742 
   jccx(20)                                      primed=true  jccx(20)=-0.0772 
   jwav(12)                                      primed=true  jwav(12)=115.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2176 
@@ -22546,6 +22679,7 @@ Bar[113] 2020-04-24  O=115.8700 H=121.5000 L=118.8700 C=120.6900 V=6964800
   dsma(40)                                      primed=true  dsma(40)=115.0022 
   dsosc(40)                                     primed=true  dsosc(40)=0.0780 
   ulsm(20)                                      primed=true  ulsm(20)=116.7609 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.0094 
   jccx(20)                                      primed=true  jccx(20)=0.5138 
   jwav(12)                                      primed=true  jwav(12)=115.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2144 
@@ -22705,6 +22839,7 @@ Bar[114] 2020-04-25  O=120.6900 H=122.0000 L=119.0000 C=120.1900 V=4679200
   dsma(40)                                      primed=true  dsma(40)=115.1961 
   dsosc(40)                                     primed=true  dsosc(40)=0.2990 
   ulsm(20)                                      primed=true  ulsm(20)=118.3746 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.3544 
   jccx(20)                                      primed=true  jccx(20)=0.8329 
   jwav(12)                                      primed=true  jwav(12)=120.6900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2233 
@@ -22864,6 +22999,7 @@ Bar[115] 2020-04-26  O=120.1900 H=121.4400 L=119.7500 C=120.7500 V=9165000
   dsma(40)                                      primed=true  dsma(40)=115.5407 
   dsosc(40)                                     primed=true  dsosc(40)=0.4964 
   ulsm(20)                                      primed=true  ulsm(20)=119.5847 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.5767 
   jccx(20)                                      primed=true  jccx(20)=0.9877 
   jwav(12)                                      primed=true  jwav(12)=120.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2487 
@@ -23023,6 +23159,7 @@ Bar[116] 2020-04-27  O=120.7500 H=125.7500 L=122.6200 C=124.7500 V=6469800
   dsma(40)                                      primed=true  dsma(40)=116.3045 
   dsosc(40)                                     primed=true  dsosc(40)=0.6635 
   ulsm(20)                                      primed=true  ulsm(20)=121.3386 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8677 
   jccx(20)                                      primed=true  jccx(20)=1.3146 
   jwav(12)                                      primed=true  jwav(12)=120.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3232 
@@ -23182,6 +23319,7 @@ Bar[117] 2020-04-28  O=124.7500 H=127.7500 L=123.0000 C=123.3700 V=6792000
   dsma(40)                                      primed=true  dsma(40)=117.0559 
   dsosc(40)                                     primed=true  dsosc(40)=0.8508 
   ulsm(20)                                      primed=true  ulsm(20)=123.0966 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0979 
   jccx(20)                                      primed=true  jccx(20)=1.2494 
   jwav(12)                                      primed=true  jwav(12)=124.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4027 
@@ -23341,6 +23479,7 @@ Bar[118] 2020-04-29  O=123.3700 H=124.1900 L=121.7500 C=122.9400 V=4423800
   dsma(40)                                      primed=true  dsma(40)=117.7473 
   dsosc(40)                                     primed=true  dsosc(40)=0.9400 
   ulsm(20)                                      primed=true  ulsm(20)=123.9397 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0800 
   jccx(20)                                      primed=true  jccx(20)=1.0167 
   jwav(12)                                      primed=true  jwav(12)=123.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4688 
@@ -23500,6 +23639,7 @@ Bar[119] 2020-04-30  O=122.9400 H=124.4400 L=121.5600 C=122.5600 V=5231900
   dsma(40)                                      primed=true  dsma(40)=118.2909 
   dsosc(40)                                     primed=true  dsosc(40)=0.9035 
   ulsm(20)                                      primed=true  ulsm(20)=124.2571 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9298 
   jccx(20)                                      primed=true  jccx(20)=0.7513 
   jwav(12)                                      primed=true  jwav(12)=122.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5145 
@@ -23659,6 +23799,7 @@ Bar[120] 2020-05-01  O=122.5600 H=125.7500 L=123.1200 C=123.1200 V=4565600
   dsma(40)                                      primed=true  dsma(40)=118.7800 
   dsosc(40)                                     primed=true  dsosc(40)=0.8103 
   ulsm(20)                                      primed=true  ulsm(20)=124.3773 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.7381 
   jccx(20)                                      primed=true  jccx(20)=0.5694 
   jwav(12)                                      primed=true  jwav(12)=122.5600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5416 
@@ -23818,6 +23959,7 @@ Bar[121] 2020-05-02  O=123.1200 H=124.6900 L=122.1900 C=122.5600 V=6235200
   dsma(40)                                      primed=true  dsma(40)=119.1069 
   dsosc(40)                                     primed=true  dsosc(40)=0.6918 
   ulsm(20)                                      primed=true  ulsm(20)=124.3329 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.5227 
   jccx(20)                                      primed=true  jccx(20)=0.3937 
   jwav(12)                                      primed=true  jwav(12)=123.1200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5567 
@@ -23977,6 +24119,7 @@ Bar[122] 2020-05-03  O=122.5600 H=125.3100 L=122.7500 C=124.6200 V=5225900
   dsma(40)                                      primed=true  dsma(40)=119.5161 
   dsosc(40)                                     primed=true  dsosc(40)=0.5938 
   ulsm(20)                                      primed=true  ulsm(20)=124.4852 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.3671 
   jccx(20)                                      primed=true  jccx(20)=0.4097 
   jwav(12)                                      primed=true  jwav(12)=122.5600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5654 
@@ -24136,6 +24279,7 @@ Bar[123] 2020-05-04  O=124.6200 H=132.0000 L=124.3700 C=129.2500 V=8261400
   dsma(40)                                      primed=true  dsma(40)=120.3373 
   dsosc(40)                                     primed=true  dsosc(40)=0.6750 
   ulsm(20)                                      primed=true  ulsm(20)=125.8441 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.4786 
   jccx(20)                                      primed=true  jccx(20)=0.8279 
   jwav(12)                                      primed=true  jwav(12)=124.6200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5794 
@@ -24295,6 +24439,7 @@ Bar[124] 2020-05-05  O=129.2500 H=131.3100 L=128.0000 C=131.0000 V=5912500
   dsma(40)                                      primed=true  dsma(40)=121.6588 
   dsosc(40)                                     primed=true  dsosc(40)=0.9915 
   ulsm(20)                                      primed=true  ulsm(20)=128.0722 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.7542 
   jccx(20)                                      primed=true  jccx(20)=1.0271 
   jwav(12)                                      primed=true  jwav(12)=129.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.6201 
@@ -24454,6 +24599,7 @@ Bar[125] 2020-05-06  O=131.0000 H=132.2500 L=129.5000 C=132.2500 V=3545600
   dsma(40)                                      primed=true  dsma(40)=123.4283 
   dsosc(40)                                     primed=true  dsosc(40)=1.3366 
   ulsm(20)                                      primed=true  ulsm(20)=130.2606 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9769 
   jccx(20)                                      primed=true  jccx(20)=0.9735 
   jwav(12)                                      primed=true  jwav(12)=131.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.7216 
@@ -24613,6 +24759,7 @@ Bar[126] 2020-05-07  O=132.2500 H=133.8800 L=130.8100 C=131.0000 V=5714500
   dsma(40)                                      primed=true  dsma(40)=124.8515 
   dsosc(40)                                     primed=true  dsosc(40)=1.5037 
   ulsm(20)                                      primed=true  ulsm(20)=131.7719 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0124 
   jccx(20)                                      primed=true  jccx(20)=0.6950 
   jwav(12)                                      primed=true  jwav(12)=132.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8117 
@@ -24772,6 +24919,7 @@ Bar[127] 2020-05-08  O=131.0000 H=133.5000 L=130.6300 C=132.8100 V=6653900
   dsma(40)                                      primed=true  dsma(40)=126.3367 
   dsosc(40)                                     primed=true  dsosc(40)=1.4929 
   ulsm(20)                                      primed=true  ulsm(20)=132.8409 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9292 
   jccx(20)                                      primed=true  jccx(20)=0.5086 
   jwav(12)                                      primed=true  jwav(12)=131.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9005 
@@ -24931,6 +25079,7 @@ Bar[128] 2020-05-09  O=132.8100 H=135.5000 L=132.1300 C=134.0000 V=6094500
   dsma(40)                                      primed=true  dsma(40)=127.7225 
   dsosc(40)                                     primed=true  dsosc(40)=1.4467 
   ulsm(20)                                      primed=true  ulsm(20)=134.0498 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8675 
   jccx(20)                                      primed=true  jccx(20)=0.4340 
   jwav(12)                                      primed=true  jwav(12)=132.8100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9726 
@@ -25090,6 +25239,7 @@ Bar[129] 2020-05-10  O=134.0000 H=137.4400 L=133.8800 C=137.3800 V=4799200
   dsma(40)                                      primed=true  dsma(40)=129.4990 
   dsosc(40)                                     primed=true  dsosc(40)=1.4716 
   ulsm(20)                                      primed=true  ulsm(20)=135.6841 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8865 
   jccx(20)                                      primed=true  jccx(20)=0.5692 
   jwav(12)                                      primed=true  jwav(12)=134.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.0561 
@@ -25249,6 +25399,7 @@ Bar[130] 2020-05-11  O=137.3800 H=138.6900 L=135.3800 C=137.8100 V=5050800
   dsma(40)                                      primed=true  dsma(40)=131.1236 
   dsosc(40)                                     primed=true  dsosc(40)=1.5638 
   ulsm(20)                                      primed=true  ulsm(20)=137.4912 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9245 
   jccx(20)                                      primed=true  jccx(20)=0.5464 
   jwav(12)                                      primed=true  jwav(12)=137.3800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1339 
@@ -25408,6 +25559,7 @@ Bar[131] 2020-05-12  O=137.8100 H=139.1900 L=135.7500 C=137.8800 V=5648900
   dsma(40)                                      primed=true  dsma(40)=132.4954 
   dsosc(40)                                     primed=true  dsosc(40)=1.6244 
   ulsm(20)                                      primed=true  ulsm(20)=138.7579 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8331 
   jccx(20)                                      primed=true  jccx(20)=0.4220 
   jwav(12)                                      primed=true  jwav(12)=137.8100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1861 
@@ -25567,6 +25719,7 @@ Bar[132] 2020-05-13  O=137.8800 H=138.5000 L=136.1900 C=137.2500 V=4726300
   dsma(40)                                      primed=true  dsma(40)=133.4273 
   dsosc(40)                                     primed=true  dsosc(40)=1.5680 
   ulsm(20)                                      primed=true  ulsm(20)=139.3865 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.6096 
   jccx(20)                                      primed=true  jccx(20)=0.2216 
   jwav(12)                                      primed=true  jwav(12)=137.8800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2081 
@@ -25726,6 +25879,7 @@ Bar[133] 2020-05-14  O=137.2500 H=138.1300 L=134.5000 C=136.3100 V=5585600
   dsma(40)                                      primed=true  dsma(40)=133.9218 
   dsosc(40)                                     primed=true  dsosc(40)=1.3723 
   ulsm(20)                                      primed=true  ulsm(20)=139.3330 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.2642 
   jccx(20)                                      primed=true  jccx(20)=-0.0614 
   jwav(12)                                      primed=true  jwav(12)=137.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1534 
@@ -25885,6 +26039,7 @@ Bar[134] 2020-05-15  O=136.3100 H=137.5000 L=135.3800 C=136.2500 V=5124800
   dsma(40)                                      primed=true  dsma(40)=134.2345 
   dsosc(40)                                     primed=true  dsosc(40)=1.0744 
   ulsm(20)                                      primed=true  ulsm(20)=138.8978 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.1218 
   jccx(20)                                      primed=true  jccx(20)=-0.3065 
   jwav(12)                                      primed=true  jwav(12)=136.3100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.0440 
@@ -26044,6 +26199,7 @@ Bar[135] 2020-05-16  O=136.2500 H=138.8800 L=133.6900 C=134.6300 V=7630200
   dsma(40)                                      primed=true  dsma(40)=134.2700 
   dsosc(40)                                     primed=true  dsosc(40)=0.7178 
   ulsm(20)                                      primed=true  ulsm(20)=138.0773 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.5359 
   jccx(20)                                      primed=true  jccx(20)=-0.6089 
   jwav(12)                                      primed=true  jwav(12)=136.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9077 
@@ -26203,6 +26359,7 @@ Bar[136] 2020-05-17  O=134.6300 H=132.1300 L=126.0600 C=128.2500 V=14311600
   dsma(40)                                      primed=true  dsma(40)=134.1453 
   dsosc(40)                                     primed=true  dsosc(40)=0.1657 
   ulsm(20)                                      primed=true  ulsm(20)=135.7498 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.1921 
   jccx(20)                                      primed=true  jccx(20)=-1.6328 
   jwav(12)                                      primed=true  jwav(12)=134.6300 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5863 
@@ -26362,6 +26519,7 @@ Bar[137] 2020-05-18  O=128.2500 H=129.7500 L=126.8700 C=129.0000 V=8793600
   dsma(40)                                      primed=true  dsma(40)=133.7814 
   dsosc(40)                                     primed=true  dsosc(40)=-0.5659 
   ulsm(20)                                      primed=true  ulsm(20)=132.7955 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.8420 
   jccx(20)                                      primed=true  jccx(20)=-1.9425 
   jwav(12)                                      primed=true  jwav(12)=128.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3049 
@@ -26521,6 +26679,7 @@ Bar[138] 2020-05-19  O=129.0000 H=128.5000 L=123.5000 C=123.8700 V=8874200
   dsma(40)                                      primed=true  dsma(40)=132.2564 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2309 
   ulsm(20)                                      primed=true  ulsm(20)=129.6992 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.3472 
   jccx(20)                                      primed=true  jccx(20)=-2.1534 
   jwav(12)                                      primed=true  jwav(12)=129.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.1340 
@@ -26680,6 +26839,7 @@ Bar[139] 2020-05-20  O=123.8700 H=125.4400 L=122.6200 C=124.8100 V=6966600
   dsma(40)                                      primed=true  dsma(40)=130.6472 
   dsosc(40)                                     primed=true  dsosc(40)=-1.7288 
   ulsm(20)                                      primed=true  ulsm(20)=126.6213 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.6754 
   jccx(20)                                      primed=true  jccx(20)=-1.8232 
   jwav(12)                                      primed=true  jwav(12)=123.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4329 
@@ -26839,6 +26999,7 @@ Bar[140] 2020-05-21  O=124.8100 H=125.1200 L=122.7500 C=123.0000 V=5525500
   dsma(40)                                      primed=true  dsma(40)=128.7661 
   dsosc(40)                                     primed=true  dsosc(40)=-1.9679 
   ulsm(20)                                      primed=true  ulsm(20)=124.2940 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.7269 
   jccx(20)                                      primed=true  jccx(20)=-1.4789 
   jwav(12)                                      primed=true  jwav(12)=124.8100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6882 
@@ -26998,6 +27159,7 @@ Bar[141] 2020-05-22  O=123.0000 H=126.5000 L=123.5600 C=126.2500 V=6515500
   dsma(40)                                      primed=true  dsma(40)=128.1648 
   dsosc(40)                                     primed=true  dsosc(40)=-1.9120 
   ulsm(20)                                      primed=true  ulsm(20)=123.0575 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.5164 
   jccx(20)                                      primed=true  jccx(20)=-0.9024 
   jwav(12)                                      primed=true  jwav(12)=123.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8843 
@@ -27157,6 +27319,7 @@ Bar[142] 2020-05-23  O=126.2500 H=128.6900 L=125.8100 C=128.3800 V=5291900
   dsma(40)                                      primed=true  dsma(40)=128.2072 
   dsosc(40)                                     primed=true  dsosc(40)=-1.5779 
   ulsm(20)                                      primed=true  ulsm(20)=123.4597 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-2.0200 
   jccx(20)                                      primed=true  jccx(20)=-0.1714 
   jwav(12)                                      primed=true  jwav(12)=126.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9997 
@@ -27316,6 +27479,7 @@ Bar[143] 2020-05-24  O=128.3800 H=126.6200 L=124.6200 C=125.3700 V=5711700
   dsma(40)                                      primed=true  dsma(40)=127.7960 
   dsosc(40)                                     primed=true  dsosc(40)=-1.1596 
   ulsm(20)                                      primed=true  ulsm(20)=123.8471 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.5734 
   jccx(20)                                      primed=true  jccx(20)=0.0992 
   jwav(12)                                      primed=true  jwav(12)=128.3800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0629 
@@ -27475,6 +27639,7 @@ Bar[144] 2020-05-25  O=125.3700 H=126.6900 L=124.3700 C=125.6900 V=4327700
   dsma(40)                                      primed=true  dsma(40)=127.5627 
   dsosc(40)                                     primed=true  dsosc(40)=-0.8860 
   ulsm(20)                                      primed=true  ulsm(20)=123.7993 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.2446 
   jccx(20)                                      primed=true  jccx(20)=0.1962 
   jwav(12)                                      primed=true  jwav(12)=125.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0853 
@@ -27634,6 +27799,7 @@ Bar[145] 2020-05-26  O=125.6900 H=126.0000 L=121.8100 C=122.2500 V=4568000
   dsma(40)                                      primed=true  dsma(40)=127.0535 
   dsosc(40)                                     primed=true  dsosc(40)=-0.7669 
   ulsm(20)                                      primed=true  ulsm(20)=123.2841 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0270 
   jccx(20)                                      primed=true  jccx(20)=-0.0909 
   jwav(12)                                      primed=true  jwav(12)=125.6900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0783 
@@ -27793,6 +27959,7 @@ Bar[146] 2020-05-27  O=122.2500 H=123.1200 L=118.1900 C=119.3700 V=6859200
   dsma(40)                                      primed=true  dsma(40)=126.2580 
   dsosc(40)                                     primed=true  dsosc(40)=-0.8282 
   ulsm(20)                                      primed=true  ulsm(20)=121.7495 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0024 
   jccx(20)                                      primed=true  jccx(20)=-0.5871 
   jwav(12)                                      primed=true  jwav(12)=122.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0690 
@@ -27952,6 +28119,7 @@ Bar[147] 2020-05-28  O=119.3700 H=121.8700 L=118.0600 C=118.5000 V=5757500
   dsma(40)                                      primed=true  dsma(40)=125.2805 
   dsosc(40)                                     primed=true  dsosc(40)=-1.0080 
   ulsm(20)                                      primed=true  ulsm(20)=119.9445 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0179 
   jccx(20)                                      primed=true  jccx(20)=-0.8128 
   jwav(12)                                      primed=true  jwav(12)=119.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0615 
@@ -28111,6 +28279,7 @@ Bar[148] 2020-05-29  O=118.5000 H=124.0000 L=117.5600 C=123.1900 V=7367000
   dsma(40)                                      primed=true  dsma(40)=125.0096 
   dsosc(40)                                     primed=true  dsosc(40)=-1.0364 
   ulsm(20)                                      primed=true  ulsm(20)=119.4678 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.7958 
   jccx(20)                                      primed=true  jccx(20)=-0.4100 
   jwav(12)                                      primed=true  jwav(12)=118.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0247 
@@ -28270,6 +28439,7 @@ Bar[149] 2020-05-30  O=123.1900 H=127.0000 L=121.0000 C=123.5000 V=6144100
   dsma(40)                                      primed=true  dsma(40)=124.8602 
   dsosc(40)                                     primed=true  dsosc(40)=-0.7920 
   ulsm(20)                                      primed=true  ulsm(20)=120.2665 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.3764 
   jccx(20)                                      primed=true  jccx(20)=0.0227 
   jwav(12)                                      primed=true  jwav(12)=123.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9200 
@@ -28429,6 +28599,7 @@ Bar[150] 2020-05-31  O=123.5000 H=124.4400 L=121.1200 C=122.1900 V=4052700
   dsma(40)                                      primed=true  dsma(40)=124.6955 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4933 
   ulsm(20)                                      primed=true  ulsm(20)=120.8229 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.0486 
   jccx(20)                                      primed=true  jccx(20)=0.2330 
   jwav(12)                                      primed=true  jwav(12)=123.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.7917 
@@ -28588,6 +28759,7 @@ Bar[151] 2020-06-01  O=122.1900 H=122.5000 L=118.9400 C=119.3100 V=5849700
   dsma(40)                                      primed=true  dsma(40)=124.4464 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3701 
   ulsm(20)                                      primed=true  ulsm(20)=120.5053 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.0824 
   jccx(20)                                      primed=true  jccx(20)=0.0621 
   jwav(12)                                      primed=true  jwav(12)=122.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6847 
@@ -28747,6 +28919,7 @@ Bar[152] 2020-06-02  O=119.3100 H=123.7500 L=119.8100 C=123.3100 V=5544700
   dsma(40)                                      primed=true  dsma(40)=124.4002 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3250 
   ulsm(20)                                      primed=true  ulsm(20)=120.5439 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.2469 
   jccx(20)                                      primed=true  jccx(20)=0.2133 
   jwav(12)                                      primed=true  jwav(12)=119.3100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.5610 
@@ -28906,6 +29079,7 @@ Bar[153] 2020-06-03  O=123.3100 H=123.8100 L=121.0000 C=121.1200 V=5032200
   dsma(40)                                      primed=true  dsma(40)=124.3139 
   dsosc(40)                                     primed=true  dsosc(40)=-0.2105 
   ulsm(20)                                      primed=true  ulsm(20)=120.9896 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.4487 
   jccx(20)                                      primed=true  jccx(20)=0.2263 
   jwav(12)                                      primed=true  jwav(12)=123.3100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4624 
@@ -29065,6 +29239,7 @@ Bar[154] 2020-06-04  O=121.1200 H=124.5000 L=122.0000 C=123.3700 V=4400600
   dsma(40)                                      primed=true  dsma(40)=124.3042 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0823 
   ulsm(20)                                      primed=true  ulsm(20)=121.3843 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.6035 
   jccx(20)                                      primed=true  jccx(20)=0.3753 
   jwav(12)                                      primed=true  jwav(12)=121.1200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3694 
@@ -29224,6 +29399,7 @@ Bar[155] 2020-06-05  O=123.3700 H=127.8700 L=124.5000 C=127.3700 V=4894100
   dsma(40)                                      primed=true  dsma(40)=124.3565 
   dsosc(40)                                     primed=true  dsosc(40)=0.1366 
   ulsm(20)                                      primed=true  ulsm(20)=122.9499 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9227 
   jccx(20)                                      primed=true  jccx(20)=0.9795 
   jwav(12)                                      primed=true  jwav(12)=123.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2343 
@@ -29383,6 +29559,7 @@ Bar[156] 2020-06-06  O=127.3700 H=128.5600 L=126.5600 C=128.5000 V=5140000
   dsma(40)                                      primed=true  dsma(40)=124.6170 
   dsosc(40)                                     primed=true  dsosc(40)=0.5029 
   ulsm(20)                                      primed=true  ulsm(20)=125.1666 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.2871 
   jccx(20)                                      primed=true  jccx(20)=1.4019 
   jwav(12)                                      primed=true  jwav(12)=127.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0415 
@@ -29542,6 +29719,7 @@ Bar[157] 2020-06-07  O=128.5000 H=129.6300 L=123.5000 C=123.8700 V=6610900
   dsma(40)                                      primed=true  dsma(40)=124.5483 
   dsosc(40)                                     primed=true  dsosc(40)=0.7353 
   ulsm(20)                                      primed=true  ulsm(20)=126.1100 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.3547 
   jccx(20)                                      primed=true  jccx(20)=1.1098 
   jwav(12)                                      primed=true  jwav(12)=128.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1358 
@@ -29701,6 +29879,7 @@ Bar[158] 2020-06-08  O=123.8700 H=124.8700 L=121.2500 C=122.9400 V=7585200
   dsma(40)                                      primed=true  dsma(40)=124.4193 
   dsosc(40)                                     primed=true  dsosc(40)=0.6418 
   ulsm(20)                                      primed=true  ulsm(20)=125.6139 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.1383 
   jccx(20)                                      primed=true  jccx(20)=0.6377 
   jwav(12)                                      primed=true  jwav(12)=123.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2338 
@@ -29860,6 +30039,7 @@ Bar[159] 2020-06-09  O=122.9400 H=124.3700 L=121.0600 C=121.7500 V=5963100
   dsma(40)                                      primed=true  dsma(40)=124.2960 
   dsosc(40)                                     primed=true  dsosc(40)=0.3696 
   ulsm(20)                                      primed=true  ulsm(20)=124.6990 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8548 
   jccx(20)                                      primed=true  jccx(20)=0.1448 
   jwav(12)                                      primed=true  jwav(12)=122.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2859 
@@ -30019,6 +30199,7 @@ Bar[160] 2020-06-10  O=121.7500 H=124.8700 L=122.3100 C=124.4400 V=6045500
   dsma(40)                                      primed=true  dsma(40)=124.2987 
   dsosc(40)                                     primed=true  dsosc(40)=0.1496 
   ulsm(20)                                      primed=true  ulsm(20)=124.2249 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.6652 
   jccx(20)                                      primed=true  jccx(20)=0.0697 
   jwav(12)                                      primed=true  jwav(12)=121.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3113 
@@ -30178,6 +30359,7 @@ Bar[161] 2020-06-11  O=124.4400 H=123.6200 L=121.0000 C=122.0000 V=8443300
   dsma(40)                                      primed=true  dsma(40)=124.2894 
   dsosc(40)                                     primed=true  dsosc(40)=0.0323 
   ulsm(20)                                      primed=true  ulsm(20)=123.8814 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.5120 
   jccx(20)                                      primed=true  jccx(20)=-0.0843 
   jwav(12)                                      primed=true  jwav(12)=124.4400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3084 
@@ -30337,6 +30519,7 @@ Bar[162] 2020-06-12  O=122.0000 H=124.0600 L=120.8700 C=122.3700 V=6464700
   dsma(40)                                      primed=true  dsma(40)=124.2689 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0856 
   ulsm(20)                                      primed=true  ulsm(20)=123.1966 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.3156 
   jccx(20)                                      primed=true  jccx(20)=-0.1972 
   jwav(12)                                      primed=true  jwav(12)=122.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2798 
@@ -30496,6 +30679,7 @@ Bar[163] 2020-06-13  O=122.3700 H=125.8700 L=122.0600 C=122.9400 V=6248300
   dsma(40)                                      primed=true  dsma(40)=124.2390 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1797 
   ulsm(20)                                      primed=true  ulsm(20)=122.8647 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.2013 
   jccx(20)                                      primed=true  jccx(20)=-0.2030 
   jwav(12)                                      primed=true  jwav(12)=122.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2374 
@@ -30655,6 +30839,7 @@ Bar[164] 2020-06-14  O=122.9400 H=125.1900 L=122.7500 C=124.0000 V=4357200
   dsma(40)                                      primed=true  dsma(40)=124.2339 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1714 
   ulsm(20)                                      primed=true  ulsm(20)=122.9599 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.1746 
   jccx(20)                                      primed=true  jccx(20)=-0.0755 
   jwav(12)                                      primed=true  jwav(12)=122.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1967 
@@ -30814,6 +30999,7 @@ Bar[165] 2020-06-15  O=124.0000 H=125.6200 L=122.6900 C=123.1900 V=4774700
   dsma(40)                                      primed=true  dsma(40)=124.2192 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1124 
   ulsm(20)                                      primed=true  ulsm(20)=123.1110 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.1629 
   jccx(20)                                      primed=true  jccx(20)=-0.0259 
   jwav(12)                                      primed=true  jwav(12)=124.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1616 
@@ -30973,6 +31159,7 @@ Bar[166] 2020-06-16  O=123.1900 H=126.0000 L=122.8700 C=124.5600 V=6216900
   dsma(40)                                      primed=true  dsma(40)=124.2212 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0467 
   ulsm(20)                                      primed=true  ulsm(20)=123.3576 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.1701 
   jccx(20)                                      primed=true  jccx(20)=0.1053 
   jwav(12)                                      primed=true  jwav(12)=123.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1356 
@@ -31132,6 +31319,7 @@ Bar[167] 2020-06-17  O=124.5600 H=128.5000 L=125.5000 C=127.2500 V=6266900
   dsma(40)                                      primed=true  dsma(40)=124.2627 
   dsosc(40)                                     primed=true  dsosc(40)=0.1096 
   ulsm(20)                                      primed=true  ulsm(20)=124.3651 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.3061 
   jccx(20)                                      primed=true  jccx(20)=0.4833 
   jwav(12)                                      primed=true  jwav(12)=124.5600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1214 
@@ -31291,6 +31479,7 @@ Bar[168] 2020-06-18  O=127.2500 H=126.7500 L=124.2500 C=125.8700 V=5584800
   dsma(40)                                      primed=true  dsma(40)=124.3304 
   dsosc(40)                                     primed=true  dsosc(40)=0.3367 
   ulsm(20)                                      primed=true  ulsm(20)=125.3938 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.4261 
   jccx(20)                                      primed=true  jccx(20)=0.6399 
   jwav(12)                                      primed=true  jwav(12)=127.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1141 
@@ -31450,6 +31639,7 @@ Bar[169] 2020-06-19  O=125.8700 H=129.7500 L=128.0000 C=128.8600 V=5284500
   dsma(40)                                      primed=true  dsma(40)=124.6353 
   dsosc(40)                                     primed=true  dsosc(40)=0.5387 
   ulsm(20)                                      primed=true  ulsm(20)=126.4662 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.5314 
   jccx(20)                                      primed=true  jccx(20)=0.9322 
   jwav(12)                                      primed=true  jwav(12)=125.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1224 
@@ -31609,6 +31799,7 @@ Bar[170] 2020-06-20  O=128.8600 H=132.6900 L=128.3800 C=132.0000 V=7554500
   dsma(40)                                      primed=true  dsma(40)=125.4041 
   dsosc(40)                                     primed=true  dsosc(40)=0.8350 
   ulsm(20)                                      primed=true  ulsm(20)=128.4455 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.7667 
   jccx(20)                                      primed=true  jccx(20)=1.4276 
   jwav(12)                                      primed=true  jwav(12)=128.8600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2021 
@@ -31768,6 +31959,7 @@ Bar[171] 2020-06-21  O=132.0000 H=133.9400 L=130.6900 C=130.7500 V=7209500
   dsma(40)                                      primed=true  dsma(40)=126.1938 
   dsosc(40)                                     primed=true  dsosc(40)=1.1818 
   ulsm(20)                                      primed=true  ulsm(20)=130.2480 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9277 
   jccx(20)                                      primed=true  jccx(20)=1.4648 
   jwav(12)                                      primed=true  jwav(12)=132.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3135 
@@ -31927,6 +32119,7 @@ Bar[172] 2020-06-22  O=130.7500 H=136.5000 L=131.6300 C=134.7500 V=8424800
   dsma(40)                                      primed=true  dsma(40)=127.7298 
   dsosc(40)                                     primed=true  dsosc(40)=1.4361 
   ulsm(20)                                      primed=true  ulsm(20)=132.0406 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0491 
   jccx(20)                                      primed=true  jccx(20)=1.5657 
   jwav(12)                                      primed=true  jwav(12)=130.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5155 
@@ -32086,6 +32279,7 @@ Bar[173] 2020-06-23  O=134.7500 H=137.6900 L=134.3800 C=135.0000 V=5094500
   dsma(40)                                      primed=true  dsma(40)=129.2288 
   dsosc(40)                                     primed=true  dsosc(40)=1.6495 
   ulsm(20)                                      primed=true  ulsm(20)=134.0924 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.1787 
   jccx(20)                                      primed=true  jccx(20)=1.4618 
   jwav(12)                                      primed=true  jwav(12)=134.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.7194 
@@ -32245,6 +32439,7 @@ Bar[174] 2020-06-24  O=135.0000 H=135.5600 L=132.0000 C=132.3800 V=4443600
   dsma(40)                                      primed=true  dsma(40)=129.8893 
   dsosc(40)                                     primed=true  dsosc(40)=1.6767 
   ulsm(20)                                      primed=true  ulsm(20)=134.9982 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0768 
   jccx(20)                                      primed=true  jccx(20)=1.0656 
   jwav(12)                                      primed=true  jwav(12)=135.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8435 
@@ -32404,6 +32599,7 @@ Bar[175] 2020-06-25  O=132.3800 H=133.5600 L=131.9400 C=133.3100 V=4591100
   dsma(40)                                      primed=true  dsma(40)=130.5088 
   dsosc(40)                                     primed=true  dsosc(40)=1.4488 
   ulsm(20)                                      primed=true  ulsm(20)=135.1391 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8343 
   jccx(20)                                      primed=true  jccx(20)=0.7282 
   jwav(12)                                      primed=true  jwav(12)=132.3800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9152 
@@ -32563,6 +32759,7 @@ Bar[176] 2020-06-26  O=133.3100 H=135.0000 L=131.9400 C=131.9400 V=5658400
   dsma(40)                                      primed=true  dsma(40)=130.7124 
   dsosc(40)                                     primed=true  dsosc(40)=1.1380 
   ulsm(20)                                      primed=true  ulsm(20)=134.9606 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.5528 
   jccx(20)                                      primed=true  jccx(20)=0.3684 
   jwav(12)                                      primed=true  jwav(12)=133.3100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9429 
@@ -32722,6 +32919,7 @@ Bar[177] 2020-06-27  O=131.9400 H=132.3800 L=129.5600 C=130.0000 V=6094100
   dsma(40)                                      primed=true  dsma(40)=130.6440 
   dsosc(40)                                     primed=true  dsosc(40)=0.7677 
   ulsm(20)                                      primed=true  ulsm(20)=134.0024 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.1687 
   jccx(20)                                      primed=true  jccx(20)=-0.0941 
   jwav(12)                                      primed=true  jwav(12)=131.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8699 
@@ -32881,6 +33079,7 @@ Bar[178] 2020-06-28  O=130.0000 H=131.4400 L=123.7500 C=125.3700 V=14862200
   dsma(40)                                      primed=true  dsma(40)=130.4907 
   dsosc(40)                                     primed=true  dsosc(40)=0.2325 
   ulsm(20)                                      primed=true  ulsm(20)=131.8401 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.3801 
   jccx(20)                                      primed=true  jccx(20)=-1.0320 
   jwav(12)                                      primed=true  jwav(12)=130.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.5530 
@@ -33040,6 +33239,7 @@ Bar[179] 2020-06-29  O=125.3700 H=130.8800 L=126.0000 C=130.1300 V=7544700
   dsma(40)                                      primed=true  dsma(40)=130.4767 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3108 
   ulsm(20)                                      primed=true  ulsm(20)=130.1509 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.7844 
   jccx(20)                                      primed=true  jccx(20)=-1.0229 
   jwav(12)                                      primed=true  jwav(12)=125.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.2111 
@@ -33199,6 +33399,7 @@ Bar[180] 2020-06-30  O=130.1300 H=129.6300 L=126.2500 C=127.1200 V=6985600
   dsma(40)                                      primed=true  dsma(40)=130.2141 
   dsosc(40)                                     primed=true  dsosc(40)=-0.6258 
   ulsm(20)                                      primed=true  ulsm(20)=129.2263 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.9896 
   jccx(20)                                      primed=true  jccx(20)=-1.0544 
   jwav(12)                                      primed=true  jwav(12)=130.1300 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0559 
@@ -33358,6 +33559,7 @@ Bar[181] 2020-07-01  O=127.1200 H=127.2500 L=124.3700 C=125.1900 V=8093000
   dsma(40)                                      primed=true  dsma(40)=129.6431 
   dsosc(40)                                     primed=true  dsosc(40)=-0.9093 
   ulsm(20)                                      primed=true  ulsm(20)=127.6023 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.2658 
   jccx(20)                                      primed=true  jccx(20)=-1.2234 
   jwav(12)                                      primed=true  jwav(12)=127.1200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2648 
@@ -33517,6 +33719,7 @@ Bar[182] 2020-07-02  O=125.1900 H=127.8100 L=121.4400 C=122.0000 V=7590000
   dsma(40)                                      primed=true  dsma(40)=128.3669 
   dsosc(40)                                     primed=true  dsosc(40)=-1.3358 
   ulsm(20)                                      primed=true  ulsm(20)=125.4269 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.5696 
   jccx(20)                                      primed=true  jccx(20)=-1.5324 
   jwav(12)                                      primed=true  jwav(12)=125.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.4839 
@@ -33676,6 +33879,7 @@ Bar[183] 2020-07-03  O=122.0000 H=125.0000 L=120.4400 C=125.0000 V=7451300
   dsma(40)                                      primed=true  dsma(40)=127.6755 
   dsosc(40)                                     primed=true  dsosc(40)=-1.6428 
   ulsm(20)                                      primed=true  ulsm(20)=123.8493 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.6833 
   jccx(20)                                      primed=true  jccx(20)=-1.3682 
   jwav(12)                                      primed=true  jwav(12)=122.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6921 
@@ -33835,6 +34039,7 @@ Bar[184] 2020-07-04  O=125.0000 H=126.8100 L=121.3700 C=123.0000 V=7078000
   dsma(40)                                      primed=true  dsma(40)=126.7056 
   dsosc(40)                                     primed=true  dsosc(40)=-1.6595 
   ulsm(20)                                      primed=true  ulsm(20)=123.0091 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.6070 
   jccx(20)                                      primed=true  jccx(20)=-1.2195 
   jwav(12)                                      primed=true  jwav(12)=125.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8191 
@@ -33994,6 +34199,7 @@ Bar[185] 2020-07-05  O=123.0000 H=124.7500 L=121.6900 C=123.5000 V=7105300
   dsma(40)                                      primed=true  dsma(40)=126.0865 
   dsosc(40)                                     primed=true  dsosc(40)=-1.5452 
   ulsm(20)                                      primed=true  ulsm(20)=122.2499 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.4882 
   jccx(20)                                      primed=true  jccx(20)=-1.0470 
   jwav(12)                                      primed=true  jwav(12)=123.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8890 
@@ -34153,6 +34359,7 @@ Bar[186] 2020-07-06  O=123.5000 H=122.8100 L=120.0000 C=120.0600 V=8778800
   dsma(40)                                      primed=true  dsma(40)=124.9711 
   dsosc(40)                                     primed=true  dsosc(40)=-1.4806 
   ulsm(20)                                      primed=true  ulsm(20)=121.2567 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.3958 
   jccx(20)                                      primed=true  jccx(20)=-1.0962 
   jwav(12)                                      primed=true  jwav(12)=123.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9337 
@@ -34312,6 +34519,7 @@ Bar[187] 2020-07-07  O=120.0600 H=122.2500 L=119.6200 C=121.0000 V=6643900
   dsma(40)                                      primed=true  dsma(40)=124.2332 
   dsosc(40)                                     primed=true  dsosc(40)=-1.4867 
   ulsm(20)                                      primed=true  ulsm(20)=120.1634 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.3082 
   jccx(20)                                      primed=true  jccx(20)=-1.0282 
   jwav(12)                                      primed=true  jwav(12)=120.0600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9583 
@@ -34471,6 +34679,7 @@ Bar[188] 2020-07-08  O=121.0000 H=121.0600 L=115.5000 C=117.7500 V=10563900
   dsma(40)                                      primed=true  dsma(40)=123.0078 
   dsosc(40)                                     primed=true  dsosc(40)=-1.5120 
   ulsm(20)                                      primed=true  ulsm(20)=119.0312 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.2176 
   jccx(20)                                      primed=true  jccx(20)=-1.0807 
   jwav(12)                                      primed=true  jwav(12)=121.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9734 
@@ -34630,6 +34839,7 @@ Bar[189] 2020-07-09  O=117.7500 H=120.0000 L=116.7500 C=119.8700 V=7043100
   dsma(40)                                      primed=true  dsma(40)=122.4229 
   dsosc(40)                                     primed=true  dsosc(40)=-1.4913 
   ulsm(20)                                      primed=true  ulsm(20)=118.1074 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0853 
   jccx(20)                                      primed=true  jccx(20)=-0.9085 
   jwav(12)                                      primed=true  jwav(12)=117.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9809 
@@ -34789,6 +34999,7 @@ Bar[190] 2020-07-10  O=119.8700 H=123.2500 L=119.0600 C=122.0000 V=6438900
   dsma(40)                                      primed=true  dsma(40)=122.3560 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2650 
   ulsm(20)                                      primed=true  ulsm(20)=118.4167 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.7474 
   jccx(20)                                      primed=true  jccx(20)=-0.5158 
   jwav(12)                                      primed=true  jwav(12)=119.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9613 
@@ -34948,6 +35159,7 @@ Bar[191] 2020-07-11  O=122.0000 H=122.7500 L=119.0600 C=119.1900 V=8057700
   dsma(40)                                      primed=true  dsma(40)=121.9895 
   dsosc(40)                                     primed=true  dsosc(40)=-0.9261 
   ulsm(20)                                      primed=true  ulsm(20)=118.6787 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4521 
   jccx(20)                                      primed=true  jccx(20)=-0.3641 
   jwav(12)                                      primed=true  jwav(12)=122.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9150 
@@ -35107,6 +35319,7 @@ Bar[192] 2020-07-12  O=119.1900 H=119.1900 L=115.0600 C=116.3700 V=14240000
   dsma(40)                                      primed=true  dsma(40)=121.4183 
   dsosc(40)                                     primed=true  dsosc(40)=-0.8132 
   ulsm(20)                                      primed=true  ulsm(20)=117.8772 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.3722 
   jccx(20)                                      primed=true  jccx(20)=-0.5355 
   jwav(12)                                      primed=true  jwav(12)=119.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8702 
@@ -35266,6 +35479,7 @@ Bar[193] 2020-07-13  O=116.3700 H=115.0600 L=111.0600 C=113.5000 V=17872300
   dsma(40)                                      primed=true  dsma(40)=120.4450 
   dsosc(40)                                     primed=true  dsosc(40)=-0.9833 
   ulsm(20)                                      primed=true  ulsm(20)=116.2225 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4487 
   jccx(20)                                      primed=true  jccx(20)=-0.8559 
   jwav(12)                                      primed=true  jwav(12)=116.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8441 
@@ -35425,6 +35639,7 @@ Bar[194] 2020-07-14  O=113.5000 H=116.6900 L=113.1200 C=114.2500 V=7831100
   dsma(40)                                      primed=true  dsma(40)=119.5062 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2123 
   ulsm(20)                                      primed=true  ulsm(20)=114.6375 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.5026 
   jccx(20)                                      primed=true  jccx(20)=-0.8629 
   jwav(12)                                      primed=true  jwav(12)=113.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8300 
@@ -35584,6 +35799,7 @@ Bar[195] 2020-07-15  O=114.2500 H=114.8700 L=110.0000 C=110.0000 V=8277700
   dsma(40)                                      primed=true  dsma(40)=117.8521 
   dsosc(40)                                     primed=true  dsosc(40)=-1.3920 
   ulsm(20)                                      primed=true  ulsm(20)=112.8638 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.5774 
   jccx(20)                                      primed=true  jccx(20)=-0.9792 
   jwav(12)                                      primed=true  jwav(12)=114.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.8421 
@@ -35743,6 +35959,7 @@ Bar[196] 2020-07-16  O=110.0000 H=110.8700 L=105.0000 C=105.0600 V=15017800
   dsma(40)                                      primed=true  dsma(40)=115.1425 
   dsosc(40)                                     primed=true  dsosc(40)=-1.6946 
   ulsm(20)                                      primed=true  ulsm(20)=109.8382 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.8484 
   jccx(20)                                      primed=true  jccx(20)=-1.1541 
   jwav(12)                                      primed=true  jwav(12)=110.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.9594 
@@ -35902,6 +36119,7 @@ Bar[197] 2020-07-17  O=105.0600 H=107.2500 L=104.6900 C=107.0000 V=14183300
   dsma(40)                                      primed=true  dsma(40)=113.1010 
   dsosc(40)                                     primed=true  dsosc(40)=-2.0058 
   ulsm(20)                                      primed=true  ulsm(20)=107.1181 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0236 
   jccx(20)                                      primed=true  jccx(20)=-0.8489 
   jwav(12)                                      primed=true  jwav(12)=105.0600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.1616 
@@ -36061,6 +36279,7 @@ Bar[198] 2020-07-18  O=107.0000 H=108.8700 L=103.8700 C=107.8700 V=13921100
   dsma(40)                                      primed=true  dsma(40)=111.7912 
   dsosc(40)                                     primed=true  dsosc(40)=-2.0030 
   ulsm(20)                                      primed=true  ulsm(20)=105.8472 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.9194 
   jccx(20)                                      primed=true  jccx(20)=-0.4228 
   jwav(12)                                      primed=true  jwav(12)=107.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.2986 
@@ -36220,6 +36439,7 @@ Bar[199] 2020-07-19  O=107.8700 H=109.0000 L=104.6900 C=107.0000 V=9683000
   dsma(40)                                      primed=true  dsma(40)=110.7337 
   dsosc(40)                                     primed=true  dsosc(40)=-1.7657 
   ulsm(20)                                      primed=true  ulsm(20)=105.1578 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.7105 
   jccx(20)                                      primed=true  jccx(20)=-0.1125 
   jwav(12)                                      primed=true  jwav(12)=107.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.3740 
@@ -36379,6 +36599,7 @@ Bar[200] 2020-07-20  O=107.0000 H=108.5000 L=105.4400 C=107.1200 V=9187300
   dsma(40)                                      primed=true  dsma(40)=110.0579 
   dsosc(40)                                     primed=true  dsosc(40)=-1.4961 
   ulsm(20)                                      primed=true  ulsm(20)=104.7463 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4611 
   jccx(20)                                      primed=true  jccx(20)=0.1114 
   jwav(12)                                      primed=true  jwav(12)=107.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.3993 
@@ -36538,6 +36759,7 @@ Bar[201] 2020-07-21  O=107.1200 H=113.0600 L=107.0000 C=107.0000 V=11380500
   dsma(40)                                      primed=true  dsma(40)=109.5880 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2293 
   ulsm(20)                                      primed=true  ulsm(20)=104.6653 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.1730 
   jccx(20)                                      primed=true  jccx(20)=0.2593 
   jwav(12)                                      primed=true  jwav(12)=107.1200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.3539 
@@ -36697,6 +36919,7 @@ Bar[202] 2020-07-22  O=107.0000 H=93.0000 L=89.0000 C=91.0000 V=69447300
   dsma(40)                                      primed=true  dsma(40)=106.5766 
   dsosc(40)                                     primed=true  dsosc(40)=-1.2961 
   ulsm(20)                                      primed=true  ulsm(20)=101.5928 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4536 
   jccx(20)                                      primed=true  jccx(20)=-1.6857 
   jwav(12)                                      primed=true  jwav(12)=107.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.4287 
@@ -36856,6 +37079,7 @@ Bar[203] 2020-07-23  O=91.0000 H=94.6200 L=92.5000 C=93.9400 V=26673600
   dsma(40)                                      primed=true  dsma(40)=103.7512 
   dsosc(40)                                     primed=true  dsosc(40)=-1.7887 
   ulsm(20)                                      primed=true  ulsm(20)=96.8171 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0103 
   jccx(20)                                      primed=true  jccx(20)=-1.3061 
   jwav(12)                                      primed=true  jwav(12)=91.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.6482 
@@ -37015,6 +37239,7 @@ Bar[204] 2020-07-24  O=93.9400 H=95.1200 L=92.1200 C=93.8700 V=13768400
   dsma(40)                                      primed=true  dsma(40)=101.1823 
   dsosc(40)                                     primed=true  dsosc(40)=-2.0798 
   ulsm(20)                                      primed=true  ulsm(20)=93.9824 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.1359 
   jccx(20)                                      primed=true  jccx(20)=-0.7182 
   jwav(12)                                      primed=true  jwav(12)=93.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.8347 
@@ -37174,6 +37399,7 @@ Bar[205] 2020-07-25  O=93.8700 H=96.0000 L=94.6200 C=95.5000 V=11371600
   dsma(40)                                      primed=true  dsma(40)=99.7778 
   dsosc(40)                                     primed=true  dsosc(40)=-1.9774 
   ulsm(20)                                      primed=true  ulsm(20)=92.4690 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.9822 
   jccx(20)                                      primed=true  jccx(20)=-0.1824 
   jwav(12)                                      primed=true  jwav(12)=93.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.9357 
@@ -37333,6 +37559,7 @@ Bar[206] 2020-07-26  O=95.5000 H=95.5600 L=92.8100 C=93.0000 V=9872200
   dsma(40)                                      primed=true  dsma(40)=98.3037 
   dsosc(40)                                     primed=true  dsosc(40)=-1.7399 
   ulsm(20)                                      primed=true  ulsm(20)=91.5005 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.7247 
   jccx(20)                                      primed=true  jccx(20)=0.0252 
   jwav(12)                                      primed=true  jwav(12)=95.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.9615 
@@ -37492,6 +37719,7 @@ Bar[207] 2020-07-27  O=93.0000 H=95.3100 L=94.2500 C=94.9400 V=9450500
   dsma(40)                                      primed=true  dsma(40)=97.6808 
   dsosc(40)                                     primed=true  dsosc(40)=-1.4815 
   ulsm(20)                                      primed=true  ulsm(20)=90.9852 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4025 
   jccx(20)                                      primed=true  jccx(20)=0.2535 
   jwav(12)                                      primed=true  jwav(12)=93.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.8469 
@@ -37651,6 +37879,7 @@ Bar[208] 2020-07-28  O=94.9400 H=99.0000 L=96.2500 C=98.2500 V=11083300
   dsma(40)                                      primed=true  dsma(40)=97.7614 
   dsosc(40)                                     primed=true  dsosc(40)=-1.1328 
   ulsm(20)                                      primed=true  ulsm(20)=91.9360 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.1521 
   jccx(20)                                      primed=true  jccx(20)=0.7309 
   jwav(12)                                      primed=true  jwav(12)=94.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.4772 
@@ -37810,6 +38039,7 @@ Bar[209] 2020-07-29  O=98.2500 H=98.8100 L=96.3700 C=96.7500 V=9552800
   dsma(40)                                      primed=true  dsma(40)=97.6712 
   dsosc(40)                                     primed=true  dsosc(40)=-0.7138 
   ulsm(20)                                      primed=true  ulsm(20)=93.2744 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.7008 
   jccx(20)                                      primed=true  jccx(20)=0.9374 
   jwav(12)                                      primed=true  jwav(12)=98.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-1.0703 
@@ -37969,6 +38199,7 @@ Bar[210] 2020-07-30  O=96.7500 H=96.8100 L=93.6900 C=94.8100 V=11108400
   dsma(40)                                      primed=true  dsma(40)=97.5211 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4197 
   ulsm(20)                                      primed=true  ulsm(20)=93.7817 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0061 
   jccx(20)                                      primed=true  jccx(20)=0.8365 
   jwav(12)                                      primed=true  jwav(12)=96.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.7948 
@@ -38128,6 +38359,7 @@ Bar[211] 2020-07-31  O=94.8100 H=95.9400 L=93.5000 C=94.3700 V=10374200
   dsma(40)                                      primed=true  dsma(40)=97.4048 
   dsosc(40)                                     primed=true  dsosc(40)=-0.2952 
   ulsm(20)                                      primed=true  ulsm(20)=93.7910 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.1507 
   jccx(20)                                      primed=true  jccx(20)=0.6386 
   jwav(12)                                      primed=true  jwav(12)=94.8100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6168 
@@ -38287,6 +38519,7 @@ Bar[212] 2020-08-01  O=94.3700 H=94.4400 L=90.0000 C=91.5600 V=16701900
   dsma(40)                                      primed=true  dsma(40)=97.1953 
   dsosc(40)                                     primed=true  dsosc(40)=-0.2868 
   ulsm(20)                                      primed=true  ulsm(20)=93.2130 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.1394 
   jccx(20)                                      primed=true  jccx(20)=0.2459 
   jwav(12)                                      primed=true  jwav(12)=94.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6202 
@@ -38446,6 +38679,7 @@ Bar[213] 2020-08-02  O=91.5600 H=92.9400 L=90.1900 C=90.2500 V=13741900
   dsma(40)                                      primed=true  dsma(40)=96.8607 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3854 
   ulsm(20)                                      primed=true  ulsm(20)=92.0024 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9891 
   jccx(20)                                      primed=true  jccx(20)=-0.1353 
   jwav(12)                                      primed=true  jwav(12)=91.5600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6981 
@@ -38605,6 +38839,7 @@ Bar[214] 2020-08-03  O=90.2500 H=93.9400 L=90.5000 C=93.9400 V=8523600
   dsma(40)                                      primed=true  dsma(40)=96.6959 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4514 
   ulsm(20)                                      primed=true  ulsm(20)=91.6132 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9805 
   jccx(20)                                      primed=true  jccx(20)=-0.0799 
   jwav(12)                                      primed=true  jwav(12)=90.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.7399 
@@ -38764,6 +38999,7 @@ Bar[215] 2020-08-04  O=93.9400 H=95.5000 L=92.1200 C=93.6200 V=9551900
   dsma(40)                                      primed=true  dsma(40)=96.5577 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3596 
   ulsm(20)                                      primed=true  ulsm(20)=92.0727 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.1022 
   jccx(20)                                      primed=true  jccx(20)=0.0695 
   jwav(12)                                      primed=true  jwav(12)=93.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.7459 
@@ -38923,6 +39159,7 @@ Bar[216] 2020-08-05  O=93.6200 H=97.0600 L=94.1200 C=97.0000 V=8680500
   dsma(40)                                      primed=true  dsma(40)=96.5664 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1584 
   ulsm(20)                                      primed=true  ulsm(20)=93.1117 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.2881 
   jccx(20)                                      primed=true  jccx(20)=0.4979 
   jwav(12)                                      primed=true  jwav(12)=93.6200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.6594 
@@ -39082,6 +39319,7 @@ Bar[217] 2020-08-06  O=97.0000 H=97.5000 L=94.8700 C=95.0000 V=7151700
   dsma(40)                                      primed=true  dsma(40)=96.5541 
   dsosc(40)                                     primed=true  dsosc(40)=0.0630 
   ulsm(20)                                      primed=true  ulsm(20)=94.2265 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.4376 
   jccx(20)                                      primed=true  jccx(20)=0.6324 
   jwav(12)                                      primed=true  jwav(12)=97.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.5049 
@@ -39241,6 +39479,7 @@ Bar[218] 2020-08-07  O=95.0000 H=96.2500 L=93.0000 C=95.8700 V=9673100
   dsma(40)                                      primed=true  dsma(40)=96.5366 
   dsosc(40)                                     primed=true  dsosc(40)=0.2048 
   ulsm(20)                                      primed=true  ulsm(20)=94.8565 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.4548 
   jccx(20)                                      primed=true  jccx(20)=0.6774 
   jwav(12)                                      primed=true  jwav(12)=95.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.3557 
@@ -39400,6 +39639,7 @@ Bar[219] 2020-08-08  O=95.8700 H=96.3700 L=93.8700 C=94.0600 V=6264700
   dsma(40)                                      primed=true  dsma(40)=96.4613 
   dsosc(40)                                     primed=true  dsosc(40)=0.2430 
   ulsm(20)                                      primed=true  ulsm(20)=95.1191 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.3779 
   jccx(20)                                      primed=true  jccx(20)=0.5310 
   jwav(12)                                      primed=true  jwav(12)=95.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.2375 
@@ -39559,6 +39799,7 @@ Bar[220] 2020-08-09  O=94.0600 H=95.0000 L=93.0000 C=94.6200 V=8541600
   dsma(40)                                      primed=true  dsma(40)=96.4130 
   dsosc(40)                                     primed=true  dsosc(40)=0.2101 
   ulsm(20)                                      primed=true  ulsm(20)=95.0264 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.2254 
   jccx(20)                                      primed=true  jccx(20)=0.4068 
   jwav(12)                                      primed=true  jwav(12)=94.0600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.1498 
@@ -39718,6 +39959,7 @@ Bar[221] 2020-08-10  O=94.6200 H=94.8700 L=92.6200 C=93.7500 V=8358000
   dsma(40)                                      primed=true  dsma(40)=96.3646 
   dsosc(40)                                     primed=true  dsosc(40)=0.1452 
   ulsm(20)                                      primed=true  ulsm(20)=94.8510 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0582 
   jccx(20)                                      primed=true  jccx(20)=0.2594 
   jwav(12)                                      primed=true  jwav(12)=94.6200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0907 
@@ -39877,6 +40119,7 @@ Bar[222] 2020-08-11  O=93.7500 H=98.2500 L=93.5600 C=98.0000 V=18720800
   dsma(40)                                      primed=true  dsma(40)=96.3947 
   dsosc(40)                                     primed=true  dsosc(40)=0.1470 
   ulsm(20)                                      primed=true  ulsm(20)=95.3589 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.0115 
   jccx(20)                                      primed=true  jccx(20)=0.4734 
   jwav(12)                                      primed=true  jwav(12)=93.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0361 
@@ -40036,6 +40279,7 @@ Bar[223] 2020-08-12  O=98.0000 H=105.1200 L=98.3700 C=103.9400 V=19683100
   dsma(40)                                      primed=true  dsma(40)=96.7544 
   dsosc(40)                                     primed=true  dsosc(40)=0.3814 
   ulsm(20)                                      primed=true  ulsm(20)=97.7544 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.2711 
   jccx(20)                                      primed=true  jccx(20)=1.2954 
   jwav(12)                                      primed=true  jwav(12)=98.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1216 
@@ -40195,6 +40439,7 @@ Bar[224] 2020-08-13  O=103.9400 H=108.4400 L=104.4400 C=107.8700 V=13682500
   dsma(40)                                      primed=true  dsma(40)=97.9556 
   dsosc(40)                                     primed=true  dsosc(40)=0.8645 
   ulsm(20)                                      primed=true  ulsm(20)=101.5101 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.6943 
   jccx(20)                                      primed=true  jccx(20)=1.6395 
   jwav(12)                                      primed=true  jwav(12)=103.9400 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.4542 
@@ -40354,6 +40599,7 @@ Bar[225] 2020-08-14  O=107.8700 H=109.8700 L=106.0000 C=106.0600 V=10668100
   dsma(40)                                      primed=true  dsma(40)=99.2804 
   dsosc(40)                                     primed=true  dsosc(40)=1.3078 
   ulsm(20)                                      primed=true  ulsm(20)=104.6880 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.9253 
   jccx(20)                                      primed=true  jccx(20)=1.3235 
   jwav(12)                                      primed=true  jwav(12)=107.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8025 
@@ -40513,6 +40759,7 @@ Bar[226] 2020-08-15  O=106.0600 H=105.0000 L=101.8100 C=104.5000 V=9710600
   dsma(40)                                      primed=true  dsma(40)=100.2253 
   dsosc(40)                                     primed=true  dsosc(40)=1.4481 
   ulsm(20)                                      primed=true  ulsm(20)=106.2348 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.8241 
   jccx(20)                                      primed=true  jccx(20)=0.8348 
   jwav(12)                                      primed=true  jwav(12)=106.0600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.0083 
@@ -40672,6 +40919,7 @@ Bar[227] 2020-08-16  O=104.5000 H=106.0000 L=104.1200 C=105.0000 V=3113100
   dsma(40)                                      primed=true  dsma(40)=101.0264 
   dsosc(40)                                     primed=true  dsosc(40)=1.3422 
   ulsm(20)                                      primed=true  ulsm(20)=106.9403 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.5715 
   jccx(20)                                      primed=true  jccx(20)=0.4492 
   jwav(12)                                      primed=true  jwav(12)=104.5000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1199 
@@ -40831,6 +41079,7 @@ Bar[228] 2020-08-17  O=105.0000 H=104.9400 L=103.3700 C=104.1900 V=5682000
   dsma(40)                                      primed=true  dsma(40)=101.4807 
   dsosc(40)                                     primed=true  dsosc(40)=1.1489 
   ulsm(20)                                      primed=true  ulsm(20)=107.1578 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=1.2520 
   jccx(20)                                      primed=true  jccx(20)=0.1258 
   jwav(12)                                      primed=true  jwav(12)=105.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1654 
@@ -40990,6 +41239,7 @@ Bar[229] 2020-08-18  O=104.1900 H=104.5000 L=102.1200 C=103.0600 V=5763600
   dsma(40)                                      primed=true  dsma(40)=101.6585 
   dsosc(40)                                     primed=true  dsosc(40)=0.9008 
   ulsm(20)                                      primed=true  ulsm(20)=106.7085 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8525 
   jccx(20)                                      primed=true  jccx(20)=-0.1828 
   jwav(12)                                      primed=true  jwav(12)=104.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1165 
@@ -41149,6 +41399,7 @@ Bar[230] 2020-08-19  O=103.0600 H=104.4400 L=102.2500 C=103.4200 V=5340000
   dsma(40)                                      primed=true  dsma(40)=101.7962 
   dsosc(40)                                     primed=true  dsosc(40)=0.6254 
   ulsm(20)                                      primed=true  ulsm(20)=106.0233 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.4568 
   jccx(20)                                      primed=true  jccx(20)=-0.3817 
   jwav(12)                                      primed=true  jwav(12)=103.0600 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9974 
@@ -41308,6 +41559,7 @@ Bar[231] 2020-08-20  O=103.4200 H=106.3100 L=103.3700 C=105.2700 V=6220800
   dsma(40)                                      primed=true  dsma(40)=101.9802 
   dsosc(40)                                     primed=true  dsosc(40)=0.4236 
   ulsm(20)                                      primed=true  ulsm(20)=105.8040 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.1823 
   jccx(20)                                      primed=true  jccx(20)=-0.3619 
   jwav(12)                                      primed=true  jwav(12)=103.4200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8675 
@@ -41467,6 +41719,7 @@ Bar[232] 2020-08-21  O=105.2700 H=112.8700 L=107.9400 C=111.8700 V=14680500
   dsma(40)                                      primed=true  dsma(40)=102.5301 
   dsosc(40)                                     primed=true  dsosc(40)=0.4449 
   ulsm(20)                                      primed=true  ulsm(20)=107.2306 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.2089 
   jccx(20)                                      primed=true  jccx(20)=0.3857 
   jwav(12)                                      primed=true  jwav(12)=105.2700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.7971 
@@ -41626,6 +41879,7 @@ Bar[233] 2020-08-22  O=111.8700 H=116.5000 L=112.5000 C=116.0000 V=9933000
   dsma(40)                                      primed=true  dsma(40)=103.7993 
   dsosc(40)                                     primed=true  dsosc(40)=0.7538 
   ulsm(20)                                      primed=true  ulsm(20)=110.3878 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.5135 
   jccx(20)                                      primed=true  jccx(20)=0.9796 
   jwav(12)                                      primed=true  jwav(12)=111.8700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.8493 
@@ -41785,6 +42039,7 @@ Bar[234] 2020-08-23  O=116.0000 H=119.1900 L=115.4400 C=116.6200 V=11329500
   dsma(40)                                      primed=true  dsma(40)=105.6423 
   dsosc(40)                                     primed=true  dsosc(40)=1.1500 
   ulsm(20)                                      primed=true  ulsm(20)=113.6387 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.7925 
   jccx(20)                                      primed=true  jccx(20)=0.9851 
   jwav(12)                                      primed=true  jwav(12)=116.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9918 
@@ -41944,6 +42199,7 @@ Bar[235] 2020-08-24  O=116.6200 H=121.0000 L=115.5000 C=118.2800 V=8145300
   dsma(40)                                      primed=true  dsma(40)=107.8795 
   dsosc(40)                                     primed=true  dsosc(40)=1.4162 
   ulsm(20)                                      primed=true  ulsm(20)=116.3885 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.9452 
   jccx(20)                                      primed=true  jccx(20)=0.8370 
   jwav(12)                                      primed=true  jwav(12)=116.6200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.1654 
@@ -42103,6 +42359,7 @@ Bar[236] 2020-08-25  O=118.2800 H=122.1200 L=112.2500 C=113.3700 V=16644700
   dsma(40)                                      primed=true  dsma(40)=108.8771 
   dsosc(40)                                     primed=true  dsosc(40)=1.4536 
   ulsm(20)                                      primed=true  ulsm(20)=117.5887 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.8213 
   jccx(20)                                      primed=true  jccx(20)=0.2149 
   jwav(12)                                      primed=true  jwav(12)=118.2800 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2687 
@@ -42262,6 +42519,7 @@ Bar[237] 2020-08-26  O=113.3700 H=111.9400 L=107.5600 C=109.0000 V=12593800
   dsma(40)                                      primed=true  dsma(40)=108.8951 
   dsosc(40)                                     primed=true  dsosc(40)=1.1713 
   ulsm(20)                                      primed=true  ulsm(20)=116.3711 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=0.3173 
   jccx(20)                                      primed=true  jccx(20)=-0.8100 
   jwav(12)                                      primed=true  jwav(12)=113.3700 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=1.2221 
@@ -42421,6 +42679,7 @@ Bar[238] 2020-08-27  O=109.0000 H=112.7500 L=106.5600 C=109.7000 V=7138100
   dsma(40)                                      primed=true  dsma(40)=108.9644 
   dsosc(40)                                     primed=true  dsosc(40)=0.6882 
   ulsm(20)                                      primed=true  ulsm(20)=114.4497 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.2548 
   jccx(20)                                      primed=true  jccx(20)=-1.2529 
   jwav(12)                                      primed=true  jwav(12)=109.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.9631 
@@ -42580,6 +42839,7 @@ Bar[239] 2020-08-28  O=109.7000 H=110.1900 L=106.8700 C=109.2500 V=7442300
   dsma(40)                                      primed=true  dsma(40)=108.9735 
   dsosc(40)                                     primed=true  dsosc(40)=0.2553 
   ulsm(20)                                      primed=true  ulsm(20)=112.8642 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.7149 
   jccx(20)                                      primed=true  jccx(20)=-1.4034 
   jwav(12)                                      primed=true  jwav(12)=109.7000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.6466 
@@ -42739,6 +42999,7 @@ Bar[240] 2020-08-29  O=109.2500 H=107.9400 L=104.5000 C=107.0000 V=9442300
   dsma(40)                                      primed=true  dsma(40)=108.9495 
   dsosc(40)                                     primed=true  dsosc(40)=-0.0973 
   ulsm(20)                                      primed=true  ulsm(20)=111.0420 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.1587 
   jccx(20)                                      primed=true  jccx(20)=-1.5195 
   jwav(12)                                      primed=true  jwav(12)=109.2500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.3468 
@@ -42898,6 +43159,7 @@ Bar[241] 2020-08-30  O=107.0000 H=109.6900 L=105.7500 C=109.1900 V=7123600
   dsma(40)                                      primed=true  dsma(40)=108.9607 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3723 
   ulsm(20)                                      primed=true  ulsm(20)=109.6309 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.4588 
   jccx(20)                                      primed=true  jccx(20)=-1.3878 
   jwav(12)                                      primed=true  jwav(12)=107.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.1484 
@@ -43057,6 +43319,7 @@ Bar[242] 2020-08-31  O=109.1900 H=111.0600 L=108.6200 C=110.0000 V=7680600
   dsma(40)                                      primed=true  dsma(40)=109.0219 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4715 
   ulsm(20)                                      primed=true  ulsm(20)=109.2020 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.5086 
   jccx(20)                                      primed=true  jccx(20)=-1.1376 
   jwav(12)                                      primed=true  jwav(12)=109.1900 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=0.0408 
@@ -43216,6 +43479,7 @@ Bar[243] 2020-09-01  O=110.0000 H=110.4400 L=107.7500 C=109.2000 V=4839800
   dsma(40)                                      primed=true  dsma(40)=109.0320 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4539 
   ulsm(20)                                      primed=true  ulsm(20)=108.9600 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.4735 
   jccx(20)                                      primed=true  jccx(20)=-0.9503 
   jwav(12)                                      primed=true  jwav(12)=110.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0102 
@@ -43375,6 +43639,7 @@ Bar[244] 2020-09-02  O=109.2000 H=110.1200 L=108.0600 C=110.1200 V=4775500
   dsma(40)                                      primed=true  dsma(40)=109.0887 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4165 
   ulsm(20)                                      primed=true  ulsm(20)=108.8793 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.3765 
   jccx(20)                                      primed=true  jccx(20)=-0.7502 
   jwav(12)                                      primed=true  jwav(12)=109.2000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0311 
@@ -43534,6 +43799,7 @@ Bar[245] 2020-09-03  O=110.1200 H=110.3100 L=108.0000 C=108.0000 V=4008800
   dsma(40)                                      primed=true  dsma(40)=109.0358 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3882 
   ulsm(20)                                      primed=true  ulsm(20)=108.6503 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.2871 
   jccx(20)                                      primed=true  jccx(20)=-0.7178 
   jwav(12)                                      primed=true  jwav(12)=110.1200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0420 
@@ -43693,6 +43959,7 @@ Bar[246] 2020-09-04  O=108.0000 H=110.4400 L=108.1900 C=108.6200 V=4533600
   dsma(40)                                      primed=true  dsma(40)=109.0149 
   dsosc(40)                                     primed=true  dsosc(40)=-0.4024 
   ulsm(20)                                      primed=true  ulsm(20)=108.2371 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.2175 
   jccx(20)                                      primed=true  jccx(20)=-0.6751 
   jwav(12)                                      primed=true  jwav(12)=108.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0478 
@@ -43852,6 +44119,7 @@ Bar[247] 2020-09-05  O=108.6200 H=110.0000 L=108.1200 C=109.7500 V=3741100
   dsma(40)                                      primed=true  dsma(40)=109.0496 
   dsosc(40)                                     primed=true  dsosc(40)=-0.3775 
   ulsm(20)                                      primed=true  ulsm(20)=108.3264 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-1.0505 
   jccx(20)                                      primed=true  jccx(20)=-0.5290 
   jwav(12)                                      primed=true  jwav(12)=108.6200 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0490 
@@ -44011,6 +44279,7 @@ Bar[248] 2020-09-06  O=109.7500 H=110.7500 L=109.0600 C=109.8100 V=4084800
   dsma(40)                                      primed=true  dsma(40)=109.0741 
   dsosc(40)                                     primed=true  dsosc(40)=-0.2573 
   ulsm(20)                                      primed=true  ulsm(20)=108.6885 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.8394 
   jccx(20)                                      primed=true  jccx(20)=-0.3719 
   jwav(12)                                      primed=true  jwav(12)=109.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0491 
@@ -44170,6 +44439,7 @@ Bar[249] 2020-09-07  O=109.8100 H=110.5000 L=108.7500 C=109.0000 V=2685200
   dsma(40)                                      primed=true  dsma(40)=109.0727 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1430 
   ulsm(20)                                      primed=true  ulsm(20)=108.8576 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.6754 
   jccx(20)                                      primed=true  jccx(20)=-0.3028 
   jwav(12)                                      primed=true  jwav(12)=109.8100 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0492 
@@ -44329,6 +44599,7 @@ Bar[250] 2020-09-08  O=109.0000 H=110.5000 L=108.5600 C=108.7500 V=3438000
   dsma(40)                                      primed=true  dsma(40)=109.0687 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1014 
   ulsm(20)                                      primed=true  ulsm(20)=108.7982 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.5644 
   jccx(20)                                      primed=true  jccx(20)=-0.2826 
   jwav(12)                                      primed=true  jwav(12)=109.0000 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0496 
@@ -44488,6 +44759,7 @@ Bar[251] 2020-09-09  O=108.7500 H=109.5000 L=106.6200 C=107.8700 V=2870500
   dsma(40)                                      primed=true  dsma(40)=109.0505 
   dsosc(40)                                     primed=true  dsosc(40)=-0.1211 
   ulsm(20)                                      primed=true  ulsm(20)=108.5412 
+  ulosc(20, 2)                                  primed=true  ulosc(20, 2)=-0.4973 
   jccx(20)                                      primed=true  jccx(20)=-0.3257 
   jwav(12)                                      primed=true  jwav(12)=108.7500 
   javel(5, 30, 1, 3)                            primed=true  javel(5, 30, 1, 3)=-0.0535 

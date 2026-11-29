@@ -245,6 +245,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.UltimateSmoother, desc(IndicatorIdentifier.UltimateSmoother, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Smoother, P.Price),
   ])],
+  [IndicatorIdentifier.UltimateOscillatorEhlers, desc(IndicatorIdentifier.UltimateOscillatorEhlers, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

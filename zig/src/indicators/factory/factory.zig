@@ -96,6 +96,7 @@ const emd_mod = @import("../john_ehlers/empirical_mode_decomposition/empirical_m
 const dsma_mod = @import("../john_ehlers/deviation_scaled_moving_average/deviation_scaled_moving_average.zig");
 const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
+const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1918,6 +1919,54 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ulsm_mod.UltimateSmoother) };
         },
 
+        .ultimate_oscillator_ehlers => blk: {
+            var options = ehlers_ulosc_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "bandEdge")) {
+                    options.band_edge = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "bandwidth")) {
+                    options.bandwidth = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = ehlers_ulosc_mod.UltimateOscillator.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(ehlers_ulosc_mod.UltimateOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ehlers_ulosc_mod.UltimateOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3644,6 +3693,54 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .ultimate_smoother,
             \\{"period": 0.5}
+        ),
+    );
+
+    const ulosc_default = try create(allocator, .ultimate_oscillator_ehlers, "");
+    defer ulosc_default.deinit(allocator);
+    var ulosc_meta: metadata_mod.Metadata = undefined;
+    ulosc_default.indicator.metadata(&ulosc_meta);
+    try std.testing.expectEqualStrings("ulosc(20, 2)", ulosc_meta.mnemonic);
+    try std.testing.expectEqualStrings("Ultimate Oscillator ulosc(20, 2)", ulosc_meta.description);
+
+    const ulosc_custom = try create(
+        allocator,
+        .ultimate_oscillator_ehlers,
+        \\{"bandEdge": 20.5, "bandwidth": 1.5, "barComponent": 5}
+        ,
+    );
+    defer ulosc_custom.deinit(allocator);
+    ulosc_custom.indicator.metadata(&ulosc_meta);
+    try std.testing.expectEqualStrings("ulosc(20.5, 1.5, hl/2)", ulosc_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_oscillator_ehlers,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_oscillator_ehlers,
+            \\{"bandEdge": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_oscillator_ehlers,
+            \\{"bandEdge": "20"}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .ultimate_oscillator_ehlers,
+            \\{"bandEdge": 0.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .ultimate_oscillator_ehlers,
+            \\{"bandwidth": 1.2}
         ),
     );
 }

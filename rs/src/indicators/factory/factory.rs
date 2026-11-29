@@ -168,6 +168,10 @@ use crate::indicators::john_ehlers::hurst_coefficient::{
 use crate::indicators::john_ehlers::ultimate_smoother::{
     UltimateSmoother, UltimateSmootherParams,
 };
+use crate::indicators::john_ehlers::ultimate_oscillator::{
+    UltimateOscillator as EhlersUltimateOscillator,
+    UltimateOscillatorParams as EhlersUltimateOscillatorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2526,6 +2530,56 @@ pub fn create_indicator(
             }
             Ok(Box::new(UltimateSmoother::new(&options)?))
         }
+        Identifier::UltimateOscillatorEhlers => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(EhlersUltimateOscillator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = EhlersUltimateOscillatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "bandEdge" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.band_edge = *number;
+                        }
+                        _ => return Err("bandEdge must be a finite real >= 1".to_string()),
+                    },
+                    "bandwidth" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.bandwidth = *number;
+                        }
+                        _ => return Err("bandwidth must be a finite real >= 1.4".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(EhlersUltimateOscillator::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4383,6 +4437,39 @@ mod tests {
             assert!(
                 create_indicator(Identifier::UltimateSmoother, bad_ulsm_json).is_err(),
                 "expected error for {bad_ulsm_json}"
+            );
+        }
+
+        let ulosc_default =
+            create_indicator(Identifier::UltimateOscillatorEhlers, "{}").unwrap();
+        assert_eq!(ulosc_default.metadata().mnemonic, "ulosc(20, 2)");
+        assert_eq!(
+            ulosc_default.metadata().description,
+            "Ultimate Oscillator ulosc(20, 2)"
+        );
+        assert_eq!(ulosc_default.metadata().outputs.len(), 1);
+
+        let ulosc_custom = create_indicator(
+            Identifier::UltimateOscillatorEhlers,
+            r#"{"bandEdge": 20.5, "bandwidth": 1.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(ulosc_custom.metadata().mnemonic, "ulosc(20.5, 1.5, hl/2)");
+
+        for bad_ulosc_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"bandEdge": null}"#,
+            r#"{"bandEdge": 0.5}"#,
+            r#"{"bandwidth": 1.2}"#,
+            r#"{"bandEdge": 0}"#,
+            r#"{"bandEdge": -5}"#,
+            r#"{"bandEdge": true}"#,
+            r#"{"bandEdge": "20"}"#,
+            r#"{"bandEdge": 20, "bandEdge": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::UltimateOscillatorEhlers, bad_ulosc_json).is_err(),
+                "expected error for {bad_ulosc_json}"
             );
         }
     }

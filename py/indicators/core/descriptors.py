@@ -287,6 +287,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.ULTIMATE_SMOOTHER: _d(
         Id.ULTIMATE_SMOOTHER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
+    Id.ULTIMATE_OSCILLATOR_EHLERS: _d(
+        Id.ULTIMATE_OSCILLATOR_EHLERS, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 
