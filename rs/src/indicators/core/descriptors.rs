@@ -1212,6 +1212,45 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             },
         ],
     },
+    Descriptor {
+        identifier: UltimateChannel,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: BarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor {
+                kind: 1,
+                shape: Scalar,
+                role: Smoother,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 2,
+                shape: Scalar,
+                role: Volatility,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 3,
+                shape: Scalar,
+                role: Envelope,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 4,
+                shape: Scalar,
+                role: Envelope,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 5,
+                shape: Band,
+                role: Envelope,
+                pane: Price,
+            },
+        ],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

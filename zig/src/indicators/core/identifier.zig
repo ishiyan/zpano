@@ -158,6 +158,8 @@ pub const Identifier = enum(u8) {
     ultimate_oscillator_ehlers = 153,
     /// Identifies Ehlers' Ultimate Bands (ULB) indicator.
     ultimate_bands = 154,
+    /// Identifies Ehlers' Ultimate Channel (ULCH) indicator.
+    ultimate_channel = 155,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -469,6 +471,7 @@ pub const Identifier = enum(u8) {
             .ultimate_smoother => "ultimateSmoother",
             .ultimate_oscillator_ehlers => "ultimateOscillatorEhlers",
             .ultimate_bands => "ultimateBands",
+            .ultimate_channel => "ultimateChannel",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -677,6 +680,7 @@ pub const Identifier = enum(u8) {
             .{ "ultimateSmoother", Identifier.ultimate_smoother },
             .{ "ultimateOscillatorEhlers", Identifier.ultimate_oscillator_ehlers },
             .{ "ultimateBands", Identifier.ultimate_bands },
+            .{ "ultimateChannel", Identifier.ultimate_channel },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

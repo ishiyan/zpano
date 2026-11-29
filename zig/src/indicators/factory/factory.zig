@@ -98,6 +98,7 @@ const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
+const ulch_mod = @import("../john_ehlers/ultimate_channel/ultimate_channel.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2019,6 +2020,60 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ulb_mod.UltimateBands) };
         },
 
+        .ultimate_channel => blk: {
+            var options = ulch_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "strLength")) {
+                    options.str_length = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "numStrs")) {
+                    options.num_strs = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = ulch_mod.UltimateChannel.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(ulch_mod.UltimateChannel, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ulch_mod.UltimateChannel) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3836,6 +3891,49 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .ultimate_bands,
             \\{"numStandardDeviations": -0.5}
+        ),
+    );
+
+    const ulch_default = try create(allocator, .ultimate_channel, "");
+    defer ulch_default.deinit(allocator);
+    var ulch_meta: metadata_mod.Metadata = undefined;
+    ulch_default.indicator.metadata(&ulch_meta);
+    try std.testing.expectEqualStrings("ulch(20, 20, 1)", ulch_meta.mnemonic);
+    try std.testing.expectEqualStrings("Ultimate Channel ulch(20, 20, 1)", ulch_meta.description);
+    try std.testing.expectEqual(@as(usize, 5), ulch_meta.outputs_len);
+
+    const ulch_custom = try create(
+        allocator,
+        .ultimate_channel,
+        \\{"length": 10.5, "strLength": 15.5, "numStrs": 0, "barComponent": 5}
+        ,
+    );
+    defer ulch_custom.deinit(allocator);
+    ulch_custom.indicator.metadata(&ulch_meta);
+    try std.testing.expectEqualStrings("ulch(10.5, 15.5, 0, hl/2)", ulch_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_channel,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_channel,
+            \\{"length": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .ultimate_channel,
+            \\{"length": 0.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .ultimate_channel,
+            \\{"numStrs": -0.5}
         ),
     );
 }

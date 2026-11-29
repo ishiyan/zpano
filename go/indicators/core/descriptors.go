@@ -479,6 +479,17 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 5 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Price},
 		},
 	},
+	UltimateChannel: {
+		Identifier: UltimateChannel, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Center */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 2 /* SmoothedTrueRange */, Shape: shape.Scalar, Role: Volatility, Pane: Own},
+			{Kind: 3 /* Upper */, Shape: shape.Scalar, Role: Envelope, Pane: Price},
+			{Kind: 4 /* Lower */, Shape: shape.Scalar, Role: Envelope, Pane: Price},
+			{Kind: 5 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

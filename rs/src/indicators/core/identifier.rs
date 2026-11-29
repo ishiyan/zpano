@@ -176,6 +176,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Ultimate Bands (ULB) indicator, pairing an Ultimate Smoother
     /// center line with a zero-origin residual RMS envelope.
     UltimateBands = 154,
+    /// Identifies Ehlers' Ultimate Channel (ULCH) indicator, pairing an Ultimate Smoother
+    /// center line with an Ultimate Smoother smoothed-true-range envelope.
+    UltimateChannel = 155,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -475,6 +478,7 @@ impl Identifier {
             Self::UltimateSmoother => "ultimateSmoother",
             Self::UltimateOscillatorEhlers => "ultimateOscillatorEhlers",
             Self::UltimateBands => "ultimateBands",
+            Self::UltimateChannel => "ultimateChannel",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -647,6 +651,7 @@ impl Identifier {
             "ultimateSmoother" => Some(Self::UltimateSmoother),
             "ultimateOscillatorEhlers" => Some(Self::UltimateOscillatorEhlers),
             "ultimateBands" => Some(Self::UltimateBands),
+            "ultimateChannel" => Some(Self::UltimateChannel),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

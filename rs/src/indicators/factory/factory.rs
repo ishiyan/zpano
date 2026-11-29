@@ -173,6 +173,7 @@ use crate::indicators::john_ehlers::ultimate_oscillator::{
     UltimateOscillatorParams as EhlersUltimateOscillatorParams,
 };
 use crate::indicators::john_ehlers::ultimate_bands::{UltimateBands, UltimateBandsParams};
+use crate::indicators::john_ehlers::ultimate_channel::{UltimateChannel, UltimateChannelParams};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2640,6 +2641,62 @@ pub fn create_indicator(
             }
             Ok(Box::new(UltimateBands::new(&options)?))
         }
+        Identifier::UltimateChannel => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(UltimateChannel::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = UltimateChannelParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.length = *number;
+                        }
+                        _ => return Err("length must be finite and >= 1".to_string()),
+                    },
+                    "strLength" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.str_length = *number;
+                        }
+                        _ => return Err("strLength must be finite and >= 1".to_string()),
+                    },
+                    "numStrs" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.num_strs = *number;
+                        }
+                        _ => return Err("numStrs must be finite and >= 0".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(UltimateChannel::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4571,6 +4628,40 @@ mod tests {
             assert!(
                 create_indicator(Identifier::UltimateBands, bad_ulb_json).is_err(),
                 "expected error for {bad_ulb_json}"
+            );
+        }
+
+        let ulch_default = create_indicator(Identifier::UltimateChannel, "{}").unwrap();
+        assert_eq!(ulch_default.metadata().mnemonic, "ulch(20, 20, 1)");
+        assert_eq!(
+            ulch_default.metadata().description,
+            "Ultimate Channel ulch(20, 20, 1)"
+        );
+        assert_eq!(ulch_default.metadata().outputs.len(), 5);
+
+        let ulch_custom = create_indicator(
+            Identifier::UltimateChannel,
+            r#"{"length": 10.5, "strLength": 15.5, "numStrs": 0, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(ulch_custom.metadata().mnemonic, "ulch(10.5, 15.5, 0, hl/2)");
+
+        for bad_ulch_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"length": null}"#,
+            r#"{"length": 0.5}"#,
+            r#"{"strLength": 0}"#,
+            r#"{"length": -5}"#,
+            r#"{"length": true}"#,
+            r#"{"length": "20"}"#,
+            r#"{"numStrs": -0.5}"#,
+            r#"{"numStrs": null}"#,
+            r#"{"numStrs": "1"}"#,
+            r#"{"length": 20, "length": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::UltimateChannel, bad_ulch_json).is_err(),
+                "expected error for {bad_ulch_json}"
             );
         }
     }

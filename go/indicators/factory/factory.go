@@ -88,6 +88,7 @@ import (
 	"zpano/indicators/johnehlers/transformeddiscretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/trendcyclemode"
 	"zpano/indicators/johnehlers/ultimatebands"
+	"zpano/indicators/johnehlers/ultimatechannel"
 	ehlersultimateoscillator "zpano/indicators/johnehlers/ultimateoscillator"
 	"zpano/indicators/johnehlers/ultimatesmoother"
 	"zpano/indicators/johnehlers/zerolagerrorcorrectingexponentialmovingaverage"
@@ -1076,6 +1077,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return ultimatebands.NewUltimateBandsParams(params)
+
+	case core.UltimateChannel:
+		if isEmptyObject(b) {
+			return ultimatechannel.NewUltimateChannelDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"length":         {},
+			"strLength":      {},
+			"numStrs":        {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := ultimatechannel.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return ultimatechannel.NewUltimateChannelParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

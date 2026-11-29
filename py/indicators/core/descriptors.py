@@ -297,6 +297,13 @@ _descriptors: dict[Id, Descriptor] = {
          _o(2, S.SCALAR, R.ENVELOPE, P.PRICE),
          _o(3, S.SCALAR, R.ENVELOPE, P.PRICE),
          _o(4, S.BAND, R.ENVELOPE, P.PRICE)]),
+    Id.ULTIMATE_CHANNEL: _d(
+        Id.ULTIMATE_CHANNEL, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE),
+         _o(1, S.SCALAR, R.VOLATILITY, P.OWN),
+         _o(2, S.SCALAR, R.ENVELOPE, P.PRICE),
+         _o(3, S.SCALAR, R.ENVELOPE, P.PRICE),
+         _o(4, S.BAND, R.ENVELOPE, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

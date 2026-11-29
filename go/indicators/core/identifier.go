@@ -227,10 +227,13 @@ const (
 	// UltimateBands identifies Ehlers' Ultimate Bands (ULB) indicator.
 	UltimateBands Identifier = 155
 
+	// UltimateChannel identifies Ehlers' Ultimate Channel (ULCH) indicator.
+	UltimateChannel Identifier = 156
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 16
+	OnBalanceVolume Identifier = iota - 17
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -281,7 +284,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 34
+	NewMovingAverage Identifier = iota - 35
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -532,7 +535,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 156
+	last Identifier = 157
 )
 
 const (
@@ -618,6 +621,7 @@ const (
 	ultimateSmoother                               = "ultimateSmoother"
 	ultimateOscillatorEhlers                       = "ultimateOscillatorEhlers"
 	ultimateBands                                  = "ultimateBands"
+	ultimateChannel                                = "ultimateChannel"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -881,6 +885,8 @@ func (i Identifier) String() string {
 		return ultimateOscillatorEhlers
 	case UltimateBands:
 		return ultimateBands
+	case UltimateChannel:
+		return ultimateChannel
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1258,6 +1264,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = UltimateOscillatorEhlers
 	case ultimateBands:
 		*i = UltimateBands
+	case ultimateChannel:
+		*i = UltimateChannel
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

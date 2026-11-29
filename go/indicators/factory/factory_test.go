@@ -964,3 +964,46 @@ func TestFactoryUltimateBandsStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryUltimateChannelStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.UltimateChannel, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "ulch(20, 20, 1)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "ulch(20, 20, 1)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 5 {
+		t.Fatalf("len(outputs) = %d, want 5", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.UltimateChannel,
+		`{"length": 10.5, "strLength": 15.5, "numStrs": 0, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "ulch(10.5, 15.5, 0, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "ulch(10.5, 15.5, 0, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"length": null}`,
+		`{"strLength": null}`,
+		`{"numStrs": null}`,
+		`{"length": 0.5}`,
+		`{"strLength": 0}`,
+		`{"numStrs": -0.5}`,
+		`{"length": true}`,
+		`{"length": "20"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.UltimateChannel, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

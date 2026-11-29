@@ -148,6 +148,7 @@ pub const deviation_scaled_oscillator = @import("john_ehlers/deviation_scaled_os
 pub const ultimate_smoother = @import("john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 pub const ultimate_oscillator_ehlers = @import("john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 pub const ultimate_bands = @import("john_ehlers/ultimate_bands/ultimate_bands.zig");
+pub const ultimate_channel = @import("john_ehlers/ultimate_channel/ultimate_channel.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -309,6 +310,7 @@ comptime {
     _ = ultimate_smoother;
     _ = ultimate_oscillator_ehlers;
     _ = ultimate_bands;
+    _ = ultimate_channel;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

@@ -1324,6 +1324,54 @@ def create_indicator(
             normalized[mapped] = item
         return UltimateBands.create(_apply(default_params(), normalized))
 
+    if identifier == Identifier.ULTIMATE_CHANNEL:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.ultimate_channel.params import default_params
+        from ..john_ehlers.ultimate_channel.ultimate_channel import UltimateChannel
+        if _is_empty(params):
+            return UltimateChannel.create_default()
+        assert params is not None
+        alias_map = {
+            "strLength": "str_length",
+            "numStrs": "num_strs",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        allowed_keys = {
+            "length",
+            "str_length",
+            "num_strs",
+            "bar_component",
+            "quote_component",
+            "trade_component",
+        }
+        normalized = {}
+        for key, item in params.items():
+            mapped = alias_map.get(key, key)
+            if mapped not in allowed_keys:
+                raise ValueError(
+                    f"invalid ultimate channel parameters: unsupported key {key!r}"
+                )
+            if mapped in normalized:
+                raise ValueError(
+                    f"invalid ultimate channel parameters: duplicate key {key!r}"
+                )
+            if item is None:
+                raise ValueError(
+                    f"invalid ultimate channel parameters: {key!r} cannot be None"
+                )
+            if mapped == "bar_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = BarComponent(item)
+            elif mapped == "quote_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = QuoteComponent(item)
+            elif mapped == "trade_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = TradeComponent(item)
+            normalized[mapped] = item
+        return UltimateChannel.create(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

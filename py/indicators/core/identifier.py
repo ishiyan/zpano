@@ -241,6 +241,10 @@ class Identifier(IntEnum):
     # center line bounded by same-bar residual RMS bands.
     ULTIMATE_BANDS = 154
 
+    # Identifies Ehlers' Ultimate Channel (ULCH) indicator, pairing an Ultimate
+    # Smoother center line with an Ultimate Smoother smoothed-true-range envelope.
+    ULTIMATE_CHANNEL = 155
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
