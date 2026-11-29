@@ -213,6 +213,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Ultimate Oscillator__ (ULOSC) indicator. */
     UltimateOscillatorEhlers = 153,
 
+    /** Identifies Ehlers' __Ultimate Bands__ (ULB) indicator. */
+    UltimateBands = 154,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

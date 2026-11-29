@@ -290,6 +290,13 @@ _descriptors: dict[Id, Descriptor] = {
     Id.ULTIMATE_OSCILLATOR_EHLERS: _d(
         Id.ULTIMATE_OSCILLATOR_EHLERS, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.ULTIMATE_BANDS: _d(
+        Id.ULTIMATE_BANDS, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE),
+         _o(1, S.SCALAR, R.VOLATILITY, P.OWN),
+         _o(2, S.SCALAR, R.ENVELOPE, P.PRICE),
+         _o(3, S.SCALAR, R.ENVELOPE, P.PRICE),
+         _o(4, S.BAND, R.ENVELOPE, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

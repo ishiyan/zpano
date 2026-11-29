@@ -172,6 +172,7 @@ use crate::indicators::john_ehlers::ultimate_oscillator::{
     UltimateOscillator as EhlersUltimateOscillator,
     UltimateOscillatorParams as EhlersUltimateOscillatorParams,
 };
+use crate::indicators::john_ehlers::ultimate_bands::{UltimateBands, UltimateBandsParams};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2580,6 +2581,65 @@ pub fn create_indicator(
             }
             Ok(Box::new(EhlersUltimateOscillator::new(&options)?))
         }
+        Identifier::UltimateBands => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(UltimateBands::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = UltimateBandsParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be an integer >= 1".to_string()),
+                    },
+                    "numStandardDeviations" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.num_standard_deviations = *number;
+                        }
+                        _ => {
+                            return Err(
+                                "numStandardDeviations must be finite and >= 0".to_string()
+                            );
+                        }
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(UltimateBands::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4470,6 +4530,47 @@ mod tests {
             assert!(
                 create_indicator(Identifier::UltimateOscillatorEhlers, bad_ulosc_json).is_err(),
                 "expected error for {bad_ulosc_json}"
+            );
+        }
+
+        let ulb_default = create_indicator(Identifier::UltimateBands, "{}").unwrap();
+        assert_eq!(ulb_default.metadata().mnemonic, "ulb(20, 1)");
+        assert_eq!(
+            ulb_default.metadata().description,
+            "Ultimate Bands ulb(20, 1)"
+        );
+        assert_eq!(ulb_default.metadata().outputs.len(), 5);
+
+        let ulb_custom = create_indicator(
+            Identifier::UltimateBands,
+            r#"{"length": 14, "numStandardDeviations": 0.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(ulb_custom.metadata().mnemonic, "ulb(14, 0.5, hl/2)");
+
+        let ulb_zero_width = create_indicator(
+            Identifier::UltimateBands,
+            r#"{"length": 20, "numStandardDeviations": 0}"#,
+        )
+        .unwrap();
+        assert_eq!(ulb_zero_width.metadata().mnemonic, "ulb(20, 0)");
+
+        for bad_ulb_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"length": null}"#,
+            r#"{"length": 20.5}"#,
+            r#"{"length": 0}"#,
+            r#"{"length": -5}"#,
+            r#"{"length": true}"#,
+            r#"{"length": "20"}"#,
+            r#"{"numStandardDeviations": -0.5}"#,
+            r#"{"numStandardDeviations": null}"#,
+            r#"{"numStandardDeviations": "1"}"#,
+            r#"{"length": 20, "length": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::UltimateBands, bad_ulb_json).is_err(),
+                "expected error for {bad_ulb_json}"
             );
         }
     }

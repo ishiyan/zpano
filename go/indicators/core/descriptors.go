@@ -468,6 +468,17 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
 		},
 	},
+	UltimateBands: {
+		Identifier: UltimateBands, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Center */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 2 /* StandardDeviation */, Shape: shape.Scalar, Role: Volatility, Pane: Own},
+			{Kind: 3 /* Upper */, Shape: shape.Scalar, Role: Envelope, Pane: Price},
+			{Kind: 4 /* Lower */, Shape: shape.Scalar, Role: Envelope, Pane: Price},
+			{Kind: 5 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

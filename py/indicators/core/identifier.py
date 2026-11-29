@@ -237,6 +237,10 @@ class Identifier(IntEnum):
     # difference of two parallel second-order high-pass filters.
     ULTIMATE_OSCILLATOR_EHLERS = 153
 
+    # Identifies Ehlers' Ultimate Bands (ULB) indicator, an Ultimate Smoother
+    # center line bounded by same-bar residual RMS bands.
+    ULTIMATE_BANDS = 154
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

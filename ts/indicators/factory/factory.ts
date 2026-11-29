@@ -169,6 +169,7 @@ import { DeviationScaledMovingAverage } from '../john-ehlers/deviation-scaled-mo
 import { DeviationScaledOscillator } from '../john-ehlers/deviation-scaled-oscillator/deviation-scaled-oscillator.js';
 import { UltimateSmoother } from '../john-ehlers/ultimate-smoother/ultimate-smoother.js';
 import { UltimateOscillator as EhlersUltimateOscillator } from '../john-ehlers/ultimate-oscillator/ultimate-oscillator.js';
+import { UltimateBands } from '../john-ehlers/ultimate-bands/ultimate-bands.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -634,6 +635,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.UltimateOscillatorEhlers:
             if (isEmpty(p)) return EhlersUltimateOscillator.default();
             return EhlersUltimateOscillator.fromParams(p as any);
+
+        case IndicatorIdentifier.UltimateBands:
+            if (isEmpty(p)) return UltimateBands.default();
+            return UltimateBands.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

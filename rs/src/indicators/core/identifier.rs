@@ -173,6 +173,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Ultimate Oscillator (ULOSC) indicator, an RMS-normalized
     /// difference of two parallel second-order high-pass filters.
     UltimateOscillatorEhlers = 153,
+    /// Identifies Ehlers' Ultimate Bands (ULB) indicator, pairing an Ultimate Smoother
+    /// center line with a zero-origin residual RMS envelope.
+    UltimateBands = 154,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -471,6 +474,7 @@ impl Identifier {
             Self::DeviationScaledOscillator => "deviationScaledOscillator",
             Self::UltimateSmoother => "ultimateSmoother",
             Self::UltimateOscillatorEhlers => "ultimateOscillatorEhlers",
+            Self::UltimateBands => "ultimateBands",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -642,6 +646,7 @@ impl Identifier {
             "deviationScaledOscillator" => Some(Self::DeviationScaledOscillator),
             "ultimateSmoother" => Some(Self::UltimateSmoother),
             "ultimateOscillatorEhlers" => Some(Self::UltimateOscillatorEhlers),
+            "ultimateBands" => Some(Self::UltimateBands),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

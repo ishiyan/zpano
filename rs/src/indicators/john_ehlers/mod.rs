@@ -37,3 +37,4 @@ pub mod deviation_scaled_moving_average;
 pub mod deviation_scaled_oscillator;
 pub mod ultimate_smoother;
 pub mod ultimate_oscillator;
+pub mod ultimate_bands;
