@@ -284,6 +284,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.DEVIATION_SCALED_OSCILLATOR: _d(
         Id.DEVIATION_SCALED_OSCILLATOR, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.ULTIMATE_SMOOTHER: _d(
+        Id.ULTIMATE_SMOOTHER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

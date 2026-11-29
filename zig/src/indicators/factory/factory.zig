@@ -95,6 +95,7 @@ const hurst_mod = @import("../john_ehlers/hurst_coefficient/hurst_coefficient.zi
 const emd_mod = @import("../john_ehlers/empirical_mode_decomposition/empirical_mode_decomposition.zig");
 const dsma_mod = @import("../john_ehlers/deviation_scaled_moving_average/deviation_scaled_moving_average.zig");
 const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
+const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -1875,6 +1876,48 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(dsosc_mod.DeviationScaledOscillator) };
         },
 
+        .ultimate_smoother => blk: {
+            var options = ulsm_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = ulsm_mod.UltimateSmoother.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(ulsm_mod.UltimateSmoother, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ulsm_mod.UltimateSmoother) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -3559,6 +3602,48 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .deviation_scaled_oscillator,
             \\{"period": 0}
+        ),
+    );
+
+    const ulsm_default = try create(allocator, .ultimate_smoother, "");
+    defer ulsm_default.deinit(allocator);
+    var ulsm_meta: metadata_mod.Metadata = undefined;
+    ulsm_default.indicator.metadata(&ulsm_meta);
+    try std.testing.expectEqualStrings("ulsm(20)", ulsm_meta.mnemonic);
+    try std.testing.expectEqualStrings("Ultimate Smoother ulsm(20)", ulsm_meta.description);
+
+    const ulsm_custom = try create(
+        allocator,
+        .ultimate_smoother,
+        \\{"period": 10.5, "barComponent": 5}
+        ,
+    );
+    defer ulsm_custom.deinit(allocator);
+    ulsm_custom.indicator.metadata(&ulsm_meta);
+    try std.testing.expectEqualStrings("ulsm(10.5, hl/2)", ulsm_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_smoother,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_smoother,
+            \\{"period": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .ultimate_smoother,
+            \\{"period": "20"}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .ultimate_smoother,
+            \\{"period": 0.5}
         ),
     );
 }

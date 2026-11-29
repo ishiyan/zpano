@@ -35,3 +35,4 @@ pub mod hurst_coefficient;
 pub mod empirical_mode_decomposition;
 pub mod deviation_scaled_moving_average;
 pub mod deviation_scaled_oscillator;
+pub mod ultimate_smoother;

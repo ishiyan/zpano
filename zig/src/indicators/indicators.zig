@@ -145,6 +145,7 @@ pub const hurst_coefficient = @import("john_ehlers/hurst_coefficient/hurst_coeff
 pub const empirical_mode_decomposition = @import("john_ehlers/empirical_mode_decomposition/empirical_mode_decomposition.zig");
 pub const deviation_scaled_moving_average = @import("john_ehlers/deviation_scaled_moving_average/deviation_scaled_moving_average.zig");
 pub const deviation_scaled_oscillator = @import("john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
+pub const ultimate_smoother = @import("john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -303,6 +304,7 @@ comptime {
     _ = empirical_mode_decomposition;
     _ = deviation_scaled_moving_average;
     _ = deviation_scaled_oscillator;
+    _ = ultimate_smoother;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

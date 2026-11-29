@@ -167,6 +167,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Deviation-Scaled Oscillator (DSOSC) indicator, an
     /// RMS-normalized SuperSmoother oscillator.
     DeviationScaledOscillator = 151,
+    /// Identifies Ehlers' Ultimate Smoother (ULSM) indicator, a second-order
+    /// low-pass filter formed by subtracting a two-pole high-pass response.
+    UltimateSmoother = 152,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -463,6 +466,7 @@ impl Identifier {
             Self::EmpiricalModeDecomposition => "empiricalModeDecomposition",
             Self::DeviationScaledMovingAverage => "deviationScaledMovingAverage",
             Self::DeviationScaledOscillator => "deviationScaledOscillator",
+            Self::UltimateSmoother => "ultimateSmoother",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -632,6 +636,7 @@ impl Identifier {
             "empiricalModeDecomposition" => Some(Self::EmpiricalModeDecomposition),
             "deviationScaledMovingAverage" => Some(Self::DeviationScaledMovingAverage),
             "deviationScaledOscillator" => Some(Self::DeviationScaledOscillator),
+            "ultimateSmoother" => Some(Self::UltimateSmoother),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

@@ -207,6 +207,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Deviation-Scaled Oscillator__ (DSOSC) indicator. */
     DeviationScaledOscillator = 151,
 
+    /** Identifies Ehlers' __Ultimate Smoother__ (ULSM) indicator. */
+    UltimateSmoother = 152,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

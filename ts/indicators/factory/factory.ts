@@ -167,6 +167,7 @@ import { HurstCoefficient } from '../john-ehlers/hurst-coefficient/hurst-coeffic
 import { EmpiricalModeDecomposition } from '../john-ehlers/empirical-mode-decomposition/empirical-mode-decomposition.js';
 import { DeviationScaledMovingAverage } from '../john-ehlers/deviation-scaled-moving-average/deviation-scaled-moving-average.js';
 import { DeviationScaledOscillator } from '../john-ehlers/deviation-scaled-oscillator/deviation-scaled-oscillator.js';
+import { UltimateSmoother } from '../john-ehlers/ultimate-smoother/ultimate-smoother.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -624,6 +625,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.DeviationScaledOscillator:
             if (isEmpty(p)) return DeviationScaledOscillator.default();
             return DeviationScaledOscillator.fromParams(p as any);
+
+        case IndicatorIdentifier.UltimateSmoother:
+            if (isEmpty(p)) return UltimateSmoother.default();
+            return UltimateSmoother.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

@@ -218,10 +218,13 @@ const (
 	// DeviationScaledOscillator identifies Ehlers' Deviation-Scaled Oscillator (DSOSC) indicator.
 	DeviationScaledOscillator Identifier = 152
 
+	// UltimateSmoother identifies Ehlers' Ultimate Smoother (ULSM) indicator.
+	UltimateSmoother Identifier = 153
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 13
+	OnBalanceVolume Identifier = iota - 14
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -272,7 +275,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 31
+	NewMovingAverage Identifier = iota - 32
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -523,7 +526,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 153
+	last Identifier = 154
 )
 
 const (
@@ -606,6 +609,7 @@ const (
 	empiricalModeDecomposition                     = "empiricalModeDecomposition"
 	deviationScaledMovingAverage                   = "deviationScaledMovingAverage"
 	deviationScaledOscillator                      = "deviationScaledOscillator"
+	ultimateSmoother                               = "ultimateSmoother"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -863,6 +867,8 @@ func (i Identifier) String() string {
 		return deviationScaledMovingAverage
 	case DeviationScaledOscillator:
 		return deviationScaledOscillator
+	case UltimateSmoother:
+		return ultimateSmoother
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1234,6 +1240,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = DeviationScaledMovingAverage
 	case deviationScaledOscillator:
 		*i = DeviationScaledOscillator
+	case ultimateSmoother:
+		*i = UltimateSmoother
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

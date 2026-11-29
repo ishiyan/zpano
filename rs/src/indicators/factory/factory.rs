@@ -165,6 +165,9 @@ use crate::indicators::john_ehlers::empirical_mode_decomposition::{
 use crate::indicators::john_ehlers::hurst_coefficient::{
     HurstCoefficient, HurstCoefficientParams,
 };
+use crate::indicators::john_ehlers::ultimate_smoother::{
+    UltimateSmoother, UltimateSmootherParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2479,6 +2482,50 @@ pub fn create_indicator(
             }
             Ok(Box::new(DeviationScaledOscillator::new(&options)?))
         }
+        Identifier::UltimateSmoother => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(UltimateSmoother::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = UltimateSmootherParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.period = *number;
+                        }
+                        _ => return Err("period must be a finite real >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(UltimateSmoother::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4305,6 +4352,37 @@ mod tests {
             assert!(
                 create_indicator(Identifier::DeviationScaledOscillator, bad_dsosc_json).is_err(),
                 "expected error for {bad_dsosc_json}"
+            );
+        }
+
+        let ulsm_default = create_indicator(Identifier::UltimateSmoother, "{}").unwrap();
+        assert_eq!(ulsm_default.metadata().mnemonic, "ulsm(20)");
+        assert_eq!(
+            ulsm_default.metadata().description,
+            "Ultimate Smoother ulsm(20)"
+        );
+        assert_eq!(ulsm_default.metadata().outputs.len(), 1);
+
+        let ulsm_custom = create_indicator(
+            Identifier::UltimateSmoother,
+            r#"{"period": 10.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(ulsm_custom.metadata().mnemonic, "ulsm(10.5, hl/2)");
+
+        for bad_ulsm_json in [
+            r#"{"unknownKey": 1}"#,
+            r#"{"period": null}"#,
+            r#"{"period": 0.5}"#,
+            r#"{"period": 0}"#,
+            r#"{"period": -5}"#,
+            r#"{"period": true}"#,
+            r#"{"period": "20"}"#,
+            r#"{"period": 20, "period": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::UltimateSmoother, bad_ulsm_json).is_err(),
+                "expected error for {bad_ulsm_json}"
             );
         }
     }

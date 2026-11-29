@@ -229,6 +229,10 @@ class Identifier(IntEnum):
     # RMS-normalized SuperSmoother oscillator.
     DEVIATION_SCALED_OSCILLATOR = 151
 
+    # Identifies Ehlers' Ultimate Smoother (ULSM) indicator, a second-order
+    # low-pass filter formed by subtracting a two-pole high-pass response.
+    ULTIMATE_SMOOTHER = 152
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

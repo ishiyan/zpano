@@ -87,6 +87,7 @@ import (
 	"zpano/indicators/johnehlers/supersmoother"
 	"zpano/indicators/johnehlers/transformeddiscretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/trendcyclemode"
+	"zpano/indicators/johnehlers/ultimatesmoother"
 	"zpano/indicators/johnehlers/zerolagerrorcorrectingexponentialmovingaverage"
 	"zpano/indicators/johnehlers/zerolagexponentialmovingaverage"
 	"zpano/indicators/josephgranville/onbalancevolume"
@@ -1017,6 +1018,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return deviationscaledoscillator.NewDeviationScaledOscillatorParams(params)
+
+	case core.UltimateSmoother:
+		if isEmptyObject(b) {
+			return ultimatesmoother.NewUltimateSmootherDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"period":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := ultimatesmoother.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return ultimatesmoother.NewUltimateSmootherParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 
