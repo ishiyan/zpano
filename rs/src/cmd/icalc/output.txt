@@ -2820,7 +2820,27 @@
       ]
     }
 
-[106] alma(9, 6, 0.85)
+[106] trfl(20)
+  Identifier:  trendflex
+  Description: Trendflex trfl(20)
+  Outputs (1):
+    [0] kind=1 shape=scalar mnemonic="trfl(20)" description="Trendflex trfl(20)"
+  Full metadata JSON:
+  {
+      "identifier": 162,
+      "mnemonic": "trfl(20)",
+      "description": "Trendflex trfl(20)",
+      "outputs": [
+        {
+          "kind": 1,
+          "shape": 1,
+          "mnemonic": "trfl(20)",
+          "description": "Trendflex trfl(20)"
+        }
+      ]
+    }
+
+[107] alma(9, 6, 0.85)
   Identifier:  arnaudLegouxMovingAverage
   Description: Arnaud Legoux moving average alma(9, 6, 0.85)
   Outputs (1):
@@ -2840,7 +2860,7 @@
       ]
     }
 
-[107] nma(32, 8, 3)
+[108] nma(32, 8, 3)
   Identifier:  newMovingAverage
   Description: New moving average nma(32, 8, 3)
   Outputs (1):
@@ -2860,7 +2880,7 @@
       ]
     }
 
-[108] fdi(30)
+[109] fdi(30)
   Identifier:  fractalDimensionIndex
   Description: Fractal dimension index fdi(30)
   Outputs (1):
@@ -2880,7 +2900,7 @@
       ]
     }
 
-[109] rsfrasma(64,30,1.0)
+[110] rsfrasma(64,30,1.0)
   Identifier:  rescaledFractalAdaptiveSimpleMovingAverage
   Description: RS fractal adaptive simple moving average rsfrasma(64,30,1.0)
   Outputs (1):
@@ -2900,7 +2920,7 @@
       ]
     }
 
-[110] fgdi(30)
+[111] fgdi(30)
   Identifier:  fractalGraphDimensionIndex
   Description: Fractal graph dimension index fgdi(30)
   Outputs (5):
@@ -2948,7 +2968,7 @@
       ]
     }
 
-[111] frasma(30,20)
+[112] frasma(30,20)
   Identifier:  fractalAdaptiveSimpleMovingAverage
   Description: Fractal adaptive simple moving average frasma(30,20)
   Outputs (1):
@@ -2968,7 +2988,7 @@
       ]
     }
 
-[112] frasma2(30,20)
+[113] frasma2(30,20)
   Identifier:  fractalAdaptiveSimpleMovingAverage2
   Description: Fractal adaptive simple moving average 2 frasma2(30,20)
   Outputs (1):
@@ -2988,7 +3008,7 @@
       ]
     }
 
-[113] fban(30,20,2)
+[114] fban(30,20,2)
   Identifier:  fractalBands
   Description: Fractal bands fban(30,20,2)
   Outputs (4):
@@ -3029,7 +3049,7 @@
       ]
     }
 
-[114] fbanha(30,30,2,0.5,0.07)
+[115] fbanha(30,30,2,0.5,0.07)
   Identifier:  fractalBandsHybrideAdaptive
   Description: Fractal bands hybride adaptive fbanha(30,30,2,0.5,0.07)
   Outputs (4):
@@ -3070,7 +3090,7 @@
       ]
     }
 
-[115] fctban(30,1)
+[116] fctban(30,1)
   Identifier:  fractionalBands
   Description: Fractional bands fctban(30,1)
   Outputs (4):
@@ -3111,7 +3131,7 @@
       ]
     }
 
-[116] hurdif(30)
+[117] hurdif(30)
   Identifier:  hurstDifference
   Description: Hurst difference hurdif(30)
   Outputs (2):
@@ -3138,7 +3158,7 @@
       ]
     }
 
-[117] stc(23,50,10,0.50)
+[118] stc(23,50,10,0.50)
   Identifier:  schaffTrendCycle
   Description: Schaff Trend Cycle stc(23,50,10,0.50)
   Outputs (3):
@@ -3172,7 +3192,7 @@
       ]
     }
 
-[118] aema(0.50,0.05,1.00,3)
+[119] aema(0.50,0.05,1.00,3)
   Identifier:  adaptiveExponentialMovingAverage
   Description: Adaptive Exponential Moving Average aema(0.50,0.05,1.00,3)
   Outputs (3):
@@ -3206,7 +3226,7 @@
       ]
     }
 
-[119] iswp(0,4.00,50.00,20.00,0.01)
+[120] iswp(0,4.00,50.00,20.00,0.01)
   Identifier:  instantaneousSineWavePeriod
   Description: Instantaneous Sine Wave Period iswp(0,4.00,50.00,20.00,0.01)
   Outputs (7):
@@ -3268,7 +3288,7 @@
       ]
     }
 
-[120] pfd(3,1,6)
+[121] pfd(3,1,6)
   Identifier:  polynomialFitDerivative
   Description: Polynomial fit derivative pfd(3,1,6)
   Outputs (1):
@@ -3288,7 +3308,7 @@
       ]
     }
 
-[121] mhw(mid)
+[122] mhw(mid)
   Identifier:  mexicanHatWavelet
   Description: Mexican hat wavelet mhw(mid)
   Outputs (1):
@@ -3308,7 +3328,7 @@
       ]
     }
 
-[122] swb(mid)
+[123] swb(mid)
   Identifier:  sincWaveletBandpass
   Description: Sinc wavelet band-pass swb(mid)
   Outputs (1):
@@ -3328,7 +3348,7 @@
       ]
     }
 
-[123] mema(6,3,1)
+[124] mema(6,3,1)
   Identifier:  modifiedExponentialMovingAverage
   Description: Modified exponential moving average mema(6,3,1)
   Outputs (1):
@@ -3348,7 +3368,7 @@
       ]
     }
 
-[124] vcema(6,3)
+[125] vcema(6,3)
   Identifier:  velocityCorrectedExponentialMovingAverage
   Description: Velocity-corrected exponential moving average vcema(6,3)
   Outputs (1):
@@ -3368,7 +3388,7 @@
       ]
     }
 
-[125] pof(3,1,0)
+[126] pof(3,1,0)
   Identifier:  polynomialForecast
   Description: Polynomial forecast pof(3,1,0)
   Outputs (1):
@@ -3388,7 +3408,7 @@
       ]
     }
 
-[126] pvtx
+[127] pvtx
   Identifier:  parabolicVertex
   Description: Parabolic vertex pvtx
   Outputs (1):
@@ -3408,7 +3428,7 @@
       ]
     }
 
-[127] cvtx
+[128] cvtx
   Identifier:  cubicVertex
   Description: Cubic vertex cvtx
   Outputs (2):
@@ -3435,7 +3455,7 @@
       ]
     }
 
-[128] qpl(100,21,100,0.21)
+[129] qpl(100,21,100,0.21)
   Identifier:  quantumPriceLevels
   Description: Quantum price levels qpl(100,21,100,0.21)
   Outputs (5):
@@ -3483,7 +3503,7 @@
       ]
     }
 
-[129] mmm(5,50,3)
+[130] mmm(5,50,3)
   Identifier:  movingMiniMax
   Description: Moving mini-max mmm(5,50,3)
   Outputs (6):
@@ -3538,7 +3558,7 @@
       ]
     }
 
-[130] tsi(2,20,5,3)
+[131] tsi(2,20,5,3)
   Identifier:  trueStrengthIndex
   Description: True Strength Index tsi(2,20,5,3)
   Outputs (2):
@@ -3565,7 +3585,7 @@
       ]
     }
 
-[131] ergodic(2,20,5,3,3)
+[132] ergodic(2,20,5,3,3)
   Identifier:  ergodicOscillator
   Description: Ergodic Oscillator ergodic(2,20,5,3,3)
   Outputs (2):
@@ -3592,7 +3612,7 @@
       ]
     }
 
-[132] mdi(20,5,3)
+[133] mdi(20,5,3)
   Identifier:  meanDeviationIndex
   Description: Mean Deviation Index mdi(20,5,3)
   Outputs (2):
@@ -3619,7 +3639,7 @@
       ]
     }
 
-[133] macdi(20,5,3)
+[134] macdi(20,5,3)
   Identifier:  macdIndex
   Description: MACD Index macdi(20,5,3)
   Outputs (2):
@@ -3646,7 +3666,7 @@
       ]
     }
 
-[134] dm(2,2,14)
+[135] dm(2,2,14)
   Identifier:  doubleSmoothedMomenta
   Description: Double-Smoothed Momenta dm(2,2,14)
   Outputs (1):
@@ -3666,7 +3686,7 @@
       ]
     }
 
-[135] cmi(20,5,3,3)
+[136] cmi(20,5,3,3)
   Identifier:  candlestickMomentumIndex
   Description: Candlestick Momentum Index cmi(20,5,3,3)
   Outputs (2):
@@ -3693,7 +3713,7 @@
       ]
     }
 
-[136] csi(20,5,3,3)
+[137] csi(20,5,3,3)
   Identifier:  candlestickStrengthIndex
   Description: Candlestick Strength Index csi(20,5,3,3)
   Outputs (2):
@@ -3720,7 +3740,7 @@
       ]
     }
 
-[137] smi(5,20,5,3,3)
+[138] smi(5,20,5,3,3)
   Identifier:  stochasticMomentumIndex
   Description: Stochastic Momentum Index smi(5,20,5,3,3)
   Outputs (2):
@@ -3747,7 +3767,7 @@
       ]
     }
 
-[138] dss(5,7,3,3)
+[139] dss(5,7,3,3)
   Identifier:  doubleSmoothedStochastic
   Description: Double Smoothed Stochastic dss(5,7,3,3)
   Outputs (2):
@@ -3774,7 +3794,7 @@
       ]
     }
 
-[139] dti(2,20,5,3,3)
+[140] dti(2,20,5,3,3)
   Identifier:  directionalTrendIndex
   Description: Directional Trend Index dti(2,20,5,3,3)
   Outputs (2):
@@ -3801,7 +3821,7 @@
       ]
     }
 
-[140] tvi(12,12,1)
+[141] tvi(12,12,1)
   Identifier:  tickVolumeIndicator
   Description: Tick Volume Indicator tvi(12,12,1)
   Outputs (1):
@@ -3821,7 +3841,7 @@
       ]
     }
 
-[141] sdtsi(2,32,32,7,32,7)
+[142] sdtsi(2,32,32,7,32,7)
   Identifier:  slopeDivergenceTsiFilter
   Description: Slope Divergence TSI Filter sdtsi(2,32,32,7,32,7)
   Outputs (1):
@@ -3841,7 +3861,7 @@
       ]
     }
 
-[142] atf.tsi(2,32,32)
+[143] atf.tsi(2,32,32)
   Identifier:  adxTypeFilter
   Description: ADX-Type Filter atf.tsi(2,32,32)
   Outputs (1):
@@ -3861,7 +3881,7 @@
       ]
     }
 
-[143] atf.smi(32,32,32)
+[144] atf.smi(32,32,32)
   Identifier:  adxTypeFilter
   Description: ADX-Type Filter atf.smi(32,32,32)
   Outputs (1):
@@ -3881,7 +3901,7 @@
       ]
     }
 
-[144] ntf.tsi(2,32,13,3)
+[145] ntf.tsi(2,32,13,3)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tsi(2,32,13,3)
   Outputs (1):
@@ -3901,7 +3921,7 @@
       ]
     }
 
-[145] ntf.smi(32,64,7,1)
+[146] ntf.smi(32,64,7,1)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.smi(32,64,7,1)
   Outputs (1):
@@ -3921,7 +3941,7 @@
       ]
     }
 
-[146] ntf.dti(2,28,28,5)
+[147] ntf.dti(2,28,28,5)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.dti(2,28,28,5)
   Outputs (1):
@@ -3941,7 +3961,7 @@
       ]
     }
 
-[147] ntf.tvi(32,32,5)
+[148] ntf.tvi(32,32,5)
   Identifier:  nonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tvi(32,32,5)
   Outputs (1):
@@ -3961,7 +3981,7 @@
       ]
     }
 
-[148] bps(20,5,0)
+[149] bps(20,5,0)
   Identifier:  bartelsPeriodicityScore
   Description: Bartels periodicity score bps(20,5,0)
   Outputs (3):
@@ -3995,7 +4015,7 @@
       ]
     }
 
-[149] cscan(200,5,80,1600,49,2,3,2,5)
+[150] cscan(200,5,80,1600,49,2,3,2,5)
   Identifier:  completeCycleScanner
   Description: Complete cycle scanner cscan(200,5,80,1600,49,2,3,2,5)
   Outputs (4):
@@ -4036,7 +4056,7 @@
       ]
     }
 
-[150] ccyc(100,20_40,1600)
+[151] ccyc(100,20_40,1600)
   Identifier:  compositeCycle
   Description: Composite cycle ccyc(100,20_40,1600)
   Outputs (3):
@@ -4070,7 +4090,7 @@
       ]
     }
 
-[151] cphase(200,5,80,1600,49,2,3,2,5)
+[152] cphase(200,5,80,1600,49,2,3,2,5)
   Identifier:  cyclePhaseScore
   Description: Cycle phase score cphase(200,5,80,1600,49,2,3,2,5)
   Outputs (3):
@@ -4104,7 +4124,7 @@
       ]
     }
 
-[152] cpol(100,20,40,1600,0)
+[153] cpol(100,20,40,1600,0)
   Identifier:  cyclePolarity
   Description: Cycle polarity cpol(100,20,40,1600,0)
   Outputs (5):
@@ -4152,7 +4172,7 @@
       ]
     }
 
-[153] cstr(100,20,1600)
+[154] cstr(100,20,1600)
   Identifier:  cycleStrength
   Description: Cycle strength cstr(100,20,1600)
   Outputs (3):
@@ -4186,7 +4206,7 @@
       ]
     }
 
-[154] csmo(50,160,1600,34,10)
+[155] csmo(50,160,1600,34,10)
   Identifier:  cycleSwingMomentum
   Description: Cycle swing momentum csmo(50,160,1600,34,10)
   Outputs (5):
@@ -4234,7 +4254,7 @@
       ]
     }
 
-[155] crsi(20,10,10)
+[156] crsi(20,10,10)
   Identifier:  cyclicSmoothedRelativeStrengthIndex
   Description: Cyclic smoothed relative strength index crsi(20,10,10)
   Outputs (4):
@@ -4275,7 +4295,7 @@
       ]
     }
 
-[156] dro(3,50,30,15,1)
+[157] dro(3,50,30,15,1)
   Identifier:  detrendedRhythmOscillators
   Description: Detrended rhythm oscillators dro(3,50,30,15,1)
   Outputs (5):
@@ -4323,7 +4343,7 @@
       ]
     }
 
-[157] dmv(200,5,80,1600,49,2,3,2,5)
+[158] dmv(200,5,80,1600,49,2,3,2,5)
   Identifier:  dominantMarketVibration
   Description: Dominant market vibration dmv(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4399,7 +4419,7 @@
       ]
     }
 
-[158] dce(200,5,80,1600,49,2,3,2,5)
+[159] dce(200,5,80,1600,49,2,3,2,5)
   Identifier:  dynamicCycleExplorer
   Description: Dynamic cycle explorer dce(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4475,7 +4495,7 @@
       ]
     }
 
-[159] gcs(128,5,50,1,1600)
+[160] gcs(128,5,50,1,1600)
   Identifier:  goertzelCycleSpectrum
   Description: Goertzel cycle spectrum gcs(128,5,50,1,1600)
   Outputs (6):
@@ -4530,7 +4550,7 @@
       ]
     }
 
-[160] hpsd(50,1600)
+[161] hpsd(50,1600)
   Identifier:  hodrickPrescottSmoothingAndDetrending
   Description: Hodrick prescott smoothing and detrending hpsd(50,1600)
   Outputs (2):
@@ -4557,7 +4577,7 @@
       ]
     }
 
-[161] mrsi(13,6939,4016,2922)
+[162] mrsi(13,6939,4016,2922)
   Identifier:  metonicRelativeStrengthIndex
   Description: Metonic relative strength index mrsi(13,6939,4016,2922)
   Outputs (2):
@@ -4584,7 +4604,7 @@
       ]
     }
 
-[162] msent(13,6939,4016,2922,0)
+[163] msent(13,6939,4016,2922,0)
   Identifier:  metonicSentimentIndex
   Description: Metonic sentiment index msent(13,6939,4016,2922,0)
   Outputs (4):
@@ -4625,7 +4645,7 @@
       ]
     }
 
-[163] mwillr(13,6939,4016,2922)
+[164] mwillr(13,6939,4016,2922)
   Identifier:  metonicWilliamsPercentR
   Description: Metonic williams percent r mwillr(13,6939,4016,2922)
   Outputs (2):
@@ -4652,7 +4672,7 @@
       ]
     }
 
-[164] phosc(200,5,30,31,80,1600,49,2)
+[165] phosc(200,5,30,31,80,1600,49,2)
   Identifier:  phasingOscillator
   Description: Phasing oscillator phosc(200,5,30,31,80,1600,49,2)
   Outputs (5):
@@ -4700,7 +4720,7 @@
       ]
     }
 
-[165] lzlema(13)
+[166] lzlema(13)
   Identifier:  larsVonThienenZeroLagExponentialMovingAverage
   Description: Zero lag exponential moving average lzlema(13)
   Outputs (1):
@@ -4830,6 +4850,7 @@ Bar[  0] 2020-01-02  O=91.5000 H=93.2500 L=90.7500 C=91.5000 V=4077500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -4998,6 +5019,7 @@ Bar[  1] 2020-01-03  O=91.5000 H=94.9400 L=91.4050 C=94.8150 V=4955900
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5166,6 +5188,7 @@ Bar[  2] 2020-01-04  O=94.8150 H=96.3750 L=94.2500 C=94.3750 V=4775300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5334,6 +5357,7 @@ Bar[  3] 2020-01-05  O=94.3750 H=96.1900 L=93.5000 C=95.0950 V=4155300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5502,6 +5526,7 @@ Bar[  4] 2020-01-06  O=95.0950 H=96.0000 L=92.8150 C=93.7800 V=4593100
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5670,6 +5695,7 @@ Bar[  5] 2020-01-07  O=93.7800 H=94.7200 L=93.5000 C=94.6250 V=3631300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -5838,6 +5864,7 @@ Bar[  6] 2020-01-08  O=94.6250 H=95.0000 L=92.0000 C=92.5300 V=3382800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6006,6 +6033,7 @@ Bar[  7] 2020-01-09  O=92.5300 H=93.7200 L=89.7500 C=92.7500 V=4954200
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6174,6 +6202,7 @@ Bar[  8] 2020-01-10  O=92.7500 H=92.4700 L=89.4400 C=90.3150 V=4500000
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.5191 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6342,6 +6371,7 @@ Bar[  9] 2020-01-11  O=90.3150 H=92.7500 L=90.6250 C=92.4700 V=3397500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.0399 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6510,6 +6540,7 @@ Bar[ 10] 2020-01-12  O=92.4700 H=96.2500 L=92.7500 C=96.1250 V=4204500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.7821 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6678,6 +6709,7 @@ Bar[ 11] 2020-01-13  O=96.1250 H=99.6250 L=96.3150 C=97.2500 V=6321400
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.3251 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -6846,6 +6878,7 @@ Bar[ 12] 2020-01-14  O=97.2500 H=99.1250 L=96.0300 C=98.5000 V=10203600
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.0899 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7014,6 +7047,7 @@ Bar[ 13] 2020-01-15  O=98.5000 H=92.7500 L=88.8150 C=89.8750 V=19043900
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.4857 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7182,6 +7216,7 @@ Bar[ 14] 2020-01-16  O=89.8750 H=91.3150 L=86.7500 C=91.0000 V=11692000
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=93.8500 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7350,6 +7385,7 @@ Bar[ 15] 2020-01-17  O=91.0000 H=93.2500 L=90.9400 C=92.8150 V=9553300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.6100 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7518,6 +7554,7 @@ Bar[ 16] 2020-01-18  O=92.8150 H=93.4050 L=88.9050 C=89.1550 V=8920300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.4582 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7686,6 +7723,7 @@ Bar[ 17] 2020-01-19  O=89.1550 H=90.6550 L=88.7800 C=89.3450 V=5970900
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.6023 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -7854,6 +7892,7 @@ Bar[ 18] 2020-01-20  O=89.3450 H=91.9700 L=89.2500 C=91.6250 V=5062300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4230 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8022,6 +8061,7 @@ Bar[ 19] 2020-01-21  O=91.6250 H=92.2500 L=89.7500 C=89.8750 V=3705600
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.3273 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8190,6 +8230,7 @@ Bar[ 20] 2020-01-22  O=89.8750 H=90.3450 L=87.5000 C=88.3750 V=5865600
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=false refl(20)=NaN 
+  trfl(20)                                      primed=false trfl(20)=NaN 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.9268 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8358,6 +8399,7 @@ Bar[ 21] 2020-01-23  O=88.3750 H=88.5000 L=86.5300 C=87.6250 V=5603000
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-5.0000 
+  trfl(20)                                      primed=true  trfl(20)=5.0000 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.1547 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8526,6 +8568,7 @@ Bar[ 22] 2020-01-24  O=87.6250 H=88.2500 L=84.6250 C=84.7800 V=5811900
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-2.8076 
+  trfl(20)                                      primed=true  trfl(20)=-3.1851 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7653 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8694,6 +8737,7 @@ Bar[ 23] 2020-01-25  O=84.7800 H=85.5000 L=82.2800 C=83.0000 V=8483800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.5522 
+  trfl(20)                                      primed=true  trfl(20)=-4.3624 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.0321 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -8862,6 +8906,7 @@ Bar[ 24] 2020-01-26  O=83.0000 H=84.4400 L=81.5650 C=83.5000 V=5995200
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.7636 
+  trfl(20)                                      primed=true  trfl(20)=-3.9072 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.6495 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9030,6 +9075,7 @@ Bar[ 25] 2020-01-27  O=83.5000 H=84.7500 L=80.8750 C=81.3750 V=5408800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3253 
+  trfl(20)                                      primed=true  trfl(20)=-3.3912 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=83.3811 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9198,6 +9244,7 @@ Bar[ 26] 2020-01-28  O=81.3750 H=84.4400 L=81.2500 C=84.4400 V=5430500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.1236 
+  trfl(20)                                      primed=true  trfl(20)=-2.8908 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=83.1226 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9366,6 +9413,7 @@ Bar[ 27] 2020-01-29  O=84.4400 H=89.4050 L=84.0650 C=89.2500 V=6283800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.0076 
+  trfl(20)                                      primed=true  trfl(20)=-2.2293 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.4884 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9534,6 +9582,7 @@ Bar[ 28] 2020-01-30  O=89.2500 H=88.1250 L=85.5950 C=86.3750 V=5834800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.0490 
+  trfl(20)                                      primed=true  trfl(20)=-1.5807 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.7947 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9702,6 +9751,7 @@ Bar[ 29] 2020-01-31  O=86.3750 H=89.1250 L=85.9700 C=86.2500 V=4515500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.0447 
+  trfl(20)                                      primed=true  trfl(20)=-1.1629 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.5111 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=false fdi(30)=NaN 
@@ -9870,6 +9920,7 @@ Bar[ 30] 2020-02-01  O=86.2500 H=87.1550 L=84.4050 C=85.2500 V=4493300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.0706 
+  trfl(20)                                      primed=true  trfl(20)=-0.9528 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.3442 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4932 
@@ -10038,6 +10089,7 @@ Bar[ 31] 2020-02-02  O=85.2500 H=87.2500 L=85.0950 C=87.1250 V=4346100
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1747 
+  trfl(20)                                      primed=true  trfl(20)=-0.8168 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.2884 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4879 
@@ -10206,6 +10258,7 @@ Bar[ 32] 2020-02-03  O=87.1250 H=87.3750 L=85.5000 C=85.8150 V=3700300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.3372 
+  trfl(20)                                      primed=true  trfl(20)=-0.6878 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.1933 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4906 
@@ -10374,6 +10427,7 @@ Bar[ 33] 2020-02-04  O=85.8150 H=88.9700 L=85.5300 C=88.9700 V=4600200
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.4506 
+  trfl(20)                                      primed=true  trfl(20)=-0.4843 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.8081 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4992 
@@ -10542,6 +10596,7 @@ Bar[ 34] 2020-02-05  O=88.9700 H=90.0000 L=87.8750 C=88.4700 V=4557200
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.4776 
+  trfl(20)                                      primed=true  trfl(20)=-0.1715 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.5203 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4967 
@@ -10710,6 +10765,7 @@ Bar[ 35] 2020-02-06  O=88.4700 H=89.8450 L=86.5650 C=86.8750 V=4323600
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.4773 
+  trfl(20)                                      primed=true  trfl(20)=0.0391 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7423 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4992 
@@ -10878,6 +10934,7 @@ Bar[ 36] 2020-02-07  O=86.8750 H=86.9700 L=84.6550 C=86.8150 V=5237500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.4403 
+  trfl(20)                                      primed=true  trfl(20)=0.1054 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.5351 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4932 
@@ -11046,6 +11103,7 @@ Bar[ 37] 2020-02-08  O=86.8150 H=85.9400 L=83.2500 C=84.8750 V=7404100
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.3499 
+  trfl(20)                                      primed=true  trfl(20)=0.0287 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.7503 
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN 
   fdi(30)                                       primed=true  fdi(30)=1.4985 
@@ -11214,6 +11272,7 @@ Bar[ 38] 2020-02-09  O=84.8750 H=84.7500 L=82.5650 C=84.1900 V=4798400
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.2678 
+  trfl(20)                                      primed=true  trfl(20)=-0.1872 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.7740 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=84.7775 
   fdi(30)                                       primed=true  fdi(30)=1.4925 
@@ -11382,6 +11441,7 @@ Bar[ 39] 2020-02-10  O=84.1900 H=85.4700 L=83.4400 C=83.8750 V=4372800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.2189 
+  trfl(20)                                      primed=true  trfl(20)=-0.4287 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.8932 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=84.1984 
   fdi(30)                                       primed=true  fdi(30)=1.4864 
@@ -11550,6 +11610,7 @@ Bar[ 40] 2020-02-11  O=83.8750 H=84.4700 L=82.5300 C=83.3750 V=3872300
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1660 
+  trfl(20)                                      primed=true  trfl(20)=-0.6280 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.1979 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=83.6489 
   fdi(30)                                       primed=true  fdi(30)=1.4747 
@@ -11718,6 +11779,7 @@ Bar[ 41] 2020-02-12  O=83.3750 H=88.5000 L=85.0650 C=85.5000 V=10750800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1281 
+  trfl(20)                                      primed=true  trfl(20)=-0.6677 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.2249 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=83.8288 
   fdi(30)                                       primed=true  fdi(30)=1.4785 
@@ -11886,6 +11948,7 @@ Bar[ 42] 2020-02-13  O=85.5000 H=89.4700 L=86.8750 C=89.1900 V=5804800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1346 
+  trfl(20)                                      primed=true  trfl(20)=-0.3635 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.4391 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.0085 
   fdi(30)                                       primed=true  fdi(30)=1.4878 
@@ -12054,6 +12117,7 @@ Bar[ 43] 2020-02-14  O=89.1900 H=90.0000 L=88.5300 C=89.4400 V=3785500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1439 
+  trfl(20)                                      primed=true  trfl(20)=0.1888 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.0617 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.0479 
   fdi(30)                                       primed=true  fdi(30)=1.5425 
@@ -12222,6 +12286,7 @@ Bar[ 44] 2020-02-15  O=89.4400 H=92.4400 L=89.2800 C=91.0950 V=5014800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1455 
+  trfl(20)                                      primed=true  trfl(20)=0.7719 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.7557 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.3387 
   fdi(30)                                       primed=true  fdi(30)=1.5448 
@@ -12390,6 +12455,7 @@ Bar[ 45] 2020-02-16  O=91.0950 H=91.4400 L=90.1250 C=90.7500 V=3507700
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1215 
+  trfl(20)                                      primed=true  trfl(20)=1.2278 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.8950 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.2721 
   fdi(30)                                       primed=true  fdi(30)=1.5386 
@@ -12558,6 +12624,7 @@ Bar[ 46] 2020-02-17  O=90.7500 H=92.9700 L=90.7500 C=91.4400 V=4298800
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.0880 
+  trfl(20)                                      primed=true  trfl(20)=1.4691 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.6374 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.1223 
   fdi(30)                                       primed=true  fdi(30)=1.5492 
@@ -12726,6 +12793,7 @@ Bar[ 47] 2020-02-18  O=91.4400 H=91.7200 L=89.0000 C=89.0000 V=4842500
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1216 
+  trfl(20)                                      primed=true  trfl(20)=1.4501 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.5231 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.0767 
   fdi(30)                                       primed=true  fdi(30)=1.5594 
@@ -12894,6 +12962,7 @@ Bar[ 48] 2020-02-19  O=89.0000 H=91.1550 L=88.5650 C=91.0000 V=3952200
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1890 
+  trfl(20)                                      primed=true  trfl(20)=1.3058 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4587 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.5618 
   fdi(30)                                       primed=true  fdi(30)=1.5580 
@@ -13062,6 +13131,7 @@ Bar[ 49] 2020-02-20  O=91.0000 H=91.7500 L=90.0950 C=90.5000 V=3304700
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.2275 
+  trfl(20)                                      primed=true  trfl(20)=1.2002 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4127 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.7959 
   fdi(30)                                       primed=true  fdi(30)=1.5564 
@@ -13230,6 +13300,7 @@ Bar[ 50] 2020-02-21  O=90.5000 H=90.0000 L=89.0000 C=89.0300 V=3462000
   elosc(20)                                     primed=false elosc(20)=NaN 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1925 
+  trfl(20)                                      primed=true  trfl(20)=1.0394 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.1398 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.6012 
   fdi(30)                                       primed=true  fdi(30)=1.5562 
@@ -13398,6 +13469,7 @@ Bar[ 51] 2020-02-22  O=89.0300 H=88.8750 L=86.4700 C=88.8150 V=7253900
   elosc(20)                                     primed=true  elosc(20)=-0.0200 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.1145 
+  trfl(20)                                      primed=true  trfl(20)=0.8126 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.6923 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.4408 
   fdi(30)                                       primed=true  fdi(30)=1.5541 
@@ -13566,6 +13638,7 @@ Bar[ 52] 2020-02-23  O=88.8150 H=89.0000 L=84.0000 C=84.2800 V=9753100
   elosc(20)                                     primed=true  elosc(20)=-0.0875 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.0254 
+  trfl(20)                                      primed=true  trfl(20)=0.4030 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.2444 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.1456 
   fdi(30)                                       primed=true  fdi(30)=1.5624 
@@ -13734,6 +13807,7 @@ Bar[ 53] 2020-02-24  O=84.2800 H=85.2500 L=83.3150 C=83.5000 V=5953000
   elosc(20)                                     primed=true  elosc(20)=-0.1968 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.2034 
+  trfl(20)                                      primed=true  trfl(20)=-0.2212 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.4274 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.9727 
   fdi(30)                                       primed=true  fdi(30)=1.5577 
@@ -13902,6 +13976,7 @@ Bar[ 54] 2020-02-25  O=83.5000 H=83.8150 L=82.0000 C=82.6900 V=5011700
   elosc(20)                                     primed=true  elosc(20)=-0.3067 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3270 
+  trfl(20)                                      primed=true  trfl(20)=-0.8348 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.7069 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.9008 
   fdi(30)                                       primed=true  fdi(30)=1.5591 
@@ -14070,6 +14145,7 @@ Bar[ 55] 2020-02-26  O=82.6900 H=85.2500 L=83.2500 C=84.7500 V=5910800
   elosc(20)                                     primed=true  elosc(20)=-0.3564 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3966 
+  trfl(20)                                      primed=true  trfl(20)=-1.1922 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.0116 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.6641 
   fdi(30)                                       primed=true  fdi(30)=1.5587 
@@ -14238,6 +14314,7 @@ Bar[ 56] 2020-02-27  O=84.7500 H=86.6250 L=84.7500 C=85.6550 V=4916900
   elosc(20)                                     primed=true  elosc(20)=-0.3163 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3998 
+  trfl(20)                                      primed=true  trfl(20)=-1.2073 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.2559 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.7642 
   fdi(30)                                       primed=true  fdi(30)=1.5798 
@@ -14406,6 +14483,7 @@ Bar[ 57] 2020-02-28  O=85.6550 H=87.9400 L=85.2800 C=86.1900 V=4135000
   elosc(20)                                     primed=true  elosc(20)=-0.2200 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3814 
+  trfl(20)                                      primed=true  trfl(20)=-1.0196 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.9713 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.0096 
   fdi(30)                                       primed=true  fdi(30)=1.5569 
@@ -14574,6 +14652,7 @@ Bar[ 58] 2020-02-29  O=86.1900 H=89.3750 L=87.1900 C=88.9400 V=4054200
   elosc(20)                                     primed=true  elosc(20)=-0.0936 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3544 
+  trfl(20)                                      primed=true  trfl(20)=-0.6592 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.2205 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.9165 
   fdi(30)                                       primed=true  fdi(30)=1.5562 
@@ -14742,6 +14821,7 @@ Bar[ 59] 2020-03-01  O=88.9400 H=90.6250 L=88.4400 C=89.2800 V=3735300
   elosc(20)                                     primed=true  elosc(20)=0.0548 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3116 
+  trfl(20)                                      primed=true  trfl(20)=-0.1882 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.4951 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.6840 
   fdi(30)                                       primed=true  fdi(30)=1.5569 
@@ -14910,6 +14990,7 @@ Bar[ 60] 2020-03-02  O=89.2800 H=90.7500 L=88.2500 C=88.6250 V=2921900
   elosc(20)                                     primed=true  elosc(20)=0.1710 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3087 
+  trfl(20)                                      primed=true  trfl(20)=0.1834 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.3281 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.0728 
   fdi(30)                                       primed=true  fdi(30)=1.5551 
@@ -15078,6 +15159,7 @@ Bar[ 61] 2020-03-03  O=88.6250 H=88.8450 L=87.3450 C=88.5000 V=2658400
   elosc(20)                                     primed=true  elosc(20)=0.2181 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.3268 
+  trfl(20)                                      primed=true  trfl(20)=0.3620 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.6425 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.2778 
   fdi(30)                                       primed=true  fdi(30)=1.5458 
@@ -15246,6 +15328,7 @@ Bar[ 62] 2020-03-04  O=88.5000 H=91.9700 L=89.2800 C=91.9700 V=4624400
   elosc(20)                                     primed=true  elosc(20)=0.2527 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.2099 
+  trfl(20)                                      primed=true  trfl(20)=0.5508 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.4024 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.3141 
   fdi(30)                                       primed=true  fdi(30)=1.5451 
@@ -15414,6 +15497,7 @@ Bar[ 63] 2020-03-05  O=91.9700 H=93.3750 L=91.0950 C=91.5000 V=4372200
   elosc(20)                                     primed=true  elosc(20)=0.3170 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.0465 
+  trfl(20)                                      primed=true  trfl(20)=0.8224 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.2663 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.9457 
   fdi(30)                                       primed=true  fdi(30)=1.5299 
@@ -15582,6 +15666,7 @@ Bar[ 64] 2020-03-06  O=91.5000 H=93.8150 L=89.5300 C=93.2500 V=5831600
   elosc(20)                                     primed=true  elosc(20)=0.3810 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.3496 
+  trfl(20)                                      primed=true  trfl(20)=1.1005 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.3805 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.8753 
   fdi(30)                                       primed=true  fdi(30)=1.5084 
@@ -15750,6 +15835,7 @@ Bar[ 65] 2020-03-07  O=93.2500 H=94.0300 L=91.1550 C=93.5000 V=4268600
   elosc(20)                                     primed=true  elosc(20)=0.4341 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.6478 
+  trfl(20)                                      primed=true  trfl(20)=1.3748 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.3377 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.6274 
   fdi(30)                                       primed=true  fdi(30)=1.4963 
@@ -15918,6 +16004,7 @@ Bar[ 66] 2020-03-08  O=93.5000 H=94.0300 L=92.0000 C=93.1550 V=3059200
   elosc(20)                                     primed=true  elosc(20)=0.4572 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.8632 
+  trfl(20)                                      primed=true  trfl(20)=1.5408 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.9102 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.1119 
   fdi(30)                                       primed=true  fdi(30)=1.4971 
@@ -16086,6 +16173,7 @@ Bar[ 67] 2020-03-09  O=93.1550 H=91.8150 L=90.5300 C=91.7200 V=4495500
   elosc(20)                                     primed=true  elosc(20)=0.4115 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.9197 
+  trfl(20)                                      primed=true  trfl(20)=1.5278 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.8317 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.0869 
   fdi(30)                                       primed=true  fdi(30)=1.4942 
@@ -16254,6 +16342,7 @@ Bar[ 68] 2020-03-10  O=91.7200 H=92.0000 L=89.9700 C=90.0000 V=3425000
   elosc(20)                                     primed=true  elosc(20)=0.2938 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.8304 
+  trfl(20)                                      primed=true  trfl(20)=1.3140 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.0603 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5794 
   fdi(30)                                       primed=true  fdi(30)=1.5000 
@@ -16422,6 +16511,7 @@ Bar[ 69] 2020-03-11  O=90.0000 H=91.9400 L=88.8150 C=89.6900 V=3630800
   elosc(20)                                     primed=true  elosc(20)=0.1373 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.6958 
+  trfl(20)                                      primed=true  trfl(20)=0.9911 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.0799 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.0963 
   fdi(30)                                       primed=true  fdi(30)=1.4999 
@@ -16590,6 +16680,7 @@ Bar[ 70] 2020-03-12  O=89.6900 H=89.7500 L=86.7500 C=88.8750 V=4168100
   elosc(20)                                     primed=true  elosc(20)=-0.0150 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.5236 
+  trfl(20)                                      primed=true  trfl(20)=0.6584 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.1297 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.5123 
   fdi(30)                                       primed=true  fdi(30)=1.5015 
@@ -16758,6 +16849,7 @@ Bar[ 71] 2020-03-13  O=88.8750 H=88.7500 L=85.0650 C=85.1900 V=5966900
   elosc(20)                                     primed=true  elosc(20)=-0.1640 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.2679 
+  trfl(20)                                      primed=true  trfl(20)=0.2058 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.6564 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.0805 
   fdi(30)                                       primed=true  fdi(30)=1.5104 
@@ -16926,6 +17018,7 @@ Bar[ 72] 2020-03-14  O=85.1900 H=86.1550 L=82.0300 C=83.3750 V=7692800
   elosc(20)                                     primed=true  elosc(20)=-0.3214 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.1502 
+  trfl(20)                                      primed=true  trfl(20)=-0.4302 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.7772 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.5054 
   fdi(30)                                       primed=true  fdi(30)=1.4997 
@@ -17094,6 +17187,7 @@ Bar[ 73] 2020-03-15  O=83.3750 H=84.8750 L=81.5000 C=84.8750 V=7362500
   elosc(20)                                     primed=true  elosc(20)=-0.4396 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.6404 
+  trfl(20)                                      primed=true  trfl(20)=-0.9808 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.4305 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.7200 
   fdi(30)                                       primed=true  fdi(30)=1.5061 
@@ -17262,6 +17356,7 @@ Bar[ 74] 2020-03-16  O=84.8750 H=85.9400 L=82.5650 C=85.9400 V=6581300
   elosc(20)                                     primed=true  elosc(20)=-0.4561 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.0151 
+  trfl(20)                                      primed=true  trfl(20)=-1.2276 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.0436 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.4518 
   fdi(30)                                       primed=true  fdi(30)=1.5028 
@@ -17430,6 +17525,7 @@ Bar[ 75] 2020-03-17  O=85.9400 H=99.3750 L=96.3450 C=97.2500 V=19587700
   elosc(20)                                     primed=true  elosc(20)=-0.3620 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.0053 
+  trfl(20)                                      primed=true  trfl(20)=-0.7693 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7777 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.3589 
   fdi(30)                                       primed=true  fdi(30)=1.4929 
@@ -17598,6 +17694,7 @@ Bar[ 76] 2020-03-18  O=97.2500 H=103.2800 L=96.4700 C=99.8750 V=10378600
   elosc(20)                                     primed=true  elosc(20)=-0.1941 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.5627 
+  trfl(20)                                      primed=true  trfl(20)=0.4761 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.1189 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.3658 
   fdi(30)                                       primed=true  fdi(30)=1.4658 
@@ -17766,6 +17863,7 @@ Bar[ 77] 2020-03-19  O=99.8750 H=105.3750 L=101.1550 C=104.9400 V=9334700
   elosc(20)                                     primed=true  elosc(20)=0.0066 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.0842 
+  trfl(20)                                      primed=true  trfl(20)=1.9105 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=97.2123 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=96.0491 
   fdi(30)                                       primed=true  fdi(30)=1.4238 
@@ -17934,6 +18032,7 @@ Bar[ 78] 2020-03-20  O=104.9400 H=107.6250 L=104.2500 C=106.0000 V=10467200
   elosc(20)                                     primed=true  elosc(20)=0.2093 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.7804 
+  trfl(20)                                      primed=true  trfl(20)=2.7975 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=101.4041 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=99.1069 
   fdi(30)                                       primed=true  fdi(30)=1.4116 
@@ -18102,6 +18201,7 @@ Bar[ 79] 2020-03-21  O=106.0000 H=105.2500 L=101.7500 C=102.5000 V=5671400
   elosc(20)                                     primed=true  elosc(20)=0.3370 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.2450 
+  trfl(20)                                      primed=true  trfl(20)=2.9086 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.2902 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=100.3910 
   fdi(30)                                       primed=true  fdi(30)=1.4217 
@@ -18270,6 +18370,7 @@ Bar[ 80] 2020-03-22  O=102.5000 H=104.5000 L=101.7200 C=102.4050 V=5645000
   elosc(20)                                     primed=true  elosc(20)=0.3412 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.3520 
+  trfl(20)                                      primed=true  trfl(20)=2.6303 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5242 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.1826 
   fdi(30)                                       primed=true  fdi(30)=1.4184 
@@ -18438,6 +18539,7 @@ Bar[ 81] 2020-03-23  O=102.4050 H=105.5000 L=101.7200 C=104.5950 V=4518600
   elosc(20)                                     primed=true  elosc(20)=0.3076 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.2637 
+  trfl(20)                                      primed=true  trfl(20)=2.3178 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5355 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.2746 
   fdi(30)                                       primed=true  fdi(30)=1.4240 
@@ -18606,6 +18708,7 @@ Bar[ 82] 2020-03-24  O=104.5950 H=106.1250 L=103.1550 C=106.1250 V=4519500
   elosc(20)                                     primed=true  elosc(20)=0.3104 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.1963 
+  trfl(20)                                      primed=true  trfl(20)=2.0948 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.1148 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=103.4888 
   fdi(30)                                       primed=true  fdi(30)=1.4121 
@@ -18774,6 +18877,7 @@ Bar[ 83] 2020-03-25  O=106.1250 H=107.9400 L=105.6900 C=106.0000 V=5569700
   elosc(20)                                     primed=true  elosc(20)=0.3305 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.1787 
+  trfl(20)                                      primed=true  trfl(20)=1.9335 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.9471 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=104.4208 
   fdi(30)                                       primed=true  fdi(30)=1.4109 
@@ -18942,6 +19046,7 @@ Bar[ 84] 2020-03-26  O=106.0000 H=106.2500 L=103.6550 C=106.0650 V=4239700
   elosc(20)                                     primed=true  elosc(20)=0.3302 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.1545 
+  trfl(20)                                      primed=true  trfl(20)=1.7906 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.6053 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.2020 
   fdi(30)                                       primed=true  fdi(30)=1.4096 
@@ -19110,6 +19215,7 @@ Bar[ 85] 2020-03-27  O=106.0650 H=107.0000 L=104.0000 C=104.6250 V=4175300
   elosc(20)                                     primed=true  elosc(20)=0.2899 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.0979 
+  trfl(20)                                      primed=true  trfl(20)=1.6319 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.6097 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.4366 
   fdi(30)                                       primed=true  fdi(30)=1.4131 
@@ -19278,6 +19384,7 @@ Bar[ 86] 2020-03-28  O=104.6250 H=108.7500 L=105.5300 C=108.6250 V=4995300
   elosc(20)                                     primed=true  elosc(20)=0.2505 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=1.0416 
+  trfl(20)                                      primed=true  trfl(20)=1.5240 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=106.1644 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=106.6909 
   fdi(30)                                       primed=true  fdi(30)=1.4041 
@@ -19446,6 +19553,7 @@ Bar[ 87] 2020-03-29  O=108.6250 H=110.9400 L=108.5300 C=109.3150 V=4776600
   elosc(20)                                     primed=true  elosc(20)=0.2610 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.9986 
+  trfl(20)                                      primed=true  trfl(20)=1.5099 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.1666 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.8228 
   fdi(30)                                       primed=true  fdi(30)=1.3994 
@@ -19614,6 +19722,7 @@ Bar[ 88] 2020-03-30  O=109.3150 H=110.9400 L=108.7500 C=110.5000 V=4190000
   elosc(20)                                     primed=true  elosc(20)=0.2973 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.8844 
+  trfl(20)                                      primed=true  trfl(20)=1.5261 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.4813 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=109.0019 
   fdi(30)                                       primed=true  fdi(30)=1.3859 
@@ -19782,6 +19891,7 @@ Bar[ 89] 2020-03-31  O=110.5000 H=114.2200 L=107.7500 C=112.7500 V=6035300
   elosc(20)                                     primed=true  elosc(20)=0.3423 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.7215 
+  trfl(20)                                      primed=true  trfl(20)=1.5609 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=110.0311 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=110.5126 
   fdi(30)                                       primed=true  fdi(30)=1.3766 
@@ -19950,6 +20060,7 @@ Bar[ 90] 2020-04-01  O=112.7500 H=123.0000 L=117.0000 C=123.0000 V=12168900
   elosc(20)                                     primed=true  elosc(20)=0.4110 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.6997 
+  trfl(20)                                      primed=true  trfl(20)=1.7294 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.5773 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.4293 
   fdi(30)                                       primed=true  fdi(30)=1.3532 
@@ -20118,6 +20229,7 @@ Bar[ 91] 2020-04-02  O=123.0000 H=121.7500 L=118.0000 C=119.6250 V=9040800
   elosc(20)                                     primed=true  elosc(20)=0.4979 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.6694 
+  trfl(20)                                      primed=true  trfl(20)=1.9173 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.7686 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.5412 
   fdi(30)                                       primed=true  fdi(30)=1.3598 
@@ -20286,6 +20398,7 @@ Bar[ 92] 2020-04-03  O=119.6250 H=119.8150 L=116.0000 C=118.7500 V=5780300
   elosc(20)                                     primed=true  elosc(20)=0.5209 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=0.3194 
+  trfl(20)                                      primed=true  trfl(20)=1.9236 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.6706 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.8736 
   fdi(30)                                       primed=true  fdi(30)=1.3537 
@@ -20454,6 +20567,7 @@ Bar[ 93] 2020-04-04  O=118.7500 H=120.3150 L=118.5000 C=119.2500 V=4320800
   elosc(20)                                     primed=true  elosc(20)=0.4616 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.2406 
+  trfl(20)                                      primed=true  trfl(20)=1.8019 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.2795 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.9533 
   fdi(30)                                       primed=true  fdi(30)=1.3538 
@@ -20622,6 +20736,7 @@ Bar[ 94] 2020-04-05  O=119.2500 H=119.3750 L=116.5300 C=117.9400 V=3899100
   elosc(20)                                     primed=true  elosc(20)=0.3765 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-0.8510 
+  trfl(20)                                      primed=true  trfl(20)=1.6073 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.9869 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.3722 
   fdi(30)                                       primed=true  fdi(30)=1.3528 
@@ -20790,6 +20905,7 @@ Bar[ 95] 2020-04-06  O=117.9400 H=118.1900 L=116.2500 C=116.4400 V=3221400
   elosc(20)                                     primed=true  elosc(20)=0.2625 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.2337 
+  trfl(20)                                      primed=true  trfl(20)=1.3582 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.2149 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.2712 
   fdi(30)                                       primed=true  fdi(30)=1.3547 
@@ -20958,6 +21074,7 @@ Bar[ 96] 2020-04-07  O=116.4400 H=116.6900 L=114.5950 C=115.1900 V=3455500
   elosc(20)                                     primed=true  elosc(20)=0.1244 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.2838 
+  trfl(20)                                      primed=true  trfl(20)=1.0839 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.1479 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.8646 
   fdi(30)                                       primed=true  fdi(30)=1.3560 
@@ -21126,6 +21243,7 @@ Bar[ 97] 2020-04-08  O=115.1900 H=115.3450 L=110.8750 C=111.8750 V=4304200
   elosc(20)                                     primed=true  elosc(20)=-0.0265 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.1864 
+  trfl(20)                                      primed=true  trfl(20)=0.7872 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.4637 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.7242 
   fdi(30)                                       primed=true  fdi(30)=1.3606 
@@ -21294,6 +21412,7 @@ Bar[ 98] 2020-04-09  O=111.8750 H=113.0000 L=110.5000 C=110.5950 V=4703900
   elosc(20)                                     primed=true  elosc(20)=-0.1822 
   cyosc(30, 20)                                 primed=false cyosc(30, 20)=NaN 
   refl(20)                                      primed=true  refl(20)=-1.0594 
+  trfl(20)                                      primed=true  trfl(20)=0.4785 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.5674 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.6080 
   fdi(30)                                       primed=true  fdi(30)=1.3597 
@@ -21462,6 +21581,7 @@ Bar[ 99] 2020-04-10  O=110.5950 H=118.3150 L=110.7200 C=118.1250 V=8316300
   elosc(20)                                     primed=true  elosc(20)=-0.2634 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.1804 
   refl(20)                                      primed=true  refl(20)=-0.9110 
+  trfl(20)                                      primed=true  trfl(20)=0.3148 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.6895 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.8645 
   fdi(30)                                       primed=true  fdi(30)=1.3768 
@@ -21630,6 +21750,7 @@ Bar[100] 2020-04-11  O=118.1250 H=116.8700 L=112.6200 C=116.0000 V=10553900
   elosc(20)                                     primed=true  elosc(20)=-0.2274 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.2682 
   refl(20)                                      primed=true  refl(20)=-0.8048 
+  trfl(20)                                      primed=true  trfl(20)=0.3146 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.5728 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.3433 
   fdi(30)                                       primed=true  fdi(30)=1.3793 
@@ -21798,6 +21919,7 @@ Bar[101] 2020-04-12  O=116.0000 H=116.7500 L=114.1900 C=116.0000 V=6384800
   elosc(20)                                     primed=true  elosc(20)=-0.1708 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.1920 
   refl(20)                                      primed=true  refl(20)=-0.7974 
+  trfl(20)                                      primed=true  trfl(20)=0.3367 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.5328 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.7300 
   fdi(30)                                       primed=true  fdi(30)=1.3724 
@@ -21966,6 +22088,7 @@ Bar[102] 2020-04-13  O=116.0000 H=113.8700 L=111.1900 C=112.0000 V=7163300
   elosc(20)                                     primed=true  elosc(20)=-0.1656 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.0914 
   refl(20)                                      primed=true  refl(20)=-0.8803 
+  trfl(20)                                      primed=true  trfl(20)=0.2900 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.0928 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.9240 
   fdi(30)                                       primed=true  fdi(30)=1.3777 
@@ -22134,6 +22257,7 @@ Bar[103] 2020-04-14  O=112.0000 H=114.6200 L=109.4400 C=113.7500 V=7007800
   elosc(20)                                     primed=true  elosc(20)=-0.1949 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.9941 
   refl(20)                                      primed=true  refl(20)=-1.0244 
+  trfl(20)                                      primed=true  trfl(20)=0.1808 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.3393 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.7007 
   fdi(30)                                       primed=true  fdi(30)=1.3852 
@@ -22302,6 +22426,7 @@ Bar[104] 2020-04-15  O=113.7500 H=115.3100 L=111.5600 C=112.9400 V=5114100
   elosc(20)                                     primed=true  elosc(20)=-0.2083 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.8496 
   refl(20)                                      primed=true  refl(20)=-1.1618 
+  trfl(20)                                      primed=true  trfl(20)=0.0753 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.6103 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.2004 
   fdi(30)                                       primed=true  fdi(30)=1.3901 
@@ -22470,6 +22595,7 @@ Bar[105] 2020-04-16  O=112.9400 H=116.0000 L=112.4400 C=116.0000 V=5263800
   elosc(20)                                     primed=true  elosc(20)=-0.1744 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.6204 
   refl(20)                                      primed=true  refl(20)=-1.2693 
+  trfl(20)                                      primed=true  trfl(20)=0.0199 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.8983 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.4980 
   fdi(30)                                       primed=true  fdi(30)=1.4374 
@@ -22638,6 +22764,7 @@ Bar[106] 2020-04-17  O=116.0000 H=121.6900 L=117.5000 C=120.5000 V=6666100
   elosc(20)                                     primed=true  elosc(20)=-0.0842 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.2099 
   refl(20)                                      primed=true  refl(20)=-1.1844 
+  trfl(20)                                      primed=true  trfl(20)=0.1026 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.6413 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.8260 
   fdi(30)                                       primed=true  fdi(30)=1.4654 
@@ -22806,6 +22933,7 @@ Bar[107] 2020-04-18  O=120.5000 H=119.8700 L=116.0600 C=116.6200 V=7398400
   elosc(20)                                     primed=true  elosc(20)=0.0220 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.7380 
   refl(20)                                      primed=true  refl(20)=-0.9871 
+  trfl(20)                                      primed=true  trfl(20)=0.2176 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.8700 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.7132 
   fdi(30)                                       primed=true  fdi(30)=1.4863 
@@ -22974,6 +23102,7 @@ Bar[108] 2020-04-19  O=116.6200 H=120.8700 L=116.5600 C=117.0000 V=5575000
   elosc(20)                                     primed=true  elosc(20)=0.0685 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3579 
   refl(20)                                      primed=true  refl(20)=-0.8568 
+  trfl(20)                                      primed=true  trfl(20)=0.2483 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.3946 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.6668 
   fdi(30)                                       primed=true  fdi(30)=1.4847 
@@ -23142,6 +23271,7 @@ Bar[109] 2020-04-20  O=117.0000 H=116.7500 L=113.3100 C=115.2500 V=4852300
   elosc(20)                                     primed=true  elosc(20)=0.0565 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.0989 
   refl(20)                                      primed=true  refl(20)=-0.7698 
+  trfl(20)                                      primed=true  trfl(20)=0.2026 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.9216 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.1021 
   fdi(30)                                       primed=true  fdi(30)=1.4792 
@@ -23310,6 +23440,7 @@ Bar[110] 2020-04-21  O=115.2500 H=116.5000 L=112.5600 C=114.3100 V=4298100
   elosc(20)                                     primed=true  elosc(20)=0.0125 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0132 
   refl(20)                                      primed=true  refl(20)=-0.5341 
+  trfl(20)                                      primed=true  trfl(20)=0.0829 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.9900 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.3764 
   fdi(30)                                       primed=true  fdi(30)=1.4807 
@@ -23478,6 +23609,7 @@ Bar[111] 2020-04-22  O=114.3100 H=116.0000 L=114.0000 C=115.5000 V=4900500
   elosc(20)                                     primed=true  elosc(20)=-0.0352 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0424 
   refl(20)                                      primed=true  refl(20)=-0.1282 
+  trfl(20)                                      primed=true  trfl(20)=-0.0304 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.4191 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.1276 
   fdi(30)                                       primed=true  fdi(30)=1.5019 
@@ -23646,6 +23778,7 @@ Bar[112] 2020-04-23  O=115.5000 H=118.3100 L=114.7500 C=115.8700 V=4887700
   elosc(20)                                     primed=true  elosc(20)=-0.0481 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0572 
   refl(20)                                      primed=true  refl(20)=0.2203 
+  trfl(20)                                      primed=true  trfl(20)=-0.0756 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.3338 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.0113 
   fdi(30)                                       primed=true  fdi(30)=1.4990 
@@ -23814,6 +23947,7 @@ Bar[113] 2020-04-24  O=115.8700 H=121.5000 L=118.8700 C=120.6900 V=6964800
   elosc(20)                                     primed=true  elosc(20)=-0.0080 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.1596 
   refl(20)                                      primed=true  refl(20)=0.5689 
+  trfl(20)                                      primed=true  trfl(20)=0.0179 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.5877 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.2081 
   fdi(30)                                       primed=true  fdi(30)=1.5132 
@@ -23982,6 +24116,7 @@ Bar[114] 2020-04-25  O=120.6900 H=122.0000 L=119.0000 C=120.1900 V=4679200
   elosc(20)                                     primed=true  elosc(20)=0.0787 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.3635 
   refl(20)                                      primed=true  refl(20)=0.8980 
+  trfl(20)                                      primed=true  trfl(20)=0.2291 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.1299 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.0012 
   fdi(30)                                       primed=true  fdi(30)=1.5138 
@@ -24150,6 +24285,7 @@ Bar[115] 2020-04-26  O=120.1900 H=121.4400 L=119.7500 C=120.7500 V=9165000
   elosc(20)                                     primed=true  elosc(20)=0.1571 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.5701 
   refl(20)                                      primed=true  refl(20)=1.0618 
+  trfl(20)                                      primed=true  trfl(20)=0.4384 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.4756 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.7200 
   fdi(30)                                       primed=true  fdi(30)=1.5114 
@@ -24318,6 +24454,7 @@ Bar[116] 2020-04-27  O=120.7500 H=125.7500 L=122.6200 C=124.7500 V=6469800
   elosc(20)                                     primed=true  elosc(20)=0.2249 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.8063 
   refl(20)                                      primed=true  refl(20)=1.1303 
+  trfl(20)                                      primed=true  trfl(20)=0.6736 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.1390 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2827 
   fdi(30)                                       primed=true  fdi(30)=1.5403 
@@ -24486,6 +24623,7 @@ Bar[117] 2020-04-28  O=124.7500 H=127.7500 L=123.0000 C=123.3700 V=6792000
   elosc(20)                                     primed=true  elosc(20)=0.2997 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.0325 
   refl(20)                                      primed=true  refl(20)=1.0681 
+  trfl(20)                                      primed=true  trfl(20)=0.8945 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.3749 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.0289 
   fdi(30)                                       primed=true  fdi(30)=1.5521 
@@ -24654,6 +24792,7 @@ Bar[118] 2020-04-29  O=123.3700 H=124.1900 L=121.7500 C=122.9400 V=4423800
   elosc(20)                                     primed=true  elosc(20)=0.3295 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1408 
   refl(20)                                      primed=true  refl(20)=0.7940 
+  trfl(20)                                      primed=true  trfl(20)=0.9984 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.0344 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.3662 
   fdi(30)                                       primed=true  fdi(30)=1.5681 
@@ -24822,6 +24961,7 @@ Bar[119] 2020-04-30  O=122.9400 H=124.4400 L=121.5600 C=122.5600 V=5231900
   elosc(20)                                     primed=true  elosc(20)=0.3014 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1148 
   refl(20)                                      primed=true  refl(20)=0.5714 
+  trfl(20)                                      primed=true  trfl(20)=0.9919 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.0814 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.4432 
   fdi(30)                                       primed=true  fdi(30)=1.5639 
@@ -24990,6 +25130,7 @@ Bar[120] 2020-05-01  O=122.5600 H=125.7500 L=123.1200 C=123.1200 V=4565600
   elosc(20)                                     primed=true  elosc(20)=0.2544 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.9867 
   refl(20)                                      primed=true  refl(20)=0.5155 
+  trfl(20)                                      primed=true  trfl(20)=0.9314 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9928 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5953 
   fdi(30)                                       primed=true  fdi(30)=1.5288 
@@ -25158,6 +25299,7 @@ Bar[121] 2020-05-02  O=123.1200 H=124.6900 L=122.1900 C=122.5600 V=6235200
   elosc(20)                                     primed=true  elosc(20)=0.2057 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7874 
   refl(20)                                      primed=true  refl(20)=0.4721 
+  trfl(20)                                      primed=true  trfl(20)=0.8550 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.8509 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5426 
   fdi(30)                                       primed=true  fdi(30)=1.5180 
@@ -25326,6 +25468,7 @@ Bar[122] 2020-05-03  O=122.5600 H=125.3100 L=122.7500 C=124.6200 V=5225900
   elosc(20)                                     primed=true  elosc(20)=0.1705 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.5738 
   refl(20)                                      primed=true  refl(20)=0.3540 
+  trfl(20)                                      primed=true  trfl(20)=0.8078 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.1954 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.0569 
   fdi(30)                                       primed=true  fdi(30)=1.5225 
@@ -25494,6 +25637,7 @@ Bar[123] 2020-05-04  O=124.6200 H=132.0000 L=124.3700 C=129.2500 V=8261400
   elosc(20)                                     primed=true  elosc(20)=0.1820 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.4740 
   refl(20)                                      primed=true  refl(20)=0.2809 
+  trfl(20)                                      primed=true  trfl(20)=0.8925 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7441 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.8008 
   fdi(30)                                       primed=true  fdi(30)=1.4779 
@@ -25662,6 +25806,7 @@ Bar[124] 2020-05-05  O=129.2500 H=131.3100 L=128.0000 C=131.0000 V=5912500
   elosc(20)                                     primed=true  elosc(20)=0.2443 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.5259 
   refl(20)                                      primed=true  refl(20)=0.3447 
+  trfl(20)                                      primed=true  trfl(20)=1.0988 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=127.0072 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.6971 
   fdi(30)                                       primed=true  fdi(30)=1.4605 
@@ -25830,6 +25975,7 @@ Bar[125] 2020-05-06  O=131.0000 H=132.2500 L=129.5000 C=132.2500 V=3545600
   elosc(20)                                     primed=true  elosc(20)=0.3224 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.6569 
   refl(20)                                      primed=true  refl(20)=0.4970 
+  trfl(20)                                      primed=true  trfl(20)=1.3137 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.3096 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.5262 
   fdi(30)                                       primed=true  fdi(30)=1.4473 
@@ -25998,6 +26144,7 @@ Bar[126] 2020-05-07  O=132.2500 H=133.8800 L=130.8100 C=131.0000 V=5714500
   elosc(20)                                     primed=true  elosc(20)=0.3700 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7575 
   refl(20)                                      primed=true  refl(20)=0.7562 
+  trfl(20)                                      primed=true  trfl(20)=1.4323 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=130.6589 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.6015 
   fdi(30)                                       primed=true  fdi(30)=1.4473 
@@ -26166,6 +26313,7 @@ Bar[127] 2020-05-08  O=131.0000 H=133.5000 L=130.6300 C=132.8100 V=6653900
   elosc(20)                                     primed=true  elosc(20)=0.3770 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7841 
   refl(20)                                      primed=true  refl(20)=0.9562 
+  trfl(20)                                      primed=true  trfl(20)=1.4603 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.5402 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.8853 
   fdi(30)                                       primed=true  fdi(30)=1.4369 
@@ -26334,6 +26482,7 @@ Bar[128] 2020-05-09  O=132.8100 H=135.5000 L=132.1300 C=134.0000 V=6094500
   elosc(20)                                     primed=true  elosc(20)=0.3832 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7708 
   refl(20)                                      primed=true  refl(20)=0.9977 
+  trfl(20)                                      primed=true  trfl(20)=1.4663 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.3563 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.1558 
   fdi(30)                                       primed=true  fdi(30)=1.4261 
@@ -26502,6 +26651,7 @@ Bar[129] 2020-05-10  O=134.0000 H=137.4400 L=133.8800 C=137.3800 V=4799200
   elosc(20)                                     primed=true  elosc(20)=0.4156 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7683 
   refl(20)                                      primed=true  refl(20)=0.9558 
+  trfl(20)                                      primed=true  trfl(20)=1.4994 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.8482 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=134.0024 
   fdi(30)                                       primed=true  fdi(30)=1.3949 
@@ -26670,6 +26820,7 @@ Bar[130] 2020-05-11  O=137.3800 H=138.6900 L=135.3800 C=137.8100 V=5050800
   elosc(20)                                     primed=true  elosc(20)=0.4661 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7829 
   refl(20)                                      primed=true  refl(20)=0.8189 
+  trfl(20)                                      primed=true  trfl(20)=1.5501 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=135.4939 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=135.4961 
   fdi(30)                                       primed=true  fdi(30)=1.3866 
@@ -26838,6 +26989,7 @@ Bar[131] 2020-05-12  O=137.8100 H=139.1900 L=135.7500 C=137.8800 V=5648900
   elosc(20)                                     primed=true  elosc(20)=0.4967 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7521 
   refl(20)                                      primed=true  refl(20)=0.5863 
+  trfl(20)                                      primed=true  trfl(20)=1.5543 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.7884 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=136.6200 
   fdi(30)                                       primed=true  fdi(30)=1.3861 
@@ -27006,6 +27158,7 @@ Bar[132] 2020-05-13  O=137.8800 H=138.5000 L=136.1900 C=137.2500 V=4726300
   elosc(20)                                     primed=true  elosc(20)=0.4764 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.6341 
   refl(20)                                      primed=true  refl(20)=0.2839 
+  trfl(20)                                      primed=true  trfl(20)=1.4899 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=137.3667 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.3276 
   fdi(30)                                       primed=true  fdi(30)=1.3740 
@@ -27174,6 +27327,7 @@ Bar[133] 2020-05-14  O=137.2500 H=138.1300 L=134.5000 C=136.3100 V=5585600
   elosc(20)                                     primed=true  elosc(20)=0.4045 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.4065 
   refl(20)                                      primed=true  refl(20)=0.0128 
+  trfl(20)                                      primed=true  trfl(20)=1.3585 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=137.2493 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.6099 
   fdi(30)                                       primed=true  fdi(30)=1.3780 
@@ -27342,6 +27496,7 @@ Bar[134] 2020-05-15  O=136.3100 H=137.5000 L=135.3800 C=136.2500 V=5124800
   elosc(20)                                     primed=true  elosc(20)=0.3010 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0921 
   refl(20)                                      primed=true  refl(20)=-0.1828 
+  trfl(20)                                      primed=true  trfl(20)=1.1925 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.8644 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.8016 
   fdi(30)                                       primed=true  fdi(30)=1.3766 
@@ -27510,6 +27665,7 @@ Bar[135] 2020-05-16  O=136.2500 H=138.8800 L=133.6900 C=134.6300 V=7630200
   elosc(20)                                     primed=true  elosc(20)=0.1843 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.2880 
   refl(20)                                      primed=true  refl(20)=-0.4226 
+  trfl(20)                                      primed=true  trfl(20)=1.0072 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.1639 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.4920 
   fdi(30)                                       primed=true  fdi(30)=1.3812 
@@ -27678,6 +27834,7 @@ Bar[136] 2020-05-17  O=134.6300 H=132.1300 L=126.0600 C=128.2500 V=14311600
   elosc(20)                                     primed=true  elosc(20)=0.0405 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.8141 
   refl(20)                                      primed=true  refl(20)=-0.7745 
+  trfl(20)                                      primed=true  trfl(20)=0.7196 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=134.0837 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=135.5425 
   fdi(30)                                       primed=true  fdi(30)=1.3892 
@@ -27846,6 +28003,7 @@ Bar[137] 2020-05-18  O=128.2500 H=129.7500 L=126.8700 C=129.0000 V=8793600
   elosc(20)                                     primed=true  elosc(20)=-0.1282 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.4259 
   refl(20)                                      primed=true  refl(20)=-1.1851 
+  trfl(20)                                      primed=true  trfl(20)=0.3586 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.8361 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=134.2555 
   fdi(30)                                       primed=true  fdi(30)=1.3768 
@@ -28014,6 +28172,7 @@ Bar[138] 2020-05-19  O=129.0000 H=128.5000 L=123.5000 C=123.8700 V=8874200
   elosc(20)                                     primed=true  elosc(20)=-0.2927 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.0136 
   refl(20)                                      primed=true  refl(20)=-1.6480 
+  trfl(20)                                      primed=true  trfl(20)=-0.0256 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.9953 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=131.9473 
   fdi(30)                                       primed=true  fdi(30)=1.3952 
@@ -28182,6 +28341,7 @@ Bar[139] 2020-05-20  O=123.8700 H=125.4400 L=122.6200 C=124.8100 V=6966600
   elosc(20)                                     primed=true  elosc(20)=-0.4372 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.4868 
   refl(20)                                      primed=true  refl(20)=-2.0547 
+  trfl(20)                                      primed=true  trfl(20)=-0.4009 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.8247 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.5226 
   fdi(30)                                       primed=true  fdi(30)=1.3923 
@@ -28350,6 +28510,7 @@ Bar[140] 2020-05-21  O=124.8100 H=125.1200 L=122.7500 C=123.0000 V=5525500
   elosc(20)                                     primed=true  elosc(20)=-0.5352 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.7483 
   refl(20)                                      primed=true  refl(20)=-2.2637 
+  trfl(20)                                      primed=true  trfl(20)=-0.6951 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.1088 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.0206 
   fdi(30)                                       primed=true  fdi(30)=1.3954 
@@ -28518,6 +28679,7 @@ Bar[141] 2020-05-22  O=123.0000 H=126.5000 L=123.5600 C=126.2500 V=6515500
   elosc(20)                                     primed=true  elosc(20)=-0.5497 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.7589 
   refl(20)                                      primed=true  refl(20)=-2.2725 
+  trfl(20)                                      primed=true  trfl(20)=-0.8579 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7288 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.8102 
   fdi(30)                                       primed=true  fdi(30)=1.4131 
@@ -28686,6 +28848,7 @@ Bar[142] 2020-05-23  O=126.2500 H=128.6900 L=125.8100 C=128.3800 V=5291900
   elosc(20)                                     primed=true  elosc(20)=-0.4643 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.4968 
   refl(20)                                      primed=true  refl(20)=-2.0867 
+  trfl(20)                                      primed=true  trfl(20)=-0.8418 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.5632 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.2640 
   fdi(30)                                       primed=true  fdi(30)=1.4221 
@@ -28854,6 +29017,7 @@ Bar[143] 2020-05-24  O=128.3800 H=126.6200 L=124.6200 C=125.3700 V=5711700
   elosc(20)                                     primed=true  elosc(20)=-0.3466 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-2.0987 
   refl(20)                                      primed=true  refl(20)=-1.7928 
+  trfl(20)                                      primed=true  trfl(20)=-0.7783 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.1163 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.7827 
   fdi(30)                                       primed=true  fdi(30)=1.4593 
@@ -29022,6 +29186,7 @@ Bar[144] 2020-05-25  O=125.3700 H=126.6900 L=124.3700 C=125.6900 V=4327700
   elosc(20)                                     primed=true  elosc(20)=-0.2785 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.6758 
   refl(20)                                      primed=true  refl(20)=-1.4664 
+  trfl(20)                                      primed=true  trfl(20)=-0.7570 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.2284 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.4139 
   fdi(30)                                       primed=true  fdi(30)=1.4589 
@@ -29190,6 +29355,7 @@ Bar[145] 2020-05-26  O=125.6900 H=126.0000 L=121.8100 C=122.2500 V=4568000
   elosc(20)                                     primed=true  elosc(20)=-0.2658 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.2936 
   refl(20)                                      primed=true  refl(20)=-1.1882 
+  trfl(20)                                      primed=true  trfl(20)=-0.8042 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.2397 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.1068 
   fdi(30)                                       primed=true  fdi(30)=1.4768 
@@ -29358,6 +29524,7 @@ Bar[146] 2020-05-27  O=122.2500 H=123.1200 L=118.1900 C=119.3700 V=6859200
   elosc(20)                                     primed=true  elosc(20)=-0.3015 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.0298 
   refl(20)                                      primed=true  refl(20)=-1.0677 
+  trfl(20)                                      primed=true  trfl(20)=-0.9598 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.3590 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.2372 
   fdi(30)                                       primed=true  fdi(30)=1.4560 
@@ -29526,6 +29693,7 @@ Bar[147] 2020-05-28  O=119.3700 H=121.8700 L=118.0600 C=118.5000 V=5757500
   elosc(20)                                     primed=true  elosc(20)=-0.3683 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.8679 
   refl(20)                                      primed=true  refl(20)=-1.0523 
+  trfl(20)                                      primed=true  trfl(20)=-1.1582 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.3134 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.4928 
   fdi(30)                                       primed=true  fdi(30)=1.4446 
@@ -29694,6 +29862,7 @@ Bar[148] 2020-05-29  O=118.5000 H=124.0000 L=117.5600 C=123.1900 V=7367000
   elosc(20)                                     primed=true  elosc(20)=-0.3816 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.6735 
   refl(20)                                      primed=true  refl(20)=-0.9317 
+  trfl(20)                                      primed=true  trfl(20)=-1.2331 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.8033 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.3728 
   fdi(30)                                       primed=true  fdi(30)=1.4603 
@@ -29862,6 +30031,7 @@ Bar[149] 2020-05-30  O=123.1900 H=127.0000 L=121.0000 C=123.5000 V=6144100
   elosc(20)                                     primed=true  elosc(20)=-0.2941 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3749 
   refl(20)                                      primed=true  refl(20)=-0.6005 
+  trfl(20)                                      primed=true  trfl(20)=-1.1396 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.4442 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.3975 
   fdi(30)                                       primed=true  fdi(30)=1.4602 
@@ -30030,6 +30200,7 @@ Bar[150] 2020-05-31  O=123.5000 H=124.4400 L=121.1200 C=122.1900 V=4052700
   elosc(20)                                     primed=true  elosc(20)=-0.1907 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.0528 
   refl(20)                                      primed=true  refl(20)=-0.1640 
+  trfl(20)                                      primed=true  trfl(20)=-1.0005 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.1600 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.0648 
   fdi(30)                                       primed=true  fdi(30)=1.4625 
@@ -30198,6 +30369,7 @@ Bar[151] 2020-06-01  O=122.1900 H=122.5000 L=118.9400 C=119.3100 V=5849700
   elosc(20)                                     primed=true  elosc(20)=-0.1531 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.1921 
   refl(20)                                      primed=true  refl(20)=0.2067 
+  trfl(20)                                      primed=true  trfl(20)=-0.9226 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.8178 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9841 
   fdi(30)                                       primed=true  fdi(30)=1.4703 
@@ -30366,6 +30538,7 @@ Bar[152] 2020-06-02  O=119.3100 H=123.7500 L=119.8100 C=123.3100 V=5544700
   elosc(20)                                     primed=true  elosc(20)=-0.1374 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.3960 
   refl(20)                                      primed=true  refl(20)=0.5279 
+  trfl(20)                                      primed=true  trfl(20)=-0.8442 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.7667 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.1513 
   fdi(30)                                       primed=true  fdi(30)=1.4772 
@@ -30534,6 +30707,7 @@ Bar[153] 2020-06-03  O=123.3100 H=123.8100 L=121.0000 C=121.1200 V=5032200
   elosc(20)                                     primed=true  elosc(20)=-0.0854 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.5859 
   refl(20)                                      primed=true  refl(20)=0.8054 
+  trfl(20)                                      primed=true  trfl(20)=-0.7301 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.6074 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6070 
   fdi(30)                                       primed=true  fdi(30)=1.4685 
@@ -30702,6 +30876,7 @@ Bar[154] 2020-06-04  O=121.1200 H=124.5000 L=122.0000 C=123.3700 V=4400600
   elosc(20)                                     primed=true  elosc(20)=-0.0258 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7444 
   refl(20)                                      primed=true  refl(20)=1.0240 
+  trfl(20)                                      primed=true  trfl(20)=-0.6056 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.0147 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6849 
   fdi(30)                                       primed=true  fdi(30)=1.4702 
@@ -30870,6 +31045,7 @@ Bar[155] 2020-06-05  O=123.3700 H=127.8700 L=124.5000 C=127.3700 V=4894100
   elosc(20)                                     primed=true  elosc(20)=0.0522 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.9532 
   refl(20)                                      primed=true  refl(20)=1.2743 
+  trfl(20)                                      primed=true  trfl(20)=-0.3770 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.4202 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.7501 
   fdi(30)                                       primed=true  fdi(30)=1.4797 
@@ -31038,6 +31214,7 @@ Bar[156] 2020-06-06  O=127.3700 H=128.5600 L=126.5600 C=128.5000 V=5140000
   elosc(20)                                     primed=true  elosc(20)=0.1708 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.2142 
   refl(20)                                      primed=true  refl(20)=1.4314 
+  trfl(20)                                      primed=true  trfl(20)=-0.0503 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.3171 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.8624 
   fdi(30)                                       primed=true  fdi(30)=1.4794 
@@ -31206,6 +31383,7 @@ Bar[157] 2020-06-07  O=128.5000 H=129.6300 L=123.5000 C=123.8700 V=6610900
   elosc(20)                                     primed=true  elosc(20)=0.2390 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.3778 
   refl(20)                                      primed=true  refl(20)=1.3665 
+  trfl(20)                                      primed=true  trfl(20)=0.1843 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.9496 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.4465 
   fdi(30)                                       primed=true  fdi(30)=1.4889 
@@ -31374,6 +31552,7 @@ Bar[158] 2020-06-08  O=123.8700 H=124.8700 L=121.2500 C=122.9400 V=7585200
   elosc(20)                                     primed=true  elosc(20)=0.1978 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.3527 
   refl(20)                                      primed=true  refl(20)=1.0828 
+  trfl(20)                                      primed=true  trfl(20)=0.2250 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.3395 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.8252 
   fdi(30)                                       primed=true  fdi(30)=1.4882 
@@ -31542,6 +31721,7 @@ Bar[159] 2020-06-09  O=122.9400 H=124.3700 L=121.0600 C=121.7500 V=5963100
   elosc(20)                                     primed=true  elosc(20)=0.0987 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1790 
   refl(20)                                      primed=true  refl(20)=0.6848 
+  trfl(20)                                      primed=true  trfl(20)=0.1382 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.9818 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9758 
   fdi(30)                                       primed=true  fdi(30)=1.4809 
@@ -31710,6 +31890,7 @@ Bar[160] 2020-06-10  O=121.7500 H=124.8700 L=122.3100 C=124.4400 V=6045500
   elosc(20)                                     primed=true  elosc(20)=0.0221 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.9569 
   refl(20)                                      primed=true  refl(20)=0.3478 
+  trfl(20)                                      primed=true  trfl(20)=0.0500 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.4005 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.0489 
   fdi(30)                                       primed=true  fdi(30)=1.4878 
@@ -31878,6 +32059,7 @@ Bar[161] 2020-06-11  O=124.4400 H=123.6200 L=121.0000 C=122.0000 V=8443300
   elosc(20)                                     primed=true  elosc(20)=-0.0104 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7271 
   refl(20)                                      primed=true  refl(20)=0.1512 
+  trfl(20)                                      primed=true  trfl(20)=-0.0110 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9965 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.4856 
   fdi(30)                                       primed=true  fdi(30)=1.4942 
@@ -32046,6 +32228,7 @@ Bar[162] 2020-06-12  O=122.0000 H=124.0600 L=120.8700 C=122.3700 V=6464700
   elosc(20)                                     primed=true  elosc(20)=-0.0483 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.4813 
   refl(20)                                      primed=true  refl(20)=0.1353 
+  trfl(20)                                      primed=true  trfl(20)=-0.0841 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.7729 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2362 
   fdi(30)                                       primed=true  fdi(30)=1.5009 
@@ -32214,6 +32397,7 @@ Bar[163] 2020-06-13  O=122.3700 H=125.8700 L=122.0600 C=122.9400 V=6248300
   elosc(20)                                     primed=true  elosc(20)=-0.0789 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.2673 
   refl(20)                                      primed=true  refl(20)=0.2211 
+  trfl(20)                                      primed=true  trfl(20)=-0.1158 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.6820 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.3105 
   fdi(30)                                       primed=true  fdi(30)=1.5113 
@@ -32382,6 +32566,7 @@ Bar[164] 2020-06-14  O=122.9400 H=125.1900 L=122.7500 C=124.0000 V=4357200
   elosc(20)                                     primed=true  elosc(20)=-0.0647 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.1182 
   refl(20)                                      primed=true  refl(20)=0.3232 
+  trfl(20)                                      primed=true  trfl(20)=-0.0795 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9500 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.7572 
   fdi(30)                                       primed=true  fdi(30)=1.5141 
@@ -32550,6 +32735,7 @@ Bar[165] 2020-06-15  O=124.0000 H=125.6200 L=122.6900 C=123.1900 V=4774700
   elosc(20)                                     primed=true  elosc(20)=-0.0304 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0228 
   refl(20)                                      primed=true  refl(20)=0.3587 
+  trfl(20)                                      primed=true  trfl(20)=-0.0130 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.1961 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9537 
   fdi(30)                                       primed=true  fdi(30)=1.5330 
@@ -32718,6 +32904,7 @@ Bar[166] 2020-06-16  O=123.1900 H=126.0000 L=122.8700 C=124.5600 V=6216900
   elosc(20)                                     primed=true  elosc(20)=0.0034 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.0262 
   refl(20)                                      primed=true  refl(20)=0.2406 
+  trfl(20)                                      primed=true  trfl(20)=0.0637 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.6122 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5271 
   fdi(30)                                       primed=true  fdi(30)=1.6139 
@@ -32886,6 +33073,7 @@ Bar[167] 2020-06-17  O=124.5600 H=128.5000 L=125.5000 C=127.2500 V=6266900
   elosc(20)                                     primed=true  elosc(20)=0.0639 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0133 
   refl(20)                                      primed=true  refl(20)=0.0713 
+  trfl(20)                                      primed=true  trfl(20)=0.2099 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.5918 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.7503 
   fdi(30)                                       primed=true  fdi(30)=1.6209 
@@ -33054,6 +33242,7 @@ Bar[168] 2020-06-18  O=127.2500 H=126.7500 L=124.2500 C=125.8700 V=5584800
   elosc(20)                                     primed=true  elosc(20)=0.1447 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.1044 
   refl(20)                                      primed=true  refl(20)=-0.0008 
+  trfl(20)                                      primed=true  trfl(20)=0.3653 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.4018 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.3737 
   fdi(30)                                       primed=true  fdi(30)=1.6183 
@@ -33222,6 +33411,7 @@ Bar[169] 2020-06-19  O=125.8700 H=129.7500 L=128.0000 C=128.8600 V=5284500
   elosc(20)                                     primed=true  elosc(20)=0.2168 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.2214 
   refl(20)                                      primed=true  refl(20)=0.1042 
+  trfl(20)                                      primed=true  trfl(20)=0.5114 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.5277 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.6352 
   fdi(30)                                       primed=true  fdi(30)=1.6177 
@@ -33390,6 +33580,7 @@ Bar[170] 2020-06-20  O=128.8600 H=132.6900 L=128.3800 C=132.0000 V=7554500
   elosc(20)                                     primed=true  elosc(20)=0.3002 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.4096 
   refl(20)                                      primed=true  refl(20)=0.3455 
+  trfl(20)                                      primed=true  trfl(20)=0.7487 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.2188 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.4463 
   fdi(30)                                       primed=true  fdi(30)=1.5611 
@@ -33558,6 +33749,7 @@ Bar[171] 2020-06-21  O=132.0000 H=133.9400 L=130.6900 C=130.7500 V=7209500
   elosc(20)                                     primed=true  elosc(20)=0.3863 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.6081 
   refl(20)                                      primed=true  refl(20)=0.4991 
+  trfl(20)                                      primed=true  trfl(20)=0.9864 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.6302 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.4576 
   fdi(30)                                       primed=true  fdi(30)=1.5539 
@@ -33726,6 +33918,7 @@ Bar[172] 2020-06-22  O=130.7500 H=136.5000 L=131.6300 C=134.7500 V=8424800
   elosc(20)                                     primed=true  elosc(20)=0.4558 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7912 
   refl(20)                                      primed=true  refl(20)=0.6144 
+  trfl(20)                                      primed=true  trfl(20)=1.1938 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.3668 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.2623 
   fdi(30)                                       primed=true  fdi(30)=1.5187 
@@ -33894,6 +34087,7 @@ Bar[173] 2020-06-23  O=134.7500 H=137.6900 L=134.3800 C=135.0000 V=5094500
   elosc(20)                                     primed=true  elosc(20)=0.5230 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.9643 
   refl(20)                                      primed=true  refl(20)=0.7648 
+  trfl(20)                                      primed=true  trfl(20)=1.3906 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.9076 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=131.6619 
   fdi(30)                                       primed=true  fdi(30)=1.5063 
@@ -34062,6 +34256,7 @@ Bar[174] 2020-06-24  O=135.0000 H=135.5600 L=132.0000 C=132.3800 V=4443600
   elosc(20)                                     primed=true  elosc(20)=0.5341 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.0265 
   refl(20)                                      primed=true  refl(20)=0.7900 
+  trfl(20)                                      primed=true  trfl(20)=1.4432 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.4756 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.0057 
   fdi(30)                                       primed=true  fdi(30)=1.5138 
@@ -34230,6 +34425,7 @@ Bar[175] 2020-06-25  O=132.3800 H=133.5600 L=131.9400 C=133.3100 V=4591100
   elosc(20)                                     primed=true  elosc(20)=0.4568 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.9518 
   refl(20)                                      primed=true  refl(20)=0.8169 
+  trfl(20)                                      primed=true  trfl(20)=1.3650 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.5264 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.5179 
   fdi(30)                                       primed=true  fdi(30)=1.5049 
@@ -34398,6 +34594,7 @@ Bar[176] 2020-06-26  O=133.3100 H=135.0000 L=131.9400 C=131.9400 V=5658400
   elosc(20)                                     primed=true  elosc(20)=0.3478 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7692 
   refl(20)                                      primed=true  refl(20)=0.9144 
+  trfl(20)                                      primed=true  trfl(20)=1.2316 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.0547 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.5361 
   fdi(30)                                       primed=true  fdi(30)=1.4994 
@@ -34566,6 +34763,7 @@ Bar[177] 2020-06-27  O=131.9400 H=132.3800 L=129.5600 C=130.0000 V=6094100
   elosc(20)                                     primed=true  elosc(20)=0.2157 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.4756 
   refl(20)                                      primed=true  refl(20)=0.8464 
+  trfl(20)                                      primed=true  trfl(20)=1.0335 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.1331 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.0526 
   fdi(30)                                       primed=true  fdi(30)=1.5032 
@@ -34734,6 +34932,7 @@ Bar[178] 2020-06-28  O=130.0000 H=131.4400 L=123.7500 C=125.3700 V=14862200
   elosc(20)                                     primed=true  elosc(20)=0.0466 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0475 
   refl(20)                                      primed=true  refl(20)=0.4357 
+  trfl(20)                                      primed=true  trfl(20)=0.7120 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=130.1760 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.4538 
   fdi(30)                                       primed=true  fdi(30)=1.5141 
@@ -34902,6 +35101,7 @@ Bar[179] 2020-06-29  O=125.3700 H=130.8800 L=126.0000 C=130.1300 V=7544700
   elosc(20)                                     primed=true  elosc(20)=-0.1018 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3987 
   refl(20)                                      primed=true  refl(20)=-0.0953 
+  trfl(20)                                      primed=true  trfl(20)=0.4096 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.1371 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.5107 
   fdi(30)                                       primed=true  fdi(30)=1.5295 
@@ -35070,6 +35270,7 @@ Bar[180] 2020-06-30  O=130.1300 H=129.6300 L=126.2500 C=127.1200 V=6985600
   elosc(20)                                     primed=true  elosc(20)=-0.1687 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.7670 
   refl(20)                                      primed=true  refl(20)=-0.4994 
+  trfl(20)                                      primed=true  trfl(20)=0.2147 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.3337 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.7922 
   fdi(30)                                       primed=true  fdi(30)=1.5353 
@@ -35238,6 +35439,7 @@ Bar[181] 2020-07-01  O=127.1200 H=127.2500 L=124.3700 C=125.1900 V=8093000
   elosc(20)                                     primed=true  elosc(20)=-0.2148 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.1085 
   refl(20)                                      primed=true  refl(20)=-0.8759 
+  trfl(20)                                      primed=true  trfl(20)=-0.0111 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=127.4531 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.7834 
   fdi(30)                                       primed=true  fdi(30)=1.5320 
@@ -35406,6 +35608,7 @@ Bar[182] 2020-07-02  O=125.1900 H=127.8100 L=121.4400 C=122.0000 V=7590000
   elosc(20)                                     primed=true  elosc(20)=-0.2978 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.4375 
   refl(20)                                      primed=true  refl(20)=-1.3051 
+  trfl(20)                                      primed=true  trfl(20)=-0.3215 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.8074 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.1998 
   fdi(30)                                       primed=true  fdi(30)=1.5571 
@@ -35574,6 +35777,7 @@ Bar[183] 2020-07-03  O=122.0000 H=125.0000 L=120.4400 C=125.0000 V=7451300
   elosc(20)                                     primed=true  elosc(20)=-0.3649 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.6675 
   refl(20)                                      primed=true  refl(20)=-1.5986 
+  trfl(20)                                      primed=true  trfl(20)=-0.5997 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7482 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.8292 
   fdi(30)                                       primed=true  fdi(30)=1.5600 
@@ -35742,6 +35946,7 @@ Bar[184] 2020-07-04  O=125.0000 H=126.8100 L=121.3700 C=123.0000 V=7078000
   elosc(20)                                     primed=true  elosc(20)=-0.3704 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.7433 
   refl(20)                                      primed=true  refl(20)=-1.6871 
+  trfl(20)                                      primed=true  trfl(20)=-0.7728 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.9743 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.0236 
   fdi(30)                                       primed=true  fdi(30)=1.5698 
@@ -35910,6 +36115,7 @@ Bar[185] 2020-07-05  O=123.0000 H=124.7500 L=121.6900 C=123.5000 V=7105300
   elosc(20)                                     primed=true  elosc(20)=-0.3496 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.6998 
   refl(20)                                      primed=true  refl(20)=-1.6878 
+  trfl(20)                                      primed=true  trfl(20)=-0.8941 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.6696 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.5602 
   fdi(30)                                       primed=true  fdi(30)=1.5575 
@@ -36078,6 +36284,7 @@ Bar[186] 2020-07-06  O=123.5000 H=122.8100 L=120.0000 C=120.0600 V=8778800
   elosc(20)                                     primed=true  elosc(20)=-0.3520 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.5964 
   refl(20)                                      primed=true  refl(20)=-1.6824 
+  trfl(20)                                      primed=true  trfl(20)=-1.0294 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.7803 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.2677 
   fdi(30)                                       primed=true  fdi(30)=1.5384 
@@ -36246,6 +36453,7 @@ Bar[187] 2020-07-07  O=120.0600 H=122.2500 L=119.6200 C=121.0000 V=6643900
   elosc(20)                                     primed=true  elosc(20)=-0.3787 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.4644 
   refl(20)                                      primed=true  refl(20)=-1.6212 
+  trfl(20)                                      primed=true  trfl(20)=-1.1832 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.9048 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.5368 
   fdi(30)                                       primed=true  fdi(30)=1.5251 
@@ -36414,6 +36622,7 @@ Bar[188] 2020-07-08  O=121.0000 H=121.0600 L=115.5000 C=117.7500 V=10563900
   elosc(20)                                     primed=true  elosc(20)=-0.4151 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.3198 
   refl(20)                                      primed=true  refl(20)=-1.5424 
+  trfl(20)                                      primed=true  trfl(20)=-1.3351 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.5634 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.1292 
   fdi(30)                                       primed=true  fdi(30)=1.5012 
@@ -36582,6 +36791,7 @@ Bar[189] 2020-07-09  O=117.7500 H=120.0000 L=116.7500 C=119.8700 V=7043100
   elosc(20)                                     primed=true  elosc(20)=-0.4430 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.1552 
   refl(20)                                      primed=true  refl(20)=-1.4354 
+  trfl(20)                                      primed=true  trfl(20)=-1.4436 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.7989 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6395 
   fdi(30)                                       primed=true  fdi(30)=1.5044 
@@ -36750,6 +36960,7 @@ Bar[190] 2020-07-10  O=119.8700 H=123.2500 L=119.0600 C=122.0000 V=6438900
   elosc(20)                                     primed=true  elosc(20)=-0.4051 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.8933 
   refl(20)                                      primed=true  refl(20)=-1.1324 
+  trfl(20)                                      primed=true  trfl(20)=-1.3921 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.0095 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.8302 
   fdi(30)                                       primed=true  fdi(30)=1.5024 
@@ -36918,6 +37129,7 @@ Bar[191] 2020-07-11  O=122.0000 H=122.7500 L=119.0600 C=119.1900 V=8057700
   elosc(20)                                     primed=true  elosc(20)=-0.3229 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.5918 
   refl(20)                                      primed=true  refl(20)=-0.7678 
+  trfl(20)                                      primed=true  trfl(20)=-1.2857 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.1174 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2141 
   fdi(30)                                       primed=true  fdi(30)=1.5037 
@@ -37086,6 +37298,7 @@ Bar[192] 2020-07-12  O=119.1900 H=119.1900 L=115.0600 C=116.3700 V=14240000
   elosc(20)                                     primed=true  elosc(20)=-0.2898 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3645 
   refl(20)                                      primed=true  refl(20)=-0.4698 
+  trfl(20)                                      primed=true  trfl(20)=-1.2763 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.3568 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.9289 
   fdi(30)                                       primed=true  fdi(30)=1.4943 
@@ -37254,6 +37467,7 @@ Bar[193] 2020-07-13  O=116.3700 H=115.0600 L=111.0600 C=113.5000 V=17872300
   elosc(20)                                     primed=true  elosc(20)=-0.3197 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.2596 
   refl(20)                                      primed=true  refl(20)=-0.2325 
+  trfl(20)                                      primed=true  trfl(20)=-1.3840 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.5241 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.1276 
   fdi(30)                                       primed=true  fdi(30)=1.4698 
@@ -37422,6 +37636,7 @@ Bar[194] 2020-07-14  O=113.5000 H=116.6900 L=113.1200 C=114.2500 V=7831100
   elosc(20)                                     primed=true  elosc(20)=-0.3725 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.2289 
   refl(20)                                      primed=true  refl(20)=-0.0890 
+  trfl(20)                                      primed=true  trfl(20)=-1.4965 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.8013 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.8782 
   fdi(30)                                       primed=true  fdi(30)=1.4690 
@@ -37590,6 +37805,7 @@ Bar[195] 2020-07-15  O=114.2500 H=114.8700 L=110.0000 C=110.0000 V=8277700
   elosc(20)                                     primed=true  elosc(20)=-0.4297 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.2570 
   refl(20)                                      primed=true  refl(20)=-0.0437 
+  trfl(20)                                      primed=true  trfl(20)=-1.5934 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.7974 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.7373 
   fdi(30)                                       primed=true  fdi(30)=1.4469 
@@ -37758,6 +37974,7 @@ Bar[196] 2020-07-16  O=110.0000 H=110.8700 L=105.0000 C=105.0600 V=15017800
   elosc(20)                                     primed=true  elosc(20)=-0.5022 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.4085 
   refl(20)                                      primed=true  refl(20)=-0.1555 
+  trfl(20)                                      primed=true  trfl(20)=-1.7621 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=111.0224 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.7272 
   fdi(30)                                       primed=true  fdi(30)=1.4193 
@@ -37926,6 +38143,7 @@ Bar[197] 2020-07-17  O=105.0600 H=107.2500 L=104.6900 C=107.0000 V=14183300
   elosc(20)                                     primed=true  elosc(20)=-0.5757 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.5962 
   refl(20)                                      primed=true  refl(20)=-0.3363 
+  trfl(20)                                      primed=true  trfl(20)=-1.8837 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.7632 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=109.9408 
   fdi(30)                                       primed=true  fdi(30)=1.4173 
@@ -38094,6 +38312,7 @@ Bar[198] 2020-07-18  O=107.0000 H=108.8700 L=103.8700 C=107.8700 V=13921100
   elosc(20)                                     primed=true  elosc(20)=-0.5783 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.6813 
   refl(20)                                      primed=true  refl(20)=-0.4877 
+  trfl(20)                                      primed=true  trfl(20)=-1.8466 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.6087 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=108.8347 
   fdi(30)                                       primed=true  fdi(30)=1.4161 
@@ -38262,6 +38481,7 @@ Bar[199] 2020-07-19  O=107.8700 H=109.0000 L=104.6900 C=107.0000 V=9683000
   elosc(20)                                     primed=true  elosc(20)=-0.5079 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.6514 
   refl(20)                                      primed=true  refl(20)=-0.5020 
+  trfl(20)                                      primed=true  trfl(20)=-1.7215 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.2371 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.7745 
   fdi(30)                                       primed=true  fdi(30)=1.4107 
@@ -38430,6 +38650,7 @@ Bar[200] 2020-07-20  O=107.0000 H=108.5000 L=105.4400 C=107.1200 V=9187300
   elosc(20)                                     primed=true  elosc(20)=-0.4311 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.5276 
   refl(20)                                      primed=true  refl(20)=-0.3438 
+  trfl(20)                                      primed=true  trfl(20)=-1.5709 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.2036 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.0085 
   fdi(30)                                       primed=true  fdi(30)=1.4036 
@@ -38598,6 +38819,7 @@ Bar[201] 2020-07-21  O=107.1200 H=113.0600 L=107.0000 C=107.0000 V=11380500
   elosc(20)                                     primed=true  elosc(20)=-0.3564 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3249 
   refl(20)                                      primed=true  refl(20)=-0.1696 
+  trfl(20)                                      primed=true  trfl(20)=-1.4131 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.1476 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=106.3708 
   fdi(30)                                       primed=true  fdi(30)=1.4017 
@@ -38766,6 +38988,7 @@ Bar[202] 2020-07-22  O=107.0000 H=93.0000 L=89.0000 C=91.0000 V=69447300
   elosc(20)                                     primed=true  elosc(20)=-0.3199 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3187 
   refl(20)                                      primed=true  refl(20)=-0.4123 
+  trfl(20)                                      primed=true  trfl(20)=-1.4891 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5474 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.5622 
   fdi(30)                                       primed=true  fdi(30)=1.3626 
@@ -38934,6 +39157,7 @@ Bar[203] 2020-07-23  O=91.0000 H=94.6200 L=92.5000 C=93.9400 V=26673600
   elosc(20)                                     primed=true  elosc(20)=-0.3499 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.5664 
   refl(20)                                      primed=true  refl(20)=-0.9418 
+  trfl(20)                                      primed=true  trfl(20)=-1.7492 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=99.3338 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=98.6168 
   fdi(30)                                       primed=true  fdi(30)=1.3671 
@@ -39102,6 +39326,7 @@ Bar[204] 2020-07-24  O=93.9400 H=95.1200 L=92.1200 C=93.8700 V=13768400
   elosc(20)                                     primed=true  elosc(20)=-0.3584 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.7920 
   refl(20)                                      primed=true  refl(20)=-1.2163 
+  trfl(20)                                      primed=true  trfl(20)=-1.8862 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.9690 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=96.3558 
   fdi(30)                                       primed=true  fdi(30)=1.3703 
@@ -39270,6 +39495,7 @@ Bar[205] 2020-07-25  O=93.8700 H=96.0000 L=94.6200 C=95.5000 V=11371600
   elosc(20)                                     primed=true  elosc(20)=-0.2995 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.8733 
   refl(20)                                      primed=true  refl(20)=-1.1868 
+  trfl(20)                                      primed=true  trfl(20)=-1.8629 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.7107 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=95.1680 
   fdi(30)                                       primed=true  fdi(30)=1.3715 
@@ -39438,6 +39664,7 @@ Bar[206] 2020-07-26  O=95.5000 H=95.5600 L=92.8100 C=93.0000 V=9872200
   elosc(20)                                     primed=true  elosc(20)=-0.2324 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.8090 
   refl(20)                                      primed=true  refl(20)=-1.0084 
+  trfl(20)                                      primed=true  trfl(20)=-1.7538 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.2140 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.7195 
   fdi(30)                                       primed=true  fdi(30)=1.3799 
@@ -39606,6 +39833,7 @@ Bar[207] 2020-07-27  O=93.0000 H=95.3100 L=94.2500 C=94.9400 V=9450500
   elosc(20)                                     primed=true  elosc(20)=-0.1841 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.6206 
   refl(20)                                      primed=true  refl(20)=-0.7645 
+  trfl(20)                                      primed=true  trfl(20)=-1.6096 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.2681 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.2250 
   fdi(30)                                       primed=true  fdi(30)=1.3884 
@@ -39774,6 +40002,7 @@ Bar[208] 2020-07-28  O=94.9400 H=99.0000 L=96.2500 C=98.2500 V=11083300
   elosc(20)                                     primed=true  elosc(20)=-0.1103 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.2522 
   refl(20)                                      primed=true  refl(20)=-0.3756 
+  trfl(20)                                      primed=true  trfl(20)=-1.3983 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.1675 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.8260 
   fdi(30)                                       primed=true  fdi(30)=1.3852 
@@ -39942,6 +40171,7 @@ Bar[209] 2020-07-29  O=98.2500 H=98.8100 L=96.3700 C=96.7500 V=9552800
   elosc(20)                                     primed=true  elosc(20)=-0.0053 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.2265 
   refl(20)                                      primed=true  refl(20)=0.1030 
+  trfl(20)                                      primed=true  trfl(20)=-1.1686 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.0627 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.9170 
   fdi(30)                                       primed=true  fdi(30)=1.3775 
@@ -40110,6 +40340,7 @@ Bar[210] 2020-07-30  O=96.7500 H=96.8100 L=93.6900 C=94.8100 V=11108400
   elosc(20)                                     primed=true  elosc(20)=0.0520 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.6622 
   refl(20)                                      primed=true  refl(20)=0.6321 
+  trfl(20)                                      primed=true  trfl(20)=-1.0030 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.2293 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.3940 
   fdi(30)                                       primed=true  fdi(30)=1.3900 
@@ -40278,6 +40509,7 @@ Bar[211] 2020-07-31  O=94.8100 H=95.9400 L=93.5000 C=94.3700 V=10374200
   elosc(20)                                     primed=true  elosc(20)=0.0386 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.9886 
   refl(20)                                      primed=true  refl(20)=1.0854 
+  trfl(20)                                      primed=true  trfl(20)=-0.9033 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.7181 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.7909 
   fdi(30)                                       primed=true  fdi(30)=1.3977 
@@ -40446,6 +40678,7 @@ Bar[212] 2020-08-01  O=94.3700 H=94.4400 L=90.0000 C=91.5600 V=16701900
   elosc(20)                                     primed=true  elosc(20)=-0.0180 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1671 
   refl(20)                                      primed=true  refl(20)=1.2894 
+  trfl(20)                                      primed=true  trfl(20)=-0.8639 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.4291 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5538 
   fdi(30)                                       primed=true  fdi(30)=1.3977 
@@ -40614,6 +40847,7 @@ Bar[213] 2020-08-02  O=91.5600 H=92.9400 L=90.1900 C=90.2500 V=13741900
   elosc(20)                                     primed=true  elosc(20)=-0.1072 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1854 
   refl(20)                                      primed=true  refl(20)=1.2307 
+  trfl(20)                                      primed=true  trfl(20)=-0.8789 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.8560 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.2367 
   fdi(30)                                       primed=true  fdi(30)=1.3894 
@@ -40782,6 +41016,7 @@ Bar[214] 2020-08-03  O=90.2500 H=93.9400 L=90.5000 C=93.9400 V=8523600
   elosc(20)                                     primed=true  elosc(20)=-0.1655 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1640 
   refl(20)                                      primed=true  refl(20)=1.1902 
+  trfl(20)                                      primed=true  trfl(20)=-0.8580 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.3550 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.2205 
   fdi(30)                                       primed=true  fdi(30)=1.4023 
@@ -40950,6 +41185,7 @@ Bar[215] 2020-08-04  O=93.9400 H=95.5000 L=92.1200 C=93.6200 V=9551900
   elosc(20)                                     primed=true  elosc(20)=-0.1446 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1779 
   refl(20)                                      primed=true  refl(20)=1.2476 
+  trfl(20)                                      primed=true  trfl(20)=-0.7645 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.5853 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.1546 
   fdi(30)                                       primed=true  fdi(30)=1.4021 
@@ -41118,6 +41354,7 @@ Bar[216] 2020-08-05  O=93.6200 H=97.0600 L=94.1200 C=97.0000 V=8680500
   elosc(20)                                     primed=true  elosc(20)=-0.0706 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.2466 
   refl(20)                                      primed=true  refl(20)=1.2576 
+  trfl(20)                                      primed=true  trfl(20)=-0.6077 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=93.8538 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.0835 
   fdi(30)                                       primed=true  fdi(30)=1.4109 
@@ -41286,6 +41523,7 @@ Bar[217] 2020-08-06  O=97.0000 H=97.5000 L=94.8700 C=95.0000 V=7151700
   elosc(20)                                     primed=true  elosc(20)=0.0182 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.3377 
   refl(20)                                      primed=true  refl(20)=1.2559 
+  trfl(20)                                      primed=true  trfl(20)=-0.4321 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.7858 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.3045 
   fdi(30)                                       primed=true  fdi(30)=1.4133 
@@ -41454,6 +41692,7 @@ Bar[218] 2020-08-07  O=95.0000 H=96.2500 L=93.0000 C=95.8700 V=9673100
   elosc(20)                                     primed=true  elosc(20)=0.0758 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.3866 
   refl(20)                                      primed=true  refl(20)=1.3251 
+  trfl(20)                                      primed=true  trfl(20)=-0.2937 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.3936 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.7292 
   fdi(30)                                       primed=true  fdi(30)=1.4075 
@@ -41622,6 +41861,7 @@ Bar[219] 2020-08-08  O=95.8700 H=96.3700 L=93.8700 C=94.0600 V=6264700
   elosc(20)                                     primed=true  elosc(20)=0.0884 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.3678 
   refl(20)                                      primed=true  refl(20)=1.4238 
+  trfl(20)                                      primed=true  trfl(20)=-0.2025 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.2545 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5607 
   fdi(30)                                       primed=true  fdi(30)=1.4067 
@@ -41790,6 +42030,7 @@ Bar[220] 2020-08-09  O=94.0600 H=95.0000 L=93.0000 C=94.6200 V=8541600
   elosc(20)                                     primed=true  elosc(20)=0.0699 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.2735 
   refl(20)                                      primed=true  refl(20)=1.5051 
+  trfl(20)                                      primed=true  trfl(20)=-0.1548 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.9491 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5779 
   fdi(30)                                       primed=true  fdi(30)=1.4032 
@@ -41958,6 +42199,7 @@ Bar[221] 2020-08-10  O=94.6200 H=94.8700 L=92.6200 C=93.7500 V=8358000
   elosc(20)                                     primed=true  elosc(20)=0.0385 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.1270 
   refl(20)                                      primed=true  refl(20)=1.5860 
+  trfl(20)                                      primed=true  trfl(20)=-0.1253 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.5129 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.3578 
   fdi(30)                                       primed=true  fdi(30)=1.4163 
@@ -42126,6 +42368,7 @@ Bar[222] 2020-08-11  O=93.7500 H=98.2500 L=93.5600 C=98.0000 V=18720800
   elosc(20)                                     primed=true  elosc(20)=0.0385 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.0043 
   refl(20)                                      primed=true  refl(20)=1.4339 
+  trfl(20)                                      primed=true  trfl(20)=-0.0482 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.0959 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.3915 
   fdi(30)                                       primed=true  fdi(30)=1.4410 
@@ -42294,6 +42537,7 @@ Bar[223] 2020-08-12  O=98.0000 H=105.1200 L=98.3700 C=103.9400 V=19683100
   elosc(20)                                     primed=true  elosc(20)=0.1000 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.0380 
   refl(20)                                      primed=true  refl(20)=1.1713 
+  trfl(20)                                      primed=true  trfl(20)=0.1767 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=97.4495 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=94.8945 
   fdi(30)                                       primed=true  fdi(30)=1.4676 
@@ -42462,6 +42706,7 @@ Bar[224] 2020-08-13  O=103.9400 H=108.4400 L=104.4400 C=107.8700 V=13682500
   elosc(20)                                     primed=true  elosc(20)=0.2086 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.2512 
   refl(20)                                      primed=true  refl(20)=1.1276 
+  trfl(20)                                      primed=true  trfl(20)=0.5377 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=101.1031 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=97.9784 
   fdi(30)                                       primed=true  fdi(30)=1.4762 
@@ -42630,6 +42875,7 @@ Bar[225] 2020-08-14  O=107.8700 H=109.8700 L=106.0000 C=106.0600 V=10668100
   elosc(20)                                     primed=true  elosc(20)=0.3168 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.4954 
   refl(20)                                      primed=true  refl(20)=1.2003 
+  trfl(20)                                      primed=true  trfl(20)=0.8757 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.0366 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=99.9039 
   fdi(30)                                       primed=true  fdi(30)=1.5110 
@@ -42798,6 +43044,7 @@ Bar[226] 2020-08-15  O=106.0600 H=105.0000 L=101.8100 C=104.5000 V=9710600
   elosc(20)                                     primed=true  elosc(20)=0.3537 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.6049 
   refl(20)                                      primed=true  refl(20)=1.1771 
+  trfl(20)                                      primed=true  trfl(20)=1.0488 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.2769 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=100.9450 
   fdi(30)                                       primed=true  fdi(30)=1.5258 
@@ -42966,6 +43213,7 @@ Bar[227] 2020-08-16  O=104.5000 H=106.0000 L=104.1200 C=105.0000 V=3113100
   elosc(20)                                     primed=true  elosc(20)=0.3164 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.5555 
   refl(20)                                      primed=true  refl(20)=1.0536 
+  trfl(20)                                      primed=true  trfl(20)=1.0794 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.3883 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.8560 
   fdi(30)                                       primed=true  fdi(30)=1.5217 
@@ -43134,6 +43382,7 @@ Bar[228] 2020-08-17  O=105.0000 H=104.9400 L=103.3700 C=104.1900 V=5682000
   elosc(20)                                     primed=true  elosc(20)=0.2560 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.3740 
   refl(20)                                      primed=true  refl(20)=0.9777 
+  trfl(20)                                      primed=true  trfl(20)=1.0267 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.9712 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.3103 
   fdi(30)                                       primed=true  fdi(30)=1.5215 
@@ -43302,6 +43551,7 @@ Bar[229] 2020-08-18  O=104.1900 H=104.5000 L=102.1200 C=103.0600 V=5763600
   elosc(20)                                     primed=true  elosc(20)=0.1787 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=1.0744 
   refl(20)                                      primed=true  refl(20)=0.9125 
+  trfl(20)                                      primed=true  trfl(20)=0.9176 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.3430 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.3251 
   fdi(30)                                       primed=true  fdi(30)=1.5222 
@@ -43470,6 +43720,7 @@ Bar[230] 2020-08-19  O=103.0600 H=104.4400 L=102.2500 C=103.4200 V=5340000
   elosc(20)                                     primed=true  elosc(20)=0.0927 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.7043 
   refl(20)                                      primed=true  refl(20)=0.7662 
+  trfl(20)                                      primed=true  trfl(20)=0.7951 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.8459 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.4854 
   fdi(30)                                       primed=true  fdi(30)=1.5225 
@@ -43638,6 +43889,7 @@ Bar[231] 2020-08-20  O=103.4200 H=106.3100 L=103.3700 C=105.2700 V=6220800
   elosc(20)                                     primed=true  elosc(20)=0.0415 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.3480 
   refl(20)                                      primed=true  refl(20)=0.5879 
+  trfl(20)                                      primed=true  trfl(20)=0.7196 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.9497 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=103.2258 
   fdi(30)                                       primed=true  fdi(30)=1.5269 
@@ -43806,6 +44058,7 @@ Bar[232] 2020-08-21  O=105.2700 H=112.8700 L=107.9400 C=111.8700 V=14680500
   elosc(20)                                     primed=true  elosc(20)=0.0606 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.1419 
   refl(20)                                      primed=true  refl(20)=0.4927 
+  trfl(20)                                      primed=true  trfl(20)=0.7901 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.8493 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.7071 
   fdi(30)                                       primed=true  fdi(30)=1.4510 
@@ -43974,6 +44227,7 @@ Bar[233] 2020-08-22  O=111.8700 H=116.5000 L=112.5000 C=116.0000 V=9933000
   elosc(20)                                     primed=true  elosc(20)=0.1441 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.1643 
   refl(20)                                      primed=true  refl(20)=0.5121 
+  trfl(20)                                      primed=true  trfl(20)=1.0310 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2171 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=108.8520 
   fdi(30)                                       primed=true  fdi(30)=1.4192 
@@ -44142,6 +44396,7 @@ Bar[234] 2020-08-23  O=116.0000 H=119.1900 L=115.4400 C=116.6200 V=11329500
   elosc(20)                                     primed=true  elosc(20)=0.2542 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.3264 
   refl(20)                                      primed=true  refl(20)=0.6253 
+  trfl(20)                                      primed=true  trfl(20)=1.3007 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=112.6121 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5226 
   fdi(30)                                       primed=true  fdi(30)=1.4151 
@@ -44310,6 +44565,7 @@ Bar[235] 2020-08-24  O=116.6200 H=121.0000 L=115.5000 C=118.2800 V=8145300
   elosc(20)                                     primed=true  elosc(20)=0.3511 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.5202 
   refl(20)                                      primed=true  refl(20)=0.7677 
+  trfl(20)                                      primed=true  trfl(20)=1.4907 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.3284 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=113.9320 
   fdi(30)                                       primed=true  fdi(30)=1.4031 
@@ -44478,6 +44734,7 @@ Bar[236] 2020-08-25  O=118.2800 H=122.1200 L=112.2500 C=113.3700 V=16644700
   elosc(20)                                     primed=true  elosc(20)=0.3798 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.6039 
   refl(20)                                      primed=true  refl(20)=0.7945 
+  trfl(20)                                      primed=true  trfl(20)=1.5152 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.8932 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.3636 
   fdi(30)                                       primed=true  fdi(30)=1.4107 
@@ -44646,6 +44903,7 @@ Bar[237] 2020-08-26  O=113.3700 H=111.9400 L=107.5600 C=109.0000 V=12593800
   elosc(20)                                     primed=true  elosc(20)=0.3079 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.4409 
   refl(20)                                      primed=true  refl(20)=0.5347 
+  trfl(20)                                      primed=true  trfl(20)=1.3271 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.2849 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=113.3981 
   fdi(30)                                       primed=true  fdi(30)=1.4181 
@@ -44814,6 +45072,7 @@ Bar[238] 2020-08-27  O=109.0000 H=112.7500 L=106.5600 C=109.7000 V=7138100
   elosc(20)                                     primed=true  elosc(20)=0.1758 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=0.0867 
   refl(20)                                      primed=true  refl(20)=0.0523 
+  trfl(20)                                      primed=true  trfl(20)=1.0402 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=112.1723 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=112.7757 
   fdi(30)                                       primed=true  fdi(30)=1.4109 
@@ -44982,6 +45241,7 @@ Bar[239] 2020-08-28  O=109.7000 H=110.1900 L=106.8700 C=109.2500 V=7442300
   elosc(20)                                     primed=true  elosc(20)=0.0548 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.3415 
   refl(20)                                      primed=true  refl(20)=-0.4877 
+  trfl(20)                                      primed=true  trfl(20)=0.7693 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=110.5117 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=112.1690 
   fdi(30)                                       primed=true  fdi(30)=1.4085 
@@ -45150,6 +45410,7 @@ Bar[240] 2020-08-29  O=109.2500 H=107.9400 L=104.5000 C=107.0000 V=9442300
   elosc(20)                                     primed=true  elosc(20)=-0.0443 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.8101 
   refl(20)                                      primed=true  refl(20)=-1.0517 
+  trfl(20)                                      primed=true  trfl(20)=0.5157 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.1799 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.1748 
   fdi(30)                                       primed=true  fdi(30)=1.4094 
@@ -45318,6 +45579,7 @@ Bar[241] 2020-08-30  O=107.0000 H=109.6900 L=105.7500 C=109.1900 V=7123600
   elosc(20)                                     primed=true  elosc(20)=-0.1240 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.2382 
   refl(20)                                      primed=true  refl(20)=-1.5097 
+  trfl(20)                                      primed=true  trfl(20)=0.3115 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.6811 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.1308 
   fdi(30)                                       primed=true  fdi(30)=1.4138 
@@ -45486,6 +45748,7 @@ Bar[242] 2020-08-31  O=109.1900 H=111.0600 L=108.6200 C=110.0000 V=7680600
   elosc(20)                                     primed=true  elosc(20)=-0.1447 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.5166 
   refl(20)                                      primed=true  refl(20)=-1.7001 
+  trfl(20)                                      primed=true  trfl(20)=0.2011 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.8347 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4382 
   fdi(30)                                       primed=true  fdi(30)=1.4082 
@@ -45654,6 +45917,7 @@ Bar[243] 2020-09-01  O=110.0000 H=110.4400 L=107.7500 C=109.2000 V=4839800
   elosc(20)                                     primed=true  elosc(20)=-0.1255 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.6442 
   refl(20)                                      primed=true  refl(20)=-1.5862 
+  trfl(20)                                      primed=true  trfl(20)=0.1394 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.1222 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5345 
   fdi(30)                                       primed=true  fdi(30)=1.4069 
@@ -45822,6 +46086,7 @@ Bar[244] 2020-09-02  O=109.2000 H=110.1200 L=108.0600 C=110.1200 V=4775500
   elosc(20)                                     primed=true  elosc(20)=-0.1022 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.6395 
   refl(20)                                      primed=true  refl(20)=-1.2338 
+  trfl(20)                                      primed=true  trfl(20)=0.1035 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.4966 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.8651 
   fdi(30)                                       primed=true  fdi(30)=1.4237 
@@ -45990,6 +46255,7 @@ Bar[245] 2020-09-03  O=110.1200 H=110.3100 L=108.0000 C=108.0000 V=4008800
   elosc(20)                                     primed=true  elosc(20)=-0.0876 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.5552 
   refl(20)                                      primed=true  refl(20)=-0.8680 
+  trfl(20)                                      primed=true  trfl(20)=0.0645 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.3032 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5015 
   fdi(30)                                       primed=true  fdi(30)=1.4285 
@@ -46158,6 +46424,7 @@ Bar[246] 2020-09-04  O=108.0000 H=110.4400 L=108.1900 C=108.6200 V=4533600
   elosc(20)                                     primed=true  elosc(20)=-0.0927 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.4360 
   refl(20)                                      primed=true  refl(20)=-0.6869 
+  trfl(20)                                      primed=true  trfl(20)=0.0076 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.9917 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.3155 
   fdi(30)                                       primed=true  fdi(30)=1.4210 
@@ -46326,6 +46593,7 @@ Bar[247] 2020-09-05  O=108.6200 H=110.0000 L=108.1200 C=109.7500 V=3741100
   elosc(20)                                     primed=true  elosc(20)=-0.0867 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.2575 
   refl(20)                                      primed=true  refl(20)=-0.6298 
+  trfl(20)                                      primed=true  trfl(20)=-0.0208 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.9761 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4309 
   fdi(30)                                       primed=true  fdi(30)=1.4183 
@@ -46494,6 +46762,7 @@ Bar[248] 2020-09-06  O=109.7500 H=110.7500 L=109.0600 C=109.8100 V=4084800
   elosc(20)                                     primed=true  elosc(20)=-0.0525 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-1.0279 
   refl(20)                                      primed=true  refl(20)=-0.6424 
+  trfl(20)                                      primed=true  trfl(20)=-0.0182 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2202 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4836 
   fdi(30)                                       primed=true  fdi(30)=1.4169 
@@ -46662,6 +46931,7 @@ Bar[249] 2020-09-07  O=109.8100 H=110.5000 L=108.7500 C=109.0000 V=2685200
   elosc(20)                                     primed=true  elosc(20)=-0.0230 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.7940 
   refl(20)                                      primed=true  refl(20)=-0.7580 
+  trfl(20)                                      primed=true  trfl(20)=-0.0233 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.3462 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.2872 
   fdi(30)                                       primed=true  fdi(30)=1.4139 
@@ -46830,6 +47100,7 @@ Bar[250] 2020-09-08  O=109.0000 H=110.5000 L=108.5600 C=108.7500 V=3438000
   elosc(20)                                     primed=true  elosc(20)=-0.0170 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.5889 
   refl(20)                                      primed=true  refl(20)=-0.9453 
+  trfl(20)                                      primed=true  trfl(20)=-0.0579 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2387 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.0248 
   fdi(30)                                       primed=true  fdi(30)=1.4134 
@@ -46998,6 +47269,7 @@ Bar[251] 2020-09-09  O=108.7500 H=109.5000 L=106.6200 C=107.8700 V=2870500
   elosc(20)                                     primed=true  elosc(20)=-0.0296 
   cyosc(30, 20)                                 primed=true  cyosc(30, 20)=-0.4290 
   refl(20)                                      primed=true  refl(20)=-1.1073 
+  trfl(20)                                      primed=true  trfl(20)=-0.1259 
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.8289 
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=110.5389 
   fdi(30)                                       primed=true  fdi(30)=1.4134 

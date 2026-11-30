@@ -91,6 +91,7 @@ import (
 	"zpano/indicators/johnehlers/syntheticoscillator"
 	"zpano/indicators/johnehlers/transformeddiscretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/trendcyclemode"
+	"zpano/indicators/johnehlers/trendflex"
 	"zpano/indicators/johnehlers/ultimatebands"
 	"zpano/indicators/johnehlers/ultimatechannel"
 	ehlersultimateoscillator "zpano/indicators/johnehlers/ultimateoscillator"
@@ -1214,6 +1215,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return reflex.NewReflexParams(params)
+
+	case core.Trendflex:
+		if isEmptyObject(b) {
+			return trendflex.NewTrendflexDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := trendflex.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return trendflex.NewTrendflexParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

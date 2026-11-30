@@ -269,6 +269,10 @@ class Identifier(IntEnum):
     # oscillator normalized by an exponential root mean square.
     REFLEX = 161
 
+    # Identifies Ehlers' Trendflex (TRFL) indicator, a trend-retaining SuperSmoother
+    # oscillator normalized by an exponential root mean square.
+    TRENDFLEX = 162
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

@@ -280,6 +280,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.Reflex, desc(IndicatorIdentifier.Reflex, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Oscillator, P.Own),
   ])],
+  [IndicatorIdentifier.Trendflex, desc(IndicatorIdentifier.Trendflex, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

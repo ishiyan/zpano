@@ -322,6 +322,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.REFLEX: _d(
         Id.REFLEX, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.TRENDFLEX: _d(
+        Id.TRENDFLEX, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

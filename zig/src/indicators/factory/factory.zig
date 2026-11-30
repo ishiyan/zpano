@@ -105,6 +105,7 @@ const syosc_mod = @import("../john_ehlers/synthetic_oscillator/synthetic_oscilla
 const elosc_mod = @import("../john_ehlers/elegant_oscillator/elegant_oscillator.zig");
 const cyosc_mod = @import("../john_ehlers/cybernetic_oscillator/cybernetic_oscillator.zig");
 const refl_mod = @import("../john_ehlers/reflex/reflex.zig");
+const trfl_mod = @import("../john_ehlers/trendflex/trendflex.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2352,6 +2353,51 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(refl_mod.Reflex) };
         },
 
+        .trendflex => blk: {
+            var options = trfl_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = trfl_mod.Trendflex.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(trfl_mod.Trendflex, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(trfl_mod.Trendflex) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4457,6 +4503,49 @@ test "create auto correlation periodogram strict params" {
     try std.testing.expectError(
         FactoryError.IndicatorInitFailed,
         create(allocator, .reflex,
+            \\{"length": 0}
+        ),
+    );
+
+    const trfl_default = try create(allocator, .trendflex, "");
+    defer trfl_default.deinit(allocator);
+    var trfl_meta: metadata_mod.Metadata = undefined;
+    trfl_default.indicator.metadata(&trfl_meta);
+    try std.testing.expectEqualStrings("trfl(20)", trfl_meta.mnemonic);
+    try std.testing.expectEqualStrings("Trendflex trfl(20)", trfl_meta.description);
+    try std.testing.expectEqual(@as(usize, 1), trfl_meta.outputs_len);
+
+    const trfl_custom = try create(
+        allocator,
+        .trendflex,
+        \\{"length": 14, "barComponent": 5}
+        ,
+    );
+    defer trfl_custom.deinit(allocator);
+    trfl_custom.indicator.metadata(&trfl_meta);
+    try std.testing.expectEqualStrings("trfl(14, hl/2)", trfl_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .trendflex,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .trendflex,
+            \\{"length": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .trendflex,
+            \\{"length": 20.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .trendflex,
             \\{"length": 0}
         ),
     );

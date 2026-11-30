@@ -197,6 +197,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Reflex (REFL) indicator, a chord-detrended SuperSmoother
     /// oscillator normalized by an exponential root mean square.
     Reflex = 161,
+    /// Identifies Ehlers' Trendflex (TRFL) indicator, a trend-retaining SuperSmoother
+    /// oscillator normalized by an exponential root mean square.
+    Trendflex = 162,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -503,6 +506,7 @@ impl Identifier {
             Self::ElegantOscillator => "elegantOscillator",
             Self::CyberneticOscillator => "cyberneticOscillator",
             Self::Reflex => "reflex",
+            Self::Trendflex => "trendflex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -682,6 +686,7 @@ impl Identifier {
             "elegantOscillator" => Some(Self::ElegantOscillator),
             "cyberneticOscillator" => Some(Self::CyberneticOscillator),
             "reflex" => Some(Self::Reflex),
+            "trendflex" => Some(Self::Trendflex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

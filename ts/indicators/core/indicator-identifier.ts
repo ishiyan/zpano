@@ -237,6 +237,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Reflex__ (REFL) indicator. */
     Reflex = 161,
 
+    /** Identifies Ehlers' __Trendflex__ (TRFL) indicator. */
+    Trendflex = 162,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */
