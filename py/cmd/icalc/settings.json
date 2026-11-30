@@ -89,6 +89,7 @@
   { "identifier": "ultimateOscillatorEhlers", "params": {} },
   { "identifier": "ultimateBands", "params": {} },
   { "identifier": "ultimateChannel", "params": {} },
+  { "identifier": "ultimateStrengthIndex", "params": {} },
   { "identifier": "jurikRelativeTrendStrengthIndex", "params": { "length": 14 } },
   { "identifier": "jurikCompositeFractalBehaviorIndex", "params": { "fractalType": 2, "smooth": 10 } },
   { "identifier": "jurikZeroLagVelocity", "params": { "depth": 10 } },

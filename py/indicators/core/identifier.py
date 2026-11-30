@@ -245,6 +245,10 @@ class Identifier(IntEnum):
     # Smoother center line with an Ultimate Smoother smoothed-true-range envelope.
     ULTIMATE_CHANNEL = 155
 
+    # Identifies Ehlers' Ultimate Strength Index (ULSI) indicator, a low-lag
+    # normalized balance of Ultimate Smoother-filtered upward and downward strengths.
+    ULTIMATE_STRENGTH_INDEX = 156
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

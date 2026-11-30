@@ -490,6 +490,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 5 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Price},
 		},
 	},
+	UltimateStrengthIndex: {
+		Identifier: UltimateStrengthIndex, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

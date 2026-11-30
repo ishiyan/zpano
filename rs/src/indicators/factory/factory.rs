@@ -174,6 +174,9 @@ use crate::indicators::john_ehlers::ultimate_oscillator::{
 };
 use crate::indicators::john_ehlers::ultimate_bands::{UltimateBands, UltimateBandsParams};
 use crate::indicators::john_ehlers::ultimate_channel::{UltimateChannel, UltimateChannelParams};
+use crate::indicators::john_ehlers::ultimate_strength_index::{
+    UltimateStrengthIndex, UltimateStrengthIndexParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2697,6 +2700,50 @@ pub fn create_indicator(
             }
             Ok(Box::new(UltimateChannel::new(&options)?))
         }
+        Identifier::UltimateStrengthIndex => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(UltimateStrengthIndex::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = UltimateStrengthIndexParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.length = *number;
+                        }
+                        _ => return Err("length must be a finite real >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(UltimateStrengthIndex::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4662,6 +4709,35 @@ mod tests {
             assert!(
                 create_indicator(Identifier::UltimateChannel, bad_ulch_json).is_err(),
                 "expected error for {bad_ulch_json}"
+            );
+        }
+
+        let ulsi_default = create_indicator(Identifier::UltimateStrengthIndex, "{}").unwrap();
+        assert_eq!(ulsi_default.metadata().mnemonic, "ulsi(14)");
+        assert_eq!(
+            ulsi_default.metadata().description,
+            "Ultimate Strength Index ulsi(14)"
+        );
+        assert_eq!(ulsi_default.metadata().outputs.len(), 1);
+
+        let ulsi_custom = create_indicator(
+            Identifier::UltimateStrengthIndex,
+            r#"{"length": 28.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(ulsi_custom.metadata().mnemonic, "ulsi(28.5, hl/2)");
+
+        for bad_ulsi_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"length": null}"#,
+            r#"{"length": true}"#,
+            r#"{"length": 0.5}"#,
+            r#"{"length": "14"}"#,
+            r#"{"length": 14, "length": 28}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::UltimateStrengthIndex, bad_ulsi_json).is_err(),
+                "expected error for {bad_ulsi_json}"
             );
         }
     }

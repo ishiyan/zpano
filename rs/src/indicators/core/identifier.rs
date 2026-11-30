@@ -179,6 +179,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Ultimate Channel (ULCH) indicator, pairing an Ultimate Smoother
     /// center line with an Ultimate Smoother smoothed-true-range envelope.
     UltimateChannel = 155,
+    /// Identifies Ehlers' Ultimate Strength Index (ULSI) indicator, a low-lag
+    /// normalized balance of Ultimate Smoother-filtered upward and downward strengths.
+    UltimateStrengthIndex = 156,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -479,6 +482,7 @@ impl Identifier {
             Self::UltimateOscillatorEhlers => "ultimateOscillatorEhlers",
             Self::UltimateBands => "ultimateBands",
             Self::UltimateChannel => "ultimateChannel",
+            Self::UltimateStrengthIndex => "ultimateStrengthIndex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -652,6 +656,7 @@ impl Identifier {
             "ultimateOscillatorEhlers" => Some(Self::UltimateOscillatorEhlers),
             "ultimateBands" => Some(Self::UltimateBands),
             "ultimateChannel" => Some(Self::UltimateChannel),
+            "ultimateStrengthIndex" => Some(Self::UltimateStrengthIndex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

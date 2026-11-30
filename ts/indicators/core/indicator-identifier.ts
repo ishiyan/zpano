@@ -219,6 +219,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Ultimate Channel__ (ULCH) indicator. */
     UltimateChannel = 155,
 
+    /** Identifies Ehlers' __Ultimate Strength Index__ (ULSI) indicator. */
+    UltimateStrengthIndex = 156,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

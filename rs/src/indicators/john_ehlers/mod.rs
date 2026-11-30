@@ -39,3 +39,4 @@ pub mod ultimate_smoother;
 pub mod ultimate_oscillator;
 pub mod ultimate_bands;
 pub mod ultimate_channel;
+pub mod ultimate_strength_index;

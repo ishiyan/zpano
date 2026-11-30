@@ -230,10 +230,13 @@ const (
 	// UltimateChannel identifies Ehlers' Ultimate Channel (ULCH) indicator.
 	UltimateChannel Identifier = 156
 
+	// UltimateStrengthIndex identifies Ehlers' Ultimate Strength Index (ULSI) indicator.
+	UltimateStrengthIndex Identifier = 157
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 17
+	OnBalanceVolume Identifier = iota - 18
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -284,7 +287,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 35
+	NewMovingAverage Identifier = iota - 36
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -535,7 +538,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 157
+	last Identifier = 158
 )
 
 const (
@@ -622,6 +625,7 @@ const (
 	ultimateOscillatorEhlers                       = "ultimateOscillatorEhlers"
 	ultimateBands                                  = "ultimateBands"
 	ultimateChannel                                = "ultimateChannel"
+	ultimateStrengthIndex                          = "ultimateStrengthIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -887,6 +891,8 @@ func (i Identifier) String() string {
 		return ultimateBands
 	case UltimateChannel:
 		return ultimateChannel
+	case UltimateStrengthIndex:
+		return ultimateStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1266,6 +1272,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = UltimateBands
 	case ultimateChannel:
 		*i = UltimateChannel
+	case ultimateStrengthIndex:
+		*i = UltimateStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume
