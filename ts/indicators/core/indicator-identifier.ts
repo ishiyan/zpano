@@ -222,6 +222,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Ultimate Strength Index__ (ULSI) indicator. */
     UltimateStrengthIndex = 156,
 
+    /** Identifies Ehlers' __Universal Oscillator__ (UNOSC) indicator. */
+    UniversalOscillator = 157,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

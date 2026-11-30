@@ -307,6 +307,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.ULTIMATE_STRENGTH_INDEX: _d(
         Id.ULTIMATE_STRENGTH_INDEX, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
+    Id.UNIVERSAL_OSCILLATOR: _d(
+        Id.UNIVERSAL_OSCILLATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

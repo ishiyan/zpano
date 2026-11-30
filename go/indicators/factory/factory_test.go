@@ -1049,3 +1049,45 @@ func TestFactoryUltimateStrengthIndexStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryUniversalOscillatorStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.UniversalOscillator, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "unosc(20)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "unosc(20)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 1 {
+		t.Fatalf("len(outputs) = %d, want 1", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.UniversalOscillator,
+		`{"bandEdge": 20.5, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "unosc(20.5, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "unosc(20.5, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"bandEdge": null}`,
+		`{"bandEdge": 1.5}`,
+		`{"bandEdge": 0}`,
+		`{"bandEdge": -1}`,
+		`{"bandEdge": true}`,
+		`{"bandEdge": false}`,
+		`{"bandEdge": "20"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.UniversalOscillator, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

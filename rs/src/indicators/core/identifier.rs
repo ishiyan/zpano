@@ -182,6 +182,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Ultimate Strength Index (ULSI) indicator, a low-lag
     /// normalized balance of Ultimate Smoother-filtered upward and downward strengths.
     UltimateStrengthIndex = 156,
+    /// Identifies Ehlers' Universal Oscillator (UNOSC) indicator, combining two-bar
+    /// whitening, SuperSmoother filtering, and peak-envelope AGC normalization.
+    UniversalOscillator = 157,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -483,6 +486,7 @@ impl Identifier {
             Self::UltimateBands => "ultimateBands",
             Self::UltimateChannel => "ultimateChannel",
             Self::UltimateStrengthIndex => "ultimateStrengthIndex",
+            Self::UniversalOscillator => "universalOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -657,6 +661,7 @@ impl Identifier {
             "ultimateBands" => Some(Self::UltimateBands),
             "ultimateChannel" => Some(Self::UltimateChannel),
             "ultimateStrengthIndex" => Some(Self::UltimateStrengthIndex),
+            "universalOscillator" => Some(Self::UniversalOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

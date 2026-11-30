@@ -233,10 +233,13 @@ const (
 	// UltimateStrengthIndex identifies Ehlers' Ultimate Strength Index (ULSI) indicator.
 	UltimateStrengthIndex Identifier = 157
 
+	// UniversalOscillator identifies Ehlers' Universal Oscillator (UNOSC) indicator.
+	UniversalOscillator Identifier = 158
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 18
+	OnBalanceVolume Identifier = iota - 19
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -287,7 +290,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 36
+	NewMovingAverage Identifier = iota - 37
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -538,7 +541,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 158
+	last Identifier = 159
 )
 
 const (
@@ -626,6 +629,7 @@ const (
 	ultimateBands                                  = "ultimateBands"
 	ultimateChannel                                = "ultimateChannel"
 	ultimateStrengthIndex                          = "ultimateStrengthIndex"
+	universalOscillator                            = "universalOscillator"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -893,6 +897,8 @@ func (i Identifier) String() string {
 		return ultimateChannel
 	case UltimateStrengthIndex:
 		return ultimateStrengthIndex
+	case UniversalOscillator:
+		return universalOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1274,6 +1280,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = UltimateChannel
 	case ultimateStrengthIndex:
 		*i = UltimateStrengthIndex
+	case universalOscillator:
+		*i = UniversalOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

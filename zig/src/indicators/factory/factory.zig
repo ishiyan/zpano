@@ -100,6 +100,7 @@ const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_os
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
 const ulch_mod = @import("../john_ehlers/ultimate_channel/ultimate_channel.zig");
 const ulsi_mod = @import("../john_ehlers/ultimate_strength_index/ultimate_strength_index.zig");
+const unosc_mod = @import("../john_ehlers/universal_oscillator/universal_oscillator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2117,6 +2118,48 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ulsi_mod.UltimateStrengthIndex) };
         },
 
+        .universal_oscillator => blk: {
+            var options = unosc_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "bandEdge")) {
+                    options.band_edge = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = unosc_mod.UniversalOscillator.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(unosc_mod.UniversalOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(unosc_mod.UniversalOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4014,6 +4057,43 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .ultimate_strength_index,
             \\{"length": 0.5}
+        ),
+    );
+
+    const unosc_default = try create(allocator, .universal_oscillator, "");
+    defer unosc_default.deinit(allocator);
+    var unosc_meta: metadata_mod.Metadata = undefined;
+    unosc_default.indicator.metadata(&unosc_meta);
+    try std.testing.expectEqualStrings("unosc(20)", unosc_meta.mnemonic);
+    try std.testing.expectEqualStrings("Universal Oscillator unosc(20)", unosc_meta.description);
+    try std.testing.expectEqual(@as(usize, 1), unosc_meta.outputs_len);
+
+    const unosc_custom = try create(
+        allocator,
+        .universal_oscillator,
+        \\{"bandEdge": 20.5, "barComponent": 5}
+        ,
+    );
+    defer unosc_custom.deinit(allocator);
+    unosc_custom.indicator.metadata(&unosc_meta);
+    try std.testing.expectEqualStrings("unosc(20.5, hl/2)", unosc_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .universal_oscillator,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .universal_oscillator,
+            \\{"bandEdge": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .universal_oscillator,
+            \\{"bandEdge": 1.5}
         ),
     );
 }

@@ -265,6 +265,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.UltimateStrengthIndex, desc(IndicatorIdentifier.UltimateStrengthIndex, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.BoundedOscillator, P.Own),
   ])],
+  [IndicatorIdentifier.UniversalOscillator, desc(IndicatorIdentifier.UniversalOscillator, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.BoundedOscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

@@ -92,6 +92,7 @@ import (
 	ehlersultimateoscillator "zpano/indicators/johnehlers/ultimateoscillator"
 	"zpano/indicators/johnehlers/ultimatesmoother"
 	"zpano/indicators/johnehlers/ultimatestrengthindex"
+	"zpano/indicators/johnehlers/universaloscillator"
 	"zpano/indicators/johnehlers/zerolagerrorcorrectingexponentialmovingaverage"
 	"zpano/indicators/johnehlers/zerolagexponentialmovingaverage"
 	"zpano/indicators/josephgranville/onbalancevolume"
@@ -1116,6 +1117,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return ultimatestrengthindex.NewUltimateStrengthIndexParams(params)
+
+	case core.UniversalOscillator:
+		if isEmptyObject(b) {
+			return universaloscillator.NewUniversalOscillatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"bandEdge":       {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := universaloscillator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return universaloscillator.NewUniversalOscillatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

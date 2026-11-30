@@ -249,6 +249,10 @@ class Identifier(IntEnum):
     # normalized balance of Ultimate Smoother-filtered upward and downward strengths.
     ULTIMATE_STRENGTH_INDEX = 156
 
+    # Identifies Ehlers' Universal Oscillator (UNOSC) indicator, combining two-bar
+    # whitening, SuperSmoother filtering, and peak-envelope AGC normalization.
+    UNIVERSAL_OSCILLATOR = 157
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

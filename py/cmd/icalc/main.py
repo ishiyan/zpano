@@ -123,6 +123,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'ultimateBands': Identifier.ULTIMATE_BANDS,
     'ultimateChannel': Identifier.ULTIMATE_CHANNEL,
     'ultimateStrengthIndex': Identifier.ULTIMATE_STRENGTH_INDEX,
+    'universalOscillator': Identifier.UNIVERSAL_OSCILLATOR,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

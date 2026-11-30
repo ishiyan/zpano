@@ -172,6 +172,7 @@ import { UltimateOscillator as EhlersUltimateOscillator } from '../john-ehlers/u
 import { UltimateBands } from '../john-ehlers/ultimate-bands/ultimate-bands.js';
 import { UltimateChannel } from '../john-ehlers/ultimate-channel/ultimate-channel.js';
 import { UltimateStrengthIndex } from '../john-ehlers/ultimate-strength-index/ultimate-strength-index.js';
+import { UniversalOscillator } from '../john-ehlers/universal-oscillator/universal-oscillator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -649,6 +650,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.UltimateStrengthIndex:
             if (isEmpty(p)) return UltimateStrengthIndex.default();
             return UltimateStrengthIndex.fromParams(p as any);
+
+        case IndicatorIdentifier.UniversalOscillator:
+            if (isEmpty(p)) return UniversalOscillator.default();
+            return UniversalOscillator.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 
