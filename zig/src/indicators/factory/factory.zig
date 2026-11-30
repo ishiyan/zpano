@@ -103,6 +103,7 @@ const ulsi_mod = @import("../john_ehlers/ultimate_strength_index/ultimate_streng
 const unosc_mod = @import("../john_ehlers/universal_oscillator/universal_oscillator.zig");
 const syosc_mod = @import("../john_ehlers/synthetic_oscillator/synthetic_oscillator.zig");
 const elosc_mod = @import("../john_ehlers/elegant_oscillator/elegant_oscillator.zig");
+const cyosc_mod = @import("../john_ehlers/cybernetic_oscillator/cybernetic_oscillator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2257,6 +2258,54 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(elosc_mod.ElegantOscillator) };
         },
 
+        .cybernetic_oscillator => blk: {
+            var options = cyosc_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "highpassLength")) {
+                    options.highpass_length = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "lowpassLength")) {
+                    options.lowpass_length = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = cyosc_mod.CyberneticOscillator.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(cyosc_mod.CyberneticOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(cyosc_mod.CyberneticOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4277,6 +4326,49 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .elegant_oscillator,
             \\{"bandEdge": 0.5}
+        ),
+    );
+
+    const cyosc_default = try create(allocator, .cybernetic_oscillator, "");
+    defer cyosc_default.deinit(allocator);
+    var cyosc_meta: metadata_mod.Metadata = undefined;
+    cyosc_default.indicator.metadata(&cyosc_meta);
+    try std.testing.expectEqualStrings("cyosc(30, 20)", cyosc_meta.mnemonic);
+    try std.testing.expectEqualStrings("Cybernetic Oscillator cyosc(30, 20)", cyosc_meta.description);
+    try std.testing.expectEqual(@as(usize, 1), cyosc_meta.outputs_len);
+
+    const cyosc_custom = try create(
+        allocator,
+        .cybernetic_oscillator,
+        \\{"highpassLength": 30.5, "lowpassLength": 20.5, "barComponent": 5}
+        ,
+    );
+    defer cyosc_custom.deinit(allocator);
+    cyosc_custom.indicator.metadata(&cyosc_meta);
+    try std.testing.expectEqualStrings("cyosc(30.5, 20.5, hl/2)", cyosc_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .cybernetic_oscillator,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .cybernetic_oscillator,
+            \\{"highpassLength": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .cybernetic_oscillator,
+            \\{"highpassLength": 0.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .cybernetic_oscillator,
+            \\{"lowpassLength": 0.5}
         ),
     );
 }

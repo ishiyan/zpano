@@ -1554,6 +1554,53 @@ def create_indicator(
             normalized[mapped] = item
         return ElegantOscillator.create(_apply(default_params(), normalized))
 
+    if identifier == Identifier.CYBERNETIC_OSCILLATOR:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.cybernetic_oscillator.params import default_params
+        from ..john_ehlers.cybernetic_oscillator.cybernetic_oscillator import CyberneticOscillator
+        if _is_empty(params):
+            return CyberneticOscillator.create_default()
+        assert params is not None
+        alias_map = {
+            "highpassLength": "highpass_length",
+            "lowpassLength": "lowpass_length",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        allowed_keys = {
+            "highpass_length",
+            "lowpass_length",
+            "bar_component",
+            "quote_component",
+            "trade_component",
+        }
+        normalized = {}
+        for key, item in params.items():
+            mapped = alias_map.get(key, key)
+            if mapped not in allowed_keys:
+                raise ValueError(
+                    f"invalid cybernetic oscillator parameters: unsupported key {key!r}"
+                )
+            if mapped in normalized:
+                raise ValueError(
+                    f"invalid cybernetic oscillator parameters: duplicate key {key!r}"
+                )
+            if item is None:
+                raise ValueError(
+                    f"invalid cybernetic oscillator parameters: {key!r} cannot be None"
+                )
+            if mapped == "bar_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = BarComponent(item)
+            elif mapped == "quote_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = QuoteComponent(item)
+            elif mapped == "trade_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = TradeComponent(item)
+            normalized[mapped] = item
+        return CyberneticOscillator.create(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

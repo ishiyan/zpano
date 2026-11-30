@@ -242,10 +242,13 @@ const (
 	// ElegantOscillator identifies Ehlers' Elegant Oscillator (ELOSC) indicator.
 	ElegantOscillator Identifier = 160
 
+	// CyberneticOscillator identifies Ehlers' Cybernetic Oscillator (CYOSC) indicator.
+	CyberneticOscillator Identifier = 161
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 21
+	OnBalanceVolume Identifier = iota - 22
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -296,7 +299,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 39
+	NewMovingAverage Identifier = iota - 40
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -547,7 +550,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 161
+	last Identifier = 162
 )
 
 const (
@@ -638,6 +641,7 @@ const (
 	universalOscillator                            = "universalOscillator"
 	syntheticOscillator                            = "syntheticOscillator"
 	elegantOscillator                              = "elegantOscillator"
+	cyberneticOscillator                           = "cyberneticOscillator"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -911,6 +915,8 @@ func (i Identifier) String() string {
 		return syntheticOscillator
 	case ElegantOscillator:
 		return elegantOscillator
+	case CyberneticOscillator:
+		return cyberneticOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1298,6 +1304,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = SyntheticOscillator
 	case elegantOscillator:
 		*i = ElegantOscillator
+	case cyberneticOscillator:
+		*i = CyberneticOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

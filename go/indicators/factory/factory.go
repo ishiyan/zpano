@@ -65,6 +65,7 @@ import (
 	"zpano/indicators/johnehlers/coronaswingposition"
 	"zpano/indicators/johnehlers/coronatrendvigor"
 	"zpano/indicators/johnehlers/cybercycle"
+	"zpano/indicators/johnehlers/cyberneticoscillator"
 	"zpano/indicators/johnehlers/decycler"
 	"zpano/indicators/johnehlers/decycleroscillator"
 	"zpano/indicators/johnehlers/deviationscaledmovingaverage"
@@ -1175,6 +1176,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return elegantoscillator.NewElegantOscillatorParams(params)
+
+	case core.CyberneticOscillator:
+		if isEmptyObject(b) {
+			return cyberneticoscillator.NewCyberneticOscillatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"highpassLength": {},
+			"lowpassLength":  {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := cyberneticoscillator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return cyberneticoscillator.NewCyberneticOscillatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

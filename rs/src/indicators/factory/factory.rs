@@ -186,6 +186,9 @@ use crate::indicators::john_ehlers::synthetic_oscillator::{
 use crate::indicators::john_ehlers::elegant_oscillator::{
     ElegantOscillator, ElegantOscillatorParams,
 };
+use crate::indicators::john_ehlers::cybernetic_oscillator::{
+    CyberneticOscillator, CyberneticOscillatorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2897,6 +2900,56 @@ pub fn create_indicator(
             }
             Ok(Box::new(ElegantOscillator::new(&options)?))
         }
+        Identifier::CyberneticOscillator => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(CyberneticOscillator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = CyberneticOscillatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "highpassLength" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.highpass_length = *number;
+                        }
+                        _ => return Err("highpassLength must be a finite real >= 1".to_string()),
+                    },
+                    "lowpassLength" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.lowpass_length = *number;
+                        }
+                        _ => return Err("lowpassLength must be a finite real >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(CyberneticOscillator::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4980,6 +5033,38 @@ mod tests {
             assert!(
                 create_indicator(Identifier::ElegantOscillator, bad_elosc_json).is_err(),
                 "expected error for {bad_elosc_json}"
+            );
+        }
+
+        let cyosc_default = create_indicator(Identifier::CyberneticOscillator, "{}").unwrap();
+        assert_eq!(cyosc_default.metadata().mnemonic, "cyosc(30, 20)");
+        assert_eq!(
+            cyosc_default.metadata().description,
+            "Cybernetic Oscillator cyosc(30, 20)"
+        );
+        assert_eq!(cyosc_default.metadata().outputs.len(), 1);
+
+        let cyosc_custom = create_indicator(
+            Identifier::CyberneticOscillator,
+            r#"{"highpassLength": 30.5, "lowpassLength": 20.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(cyosc_custom.metadata().mnemonic, "cyosc(30.5, 20.5, hl/2)");
+
+        for bad_cyosc_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"highpassLength": null}"#,
+            r#"{"lowpassLength": null}"#,
+            r#"{"highpassLength": true}"#,
+            r#"{"lowpassLength": false}"#,
+            r#"{"highpassLength": 0.5}"#,
+            r#"{"lowpassLength": 0.5}"#,
+            r#"{"highpassLength": "30"}"#,
+            r#"{"highpassLength": 30, "highpassLength": 55}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::CyberneticOscillator, bad_cyosc_json).is_err(),
+                "expected error for {bad_cyosc_json}"
             );
         }
     }

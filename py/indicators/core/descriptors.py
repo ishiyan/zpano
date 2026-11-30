@@ -316,6 +316,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.ELEGANT_OSCILLATOR: _d(
         Id.ELEGANT_OSCILLATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.CYBERNETIC_OSCILLATOR: _d(
+        Id.CYBERNETIC_OSCILLATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

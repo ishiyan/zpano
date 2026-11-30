@@ -191,6 +191,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Elegant Oscillator (ELOSC) indicator, combining two-bar
     /// whitening, 50-bar RMS normalization, inverse Fisher soft-limiting, and SuperSmoother filtering.
     ElegantOscillator = 159,
+    /// Identifies Ehlers' Cybernetic Oscillator (CYOSC) indicator, cascading a
+    /// second-order high-pass filter and SuperSmoother normalized by a 100-bar RMS.
+    CyberneticOscillator = 160,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -495,6 +498,7 @@ impl Identifier {
             Self::UniversalOscillator => "universalOscillator",
             Self::SyntheticOscillator => "syntheticOscillator",
             Self::ElegantOscillator => "elegantOscillator",
+            Self::CyberneticOscillator => "cyberneticOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -672,6 +676,7 @@ impl Identifier {
             "universalOscillator" => Some(Self::UniversalOscillator),
             "syntheticOscillator" => Some(Self::SyntheticOscillator),
             "elegantOscillator" => Some(Self::ElegantOscillator),
+            "cyberneticOscillator" => Some(Self::CyberneticOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

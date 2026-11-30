@@ -261,6 +261,10 @@ class Identifier(IntEnum):
     # whitening, 50-bar RMS normalization, inverse Fisher soft-limiting, and SuperSmoother filtering.
     ELEGANT_OSCILLATOR = 159
 
+    # Identifies Ehlers' Cybernetic Oscillator (CYOSC) indicator, cascading a
+    # second-order high-pass filter and SuperSmoother normalized by a 100-bar RMS.
+    CYBERNETIC_OSCILLATOR = 160
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

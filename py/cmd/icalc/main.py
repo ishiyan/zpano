@@ -126,6 +126,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'universalOscillator': Identifier.UNIVERSAL_OSCILLATOR,
     'syntheticOscillator': Identifier.SYNTHETIC_OSCILLATOR,
     'elegantOscillator': Identifier.ELEGANT_OSCILLATOR,
+    'cyberneticOscillator': Identifier.CYBERNETIC_OSCILLATOR,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

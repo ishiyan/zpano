@@ -175,6 +175,7 @@ import { UltimateStrengthIndex } from '../john-ehlers/ultimate-strength-index/ul
 import { UniversalOscillator } from '../john-ehlers/universal-oscillator/universal-oscillator.js';
 import { SyntheticOscillator } from '../john-ehlers/synthetic-oscillator/synthetic-oscillator.js';
 import { ElegantOscillator } from '../john-ehlers/elegant-oscillator/elegant-oscillator.js';
+import { CyberneticOscillator } from '../john-ehlers/cybernetic-oscillator/cybernetic-oscillator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -664,6 +665,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.ElegantOscillator:
             if (isEmpty(p)) return ElegantOscillator.default();
             return ElegantOscillator.fromParams(p as any);
+
+        case IndicatorIdentifier.CyberneticOscillator:
+            if (isEmpty(p)) return CyberneticOscillator.default();
+            return CyberneticOscillator.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 
