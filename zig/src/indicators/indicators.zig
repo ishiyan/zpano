@@ -151,6 +151,7 @@ pub const ultimate_bands = @import("john_ehlers/ultimate_bands/ultimate_bands.zi
 pub const ultimate_channel = @import("john_ehlers/ultimate_channel/ultimate_channel.zig");
 pub const ultimate_strength_index = @import("john_ehlers/ultimate_strength_index/ultimate_strength_index.zig");
 pub const universal_oscillator = @import("john_ehlers/universal_oscillator/universal_oscillator.zig");
+pub const synthetic_oscillator = @import("john_ehlers/synthetic_oscillator/synthetic_oscillator.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -315,6 +316,7 @@ comptime {
     _ = ultimate_channel;
     _ = ultimate_strength_index;
     _ = universal_oscillator;
+    _ = synthetic_oscillator;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

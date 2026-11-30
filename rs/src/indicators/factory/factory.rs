@@ -180,6 +180,9 @@ use crate::indicators::john_ehlers::ultimate_strength_index::{
 use crate::indicators::john_ehlers::universal_oscillator::{
     UniversalOscillator, UniversalOscillatorParams,
 };
+use crate::indicators::john_ehlers::synthetic_oscillator::{
+    SyntheticOscillator, SyntheticOscillatorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2791,6 +2794,62 @@ pub fn create_indicator(
             }
             Ok(Box::new(UniversalOscillator::new(&options)?))
         }
+        Identifier::SyntheticOscillator => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(SyntheticOscillator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = SyntheticOscillatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "lowerBound" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.lower_bound = *number;
+                        }
+                        _ => return Err("lowerBound must be a finite real >= 1".to_string()),
+                    },
+                    "upperBound" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.upper_bound = *number;
+                        }
+                        _ => return Err("upperBound must be a finite real >= 1".to_string()),
+                    },
+                    "length" => match raw {
+                        JsonValue::Number(number) => {
+                            options.length = lvt_usize(*number)?;
+                        }
+                        _ => return Err("length must be a positive integer >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(SyntheticOscillator::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4814,6 +4873,37 @@ mod tests {
             assert!(
                 create_indicator(Identifier::UniversalOscillator, bad_unosc_json).is_err(),
                 "expected error for {bad_unosc_json}"
+            );
+        }
+
+        let syosc_default = create_indicator(Identifier::SyntheticOscillator, "{}").unwrap();
+        assert_eq!(syosc_default.metadata().mnemonic, "syosc(15, 25, 4)");
+        assert_eq!(
+            syosc_default.metadata().description,
+            "Synthetic Oscillator syosc(15, 25, 4)"
+        );
+        assert_eq!(syosc_default.metadata().outputs.len(), 1);
+
+        let syosc_custom = create_indicator(
+            Identifier::SyntheticOscillator,
+            r#"{"lowerBound": 15.5, "upperBound": 25.5, "length": 8, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(syosc_custom.metadata().mnemonic, "syosc(15.5, 25.5, 8, hl/2)");
+
+        for bad_syosc_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"lowerBound": null}"#,
+            r#"{"lowerBound": true}"#,
+            r#"{"lowerBound": 25, "upperBound": 15}"#,
+            r#"{"length": 0}"#,
+            r#"{"length": 4.5}"#,
+            r#"{"length": "4"}"#,
+            r#"{"lowerBound": 15, "lowerBound": 20}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::SyntheticOscillator, bad_syosc_json).is_err(),
+                "expected error for {bad_syosc_json}"
             );
         }
     }

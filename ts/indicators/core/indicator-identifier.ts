@@ -225,6 +225,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Universal Oscillator__ (UNOSC) indicator. */
     UniversalOscillator = 157,
 
+    /** Identifies Ehlers' __Synthetic Oscillator__ (SYOSC) indicator. */
+    SyntheticOscillator = 158,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

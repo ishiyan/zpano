@@ -1091,3 +1091,45 @@ func TestFactoryUniversalOscillatorStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactorySyntheticOscillatorStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.SyntheticOscillator, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "syosc(15, 25, 4)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "syosc(15, 25, 4)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 1 {
+		t.Fatalf("len(outputs) = %d, want 1", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.SyntheticOscillator,
+		`{"lowerBound": 15.5, "upperBound": 25.5, "length": 8, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "syosc(15.5, 25.5, 8, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "syosc(15.5, 25.5, 8, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"lowerBound": null}`,
+		`{"lowerBound": 0.5}`,
+		`{"lowerBound": 25, "upperBound": 15}`,
+		`{"length": 0}`,
+		`{"length": 4.5}`,
+		`{"length": true}`,
+		`{"length": "4"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.SyntheticOscillator, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

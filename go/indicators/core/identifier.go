@@ -236,10 +236,13 @@ const (
 	// UniversalOscillator identifies Ehlers' Universal Oscillator (UNOSC) indicator.
 	UniversalOscillator Identifier = 158
 
+	// SyntheticOscillator identifies Ehlers' Synthetic Oscillator (SYOSC) indicator.
+	SyntheticOscillator Identifier = 159
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 19
+	OnBalanceVolume Identifier = iota - 20
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -290,7 +293,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 37
+	NewMovingAverage Identifier = iota - 38
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -541,7 +544,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 159
+	last Identifier = 160
 )
 
 const (
@@ -630,6 +633,7 @@ const (
 	ultimateChannel                                = "ultimateChannel"
 	ultimateStrengthIndex                          = "ultimateStrengthIndex"
 	universalOscillator                            = "universalOscillator"
+	syntheticOscillator                            = "syntheticOscillator"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -899,6 +903,8 @@ func (i Identifier) String() string {
 		return ultimateStrengthIndex
 	case UniversalOscillator:
 		return universalOscillator
+	case SyntheticOscillator:
+		return syntheticOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1282,6 +1288,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = UltimateStrengthIndex
 	case universalOscillator:
 		*i = UniversalOscillator
+	case syntheticOscillator:
+		*i = SyntheticOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

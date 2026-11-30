@@ -253,6 +253,10 @@ class Identifier(IntEnum):
     # whitening, SuperSmoother filtering, and peak-envelope AGC normalization.
     UNIVERSAL_OSCILLATOR = 157
 
+    # Identifies Ehlers' Synthetic Oscillator (SYOSC) indicator, synthesizing a
+    # bounded sine-wave oscillator from measured dominant cycle and bandpass resets.
+    SYNTHETIC_OSCILLATOR = 158
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

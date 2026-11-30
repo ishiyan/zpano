@@ -164,6 +164,8 @@ pub const Identifier = enum(u8) {
     ultimate_strength_index = 156,
     /// Identifies Ehlers' Universal Oscillator (UNOSC) indicator.
     universal_oscillator = 157,
+    /// Identifies Ehlers' Synthetic Oscillator (SYOSC) indicator.
+    synthetic_oscillator = 158,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -478,6 +480,7 @@ pub const Identifier = enum(u8) {
             .ultimate_channel => "ultimateChannel",
             .ultimate_strength_index => "ultimateStrengthIndex",
             .universal_oscillator => "universalOscillator",
+            .synthetic_oscillator => "syntheticOscillator",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -689,6 +692,7 @@ pub const Identifier = enum(u8) {
             .{ "ultimateChannel", Identifier.ultimate_channel },
             .{ "ultimateStrengthIndex", Identifier.ultimate_strength_index },
             .{ "universalOscillator", Identifier.universal_oscillator },
+            .{ "syntheticOscillator", Identifier.synthetic_oscillator },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

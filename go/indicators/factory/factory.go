@@ -85,6 +85,7 @@ import (
 	"zpano/indicators/johnehlers/roofingfilter"
 	"zpano/indicators/johnehlers/sinewave"
 	"zpano/indicators/johnehlers/supersmoother"
+	"zpano/indicators/johnehlers/syntheticoscillator"
 	"zpano/indicators/johnehlers/transformeddiscretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/trendcyclemode"
 	"zpano/indicators/johnehlers/ultimatebands"
@@ -1135,6 +1136,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return universaloscillator.NewUniversalOscillatorParams(params)
+
+	case core.SyntheticOscillator:
+		if isEmptyObject(b) {
+			return syntheticoscillator.NewSyntheticOscillatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"lowerBound":     {},
+			"upperBound":     {},
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := syntheticoscillator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return syntheticoscillator.NewSyntheticOscillatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

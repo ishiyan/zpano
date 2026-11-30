@@ -101,6 +101,7 @@ const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
 const ulch_mod = @import("../john_ehlers/ultimate_channel/ultimate_channel.zig");
 const ulsi_mod = @import("../john_ehlers/ultimate_strength_index/ultimate_strength_index.zig");
 const unosc_mod = @import("../john_ehlers/universal_oscillator/universal_oscillator.zig");
+const syosc_mod = @import("../john_ehlers/synthetic_oscillator/synthetic_oscillator.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2160,6 +2161,59 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(unosc_mod.UniversalOscillator) };
         },
 
+        .synthetic_oscillator => blk: {
+            var options = syosc_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "lowerBound")) {
+                    options.lower_bound = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "upperBound")) {
+                    options.upper_bound = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| if (number >= 1) @intCast(number) else return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = syosc_mod.SyntheticOscillator.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(syosc_mod.SyntheticOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(syosc_mod.SyntheticOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4094,6 +4148,55 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .universal_oscillator,
             \\{"bandEdge": 1.5}
+        ),
+    );
+
+    const syosc_default = try create(allocator, .synthetic_oscillator, "");
+    defer syosc_default.deinit(allocator);
+    var syosc_meta: metadata_mod.Metadata = undefined;
+    syosc_default.indicator.metadata(&syosc_meta);
+    try std.testing.expectEqualStrings("syosc(15, 25, 4)", syosc_meta.mnemonic);
+    try std.testing.expectEqualStrings("Synthetic Oscillator syosc(15, 25, 4)", syosc_meta.description);
+    try std.testing.expectEqual(@as(usize, 1), syosc_meta.outputs_len);
+
+    const syosc_custom = try create(
+        allocator,
+        .synthetic_oscillator,
+        \\{"lowerBound": 15.5, "upperBound": 25.5, "length": 8, "barComponent": 5}
+        ,
+    );
+    defer syosc_custom.deinit(allocator);
+    syosc_custom.indicator.metadata(&syosc_meta);
+    try std.testing.expectEqualStrings("syosc(15.5, 25.5, 8, hl/2)", syosc_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .synthetic_oscillator,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .synthetic_oscillator,
+            \\{"lowerBound": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .synthetic_oscillator,
+            \\{"length": 4.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .synthetic_oscillator,
+            \\{"lowerBound": 25, "upperBound": 15}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .synthetic_oscillator,
+            \\{"length": 0}
         ),
     );
 }
