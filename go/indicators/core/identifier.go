@@ -245,10 +245,13 @@ const (
 	// CyberneticOscillator identifies Ehlers' Cybernetic Oscillator (CYOSC) indicator.
 	CyberneticOscillator Identifier = 161
 
+	// Reflex identifies Ehlers' Reflex (REFL) indicator.
+	Reflex Identifier = 162
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 22
+	OnBalanceVolume Identifier = iota - 23
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -299,7 +302,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 40
+	NewMovingAverage Identifier = iota - 41
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -550,7 +553,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 162
+	last Identifier = 163
 )
 
 const (
@@ -642,6 +645,7 @@ const (
 	syntheticOscillator                            = "syntheticOscillator"
 	elegantOscillator                              = "elegantOscillator"
 	cyberneticOscillator                           = "cyberneticOscillator"
+	reflex                                         = "reflex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -917,6 +921,8 @@ func (i Identifier) String() string {
 		return elegantOscillator
 	case CyberneticOscillator:
 		return cyberneticOscillator
+	case Reflex:
+		return reflex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1306,6 +1312,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = ElegantOscillator
 	case cyberneticOscillator:
 		*i = CyberneticOscillator
+	case reflex:
+		*i = Reflex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

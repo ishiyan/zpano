@@ -265,6 +265,10 @@ class Identifier(IntEnum):
     # second-order high-pass filter and SuperSmoother normalized by a 100-bar RMS.
     CYBERNETIC_OSCILLATOR = 160
 
+    # Identifies Ehlers' Reflex (REFL) indicator, a chord-detrended SuperSmoother
+    # oscillator normalized by an exponential root mean square.
+    REFLEX = 161
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

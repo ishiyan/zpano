@@ -83,6 +83,7 @@ import (
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
+	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
 	"zpano/indicators/johnehlers/sinewave"
@@ -1195,6 +1196,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return cyberneticoscillator.NewCyberneticOscillatorParams(params)
+
+	case core.Reflex:
+		if isEmptyObject(b) {
+			return reflex.NewReflexDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := reflex.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return reflex.NewReflexParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

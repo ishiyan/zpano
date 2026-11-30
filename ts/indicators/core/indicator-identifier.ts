@@ -234,6 +234,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Cybernetic Oscillator__ (CYOSC) indicator. */
     CyberneticOscillator = 160,
 
+    /** Identifies Ehlers' __Reflex__ (REFL) indicator. */
+    Reflex = 161,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

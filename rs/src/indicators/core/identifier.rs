@@ -194,6 +194,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Cybernetic Oscillator (CYOSC) indicator, cascading a
     /// second-order high-pass filter and SuperSmoother normalized by a 100-bar RMS.
     CyberneticOscillator = 160,
+    /// Identifies Ehlers' Reflex (REFL) indicator, a chord-detrended SuperSmoother
+    /// oscillator normalized by an exponential root mean square.
+    Reflex = 161,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -499,6 +502,7 @@ impl Identifier {
             Self::SyntheticOscillator => "syntheticOscillator",
             Self::ElegantOscillator => "elegantOscillator",
             Self::CyberneticOscillator => "cyberneticOscillator",
+            Self::Reflex => "reflex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -677,6 +681,7 @@ impl Identifier {
             "syntheticOscillator" => Some(Self::SyntheticOscillator),
             "elegantOscillator" => Some(Self::ElegantOscillator),
             "cyberneticOscillator" => Some(Self::CyberneticOscillator),
+            "reflex" => Some(Self::Reflex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

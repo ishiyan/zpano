@@ -176,6 +176,7 @@ import { UniversalOscillator } from '../john-ehlers/universal-oscillator/univers
 import { SyntheticOscillator } from '../john-ehlers/synthetic-oscillator/synthetic-oscillator.js';
 import { ElegantOscillator } from '../john-ehlers/elegant-oscillator/elegant-oscillator.js';
 import { CyberneticOscillator } from '../john-ehlers/cybernetic-oscillator/cybernetic-oscillator.js';
+import { Reflex } from '../john-ehlers/reflex/reflex.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -669,6 +670,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.CyberneticOscillator:
             if (isEmpty(p)) return CyberneticOscillator.default();
             return CyberneticOscillator.fromParams(p as any);
+
+        case IndicatorIdentifier.Reflex:
+            if (isEmpty(p)) return Reflex.default();
+            return Reflex.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

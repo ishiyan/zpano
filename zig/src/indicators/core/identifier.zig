@@ -170,6 +170,8 @@ pub const Identifier = enum(u8) {
     elegant_oscillator = 159,
     /// Identifies Ehlers' Cybernetic Oscillator (CYOSC) indicator.
     cybernetic_oscillator = 160,
+    /// Identifies Ehlers' Reflex (REFL) indicator.
+    reflex = 161,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -487,6 +489,7 @@ pub const Identifier = enum(u8) {
             .synthetic_oscillator => "syntheticOscillator",
             .elegant_oscillator => "elegantOscillator",
             .cybernetic_oscillator => "cyberneticOscillator",
+            .reflex => "reflex",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -701,6 +704,7 @@ pub const Identifier = enum(u8) {
             .{ "syntheticOscillator", Identifier.synthetic_oscillator },
             .{ "elegantOscillator", Identifier.elegant_oscillator },
             .{ "cyberneticOscillator", Identifier.cybernetic_oscillator },
+            .{ "reflex", Identifier.reflex },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

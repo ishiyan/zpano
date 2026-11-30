@@ -89,6 +89,7 @@ func TestIdentifierString(t *testing.T) {
 		{SyntheticOscillator, syntheticOscillator},
 		{ElegantOscillator, elegantOscillator},
 		{CyberneticOscillator, cyberneticOscillator},
+		{Reflex, reflex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -290,6 +291,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{SyntheticOscillator, true},
 		{ElegantOscillator, true},
 		{CyberneticOscillator, true},
+		{Reflex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -495,6 +497,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{SyntheticOscillator, dqs + syntheticOscillator + dqs, true},
 		{ElegantOscillator, dqs + elegantOscillator + dqs, true},
 		{CyberneticOscillator, dqs + cyberneticOscillator + dqs, true},
+		{Reflex, dqs + reflex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -713,6 +716,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{SyntheticOscillator, dqs + syntheticOscillator + dqs, true},
 		{ElegantOscillator, dqs + elegantOscillator + dqs, true},
 		{CyberneticOscillator, dqs + cyberneticOscillator + dqs, true},
+		{Reflex, dqs + reflex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

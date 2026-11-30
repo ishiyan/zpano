@@ -1221,3 +1221,44 @@ func TestFactoryCyberneticOscillatorStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryReflexStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.Reflex, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "refl(20)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "refl(20)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 1 {
+		t.Fatalf("len(outputs) = %d, want 1", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.Reflex,
+		`{"length": 14, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "refl(14, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "refl(14, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"length": null}`,
+		`{"length": 20.5}`,
+		`{"length": 0}`,
+		`{"length": -1}`,
+		`{"length": true}`,
+		`{"length": "20"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.Reflex, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}
