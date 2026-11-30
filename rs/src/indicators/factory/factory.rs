@@ -183,6 +183,9 @@ use crate::indicators::john_ehlers::universal_oscillator::{
 use crate::indicators::john_ehlers::synthetic_oscillator::{
     SyntheticOscillator, SyntheticOscillatorParams,
 };
+use crate::indicators::john_ehlers::elegant_oscillator::{
+    ElegantOscillator, ElegantOscillatorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -2850,6 +2853,50 @@ pub fn create_indicator(
             }
             Ok(Box::new(SyntheticOscillator::new(&options)?))
         }
+        Identifier::ElegantOscillator => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(ElegantOscillator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = ElegantOscillatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "bandEdge" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.band_edge = *number;
+                        }
+                        _ => return Err("bandEdge must be a finite real >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(ElegantOscillator::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -4904,6 +4951,35 @@ mod tests {
             assert!(
                 create_indicator(Identifier::SyntheticOscillator, bad_syosc_json).is_err(),
                 "expected error for {bad_syosc_json}"
+            );
+        }
+
+        let elosc_default = create_indicator(Identifier::ElegantOscillator, "{}").unwrap();
+        assert_eq!(elosc_default.metadata().mnemonic, "elosc(20)");
+        assert_eq!(
+            elosc_default.metadata().description,
+            "Elegant Oscillator elosc(20)"
+        );
+        assert_eq!(elosc_default.metadata().outputs.len(), 1);
+
+        let elosc_custom = create_indicator(
+            Identifier::ElegantOscillator,
+            r#"{"bandEdge": 20.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(elosc_custom.metadata().mnemonic, "elosc(20.5, hl/2)");
+
+        for bad_elosc_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"bandEdge": null}"#,
+            r#"{"bandEdge": true}"#,
+            r#"{"bandEdge": 0.5}"#,
+            r#"{"bandEdge": "20"}"#,
+            r#"{"bandEdge": 20, "bandEdge": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::ElegantOscillator, bad_elosc_json).is_err(),
+                "expected error for {bad_elosc_json}"
             );
         }
     }

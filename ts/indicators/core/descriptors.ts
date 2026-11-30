@@ -271,6 +271,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.SyntheticOscillator, desc(IndicatorIdentifier.SyntheticOscillator, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.BoundedOscillator, P.Own),
   ])],
+  [IndicatorIdentifier.ElegantOscillator, desc(IndicatorIdentifier.ElegantOscillator, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

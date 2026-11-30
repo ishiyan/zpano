@@ -188,6 +188,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Synthetic Oscillator (SYOSC) indicator, synthesizing a
     /// bounded sine-wave oscillator from measured dominant cycle and bandpass resets.
     SyntheticOscillator = 158,
+    /// Identifies Ehlers' Elegant Oscillator (ELOSC) indicator, combining two-bar
+    /// whitening, 50-bar RMS normalization, inverse Fisher soft-limiting, and SuperSmoother filtering.
+    ElegantOscillator = 159,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -491,6 +494,7 @@ impl Identifier {
             Self::UltimateStrengthIndex => "ultimateStrengthIndex",
             Self::UniversalOscillator => "universalOscillator",
             Self::SyntheticOscillator => "syntheticOscillator",
+            Self::ElegantOscillator => "elegantOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -667,6 +671,7 @@ impl Identifier {
             "ultimateStrengthIndex" => Some(Self::UltimateStrengthIndex),
             "universalOscillator" => Some(Self::UniversalOscillator),
             "syntheticOscillator" => Some(Self::SyntheticOscillator),
+            "elegantOscillator" => Some(Self::ElegantOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

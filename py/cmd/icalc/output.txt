@@ -2546,7 +2546,27 @@
     ]
   }
 
-[93] jrsx(14)
+[93] elosc(20)
+  Identifier:  ELEGANT_OSCILLATOR
+  Description: Elegant Oscillator elosc(20)
+  Outputs (1):
+    [0] kind=0 shape=0 mnemonic='elosc(20)' description='Elegant Oscillator elosc(20)'
+  Full metadata JSON:
+  {
+    "identifier": 159,
+    "mnemonic": "elosc(20)",
+    "description": "Elegant Oscillator elosc(20)",
+    "outputs": [
+      {
+        "kind": 0,
+        "shape": 0,
+        "mnemonic": "elosc(20)",
+        "description": "Elegant Oscillator elosc(20)"
+      }
+    ]
+  }
+
+[94] jrsx(14)
   Identifier:  JURIK_RELATIVE_TREND_STRENGTH_INDEX
   Description: Jurik relative trend strength index jrsx(14)
   Outputs (1):
@@ -2566,7 +2586,7 @@
     ]
   }
 
-[94] jcfb(2,10)
+[95] jcfb(2,10)
   Identifier:  JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX
   Description: Jurik composite fractal behavior index jcfb(2,10)
   Outputs (1):
@@ -2586,7 +2606,7 @@
     ]
   }
 
-[95] jvel(10)
+[96] jvel(10)
   Identifier:  JURIK_ZERO_LAG_VELOCITY
   Description: Jurik zero lag velocity jvel(10)
   Outputs (1):
@@ -2606,7 +2626,7 @@
     ]
   }
 
-[96] jdmx(14)
+[97] jdmx(14)
   Identifier:  JURIK_DIRECTIONAL_MOVEMENT_INDEX
   Description: Jurik directional movement index jdmx(14)
   Outputs (3):
@@ -2640,7 +2660,7 @@
     ]
   }
 
-[97] jarsx(5, 30)
+[98] jarsx(5, 30)
   Identifier:  JURIK_ADAPTIVE_RELATIVE_TREND_STRENGTH_INDEX
   Description: Jurik adaptive relative trend strength index jarsx(5, 30)
   Outputs (1):
@@ -2660,7 +2680,7 @@
     ]
   }
 
-[98] javel(5, 30, 1.0, 3.0)
+[99] javel(5, 30, 1.0, 3.0)
   Identifier:  JURIK_ADAPTIVE_ZERO_LAG_VELOCITY
   Description: Jurik adaptive zero lag velocity javel(5, 30, 1.0, 3.0)
   Outputs (1):
@@ -2680,7 +2700,7 @@
     ]
   }
 
-[99] jccx(20)
+[100] jccx(20)
   Identifier:  JURIK_COMMODITY_CHANNEL_INDEX
   Description: Jurik commodity channel index jccx(20)
   Outputs (1):
@@ -2700,7 +2720,7 @@
     ]
   }
 
-[100] jvelcfb(5, 30, 1, 10)
+[101] jvelcfb(5, 30, 1, 10)
   Identifier:  JURIK_FRACTAL_ADAPTIVE_ZERO_LAG_VELOCITY
   Description: Jurik fractal adaptive zero lag velocity jvelcfb(5, 30, 1, 10)
   Outputs (1):
@@ -2720,7 +2740,7 @@
     ]
   }
 
-[101] jtpo(14)
+[102] jtpo(14)
   Identifier:  JURIK_TURNING_POINT_OSCILLATOR
   Description: Jurik turning point oscillator jtpo(14)
   Outputs (1):
@@ -2740,7 +2760,7 @@
     ]
   }
 
-[102] jwav(12)
+[103] jwav(12)
   Identifier:  JURIK_WAVELET_SAMPLER
   Description: Jurik wavelet sampler jwav(12)
   Outputs (1):
@@ -2760,7 +2780,7 @@
     ]
   }
 
-[103] alma(9, 6, 0.85)
+[104] alma(9, 6, 0.85)
   Identifier:  ARNAUD_LEGOUX_MOVING_AVERAGE
   Description: Arnaud Legoux moving average alma(9, 6, 0.85)
   Outputs (1):
@@ -2780,7 +2800,7 @@
     ]
   }
 
-[104] nma(32, 8, 3)
+[105] nma(32, 8, 3)
   Identifier:  NEW_MOVING_AVERAGE
   Description: New moving average nma(32, 8, 3)
   Outputs (1):
@@ -2800,7 +2820,7 @@
     ]
   }
 
-[105] fdi(30)
+[106] fdi(30)
   Identifier:  FRACTAL_DIMENSION_INDEX
   Description: Fractal dimension index fdi(30)
   Outputs (1):
@@ -2820,7 +2840,7 @@
     ]
   }
 
-[106] rsfrasma(64,30,1.0)
+[107] rsfrasma(64,30,1.0)
   Identifier:  RESCALED_FRACTAL_ADAPTIVE_SIMPLE_MOVING_AVERAGE
   Description: RS fractal adaptive simple moving average rsfrasma(64,30,1.0)
   Outputs (1):
@@ -2840,7 +2860,7 @@
     ]
   }
 
-[107] fgdi(30)
+[108] fgdi(30)
   Identifier:  FRACTAL_GRAPH_DIMENSION_INDEX
   Description: Fractal graph dimension index fgdi(30)
   Outputs (5):
@@ -2888,7 +2908,7 @@
     ]
   }
 
-[108] frasma(30,20)
+[109] frasma(30,20)
   Identifier:  FRACTAL_ADAPTIVE_SIMPLE_MOVING_AVERAGE
   Description: Fractal adaptive simple moving average frasma(30,20)
   Outputs (1):
@@ -2908,7 +2928,7 @@
     ]
   }
 
-[109] frasma2(30,20)
+[110] frasma2(30,20)
   Identifier:  FRACTAL_ADAPTIVE_SIMPLE_MOVING_AVERAGE_2
   Description: Fractal adaptive simple moving average 2 frasma2(30,20)
   Outputs (1):
@@ -2928,7 +2948,7 @@
     ]
   }
 
-[110] fban(30,20,2.0)
+[111] fban(30,20,2.0)
   Identifier:  FRACTAL_BANDS
   Description: Fractal bands fban(30,20,2.0)
   Outputs (4):
@@ -2969,7 +2989,7 @@
     ]
   }
 
-[111] fbanha(30,30,2.0,0.5,0.07)
+[112] fbanha(30,30,2.0,0.5,0.07)
   Identifier:  FRACTAL_BANDS_HYBRIDE_ADAPTIVE
   Description: Fractal bands hybride adaptive fbanha(30,30,2.0,0.5,0.07)
   Outputs (4):
@@ -3010,7 +3030,7 @@
     ]
   }
 
-[112] fctban(30,1.0)
+[113] fctban(30,1.0)
   Identifier:  FRACTIONAL_BANDS
   Description: Fractional bands fctban(30,1.0)
   Outputs (4):
@@ -3051,7 +3071,7 @@
     ]
   }
 
-[113] hurdif(30)
+[114] hurdif(30)
   Identifier:  HURST_DIFFERENCE
   Description: Hurst difference hurdif(30)
   Outputs (2):
@@ -3078,7 +3098,7 @@
     ]
   }
 
-[114] stc(23,50,10,0.50)
+[115] stc(23,50,10,0.50)
   Identifier:  SCHAFF_TREND_CYCLE
   Description: Schaff Trend Cycle stc(23,50,10,0.50)
   Outputs (3):
@@ -3112,7 +3132,7 @@
     ]
   }
 
-[115] aema(0.50,0.05,1.00,3)
+[116] aema(0.50,0.05,1.00,3)
   Identifier:  ADAPTIVE_EXPONENTIAL_MOVING_AVERAGE
   Description: Adaptive Exponential Moving Average aema(0.50,0.05,1.00,3)
   Outputs (3):
@@ -3146,7 +3166,7 @@
     ]
   }
 
-[116] iswp(0,4.00,50.00,20.00,0.01)
+[117] iswp(0,4.00,50.00,20.00,0.01)
   Identifier:  INSTANTANEOUS_SINE_WAVE_PERIOD
   Description: Instantaneous Sine Wave Period iswp(0,4.00,50.00,20.00,0.01)
   Outputs (7):
@@ -3208,7 +3228,7 @@
     ]
   }
 
-[117] pfd(3,1,6)
+[118] pfd(3,1,6)
   Identifier:  POLYNOMIAL_FIT_DERIVATIVE
   Description: Polynomial fit derivative pfd(3,1,6)
   Outputs (1):
@@ -3228,7 +3248,7 @@
     ]
   }
 
-[118] mhw(mid)
+[119] mhw(mid)
   Identifier:  MEXICAN_HAT_WAVELET
   Description: Mexican hat wavelet mhw(mid)
   Outputs (1):
@@ -3248,7 +3268,7 @@
     ]
   }
 
-[119] swb(mid)
+[120] swb(mid)
   Identifier:  SINC_WAVELET_BANDPASS
   Description: Sinc wavelet band-pass swb(mid)
   Outputs (1):
@@ -3268,7 +3288,7 @@
     ]
   }
 
-[120] mema(6,3,1)
+[121] mema(6,3,1)
   Identifier:  MODIFIED_EXPONENTIAL_MOVING_AVERAGE
   Description: Modified exponential moving average mema(6,3,1)
   Outputs (1):
@@ -3288,7 +3308,7 @@
     ]
   }
 
-[121] vcema(6,3)
+[122] vcema(6,3)
   Identifier:  VELOCITY_CORRECTED_EXPONENTIAL_MOVING_AVERAGE
   Description: Velocity-corrected exponential moving average vcema(6,3)
   Outputs (1):
@@ -3308,7 +3328,7 @@
     ]
   }
 
-[122] pof(3,1,0)
+[123] pof(3,1,0)
   Identifier:  POLYNOMIAL_FORECAST
   Description: Polynomial forecast pof(3,1,0)
   Outputs (1):
@@ -3328,7 +3348,7 @@
     ]
   }
 
-[123] pvtx
+[124] pvtx
   Identifier:  PARABOLIC_VERTEX
   Description: Parabolic vertex pvtx
   Outputs (1):
@@ -3348,7 +3368,7 @@
     ]
   }
 
-[124] cvtx
+[125] cvtx
   Identifier:  CUBIC_VERTEX
   Description: Cubic vertex cvtx
   Outputs (2):
@@ -3375,7 +3395,7 @@
     ]
   }
 
-[125] qpl(100,21,100,0.21)
+[126] qpl(100,21,100,0.21)
   Identifier:  QUANTUM_PRICE_LEVELS
   Description: Quantum price levels qpl(100,21,100,0.21)
   Outputs (5):
@@ -3423,7 +3443,7 @@
     ]
   }
 
-[126] mmm(5,50,3)
+[127] mmm(5,50,3)
   Identifier:  MOVING_MINI_MAX
   Description: Moving mini-max mmm(5,50,3)
   Outputs (6):
@@ -3478,7 +3498,7 @@
     ]
   }
 
-[127] tsi(2,20,5,3)
+[128] tsi(2,20,5,3)
   Identifier:  TRUE_STRENGTH_INDEX
   Description: True Strength Index tsi(2,20,5,3)
   Outputs (2):
@@ -3505,7 +3525,7 @@
     ]
   }
 
-[128] ergodic(2,20,5,3,3)
+[129] ergodic(2,20,5,3,3)
   Identifier:  ERGODIC_OSCILLATOR
   Description: Ergodic Oscillator ergodic(2,20,5,3,3)
   Outputs (2):
@@ -3532,7 +3552,7 @@
     ]
   }
 
-[129] mdi(20,5,3)
+[130] mdi(20,5,3)
   Identifier:  MEAN_DEVIATION_INDEX
   Description: Mean Deviation Index mdi(20,5,3)
   Outputs (2):
@@ -3559,7 +3579,7 @@
     ]
   }
 
-[130] macdi(20,5,3)
+[131] macdi(20,5,3)
   Identifier:  MACD_INDEX
   Description: MACD Index macdi(20,5,3)
   Outputs (2):
@@ -3586,7 +3606,7 @@
     ]
   }
 
-[131] dm(2,2,14)
+[132] dm(2,2,14)
   Identifier:  DOUBLE_SMOOTHED_MOMENTA
   Description: Double-Smoothed Momenta dm(2,2,14)
   Outputs (1):
@@ -3606,7 +3626,7 @@
     ]
   }
 
-[132] cmi(20,5,3,3)
+[133] cmi(20,5,3,3)
   Identifier:  CANDLESTICK_MOMENTUM_INDEX
   Description: Candlestick Momentum Index cmi(20,5,3,3)
   Outputs (2):
@@ -3633,7 +3653,7 @@
     ]
   }
 
-[133] csi(20,5,3,3)
+[134] csi(20,5,3,3)
   Identifier:  CANDLESTICK_STRENGTH_INDEX
   Description: Candlestick Strength Index csi(20,5,3,3)
   Outputs (2):
@@ -3660,7 +3680,7 @@
     ]
   }
 
-[134] smi(5,20,5,3,3)
+[135] smi(5,20,5,3,3)
   Identifier:  STOCHASTIC_MOMENTUM_INDEX
   Description: Stochastic Momentum Index smi(5,20,5,3,3)
   Outputs (2):
@@ -3687,7 +3707,7 @@
     ]
   }
 
-[135] dss(5,7,3,3)
+[136] dss(5,7,3,3)
   Identifier:  DOUBLE_SMOOTHED_STOCHASTIC
   Description: Double Smoothed Stochastic dss(5,7,3,3)
   Outputs (2):
@@ -3714,7 +3734,7 @@
     ]
   }
 
-[136] dti(2,20,5,3,3)
+[137] dti(2,20,5,3,3)
   Identifier:  DIRECTIONAL_TREND_INDEX
   Description: Directional Trend Index dti(2,20,5,3,3)
   Outputs (2):
@@ -3741,7 +3761,7 @@
     ]
   }
 
-[137] tvi(12,12,1)
+[138] tvi(12,12,1)
   Identifier:  TICK_VOLUME_INDICATOR
   Description: Tick Volume Indicator tvi(12,12,1)
   Outputs (1):
@@ -3761,7 +3781,7 @@
     ]
   }
 
-[138] sdtsi(2,32,32,7,32,7)
+[139] sdtsi(2,32,32,7,32,7)
   Identifier:  SLOPE_DIVERGENCE_TSI_FILTER
   Description: Slope Divergence TSI Filter sdtsi(2,32,32,7,32,7)
   Outputs (1):
@@ -3781,7 +3801,7 @@
     ]
   }
 
-[139] atf.tsi(2,32,32)
+[140] atf.tsi(2,32,32)
   Identifier:  ADX_TYPE_FILTER
   Description: ADX-Type Filter atf.tsi(2,32,32)
   Outputs (1):
@@ -3801,7 +3821,7 @@
     ]
   }
 
-[140] atf.smi(32,32,32)
+[141] atf.smi(32,32,32)
   Identifier:  ADX_TYPE_FILTER
   Description: ADX-Type Filter atf.smi(32,32,32)
   Outputs (1):
@@ -3821,7 +3841,7 @@
     ]
   }
 
-[141] ntf.tsi(2,32,13,3)
+[142] ntf.tsi(2,32,13,3)
   Identifier:  NONAMBIGUOUS_TREND_FILTER
   Description: Nonambiguous Trend Filter ntf.tsi(2,32,13,3)
   Outputs (1):
@@ -3841,7 +3861,7 @@
     ]
   }
 
-[142] ntf.smi(32,64,7,1)
+[143] ntf.smi(32,64,7,1)
   Identifier:  NONAMBIGUOUS_TREND_FILTER
   Description: Nonambiguous Trend Filter ntf.smi(32,64,7,1)
   Outputs (1):
@@ -3861,7 +3881,7 @@
     ]
   }
 
-[143] ntf.dti(2,28,28,5)
+[144] ntf.dti(2,28,28,5)
   Identifier:  NONAMBIGUOUS_TREND_FILTER
   Description: Nonambiguous Trend Filter ntf.dti(2,28,28,5)
   Outputs (1):
@@ -3881,7 +3901,7 @@
     ]
   }
 
-[144] ntf.tvi(32,32,5)
+[145] ntf.tvi(32,32,5)
   Identifier:  NONAMBIGUOUS_TREND_FILTER
   Description: Nonambiguous Trend Filter ntf.tvi(32,32,5)
   Outputs (1):
@@ -3901,7 +3921,7 @@
     ]
   }
 
-[145] bps(20,5,0)
+[146] bps(20,5,0)
   Identifier:  BARTELS_PERIODICITY_SCORE
   Description: Bartels periodicity score bps(20,5,0)
   Outputs (3):
@@ -3935,7 +3955,7 @@
     ]
   }
 
-[146] cscan(200,5,80,1600,49,2,3,2,5)
+[147] cscan(200,5,80,1600,49,2,3,2,5)
   Identifier:  COMPLETE_CYCLE_SCANNER
   Description: Complete cycle scanner cscan(200,5,80,1600,49,2,3,2,5)
   Outputs (4):
@@ -3976,7 +3996,7 @@
     ]
   }
 
-[147] ccyc(100,20_40,1600)
+[148] ccyc(100,20_40,1600)
   Identifier:  COMPOSITE_CYCLE
   Description: Composite cycle ccyc(100,20_40,1600)
   Outputs (3):
@@ -4010,7 +4030,7 @@
     ]
   }
 
-[148] cphase(200,5,80,1600,49,2,3,2,5)
+[149] cphase(200,5,80,1600,49,2,3,2,5)
   Identifier:  CYCLE_PHASE_SCORE
   Description: Cycle phase score cphase(200,5,80,1600,49,2,3,2,5)
   Outputs (3):
@@ -4044,7 +4064,7 @@
     ]
   }
 
-[149] cpol(100,20,40,1600,0)
+[150] cpol(100,20,40,1600,0)
   Identifier:  CYCLE_POLARITY
   Description: Cycle polarity cpol(100,20,40,1600,0)
   Outputs (5):
@@ -4092,7 +4112,7 @@
     ]
   }
 
-[150] cstr(100,20,1600)
+[151] cstr(100,20,1600)
   Identifier:  CYCLE_STRENGTH
   Description: Cycle strength cstr(100,20,1600)
   Outputs (3):
@@ -4126,7 +4146,7 @@
     ]
   }
 
-[151] csmo(50,160,1600,34,10)
+[152] csmo(50,160,1600,34,10)
   Identifier:  CYCLE_SWING_MOMENTUM
   Description: Cycle swing momentum csmo(50,160,1600,34,10)
   Outputs (5):
@@ -4174,7 +4194,7 @@
     ]
   }
 
-[152] crsi(20,10,10)
+[153] crsi(20,10,10)
   Identifier:  CYCLIC_SMOOTHED_RELATIVE_STRENGTH_INDEX
   Description: Cyclic smoothed relative strength index crsi(20,10,10)
   Outputs (4):
@@ -4215,7 +4235,7 @@
     ]
   }
 
-[153] dro(3,50,30,15,1)
+[154] dro(3,50,30,15,1)
   Identifier:  DETRENDED_RHYTHM_OSCILLATORS
   Description: Detrended rhythm oscillators dro(3,50,30,15,1)
   Outputs (5):
@@ -4263,7 +4283,7 @@
     ]
   }
 
-[154] dmv(200,5,80,1600,49,2,3,2,5)
+[155] dmv(200,5,80,1600,49,2,3,2,5)
   Identifier:  DOMINANT_MARKET_VIBRATION
   Description: Dominant market vibration dmv(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4339,7 +4359,7 @@
     ]
   }
 
-[155] dce(200,5,80,1600,49,2,3,2,5)
+[156] dce(200,5,80,1600,49,2,3,2,5)
   Identifier:  DYNAMIC_CYCLE_EXPLORER
   Description: Dynamic cycle explorer dce(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4415,7 +4435,7 @@
     ]
   }
 
-[156] gcs(128,5,50,1,1600)
+[157] gcs(128,5,50,1,1600)
   Identifier:  GOERTZEL_CYCLE_SPECTRUM
   Description: Goertzel cycle spectrum gcs(128,5,50,1,1600)
   Outputs (6):
@@ -4470,7 +4490,7 @@
     ]
   }
 
-[157] hpsd(50,1600)
+[158] hpsd(50,1600)
   Identifier:  HODRICK_PRESCOTT_SMOOTHING_AND_DETRENDING
   Description: Hodrick prescott smoothing and detrending hpsd(50,1600)
   Outputs (2):
@@ -4497,7 +4517,7 @@
     ]
   }
 
-[158] mrsi(13,6939,4016,2922)
+[159] mrsi(13,6939,4016,2922)
   Identifier:  METONIC_RELATIVE_STRENGTH_INDEX
   Description: Metonic relative strength index mrsi(13,6939,4016,2922)
   Outputs (2):
@@ -4524,7 +4544,7 @@
     ]
   }
 
-[159] msent(13,6939,4016,2922,0)
+[160] msent(13,6939,4016,2922,0)
   Identifier:  METONIC_SENTIMENT_INDEX
   Description: Metonic sentiment index msent(13,6939,4016,2922,0)
   Outputs (4):
@@ -4565,7 +4585,7 @@
     ]
   }
 
-[160] mwillr(13,6939,4016,2922)
+[161] mwillr(13,6939,4016,2922)
   Identifier:  METONIC_WILLIAMS_PERCENT_R
   Description: Metonic williams percent r mwillr(13,6939,4016,2922)
   Outputs (2):
@@ -4592,7 +4612,7 @@
     ]
   }
 
-[161] phosc(200,5,30,31,80,1600,49,2)
+[162] phosc(200,5,30,31,80,1600,49,2)
   Identifier:  PHASING_OSCILLATOR
   Description: Phasing oscillator phosc(200,5,30,31,80,1600,49,2)
   Outputs (5):
@@ -4640,7 +4660,7 @@
     ]
   }
 
-[162] lzlema(13)
+[163] lzlema(13)
   Identifier:  LARS_VON_THIENEN_ZERO_LAG_EXPONENTIAL_MOVING_AVERAGE
   Description: Zero lag exponential moving average lzlema(13)
   Outputs (1):
@@ -4757,6 +4777,7 @@ Bar[  0] 2020-01-02  O=91.5000 H=93.2500 L=90.7500 C=91.5000 V=4077500
   ulsi(14)                                      primed=True  ulsi(14)=0.0000
   unosc(20)                                     primed=False unosc(20)=NaN
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=False jcfb(2,10)=NaN
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -4922,6 +4943,7 @@ Bar[  1] 2020-01-03  O=91.5000 H=94.9400 L=91.4050 C=94.8150 V=4955900
   ulsi(14)                                      primed=True  ulsi(14)=0.0000
   unosc(20)                                     primed=False unosc(20)=NaN
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=False jcfb(2,10)=20.0000
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -5087,6 +5109,7 @@ Bar[  2] 2020-01-04  O=94.8150 H=96.3750 L=94.2500 C=94.3750 V=4775300
   ulsi(14)                                      primed=True  ulsi(14)=0.7656
   unosc(20)                                     primed=False unosc(20)=NaN
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=False jcfb(2,10)=20.0000
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -5252,6 +5275,7 @@ Bar[  3] 2020-01-05  O=94.3750 H=96.1900 L=93.5000 C=95.0950 V=4155300
   ulsi(14)                                      primed=True  ulsi(14)=0.6439
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=False jcfb(2,10)=20.0000
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -5417,6 +5441,7 @@ Bar[  4] 2020-01-06  O=95.0950 H=96.0000 L=92.8150 C=93.7800 V=4593100
   ulsi(14)                                      primed=True  ulsi(14)=0.5111
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=False jcfb(2,10)=20.0000
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -5582,6 +5607,7 @@ Bar[  5] 2020-01-07  O=93.7800 H=94.7200 L=93.5000 C=94.6250 V=3631300
   ulsi(14)                                      primed=True  ulsi(14)=0.2950
   unosc(20)                                     primed=True  unosc(20)=0.9010
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=False jcfb(2,10)=20.0000
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -5747,6 +5773,7 @@ Bar[  6] 2020-01-08  O=94.6250 H=95.0000 L=92.0000 C=92.5300 V=3382800
   ulsi(14)                                      primed=True  ulsi(14)=-0.0448
   unosc(20)                                     primed=True  unosc(20)=0.3878
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=2.9016
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -5912,6 +5939,7 @@ Bar[  7] 2020-01-09  O=92.5300 H=93.7200 L=89.7500 C=92.7500 V=4954200
   ulsi(14)                                      primed=True  ulsi(14)=-0.3701
   unosc(20)                                     primed=True  unosc(20)=-0.6729
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=3.0467
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -6077,6 +6105,7 @@ Bar[  8] 2020-01-10  O=92.7500 H=92.4700 L=89.4400 C=90.3150 V=4500000
   ulsi(14)                                      primed=True  ulsi(14)=-0.6180
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=3.4785
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -6242,6 +6271,7 @@ Bar[  9] 2020-01-11  O=90.3150 H=92.7500 L=90.6250 C=92.4700 V=3397500
   ulsi(14)                                      primed=True  ulsi(14)=-0.6465
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=3.4848
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -6407,6 +6437,7 @@ Bar[ 10] 2020-01-12  O=92.4700 H=96.2500 L=92.7500 C=96.1250 V=4204500
   ulsi(14)                                      primed=True  ulsi(14)=-0.2916
   unosc(20)                                     primed=True  unosc(20)=-0.8296
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=3.5895
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -6572,6 +6603,7 @@ Bar[ 11] 2020-01-13  O=96.1250 H=99.6250 L=96.3150 C=97.2500 V=6321400
   ulsi(14)                                      primed=True  ulsi(14)=0.1252
   unosc(20)                                     primed=True  unosc(20)=0.0157
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=3.8365
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -6737,6 +6769,7 @@ Bar[ 12] 2020-01-14  O=97.2500 H=99.1250 L=96.0300 C=98.5000 V=10203600
   ulsi(14)                                      primed=True  ulsi(14)=0.4779
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=False jrsx(14)=NaN
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.2478
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -6902,6 +6935,7 @@ Bar[ 13] 2020-01-15  O=98.5000 H=92.7500 L=88.8150 C=89.8750 V=19043900
   ulsi(14)                                      primed=True  ulsi(14)=0.4135
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=56.3546
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.4399
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -7067,6 +7101,7 @@ Bar[ 14] 2020-01-16  O=89.8750 H=91.3150 L=86.7500 C=91.0000 V=11692000
   ulsi(14)                                      primed=True  ulsi(14)=0.0568
   unosc(20)                                     primed=True  unosc(20)=0.2993
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=52.7778
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.6108
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -7232,6 +7267,7 @@ Bar[ 15] 2020-01-17  O=91.0000 H=93.2500 L=90.9400 C=92.8150 V=9553300
   ulsi(14)                                      primed=True  ulsi(14)=-0.1789
   unosc(20)                                     primed=True  unosc(20)=-0.4149
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=50.6492
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.5791
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -7397,6 +7433,7 @@ Bar[ 16] 2020-01-18  O=92.8150 H=93.4050 L=88.9050 C=89.1550 V=8920300
   ulsi(14)                                      primed=True  ulsi(14)=-0.3830
   unosc(20)                                     primed=True  unosc(20)=-0.7929
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=47.8930
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.8153
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -7562,6 +7599,7 @@ Bar[ 17] 2020-01-19  O=89.1550 H=90.6550 L=88.7800 C=89.3450 V=5970900
   ulsi(14)                                      primed=True  ulsi(14)=-0.4771
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=45.5045
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.0194
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -7727,6 +7765,7 @@ Bar[ 18] 2020-01-20  O=89.3450 H=91.9700 L=89.2500 C=91.6250 V=5062300
   ulsi(14)                                      primed=True  ulsi(14)=-0.3747
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=44.5379
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.7198
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -7892,6 +7931,7 @@ Bar[ 19] 2020-01-21  O=91.6250 H=92.2500 L=89.7500 C=89.8750 V=3705600
   ulsi(14)                                      primed=True  ulsi(14)=-0.3061
   unosc(20)                                     primed=True  unosc(20)=-0.9299
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=43.6921
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.8944
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -8057,6 +8097,7 @@ Bar[ 20] 2020-01-22  O=89.8750 H=90.3450 L=87.5000 C=88.3750 V=5865600
   ulsi(14)                                      primed=True  ulsi(14)=-0.3060
   unosc(20)                                     primed=True  unosc(20)=-0.9092
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=42.5109
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.1470
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -8222,6 +8263,7 @@ Bar[ 21] 2020-01-23  O=88.3750 H=88.5000 L=86.5300 C=87.6250 V=5603000
   ulsi(14)                                      primed=True  ulsi(14)=-0.2658
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=41.0646
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.5026
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -8387,6 +8429,7 @@ Bar[ 22] 2020-01-24  O=87.6250 H=88.2500 L=84.6250 C=84.7800 V=5811900
   ulsi(14)                                      primed=True  ulsi(14)=-0.5195
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=38.7311
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.7952
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -8552,6 +8595,7 @@ Bar[ 23] 2020-01-25  O=84.7800 H=85.5000 L=82.2800 C=83.0000 V=8483800
   ulsi(14)                                      primed=True  ulsi(14)=-0.9219
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=35.7075
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.5339
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -8717,6 +8761,7 @@ Bar[ 24] 2020-01-26  O=83.0000 H=84.4400 L=81.5650 C=83.5000 V=5995200
   ulsi(14)                                      primed=True  ulsi(14)=-0.9219
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=32.9648
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.3405
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -8882,6 +8927,7 @@ Bar[ 25] 2020-01-27  O=83.5000 H=84.7500 L=80.8750 C=81.3750 V=5408800
   ulsi(14)                                      primed=True  ulsi(14)=-0.9219
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=30.0329
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.2870
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -9047,6 +9093,7 @@ Bar[ 26] 2020-01-28  O=81.3750 H=84.4400 L=81.2500 C=84.4400 V=5430500
   ulsi(14)                                      primed=True  ulsi(14)=-0.8011
   unosc(20)                                     primed=True  unosc(20)=-0.9901
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=29.2885
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.4982
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -9212,6 +9259,7 @@ Bar[ 27] 2020-01-29  O=84.4400 H=89.4050 L=84.0650 C=89.2500 V=6283800
   ulsi(14)                                      primed=True  ulsi(14)=-0.1093
   unosc(20)                                     primed=True  unosc(20)=-0.7464
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=32.6791
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.1781
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -9377,6 +9425,7 @@ Bar[ 28] 2020-01-30  O=89.2500 H=88.1250 L=85.5950 C=86.3750 V=5834800
   ulsi(14)                                      primed=True  ulsi(14)=0.2806
   unosc(20)                                     primed=True  unosc(20)=-0.3488
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=36.3583
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.4374
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -9542,6 +9591,7 @@ Bar[ 29] 2020-01-31  O=86.3750 H=89.1250 L=85.9700 C=86.2500 V=4515500
   ulsi(14)                                      primed=True  ulsi(14)=0.3996
   unosc(20)                                     primed=True  unosc(20)=-0.0823
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=39.4490
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.2167
   jvel(10)                                      primed=False jvel(10)=NaN
@@ -9707,6 +9757,7 @@ Bar[ 30] 2020-02-01  O=86.2500 H=87.1550 L=84.4050 C=85.2500 V=4493300
   ulsi(14)                                      primed=True  ulsi(14)=0.4338
   unosc(20)                                     primed=True  unosc(20)=0.0204
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=41.5340
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.0343
   jvel(10)                                      primed=True  jvel(10)=0.2658
@@ -9872,6 +9923,7 @@ Bar[ 31] 2020-02-02  O=85.2500 H=87.2500 L=85.0950 C=87.1250 V=4346100
   ulsi(14)                                      primed=True  ulsi(14)=0.3000
   unosc(20)                                     primed=True  unosc(20)=0.0811
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=43.8543
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.9967
   jvel(10)                                      primed=True  jvel(10)=0.3189
@@ -10037,6 +10089,7 @@ Bar[ 32] 2020-02-03  O=87.1250 H=87.3750 L=85.5000 C=85.8150 V=3700300
   ulsi(14)                                      primed=True  ulsi(14)=0.1294
   unosc(20)                                     primed=True  unosc(20)=0.1422
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=45.5036
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.0171
   jvel(10)                                      primed=True  jvel(10)=0.3453
@@ -10202,6 +10255,7 @@ Bar[ 33] 2020-02-04  O=85.8150 H=88.9700 L=85.5300 C=88.9700 V=4600200
   ulsi(14)                                      primed=True  ulsi(14)=0.1438
   unosc(20)                                     primed=True  unosc(20)=0.2178
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=48.1527
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.7415
   jvel(10)                                      primed=True  jvel(10)=0.3642
@@ -10367,6 +10421,7 @@ Bar[ 34] 2020-02-05  O=88.9700 H=90.0000 L=87.8750 C=88.4700 V=4557200
   ulsi(14)                                      primed=True  ulsi(14)=0.3130
   unosc(20)                                     primed=True  unosc(20)=0.3383
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=50.6967
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.5748
   jvel(10)                                      primed=True  jvel(10)=0.3764
@@ -10532,6 +10587,7 @@ Bar[ 35] 2020-02-06  O=88.4700 H=89.8450 L=86.5650 C=86.8750 V=4323600
   ulsi(14)                                      primed=True  ulsi(14)=0.2979
   unosc(20)                                     primed=True  unosc(20)=0.4021
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=52.1516
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.9846
   jvel(10)                                      primed=True  jvel(10)=0.3683
@@ -10697,6 +10753,7 @@ Bar[ 36] 2020-02-07  O=86.8750 H=86.9700 L=84.6550 C=86.8150 V=5237500
   ulsi(14)                                      primed=True  ulsi(14)=0.1910
   unosc(20)                                     primed=True  unosc(20)=0.3385
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=52.9052
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.3095
   jvel(10)                                      primed=True  jvel(10)=0.3109
@@ -10862,6 +10919,7 @@ Bar[ 37] 2020-02-08  O=86.8150 H=85.9400 L=83.2500 C=84.8750 V=7404100
   ulsi(14)                                      primed=True  ulsi(14)=-0.0922
   unosc(20)                                     primed=True  unosc(20)=0.1977
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=52.2116
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.5106
   jvel(10)                                      primed=True  jvel(10)=0.1675
@@ -11027,6 +11085,7 @@ Bar[ 38] 2020-02-09  O=84.8750 H=84.7500 L=82.5650 C=84.1900 V=4798400
   ulsi(14)                                      primed=True  ulsi(14)=-0.6940
   unosc(20)                                     primed=True  unosc(20)=-0.0029
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=50.4830
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.7530
   jvel(10)                                      primed=True  jvel(10)=-0.0088
@@ -11192,6 +11251,7 @@ Bar[ 39] 2020-02-10  O=84.1900 H=85.4700 L=83.4400 C=83.8750 V=4372800
   ulsi(14)                                      primed=True  ulsi(14)=-0.6940
   unosc(20)                                     primed=True  unosc(20)=-0.2077
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=48.1973
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.3478
   jvel(10)                                      primed=True  jvel(10)=-0.1840
@@ -11357,6 +11417,7 @@ Bar[ 40] 2020-02-11  O=83.8750 H=84.4700 L=82.5300 C=83.3750 V=3872300
   ulsi(14)                                      primed=True  ulsi(14)=-0.6940
   unosc(20)                                     primed=True  unosc(20)=-0.3630
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=45.4880
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.1071
   jvel(10)                                      primed=True  jvel(10)=-0.3355
@@ -11522,6 +11583,7 @@ Bar[ 41] 2020-02-12  O=83.3750 H=88.5000 L=85.0650 C=85.5000 V=10750800
   ulsi(14)                                      primed=True  ulsi(14)=-0.6940
   unosc(20)                                     primed=True  unosc(20)=-0.4197
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=44.3132
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.9823
   jvel(10)                                      primed=True  jvel(10)=-0.4179
@@ -11687,6 +11749,7 @@ Bar[ 42] 2020-02-13  O=85.5000 H=89.4700 L=86.8750 C=89.1900 V=5804800
   ulsi(14)                                      primed=True  ulsi(14)=-0.0765
   unosc(20)                                     primed=True  unosc(20)=-0.2685
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=46.8880
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.1022
   jvel(10)                                      primed=True  jvel(10)=-0.3244
@@ -11852,6 +11915,7 @@ Bar[ 43] 2020-02-14  O=89.1900 H=90.0000 L=88.5300 C=89.4400 V=3785500
   ulsi(14)                                      primed=True  ulsi(14)=0.6017
   unosc(20)                                     primed=True  unosc(20)=0.0573
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=51.0055
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.3520
   jvel(10)                                      primed=True  jvel(10)=-0.0466
@@ -12017,6 +12081,7 @@ Bar[ 44] 2020-02-15  O=89.4400 H=92.4400 L=89.2800 C=91.0950 V=5014800
   ulsi(14)                                      primed=True  ulsi(14)=0.9232
   unosc(20)                                     primed=True  unosc(20)=0.3905
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=56.3050
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.8394
   jvel(10)                                      primed=True  jvel(10)=0.3293
@@ -12182,6 +12247,7 @@ Bar[ 45] 2020-02-16  O=91.0950 H=91.4400 L=90.1250 C=90.7500 V=3507700
   ulsi(14)                                      primed=True  ulsi(14)=0.9232
   unosc(20)                                     primed=True  unosc(20)=0.6475
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=61.1002
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.5478
   jvel(10)                                      primed=True  jvel(10)=0.6181
@@ -12347,6 +12413,7 @@ Bar[ 46] 2020-02-17  O=90.7500 H=92.9700 L=90.7500 C=91.4400 V=4298800
   ulsi(14)                                      primed=True  ulsi(14)=0.9232
   unosc(20)                                     primed=True  unosc(20)=0.8018
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=65.4874
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.4125
   jvel(10)                                      primed=True  jvel(10)=0.8041
@@ -12512,6 +12579,7 @@ Bar[ 47] 2020-02-18  O=91.4400 H=91.7200 L=89.0000 C=89.0000 V=4842500
   ulsi(14)                                      primed=True  ulsi(14)=0.8427
   unosc(20)                                     primed=True  unosc(20)=0.8103
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=66.8462
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.5301
   jvel(10)                                      primed=True  jvel(10)=0.8911
@@ -12677,6 +12745,7 @@ Bar[ 48] 2020-02-19  O=89.0000 H=91.1550 L=88.5650 C=91.0000 V=3952200
   ulsi(14)                                      primed=True  ulsi(14)=0.3687
   unosc(20)                                     primed=True  unosc(20)=0.7053
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=67.5747
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.0255
   jvel(10)                                      primed=True  jvel(10)=0.8874
@@ -12842,6 +12911,7 @@ Bar[ 49] 2020-02-20  O=91.0000 H=91.7500 L=90.0950 C=90.5000 V=3304700
   ulsi(14)                                      primed=True  ulsi(14)=0.0636
   unosc(20)                                     primed=True  unosc(20)=0.6065
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=67.4514
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.4376
   jvel(10)                                      primed=True  jvel(10)=0.7775
@@ -13007,6 +13077,7 @@ Bar[ 50] 2020-02-21  O=90.5000 H=90.0000 L=89.0000 C=89.0300 V=3462000
   ulsi(14)                                      primed=True  ulsi(14)=-0.2103
   unosc(20)                                     primed=True  unosc(20)=0.4849
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=False elosc(20)=NaN
   jrsx(14)                                      primed=True  jrsx(14)=65.5977
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.1235
   jvel(10)                                      primed=True  jvel(10)=0.5404
@@ -13172,6 +13243,7 @@ Bar[ 51] 2020-02-22  O=89.0300 H=88.8750 L=86.4700 C=88.8150 V=7253900
   ulsi(14)                                      primed=True  ulsi(14)=-0.3624
   unosc(20)                                     primed=True  unosc(20)=0.2852
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.0200
   jrsx(14)                                      primed=True  jrsx(14)=63.0460
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.0418
   jvel(10)                                      primed=True  jvel(10)=0.2699
@@ -13337,6 +13409,7 @@ Bar[ 52] 2020-02-23  O=88.8150 H=89.0000 L=84.0000 C=84.2800 V=9753100
   ulsi(14)                                      primed=True  ulsi(14)=-0.6362
   unosc(20)                                     primed=True  unosc(20)=-0.0148
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.0875
   jrsx(14)                                      primed=True  jrsx(14)=56.6232
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.1808
   jvel(10)                                      primed=True  jvel(10)=-0.1254
@@ -13502,6 +13575,7 @@ Bar[ 53] 2020-02-24  O=84.2800 H=85.2500 L=83.3150 C=83.5000 V=5953000
   ulsi(14)                                      primed=True  ulsi(14)=-0.9825
   unosc(20)                                     primed=True  unosc(20)=-0.4429
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1968
   jrsx(14)                                      primed=True  jrsx(14)=49.3247
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.4586
   jvel(10)                                      primed=True  jvel(10)=-0.4979
@@ -13667,6 +13741,7 @@ Bar[ 54] 2020-02-25  O=83.5000 H=83.8150 L=82.0000 C=82.6900 V=5011700
   ulsi(14)                                      primed=True  ulsi(14)=-0.9825
   unosc(20)                                     primed=True  unosc(20)=-0.8499
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.3067
   jrsx(14)                                      primed=True  jrsx(14)=42.3914
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.6494
   jvel(10)                                      primed=True  jvel(10)=-0.7834
@@ -13832,6 +13907,7 @@ Bar[ 55] 2020-02-26  O=82.6900 H=85.2500 L=83.2500 C=84.7500 V=5910800
   ulsi(14)                                      primed=True  ulsi(14)=-0.9825
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.3564
   jrsx(14)                                      primed=True  jrsx(14)=38.2316
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.4419
   jvel(10)                                      primed=True  jvel(10)=-0.9395
@@ -13997,6 +14073,7 @@ Bar[ 56] 2020-02-27  O=84.7500 H=86.6250 L=84.7500 C=85.6550 V=4916900
   ulsi(14)                                      primed=True  ulsi(14)=-0.6954
   unosc(20)                                     primed=True  unosc(20)=-0.9574
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.3163
   jrsx(14)                                      primed=True  jrsx(14)=36.5894
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.5853
   jvel(10)                                      primed=True  jvel(10)=-0.9861
@@ -14162,6 +14239,7 @@ Bar[ 57] 2020-02-28  O=85.6550 H=87.9400 L=85.2800 C=86.1900 V=4135000
   ulsi(14)                                      primed=True  ulsi(14)=-0.2042
   unosc(20)                                     primed=True  unosc(20)=-0.7563
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.2200
   jrsx(14)                                      primed=True  jrsx(14)=36.6623
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.3262
   jvel(10)                                      primed=True  jvel(10)=-0.8754
@@ -14327,6 +14405,7 @@ Bar[ 58] 2020-02-29  O=86.1900 H=89.3750 L=87.1900 C=88.9400 V=4054200
   ulsi(14)                                      primed=True  ulsi(14)=0.4815
   unosc(20)                                     primed=True  unosc(20)=-0.4589
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.0936
   jrsx(14)                                      primed=True  jrsx(14)=39.6698
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.5561
   jvel(10)                                      primed=True  jvel(10)=-0.5455
@@ -14492,6 +14571,7 @@ Bar[ 59] 2020-03-01  O=88.9400 H=90.6250 L=88.4400 C=89.2800 V=3735300
   ulsi(14)                                      primed=True  ulsi(14)=0.4815
   unosc(20)                                     primed=True  unosc(20)=-0.0823
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.0548
   jrsx(14)                                      primed=True  jrsx(14)=43.7666
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.2398
   jvel(10)                                      primed=True  jvel(10)=-0.1388
@@ -14657,6 +14737,7 @@ Bar[ 60] 2020-03-02  O=89.2800 H=90.7500 L=88.2500 C=88.6250 V=2921900
   ulsi(14)                                      primed=True  ulsi(14)=0.4815
   unosc(20)                                     primed=True  unosc(20)=0.2347
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.1710
   jrsx(14)                                      primed=True  jrsx(14)=47.4654
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.4715
   jvel(10)                                      primed=True  jvel(10)=0.1841
@@ -14822,6 +14903,7 @@ Bar[ 61] 2020-03-03  O=88.6250 H=88.8450 L=87.3450 C=88.5000 V=2658400
   ulsi(14)                                      primed=True  ulsi(14)=0.4815
   unosc(20)                                     primed=True  unosc(20)=0.3979
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2181
   jrsx(14)                                      primed=True  jrsx(14)=50.5156
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.7327
   jvel(10)                                      primed=True  jvel(10)=0.3920
@@ -14987,6 +15069,7 @@ Bar[ 62] 2020-03-04  O=88.5000 H=91.9700 L=89.2800 C=91.9700 V=4624400
   ulsi(14)                                      primed=True  ulsi(14)=0.4815
   unosc(20)                                     primed=True  unosc(20)=0.5350
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2527
   jrsx(14)                                      primed=True  jrsx(14)=55.2662
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.0136
   jvel(10)                                      primed=True  jvel(10)=0.5569
@@ -15152,6 +15235,7 @@ Bar[ 63] 2020-03-05  O=91.9700 H=93.3750 L=91.0950 C=91.5000 V=4372200
   ulsi(14)                                      primed=True  ulsi(14)=0.9651
   unosc(20)                                     primed=True  unosc(20)=0.7355
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3170
   jrsx(14)                                      primed=True  jrsx(14)=59.7007
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.1538
   jvel(10)                                      primed=True  jvel(10)=0.6644
@@ -15317,6 +15401,7 @@ Bar[ 64] 2020-03-06  O=91.5000 H=93.8150 L=89.5300 C=93.2500 V=5831600
   ulsi(14)                                      primed=True  ulsi(14)=0.8313
   unosc(20)                                     primed=True  unosc(20)=0.9137
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3810
   jrsx(14)                                      primed=True  jrsx(14)=64.3427
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.3613
   jvel(10)                                      primed=True  jvel(10)=0.7349
@@ -15482,6 +15567,7 @@ Bar[ 65] 2020-03-07  O=93.2500 H=94.0300 L=91.1550 C=93.5000 V=4268600
   ulsi(14)                                      primed=True  ulsi(14)=0.8409
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.4341
   jrsx(14)                                      primed=True  jrsx(14)=68.5552
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.9094
   jvel(10)                                      primed=True  jvel(10)=0.7765
@@ -15647,6 +15733,7 @@ Bar[ 66] 2020-03-08  O=93.5000 H=94.0300 L=92.0000 C=93.1550 V=3059200
   ulsi(14)                                      primed=True  ulsi(14)=0.7912
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.4572
   jrsx(14)                                      primed=True  jrsx(14)=71.7672
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.9378
   jvel(10)                                      primed=True  jvel(10)=0.7984
@@ -15812,6 +15899,7 @@ Bar[ 67] 2020-03-09  O=93.1550 H=91.8150 L=90.5300 C=91.7200 V=4495500
   ulsi(14)                                      primed=True  ulsi(14)=0.5390
   unosc(20)                                     primed=True  unosc(20)=0.9106
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.4115
   jrsx(14)                                      primed=True  jrsx(14)=72.6158
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.4844
   jvel(10)                                      primed=True  jvel(10)=0.7771
@@ -15977,6 +16065,7 @@ Bar[ 68] 2020-03-10  O=91.7200 H=92.0000 L=89.9700 C=90.0000 V=3425000
   ulsi(14)                                      primed=True  ulsi(14)=-0.0348
   unosc(20)                                     primed=True  unosc(20)=0.6690
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2938
   jrsx(14)                                      primed=True  jrsx(14)=70.3034
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.4835
   jvel(10)                                      primed=True  jvel(10)=0.6396
@@ -16142,6 +16231,7 @@ Bar[ 69] 2020-03-11  O=90.0000 H=91.9400 L=88.8150 C=89.6900 V=3630800
   ulsi(14)                                      primed=True  ulsi(14)=-0.7387
   unosc(20)                                     primed=True  unosc(20)=0.3396
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.1373
   jrsx(14)                                      primed=True  jrsx(14)=66.4795
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.3502
   jvel(10)                                      primed=True  jvel(10)=0.4127
@@ -16307,6 +16397,7 @@ Bar[ 70] 2020-03-12  O=89.6900 H=89.7500 L=86.7500 C=88.8750 V=4168100
   ulsi(14)                                      primed=True  ulsi(14)=-0.7387
   unosc(20)                                     primed=True  unosc(20)=0.0247
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.0150
   jrsx(14)                                      primed=True  jrsx(14)=61.5179
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.0338
   jvel(10)                                      primed=True  jvel(10)=0.1470
@@ -16472,6 +16563,7 @@ Bar[ 71] 2020-03-13  O=88.8750 H=88.7500 L=85.0650 C=85.1900 V=5966900
   ulsi(14)                                      primed=True  ulsi(14)=-0.7387
   unosc(20)                                     primed=True  unosc(20)=-0.3158
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1640
   jrsx(14)                                      primed=True  jrsx(14)=53.1526
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.4439
   jvel(10)                                      primed=True  jvel(10)=-0.2133
@@ -16637,6 +16729,7 @@ Bar[ 72] 2020-03-14  O=85.1900 H=86.1550 L=82.0300 C=83.3750 V=7692800
   ulsi(14)                                      primed=True  ulsi(14)=-0.7387
   unosc(20)                                     primed=True  unosc(20)=-0.7524
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.3214
   jrsx(14)                                      primed=True  jrsx(14)=43.6631
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.6059
   jvel(10)                                      primed=True  jvel(10)=-0.6076
@@ -16802,6 +16895,7 @@ Bar[ 73] 2020-03-15  O=83.3750 H=84.8750 L=81.5000 C=84.8750 V=7362500
   ulsi(14)                                      primed=True  ulsi(14)=-0.7387
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.4396
   jrsx(14)                                      primed=True  jrsx(14)=36.9764
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.6843
   jvel(10)                                      primed=True  jvel(10)=-0.8713
@@ -16967,6 +17061,7 @@ Bar[ 74] 2020-03-16  O=84.8750 H=85.9400 L=82.5650 C=85.9400 V=6581300
   ulsi(14)                                      primed=True  ulsi(14)=-0.8095
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.4561
   jrsx(14)                                      primed=True  jrsx(14)=33.5845
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.2031
   jvel(10)                                      primed=True  jvel(10)=-1.0143
@@ -17132,6 +17227,7 @@ Bar[ 75] 2020-03-17  O=85.9400 H=99.3750 L=96.3450 C=97.2500 V=19587700
   ulsi(14)                                      primed=True  ulsi(14)=-0.0755
   unosc(20)                                     primed=True  unosc(20)=-0.6766
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.3620
   jrsx(14)                                      primed=True  jrsx(14)=41.2794
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.9608
   jvel(10)                                      primed=True  jvel(10)=-0.6560
@@ -17297,6 +17393,7 @@ Bar[ 76] 2020-03-18  O=97.2500 H=103.2800 L=96.4700 C=99.8750 V=10378600
   ulsi(14)                                      primed=True  ulsi(14)=0.5677
   unosc(20)                                     primed=True  unosc(20)=0.1199
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1941
   jrsx(14)                                      primed=True  jrsx(14)=51.0640
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.8594
   jvel(10)                                      primed=True  jvel(10)=0.2387
@@ -17462,6 +17559,7 @@ Bar[ 77] 2020-03-19  O=99.8750 H=105.3750 L=101.1550 C=104.9400 V=9334700
   ulsi(14)                                      primed=True  ulsi(14)=0.8935
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.0066
   jrsx(14)                                      primed=True  jrsx(14)=60.5513
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.8488
   jvel(10)                                      primed=True  jvel(10)=1.2980
@@ -17627,6 +17725,7 @@ Bar[ 78] 2020-03-20  O=104.9400 H=107.6250 L=104.2500 C=106.0000 V=10467200
   ulsi(14)                                      primed=True  ulsi(14)=0.8935
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2093
   jrsx(14)                                      primed=True  jrsx(14)=67.7984
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.5349
   jvel(10)                                      primed=True  jvel(10)=2.1203
@@ -17792,6 +17891,7 @@ Bar[ 79] 2020-03-21  O=106.0000 H=105.2500 L=101.7500 C=102.5000 V=5671400
   ulsi(14)                                      primed=True  ulsi(14)=0.8935
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3370
   jrsx(14)                                      primed=True  jrsx(14)=71.2564
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.1254
   jvel(10)                                      primed=True  jvel(10)=2.5733
@@ -17957,6 +18057,7 @@ Bar[ 80] 2020-03-22  O=102.5000 H=104.5000 L=101.7200 C=102.4050 V=5645000
   ulsi(14)                                      primed=True  ulsi(14)=0.8311
   unosc(20)                                     primed=True  unosc(20)=0.9996
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3412
   jrsx(14)                                      primed=True  jrsx(14)=72.7974
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.8424
   jvel(10)                                      primed=True  jvel(10)=2.7644
@@ -18122,6 +18223,7 @@ Bar[ 81] 2020-03-23  O=102.4050 H=105.5000 L=101.7200 C=104.5950 V=4518600
   ulsi(14)                                      primed=True  ulsi(14)=0.5920
   unosc(20)                                     primed=True  unosc(20)=0.9093
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3076
   jrsx(14)                                      primed=True  jrsx(14)=73.8045
   jcfb(2,10)                                    primed=True  jcfb(2,10)=17.4071
   jvel(10)                                      primed=True  jvel(10)=2.6896
@@ -18287,6 +18389,7 @@ Bar[ 82] 2020-03-24  O=104.5950 H=106.1250 L=103.1550 C=106.1250 V=4519500
   ulsi(14)                                      primed=True  ulsi(14)=0.2562
   unosc(20)                                     primed=True  unosc(20)=0.8334
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3104
   jrsx(14)                                      primed=True  jrsx(14)=74.7332
   jcfb(2,10)                                    primed=True  jcfb(2,10)=18.6233
   jvel(10)                                      primed=True  jvel(10)=2.4023
@@ -18452,6 +18555,7 @@ Bar[ 83] 2020-03-25  O=106.1250 H=107.9400 L=105.6900 C=106.0000 V=5569700
   ulsi(14)                                      primed=True  ulsi(14)=0.0503
   unosc(20)                                     primed=True  unosc(20)=0.7667
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3305
   jrsx(14)                                      primed=True  jrsx(14)=75.4800
   jcfb(2,10)                                    primed=True  jcfb(2,10)=19.6302
   jvel(10)                                      primed=True  jvel(10)=1.9689
@@ -18617,6 +18721,7 @@ Bar[ 84] 2020-03-26  O=106.0000 H=106.2500 L=103.6550 C=106.0650 V=4239700
   ulsi(14)                                      primed=True  ulsi(14)=0.1373
   unosc(20)                                     primed=True  unosc(20)=0.6768
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3302
   jrsx(14)                                      primed=True  jrsx(14)=76.1051
   jcfb(2,10)                                    primed=True  jcfb(2,10)=21.2610
   jvel(10)                                      primed=True  jvel(10)=1.5012
@@ -18782,6 +18887,7 @@ Bar[ 85] 2020-03-27  O=106.0650 H=107.0000 L=104.0000 C=104.6250 V=4175300
   ulsi(14)                                      primed=True  ulsi(14)=0.0309
   unosc(20)                                     primed=True  unosc(20)=0.5530
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2899
   jrsx(14)                                      primed=True  jrsx(14)=75.8242
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.0301
   jvel(10)                                      primed=True  jvel(10)=1.0430
@@ -18947,6 +19053,7 @@ Bar[ 86] 2020-03-28  O=104.6250 H=108.7500 L=105.5300 C=108.6250 V=4995300
   ulsi(14)                                      primed=True  ulsi(14)=-0.1114
   unosc(20)                                     primed=True  unosc(20)=0.4409
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2505
   jrsx(14)                                      primed=True  jrsx(14)=75.8605
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.9159
   jvel(10)                                      primed=True  jvel(10)=0.7656
@@ -19112,6 +19219,7 @@ Bar[ 87] 2020-03-29  O=108.6250 H=110.9400 L=108.5300 C=109.3150 V=4776600
   ulsi(14)                                      primed=True  ulsi(14)=0.2531
   unosc(20)                                     primed=True  unosc(20)=0.4025
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2610
   jrsx(14)                                      primed=True  jrsx(14)=76.2107
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.2528
   jvel(10)                                      primed=True  jvel(10)=0.6151
@@ -19277,6 +19385,7 @@ Bar[ 88] 2020-03-30  O=109.3150 H=110.9400 L=108.7500 C=110.5000 V=4190000
   ulsi(14)                                      primed=True  ulsi(14)=0.4683
   unosc(20)                                     primed=True  unosc(20)=0.4093
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2973
   jrsx(14)                                      primed=True  jrsx(14)=76.9486
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.4706
   jvel(10)                                      primed=True  jvel(10)=0.5539
@@ -19442,6 +19551,7 @@ Bar[ 89] 2020-03-31  O=110.5000 H=114.2200 L=107.7500 C=112.7500 V=6035300
   ulsi(14)                                      primed=True  ulsi(14)=0.7129
   unosc(20)                                     primed=True  unosc(20)=0.4334
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3423
   jrsx(14)                                      primed=True  jrsx(14)=78.2992
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.6551
   jvel(10)                                      primed=True  jvel(10)=0.5931
@@ -19607,6 +19717,7 @@ Bar[ 90] 2020-04-01  O=112.7500 H=123.0000 L=117.0000 C=123.0000 V=12168900
   ulsi(14)                                      primed=True  ulsi(14)=0.9341
   unosc(20)                                     primed=True  unosc(20)=0.5708
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.4110
   jrsx(14)                                      primed=True  jrsx(14)=81.6797
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.6695
   jvel(10)                                      primed=True  jvel(10)=1.0099
@@ -19772,6 +19883,7 @@ Bar[ 91] 2020-04-02  O=123.0000 H=121.7500 L=118.0000 C=119.6250 V=9040800
   ulsi(14)                                      primed=True  ulsi(14)=0.8719
   unosc(20)                                     primed=True  unosc(20)=0.8067
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.4979
   jrsx(14)                                      primed=True  jrsx(14)=82.6735
   jcfb(2,10)                                    primed=True  jcfb(2,10)=25.4298
   jvel(10)                                      primed=True  jvel(10)=1.4148
@@ -19937,6 +20049,7 @@ Bar[ 92] 2020-04-03  O=119.6250 H=119.8150 L=116.0000 C=118.7500 V=5780300
   ulsi(14)                                      primed=True  ulsi(14)=0.7093
   unosc(20)                                     primed=True  unosc(20)=0.9249
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.5209
   jrsx(14)                                      primed=True  jrsx(14)=82.0091
   jcfb(2,10)                                    primed=True  jcfb(2,10)=26.2866
   jvel(10)                                      primed=True  jvel(10)=1.6669
@@ -20102,6 +20215,7 @@ Bar[ 93] 2020-04-04  O=118.7500 H=120.3150 L=118.5000 C=119.2500 V=4320800
   ulsi(14)                                      primed=True  ulsi(14)=0.5868
   unosc(20)                                     primed=True  unosc(20)=0.8852
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.4616
   jrsx(14)                                      primed=True  jrsx(14)=80.9318
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.2648
   jvel(10)                                      primed=True  jvel(10)=1.8036
@@ -20267,6 +20381,7 @@ Bar[ 94] 2020-04-05  O=119.2500 H=119.3750 L=116.5300 C=117.9400 V=3899100
   ulsi(14)                                      primed=True  ulsi(14)=0.3733
   unosc(20)                                     primed=True  unosc(20)=0.7795
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.3765
   jrsx(14)                                      primed=True  jrsx(14)=79.0733
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.6270
   jvel(10)                                      primed=True  jvel(10)=1.8057
@@ -20432,6 +20547,7 @@ Bar[ 95] 2020-04-06  O=117.9400 H=118.1900 L=116.2500 C=116.4400 V=3221400
   ulsi(14)                                      primed=True  ulsi(14)=-0.0161
   unosc(20)                                     primed=True  unosc(20)=0.6141
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.2625
   jrsx(14)                                      primed=True  jrsx(14)=76.2406
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.8804
   jvel(10)                                      primed=True  jvel(10)=1.5472
@@ -20597,6 +20713,7 @@ Bar[ 96] 2020-04-07  O=116.4400 H=116.6900 L=114.5950 C=115.1900 V=3455500
   ulsi(14)                                      primed=True  ulsi(14)=-0.5317
   unosc(20)                                     primed=True  unosc(20)=0.4020
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.1244
   jrsx(14)                                      primed=True  jrsx(14)=72.5644
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.4617
   jvel(10)                                      primed=True  jvel(10)=1.0504
@@ -20762,6 +20879,7 @@ Bar[ 97] 2020-04-08  O=115.1900 H=115.3450 L=110.8750 C=111.8750 V=4304200
   ulsi(14)                                      primed=True  ulsi(14)=-0.5317
   unosc(20)                                     primed=True  unosc(20)=0.1571
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.0265
   jrsx(14)                                      primed=True  jrsx(14)=67.0605
   jcfb(2,10)                                    primed=True  jcfb(2,10)=26.4609
   jvel(10)                                      primed=True  jvel(10)=0.4013
@@ -20927,6 +21045,7 @@ Bar[ 98] 2020-04-09  O=111.8750 H=113.0000 L=110.5000 C=110.5950 V=4703900
   ulsi(14)                                      primed=True  ulsi(14)=-0.5317
   unosc(20)                                     primed=True  unosc(20)=-0.1105
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1822
   jrsx(14)                                      primed=True  jrsx(14)=60.7148
   jcfb(2,10)                                    primed=True  jcfb(2,10)=25.0812
   jvel(10)                                      primed=True  jvel(10)=-0.2221
@@ -21092,6 +21211,7 @@ Bar[ 99] 2020-04-10  O=110.5950 H=118.3150 L=110.7200 C=118.1250 V=8316300
   ulsi(14)                                      primed=True  ulsi(14)=-0.5317
   unosc(20)                                     primed=True  unosc(20)=-0.2593
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.2634
   jrsx(14)                                      primed=True  jrsx(14)=57.2970
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.9885
   jvel(10)                                      primed=True  jvel(10)=-0.5631
@@ -21257,6 +21377,7 @@ Bar[100] 2020-04-11  O=118.1250 H=116.8700 L=112.6200 C=116.0000 V=10553900
   ulsi(14)                                      primed=True  ulsi(14)=-0.3569
   unosc(20)                                     primed=True  unosc(20)=-0.2128
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.2274
   jrsx(14)                                      primed=True  jrsx(14)=54.9289
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.3472
   jvel(10)                                      primed=True  jvel(10)=-0.7272
@@ -21422,6 +21543,7 @@ Bar[101] 2020-04-12  O=116.0000 H=116.7500 L=114.1900 C=116.0000 V=6384800
   ulsi(14)                                      primed=True  ulsi(14)=-0.0374
   unosc(20)                                     primed=True  unosc(20)=-0.1309
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1708
   jrsx(14)                                      primed=True  jrsx(14)=53.3848
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.6132
   jvel(10)                                      primed=True  jvel(10)=-0.7171
@@ -21587,6 +21709,7 @@ Bar[102] 2020-04-13  O=116.0000 H=113.8700 L=111.1900 C=112.0000 V=7163300
   ulsi(14)                                      primed=True  ulsi(14)=0.1462
   unosc(20)                                     primed=True  unosc(20)=-0.1337
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1656
   jrsx(14)                                      primed=True  jrsx(14)=50.8250
   jcfb(2,10)                                    primed=True  jcfb(2,10)=19.7016
   jvel(10)                                      primed=True  jvel(10)=-0.6705
@@ -21752,6 +21875,7 @@ Bar[103] 2020-04-14  O=112.0000 H=114.6200 L=109.4400 C=113.7500 V=7007800
   ulsi(14)                                      primed=True  ulsi(14)=0.0770
   unosc(20)                                     primed=True  unosc(20)=-0.1936
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1949
   jrsx(14)                                      primed=True  jrsx(14)=48.8439
   jcfb(2,10)                                    primed=True  jcfb(2,10)=17.4177
   jvel(10)                                      primed=True  jvel(10)=-0.6018
@@ -21917,6 +22041,7 @@ Bar[104] 2020-04-15  O=113.7500 H=115.3100 L=111.5600 C=112.9400 V=5114100
   ulsi(14)                                      primed=True  ulsi(14)=-0.1114
   unosc(20)                                     primed=True  unosc(20)=-0.2323
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.2083
   jrsx(14)                                      primed=True  jrsx(14)=47.0733
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.9286
   jvel(10)                                      primed=True  jvel(10)=-0.5339
@@ -22082,6 +22207,7 @@ Bar[105] 2020-04-16  O=112.9400 H=116.0000 L=112.4400 C=116.0000 V=5263800
   ulsi(14)                                      primed=True  ulsi(14)=-0.1601
   unosc(20)                                     primed=True  unosc(20)=-0.2043
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.1744
   jrsx(14)                                      primed=True  jrsx(14)=46.7970
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.8712
   jvel(10)                                      primed=True  jvel(10)=-0.4292
@@ -22247,6 +22373,7 @@ Bar[106] 2020-04-17  O=116.0000 H=121.6900 L=117.5000 C=120.5000 V=6666100
   ulsi(14)                                      primed=True  ulsi(14)=0.1748
   unosc(20)                                     primed=True  unosc(20)=-0.0603
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=-0.0842
   jrsx(14)                                      primed=True  jrsx(14)=48.9732
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.5385
   jvel(10)                                      primed=True  jvel(10)=-0.1839
@@ -22412,6 +22539,7 @@ Bar[107] 2020-04-18  O=120.5000 H=119.8700 L=116.0600 C=116.6200 V=7398400
   ulsi(14)                                      primed=True  ulsi(14)=0.4344
   unosc(20)                                     primed=True  unosc(20)=0.1310
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.0220
   jrsx(14)                                      primed=True  jrsx(14)=50.4363
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.6350
   jvel(10)                                      primed=True  jvel(10)=0.0226
@@ -22577,6 +22705,7 @@ Bar[108] 2020-04-19  O=116.6200 H=120.8700 L=116.5600 C=117.0000 V=5575000
   ulsi(14)                                      primed=True  ulsi(14)=0.4298
   unosc(20)                                     primed=True  unosc(20)=0.2130
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.0685
   jrsx(14)                                      primed=True  jrsx(14)=51.4681
   jcfb(2,10)                                    primed=True  jcfb(2,10)=16.8310
   jvel(10)                                      primed=True  jvel(10)=0.1590
@@ -22742,6 +22871,7 @@ Bar[109] 2020-04-20  O=117.0000 H=116.7500 L=113.3100 C=115.2500 V=4852300
   ulsi(14)                                      primed=True  ulsi(14)=0.3369
   unosc(20)                                     primed=True  unosc(20)=0.1940
   syosc(15, 25, 4)                              primed=False syosc(15, 25, 4)=NaN
+  elosc(20)                                     primed=True  elosc(20)=0.0565
   jrsx(14)                                      primed=True  jrsx(14)=51.5207
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.6613
   jvel(10)                                      primed=True  jvel(10)=0.2331
@@ -22907,6 +23037,7 @@ Bar[110] 2020-04-21  O=115.2500 H=116.5000 L=112.5600 C=114.3100 V=4298100
   ulsi(14)                                      primed=True  ulsi(14)=0.0227
   unosc(20)                                     primed=True  unosc(20)=0.1196
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4067
+  elosc(20)                                     primed=True  elosc(20)=0.0125
   jrsx(14)                                      primed=True  jrsx(14)=50.7678
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.9862
   jvel(10)                                      primed=True  jvel(10)=0.2637
@@ -23072,6 +23203,7 @@ Bar[111] 2020-04-22  O=114.3100 H=116.0000 L=114.0000 C=115.5000 V=4900500
   ulsi(14)                                      primed=True  ulsi(14)=-0.3046
   unosc(20)                                     primed=True  unosc(20)=0.0331
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.2079
+  elosc(20)                                     primed=True  elosc(20)=-0.0352
   jrsx(14)                                      primed=True  jrsx(14)=50.1521
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.5965
   jvel(10)                                      primed=True  jvel(10)=0.2611
@@ -23237,6 +23369,7 @@ Bar[112] 2020-04-23  O=115.5000 H=118.3100 L=114.7500 C=115.8700 V=4887700
   ulsi(14)                                      primed=True  ulsi(14)=-0.4760
   unosc(20)                                     primed=True  unosc(20)=-0.0044
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.4446
+  elosc(20)                                     primed=True  elosc(20)=-0.0481
   jrsx(14)                                      primed=True  jrsx(14)=49.7985
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.5241
   jvel(10)                                      primed=True  jvel(10)=0.2352
@@ -23402,6 +23535,7 @@ Bar[113] 2020-04-24  O=115.8700 H=121.5000 L=118.8700 C=120.6900 V=6964800
   ulsi(14)                                      primed=True  ulsi(14)=-0.1293
   unosc(20)                                     primed=True  unosc(20)=0.0522
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.0080
   jrsx(14)                                      primed=True  jrsx(14)=51.5998
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.7576
   jvel(10)                                      primed=True  jvel(10)=0.2218
@@ -23567,6 +23701,7 @@ Bar[114] 2020-04-25  O=120.6900 H=122.0000 L=119.0000 C=120.1900 V=4679200
   ulsi(14)                                      primed=True  ulsi(14)=0.5168
   unosc(20)                                     primed=True  unosc(20)=0.1998
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.3681
+  elosc(20)                                     primed=True  elosc(20)=0.0787
   jrsx(14)                                      primed=True  jrsx(14)=54.0027
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.6010
   jvel(10)                                      primed=True  jvel(10)=0.2300
@@ -23732,6 +23867,7 @@ Bar[115] 2020-04-26  O=120.1900 H=121.4400 L=119.7500 C=120.7500 V=9165000
   ulsi(14)                                      primed=True  ulsi(14)=0.8765
   unosc(20)                                     primed=True  unosc(20)=0.3343
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6862
+  elosc(20)                                     primed=True  elosc(20)=0.1571
   jrsx(14)                                      primed=True  jrsx(14)=56.6658
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.1520
   jvel(10)                                      primed=True  jvel(10)=0.2725
@@ -23897,6 +24033,7 @@ Bar[116] 2020-04-27  O=120.7500 H=125.7500 L=122.6200 C=124.7500 V=6469800
   ulsi(14)                                      primed=True  ulsi(14)=0.8765
   unosc(20)                                     primed=True  unosc(20)=0.4533
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9227
+  elosc(20)                                     primed=True  elosc(20)=0.2249
   jrsx(14)                                      primed=True  jrsx(14)=60.7313
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.5237
   jvel(10)                                      primed=True  jvel(10)=0.4402
@@ -24062,6 +24199,7 @@ Bar[117] 2020-04-28  O=124.7500 H=127.7500 L=123.0000 C=123.3700 V=6792000
   ulsi(14)                                      primed=True  ulsi(14)=0.9751
   unosc(20)                                     primed=True  unosc(20)=0.5853
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9997
+  elosc(20)                                     primed=True  elosc(20)=0.2997
   jrsx(14)                                      primed=True  jrsx(14)=64.0804
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.1389
   jvel(10)                                      primed=True  jvel(10)=0.6412
@@ -24227,6 +24365,7 @@ Bar[118] 2020-04-29  O=123.3700 H=124.1900 L=121.7500 C=122.9400 V=4423800
   ulsi(14)                                      primed=True  ulsi(14)=0.7953
   unosc(20)                                     primed=True  unosc(20)=0.6368
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9039
+  elosc(20)                                     primed=True  elosc(20)=0.3295
   jrsx(14)                                      primed=True  jrsx(14)=66.3930
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.6322
   jvel(10)                                      primed=True  jvel(10)=0.7818
@@ -24392,6 +24531,7 @@ Bar[119] 2020-04-30  O=122.9400 H=124.4400 L=121.5600 C=122.5600 V=5231900
   ulsi(14)                                      primed=True  ulsi(14)=0.6096
   unosc(20)                                     primed=True  unosc(20)=0.5886
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6517
+  elosc(20)                                     primed=True  elosc(20)=0.3014
   jrsx(14)                                      primed=True  jrsx(14)=67.7257
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.4397
   jvel(10)                                      primed=True  jvel(10)=0.8583
@@ -24557,6 +24697,7 @@ Bar[120] 2020-05-01  O=122.5600 H=125.7500 L=123.1200 C=123.1200 V=4565600
   ulsi(14)                                      primed=True  ulsi(14)=0.3322
   unosc(20)                                     primed=True  unosc(20)=0.5041
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.2079
+  elosc(20)                                     primed=True  elosc(20)=0.2544
   jrsx(14)                                      primed=True  jrsx(14)=68.6641
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.1581
   jvel(10)                                      primed=True  jvel(10)=0.8847
@@ -24722,6 +24863,7 @@ Bar[121] 2020-05-02  O=123.1200 H=124.6900 L=122.1900 C=122.5600 V=6235200
   ulsi(14)                                      primed=True  ulsi(14)=-0.1023
   unosc(20)                                     primed=True  unosc(20)=0.4126
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.4446
+  elosc(20)                                     primed=True  elosc(20)=0.2057
   jrsx(14)                                      primed=True  jrsx(14)=68.9031
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.8050
   jvel(10)                                      primed=True  jvel(10)=0.8297
@@ -24887,6 +25029,7 @@ Bar[122] 2020-05-03  O=122.5600 H=125.3100 L=122.7500 C=124.6200 V=5225900
   ulsi(14)                                      primed=True  ulsi(14)=-0.2939
   unosc(20)                                     primed=True  unosc(20)=0.3407
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.6534
+  elosc(20)                                     primed=True  elosc(20)=0.1705
   jrsx(14)                                      primed=True  jrsx(14)=69.5540
   jcfb(2,10)                                    primed=True  jcfb(2,10)=16.6207
   jvel(10)                                      primed=True  jvel(10)=0.7412
@@ -25052,6 +25195,7 @@ Bar[123] 2020-05-04  O=124.6200 H=132.0000 L=124.3700 C=129.2500 V=8261400
   ulsi(14)                                      primed=True  ulsi(14)=0.3521
   unosc(20)                                     primed=True  unosc(20)=0.3749
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9048
+  elosc(20)                                     primed=True  elosc(20)=0.1820
   jrsx(14)                                      primed=True  jrsx(14)=72.1024
   jcfb(2,10)                                    primed=True  jcfb(2,10)=17.4775
   jvel(10)                                      primed=True  jvel(10)=0.6927
@@ -25217,6 +25361,7 @@ Bar[124] 2020-05-05  O=129.2500 H=131.3100 L=128.0000 C=131.0000 V=5912500
   ulsi(14)                                      primed=True  ulsi(14)=0.7437
   unosc(20)                                     primed=True  unosc(20)=0.5412
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.2079
+  elosc(20)                                     primed=True  elosc(20)=0.2443
   jrsx(14)                                      primed=True  jrsx(14)=75.6364
   jcfb(2,10)                                    primed=True  jcfb(2,10)=18.2528
   jvel(10)                                      primed=True  jvel(10)=0.7000
@@ -25382,6 +25527,7 @@ Bar[125] 2020-05-06  O=131.0000 H=132.2500 L=129.5000 C=132.2500 V=3545600
   ulsi(14)                                      primed=True  ulsi(14)=0.9087
   unosc(20)                                     primed=True  unosc(20)=0.7333
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4944
+  elosc(20)                                     primed=True  elosc(20)=0.3224
   jrsx(14)                                      primed=True  jrsx(14)=79.3095
   jcfb(2,10)                                    primed=True  jcfb(2,10)=19.0037
   jvel(10)                                      primed=True  jvel(10)=0.7960
@@ -25547,6 +25693,7 @@ Bar[126] 2020-05-07  O=132.2500 H=133.8800 L=130.8100 C=131.0000 V=5714500
   ulsi(14)                                      primed=True  ulsi(14)=0.9287
   unosc(20)                                     primed=True  unosc(20)=0.8430
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6950
+  elosc(20)                                     primed=True  elosc(20)=0.3700
   jrsx(14)                                      primed=True  jrsx(14)=81.2685
   jcfb(2,10)                                    primed=True  jcfb(2,10)=20.1510
   jvel(10)                                      primed=True  jvel(10)=0.9034
@@ -25712,6 +25859,7 @@ Bar[127] 2020-05-08  O=131.0000 H=133.5000 L=130.6300 C=132.8100 V=6653900
   ulsi(14)                                      primed=True  ulsi(14)=0.8460
   unosc(20)                                     primed=True  unosc(20)=0.8577
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8520
+  elosc(20)                                     primed=True  elosc(20)=0.3770
   jrsx(14)                                      primed=True  jrsx(14)=82.6216
   jcfb(2,10)                                    primed=True  jcfb(2,10)=20.7888
   jvel(10)                                      primed=True  jvel(10)=1.0071
@@ -25877,6 +26025,7 @@ Bar[128] 2020-05-09  O=132.8100 H=135.5000 L=132.1300 C=134.0000 V=6094500
   ulsi(14)                                      primed=True  ulsi(14)=0.7488
   unosc(20)                                     primed=True  unosc(20)=0.8504
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9913
+  elosc(20)                                     primed=True  elosc(20)=0.3832
   jrsx(14)                                      primed=True  jrsx(14)=83.7746
   jcfb(2,10)                                    primed=True  jcfb(2,10)=21.4001
   jvel(10)                                      primed=True  jvel(10)=1.0890
@@ -26042,6 +26191,7 @@ Bar[129] 2020-05-10  O=134.0000 H=137.4400 L=133.8800 C=137.3800 V=4799200
   ulsi(14)                                      primed=True  ulsi(14)=0.6773
   unosc(20)                                     primed=True  unosc(20)=0.8851
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9592
+  elosc(20)                                     primed=True  elosc(20)=0.4156
   jrsx(14)                                      primed=True  jrsx(14)=85.3006
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.2789
   jvel(10)                                      primed=True  jvel(10)=1.1703
@@ -26207,6 +26357,7 @@ Bar[130] 2020-05-11  O=137.3800 H=138.6900 L=135.3800 C=137.8100 V=5050800
   ulsi(14)                                      primed=True  ulsi(14)=0.7397
   unosc(20)                                     primed=True  unosc(20)=0.9569
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.7612
+  elosc(20)                                     primed=True  elosc(20)=0.4661
   jrsx(14)                                      primed=True  jrsx(14)=86.8135
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.8498
   jvel(10)                                      primed=True  jvel(10)=1.2332
@@ -26372,6 +26523,7 @@ Bar[131] 2020-05-12  O=137.8100 H=139.1900 L=135.7500 C=137.8800 V=5648900
   ulsi(14)                                      primed=True  ulsi(14)=0.8681
   unosc(20)                                     primed=True  unosc(20)=0.9911
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4316
+  elosc(20)                                     primed=True  elosc(20)=0.4967
   jrsx(14)                                      primed=True  jrsx(14)=88.1569
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.5121
   jvel(10)                                      primed=True  jvel(10)=1.2680
@@ -26537,6 +26689,7 @@ Bar[132] 2020-05-13  O=137.8800 H=138.5000 L=136.1900 C=137.2500 V=4726300
   ulsi(14)                                      primed=True  ulsi(14)=0.9009
   unosc(20)                                     primed=True  unosc(20)=0.9368
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=0.4764
   jrsx(14)                                      primed=True  jrsx(14)=88.6657
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.5220
   jvel(10)                                      primed=True  jvel(10)=1.2659
@@ -26702,6 +26855,7 @@ Bar[133] 2020-05-14  O=137.2500 H=138.1300 L=134.5000 C=136.3100 V=5585600
   ulsi(14)                                      primed=True  ulsi(14)=0.6847
   unosc(20)                                     primed=True  unosc(20)=0.7991
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.3929
+  elosc(20)                                     primed=True  elosc(20)=0.4045
   jrsx(14)                                      primed=True  jrsx(14)=87.7325
   jcfb(2,10)                                    primed=True  jcfb(2,10)=25.2260
   jvel(10)                                      primed=True  jvel(10)=1.1640
@@ -26867,6 +27021,7 @@ Bar[134] 2020-05-15  O=136.3100 H=137.5000 L=135.3800 C=136.2500 V=5124800
   ulsi(14)                                      primed=True  ulsi(14)=-0.0057
   unosc(20)                                     primed=True  unosc(20)=0.6108
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.7329
+  elosc(20)                                     primed=True  elosc(20)=0.3010
   jrsx(14)                                      primed=True  jrsx(14)=86.0943
   jcfb(2,10)                                    primed=True  jcfb(2,10)=25.7668
   jvel(10)                                      primed=True  jvel(10)=0.9695
@@ -27032,6 +27187,7 @@ Bar[135] 2020-05-16  O=136.2500 H=138.8800 L=133.6900 C=134.6300 V=7630200
   ulsi(14)                                      primed=True  ulsi(14)=-0.0057
   unosc(20)                                     primed=True  unosc(20)=0.4020
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9463
+  elosc(20)                                     primed=True  elosc(20)=0.1843
   jrsx(14)                                      primed=True  jrsx(14)=82.2983
   jcfb(2,10)                                    primed=True  jcfb(2,10)=25.7793
   jvel(10)                                      primed=True  jvel(10)=0.6821
@@ -27197,6 +27353,7 @@ Bar[136] 2020-05-17  O=134.6300 H=132.1300 L=126.0600 C=128.2500 V=14311600
   ulsi(14)                                      primed=True  ulsi(14)=-0.0057
   unosc(20)                                     primed=True  unosc(20)=0.0924
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9981
+  elosc(20)                                     primed=True  elosc(20)=0.0405
   jrsx(14)                                      primed=True  jrsx(14)=70.9184
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.0159
   jvel(10)                                      primed=True  jvel(10)=0.1085
@@ -27362,6 +27519,7 @@ Bar[137] 2020-05-18  O=128.2500 H=129.7500 L=126.8700 C=129.0000 V=8793600
   ulsi(14)                                      primed=True  ulsi(14)=-0.0057
   unosc(20)                                     primed=True  unosc(20)=-0.3193
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9819
+  elosc(20)                                     primed=True  elosc(20)=-0.1282
   jrsx(14)                                      primed=True  jrsx(14)=59.2878
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.4345
   jvel(10)                                      primed=True  jvel(10)=-0.4452
@@ -27527,6 +27685,7 @@ Bar[138] 2020-05-19  O=129.0000 H=128.5000 L=123.5000 C=123.8700 V=8874200
   ulsi(14)                                      primed=True  ulsi(14)=-0.0057
   unosc(20)                                     primed=True  unosc(20)=-0.7137
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9040
+  elosc(20)                                     primed=True  elosc(20)=-0.2927
   jrsx(14)                                      primed=True  jrsx(14)=46.6739
   jcfb(2,10)                                    primed=True  jcfb(2,10)=20.4849
   jvel(10)                                      primed=True  jvel(10)=-1.0167
@@ -27692,6 +27851,7 @@ Bar[139] 2020-05-20  O=123.8700 H=125.4400 L=122.6200 C=124.8100 V=6966600
   ulsi(14)                                      primed=True  ulsi(14)=-0.0057
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.7693
+  elosc(20)                                     primed=True  elosc(20)=-0.4372
   jrsx(14)                                      primed=True  jrsx(14)=37.4389
   jcfb(2,10)                                    primed=True  jcfb(2,10)=18.6969
   jvel(10)                                      primed=True  jvel(10)=-1.4180
@@ -27857,6 +28017,7 @@ Bar[140] 2020-05-21  O=124.8100 H=125.1200 L=122.7500 C=123.0000 V=5525500
   ulsi(14)                                      primed=True  ulsi(14)=-0.8750
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.5862
+  elosc(20)                                     primed=True  elosc(20)=-0.5352
   jrsx(14)                                      primed=True  jrsx(14)=30.5259
   jcfb(2,10)                                    primed=True  jcfb(2,10)=16.8812
   jvel(10)                                      primed=True  jvel(10)=-1.6635
@@ -28022,6 +28183,7 @@ Bar[141] 2020-05-22  O=123.0000 H=126.5000 L=123.5600 C=126.2500 V=6515500
   ulsi(14)                                      primed=True  ulsi(14)=-0.6708
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.3663
+  elosc(20)                                     primed=True  elosc(20)=-0.5497
   jrsx(14)                                      primed=True  jrsx(14)=27.9230
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.1405
   jvel(10)                                      primed=True  jvel(10)=-1.7729
@@ -28187,6 +28349,7 @@ Bar[142] 2020-05-23  O=126.2500 H=128.6900 L=125.8100 C=128.3800 V=5291900
   ulsi(14)                                      primed=True  ulsi(14)=-0.2925
   unosc(20)                                     primed=True  unosc(20)=-0.8591
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.4643
   jrsx(14)                                      primed=True  jrsx(14)=28.7709
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.8385
   jvel(10)                                      primed=True  jvel(10)=-1.5920
@@ -28352,6 +28515,7 @@ Bar[143] 2020-05-24  O=128.3800 H=126.6200 L=124.6200 C=125.3700 V=5711700
   ulsi(14)                                      primed=True  ulsi(14)=0.0730
   unosc(20)                                     primed=True  unosc(20)=-0.6468
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.3834
+  elosc(20)                                     primed=True  elosc(20)=-0.3466
   jrsx(14)                                      primed=True  jrsx(14)=29.9588
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.6508
   jvel(10)                                      primed=True  jvel(10)=-1.2850
@@ -28517,6 +28681,7 @@ Bar[144] 2020-05-25  O=125.3700 H=126.6900 L=124.3700 C=125.6900 V=4327700
   ulsi(14)                                      primed=True  ulsi(14)=0.2736
   unosc(20)                                     primed=True  unosc(20)=-0.5023
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.7079
+  elosc(20)                                     primed=True  elosc(20)=-0.2785
   jrsx(14)                                      primed=True  jrsx(14)=31.2391
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.6274
   jvel(10)                                      primed=True  jvel(10)=-0.9485
@@ -28682,6 +28847,7 @@ Bar[145] 2020-05-26  O=125.6900 H=126.0000 L=121.8100 C=122.2500 V=4568000
   ulsi(14)                                      primed=True  ulsi(14)=0.2560
   unosc(20)                                     primed=True  unosc(20)=-0.4412
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9340
+  elosc(20)                                     primed=True  elosc(20)=-0.2658
   jrsx(14)                                      primed=True  jrsx(14)=31.4530
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.5179
   jvel(10)                                      primed=True  jvel(10)=-0.7232
@@ -28847,6 +29013,7 @@ Bar[146] 2020-05-27  O=122.2500 H=123.1200 L=118.1900 C=119.3700 V=6859200
   ulsi(14)                                      primed=True  ulsi(14)=-0.1600
   unosc(20)                                     primed=True  unosc(20)=-0.4849
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9994
+  elosc(20)                                     primed=True  elosc(20)=-0.3015
   jrsx(14)                                      primed=True  jrsx(14)=30.4412
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.0727
   jvel(10)                                      primed=True  jvel(10)=-0.6020
@@ -29012,6 +29179,7 @@ Bar[147] 2020-05-28  O=119.3700 H=121.8700 L=118.0600 C=118.5000 V=5757500
   ulsi(14)                                      primed=True  ulsi(14)=-0.5803
   unosc(20)                                     primed=True  unosc(20)=-0.6027
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9497
+  elosc(20)                                     primed=True  elosc(20)=-0.3683
   jrsx(14)                                      primed=True  jrsx(14)=28.8470
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.6645
   jvel(10)                                      primed=True  jvel(10)=-0.5835
@@ -29177,6 +29345,7 @@ Bar[148] 2020-05-29  O=118.5000 H=124.0000 L=117.5600 C=123.1900 V=7367000
   ulsi(14)                                      primed=True  ulsi(14)=-0.6171
   unosc(20)                                     primed=True  unosc(20)=-0.6327
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8420
+  elosc(20)                                     primed=True  elosc(20)=-0.3816
   jrsx(14)                                      primed=True  jrsx(14)=29.8578
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.4533
   jvel(10)                                      primed=True  jvel(10)=-0.5777
@@ -29342,6 +29511,7 @@ Bar[149] 2020-05-30  O=123.1900 H=127.0000 L=121.0000 C=123.5000 V=6144100
   ulsi(14)                                      primed=True  ulsi(14)=-0.3634
   unosc(20)                                     primed=True  unosc(20)=-0.4910
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6814
+  elosc(20)                                     primed=True  elosc(20)=-0.2941
   jrsx(14)                                      primed=True  jrsx(14)=31.9651
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.6657
   jvel(10)                                      primed=True  jvel(10)=-0.5718
@@ -29507,6 +29677,7 @@ Bar[150] 2020-05-31  O=123.5000 H=124.4400 L=121.1200 C=122.1900 V=4052700
   ulsi(14)                                      primed=True  ulsi(14)=-0.0618
   unosc(20)                                     primed=True  unosc(20)=-0.3094
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4780
+  elosc(20)                                     primed=True  elosc(20)=-0.1907
   jrsx(14)                                      primed=True  jrsx(14)=33.9319
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.1434
   jvel(10)                                      primed=True  jvel(10)=-0.5575
@@ -29672,6 +29843,7 @@ Bar[151] 2020-06-01  O=122.1900 H=122.5000 L=118.9400 C=119.3100 V=5849700
   ulsi(14)                                      primed=True  ulsi(14)=0.1536
   unosc(20)                                     primed=True  unosc(20)=-0.2346
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.2446
+  elosc(20)                                     primed=True  elosc(20)=-0.1531
   jrsx(14)                                      primed=True  jrsx(14)=34.8009
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.3883
   jvel(10)                                      primed=True  jvel(10)=-0.5486
@@ -29837,6 +30009,7 @@ Bar[152] 2020-06-02  O=119.3100 H=123.7500 L=119.8100 C=123.3100 V=5544700
   ulsi(14)                                      primed=True  ulsi(14)=0.1885
   unosc(20)                                     primed=True  unosc(20)=-0.2082
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.0043
+  elosc(20)                                     primed=True  elosc(20)=-0.1374
   jrsx(14)                                      primed=True  jrsx(14)=37.0951
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.0013
   jvel(10)                                      primed=True  jvel(10)=-0.4961
@@ -30002,6 +30175,7 @@ Bar[153] 2020-06-03  O=123.3100 H=123.8100 L=121.0000 C=121.1200 V=5032200
   ulsi(14)                                      primed=True  ulsi(14)=0.0815
   unosc(20)                                     primed=True  unosc(20)=-0.1361
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.2528
+  elosc(20)                                     primed=True  elosc(20)=-0.0854
   jrsx(14)                                      primed=True  jrsx(14)=38.9882
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.2798
   jvel(10)                                      primed=True  jvel(10)=-0.4159
@@ -30167,6 +30341,7 @@ Bar[154] 2020-06-04  O=121.1200 H=124.5000 L=122.0000 C=123.3700 V=4400600
   ulsi(14)                                      primed=True  ulsi(14)=0.0281
   unosc(20)                                     primed=True  unosc(20)=-0.0537
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.4950
+  elosc(20)                                     primed=True  elosc(20)=-0.0258
   jrsx(14)                                      primed=True  jrsx(14)=41.4633
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.0298
   jvel(10)                                      primed=True  jvel(10)=-0.2879
@@ -30332,6 +30507,7 @@ Bar[155] 2020-06-05  O=123.3700 H=127.8700 L=124.5000 C=127.3700 V=4894100
   ulsi(14)                                      primed=True  ulsi(14)=0.2453
   unosc(20)                                     primed=True  unosc(20)=0.0895
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.6955
+  elosc(20)                                     primed=True  elosc(20)=0.0522
   jrsx(14)                                      primed=True  jrsx(14)=45.5474
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.0331
   jvel(10)                                      primed=True  jvel(10)=-0.0317
@@ -30497,6 +30673,7 @@ Bar[156] 2020-06-06  O=127.3700 H=128.5600 L=126.5600 C=128.5000 V=5140000
   ulsi(14)                                      primed=True  ulsi(14)=0.4713
   unosc(20)                                     primed=True  unosc(20)=0.3310
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.8523
+  elosc(20)                                     primed=True  elosc(20)=0.1708
   jrsx(14)                                      primed=True  jrsx(14)=50.0888
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.7830
   jvel(10)                                      primed=True  jvel(10)=0.2782
@@ -30662,6 +30839,7 @@ Bar[157] 2020-06-07  O=128.5000 H=129.6300 L=123.5000 C=123.8700 V=6610900
   ulsi(14)                                      primed=True  ulsi(14)=0.4859
   unosc(20)                                     primed=True  unosc(20)=0.4858
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9556
+  elosc(20)                                     primed=True  elosc(20)=0.2390
   jrsx(14)                                      primed=True  jrsx(14)=52.4044
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.2614
   jvel(10)                                      primed=True  jvel(10)=0.4571
@@ -30827,6 +31005,7 @@ Bar[158] 2020-06-08  O=123.8700 H=124.8700 L=121.2500 C=122.9400 V=7585200
   ulsi(14)                                      primed=True  ulsi(14)=0.3340
   unosc(20)                                     primed=True  unosc(20)=0.4241
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9989
+  elosc(20)                                     primed=True  elosc(20)=0.1978
   jrsx(14)                                      primed=True  jrsx(14)=53.0541
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.7206
   jvel(10)                                      primed=True  jvel(10)=0.5416
@@ -30992,6 +31171,7 @@ Bar[159] 2020-06-09  O=122.9400 H=124.3700 L=121.0600 C=121.7500 V=5963100
   ulsi(14)                                      primed=True  ulsi(14)=0.0310
   unosc(20)                                     primed=True  unosc(20)=0.2439
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9989
+  elosc(20)                                     primed=True  elosc(20)=0.0987
   jrsx(14)                                      primed=True  jrsx(14)=52.4597
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.6213
   jvel(10)                                      primed=True  jvel(10)=0.5101
@@ -31157,6 +31337,7 @@ Bar[160] 2020-06-10  O=121.7500 H=124.8700 L=122.3100 C=124.4400 V=6045500
   ulsi(14)                                      primed=True  ulsi(14)=-0.3203
   unosc(20)                                     primed=True  unosc(20)=0.0987
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9989
+  elosc(20)                                     primed=True  elosc(20)=0.0221
   jrsx(14)                                      primed=True  jrsx(14)=52.3364
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.0524
   jvel(10)                                      primed=True  jvel(10)=0.4361
@@ -31322,6 +31503,7 @@ Bar[161] 2020-06-11  O=124.4400 H=123.6200 L=121.0000 C=122.0000 V=8443300
   ulsi(14)                                      primed=True  ulsi(14)=-0.4724
   unosc(20)                                     primed=True  unosc(20)=0.0214
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9989
+  elosc(20)                                     primed=True  elosc(20)=-0.0104
   jrsx(14)                                      primed=True  jrsx(14)=51.5132
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.6934
   jvel(10)                                      primed=True  jvel(10)=0.3000
@@ -31487,6 +31669,7 @@ Bar[162] 2020-06-12  O=122.0000 H=124.0600 L=120.8700 C=122.3700 V=6464700
   ulsi(14)                                      primed=True  ulsi(14)=-0.4761
   unosc(20)                                     primed=True  unosc(20)=-0.0570
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9989
+  elosc(20)                                     primed=True  elosc(20)=-0.0483
   jrsx(14)                                      primed=True  jrsx(14)=50.6155
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.6760
   jvel(10)                                      primed=True  jvel(10)=0.1377
@@ -31652,6 +31835,7 @@ Bar[163] 2020-06-13  O=122.3700 H=125.8700 L=122.0600 C=122.9400 V=6248300
   ulsi(14)                                      primed=True  ulsi(14)=-0.3228
   unosc(20)                                     primed=True  unosc(20)=-0.1202
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9989
+  elosc(20)                                     primed=True  elosc(20)=-0.0789
   jrsx(14)                                      primed=True  jrsx(14)=49.9998
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.0612
   jvel(10)                                      primed=True  jvel(10)=0.0071
@@ -31817,6 +32001,7 @@ Bar[164] 2020-06-14  O=122.9400 H=125.1900 L=122.7500 C=124.0000 V=4357200
   ulsi(14)                                      primed=True  ulsi(14)=-0.1711
   unosc(20)                                     primed=True  unosc(20)=-0.1146
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-1.0000
+  elosc(20)                                     primed=True  elosc(20)=-0.0647
   jrsx(14)                                      primed=True  jrsx(14)=50.0252
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.7629
   jvel(10)                                      primed=True  jvel(10)=-0.0717
@@ -31982,6 +32167,7 @@ Bar[165] 2020-06-15  O=124.0000 H=125.6200 L=122.6900 C=123.1900 V=4774700
   ulsi(14)                                      primed=True  ulsi(14)=-0.0235
   unosc(20)                                     primed=True  unosc(20)=-0.0744
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9676
+  elosc(20)                                     primed=True  elosc(20)=-0.0304
   jrsx(14)                                      primed=True  jrsx(14)=50.0267
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.6906
   jvel(10)                                      primed=True  jvel(10)=-0.1146
@@ -32147,6 +32333,7 @@ Bar[166] 2020-06-16  O=123.1900 H=126.0000 L=122.8700 C=124.5600 V=6216900
   ulsi(14)                                      primed=True  ulsi(14)=0.4116
   unosc(20)                                     primed=True  unosc(20)=-0.0304
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=0.0034
   jrsx(14)                                      primed=True  jrsx(14)=50.6784
   jcfb(2,10)                                    primed=True  jcfb(2,10)=4.5302
   jvel(10)                                      primed=True  jvel(10)=-0.1242
@@ -32312,6 +32499,7 @@ Bar[167] 2020-06-17  O=124.5600 H=128.5000 L=125.5000 C=127.2500 V=6266900
   ulsi(14)                                      primed=True  ulsi(14)=0.8565
   unosc(20)                                     primed=True  unosc(20)=0.0702
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.3681
+  elosc(20)                                     primed=True  elosc(20)=0.0639
   jrsx(14)                                      primed=True  jrsx(14)=52.9744
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.0353
   jvel(10)                                      primed=True  jvel(10)=-0.0429
@@ -32477,6 +32665,7 @@ Bar[168] 2020-06-18  O=127.2500 H=126.7500 L=124.2500 C=125.8700 V=5584800
   ulsi(14)                                      primed=True  ulsi(14)=0.8217
   unosc(20)                                     primed=True  unosc(20)=0.2120
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.5878
+  elosc(20)                                     primed=True  elosc(20)=0.1447
   jrsx(14)                                      primed=True  jrsx(14)=55.0725
   jcfb(2,10)                                    primed=True  jcfb(2,10)=5.5604
   jvel(10)                                      primed=True  jvel(10)=0.0693
@@ -32642,6 +32831,7 @@ Bar[169] 2020-06-19  O=125.8700 H=129.7500 L=128.0000 C=128.8600 V=5284500
   ulsi(14)                                      primed=True  ulsi(14)=0.7313
   unosc(20)                                     primed=True  unosc(20)=0.3330
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8640
+  elosc(20)                                     primed=True  elosc(20)=0.2168
   jrsx(14)                                      primed=True  jrsx(14)=58.2523
   jcfb(2,10)                                    primed=True  jcfb(2,10)=6.3224
   jvel(10)                                      primed=True  jvel(10)=0.2268
@@ -32807,6 +32997,7 @@ Bar[170] 2020-06-20  O=128.8600 H=132.6900 L=128.3800 C=132.0000 V=7554500
   ulsi(14)                                      primed=True  ulsi(14)=0.7676
   unosc(20)                                     primed=True  unosc(20)=0.5063
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9941
+  elosc(20)                                     primed=True  elosc(20)=0.3002
   jrsx(14)                                      primed=True  jrsx(14)=62.8058
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.4342
   jvel(10)                                      primed=True  jvel(10)=0.4662
@@ -32972,6 +33163,7 @@ Bar[171] 2020-06-21  O=132.0000 H=133.9400 L=130.6900 C=130.7500 V=7209500
   ulsi(14)                                      primed=True  ulsi(14)=0.7000
   unosc(20)                                     primed=True  unosc(20)=0.7057
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9523
+  elosc(20)                                     primed=True  elosc(20)=0.3863
   jrsx(14)                                      primed=True  jrsx(14)=66.2842
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.2160
   jvel(10)                                      primed=True  jvel(10)=0.6786
@@ -33137,6 +33329,7 @@ Bar[172] 2020-06-22  O=130.7500 H=136.5000 L=131.6300 C=134.7500 V=8424800
   ulsi(14)                                      primed=True  ulsi(14)=0.6723
   unosc(20)                                     primed=True  unosc(20)=0.8549
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8465
+  elosc(20)                                     primed=True  elosc(20)=0.4558
   jrsx(14)                                      primed=True  jrsx(14)=70.0732
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.2992
   jvel(10)                                      primed=True  jvel(10)=0.8911
@@ -33302,6 +33495,7 @@ Bar[173] 2020-06-23  O=134.7500 H=137.6900 L=134.3800 C=135.0000 V=5094500
   ulsi(14)                                      primed=True  ulsi(14)=0.7195
   unosc(20)                                     primed=True  unosc(20)=0.9981
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6875
+  elosc(20)                                     primed=True  elosc(20)=0.5230
   jrsx(14)                                      primed=True  jrsx(14)=73.3618
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.4899
   jvel(10)                                      primed=True  jvel(10)=1.0642
@@ -33467,6 +33661,7 @@ Bar[174] 2020-06-24  O=135.0000 H=135.5600 L=132.0000 C=132.3800 V=4443600
   ulsi(14)                                      primed=True  ulsi(14)=0.5853
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4853
+  elosc(20)                                     primed=True  elosc(20)=0.5341
   jrsx(14)                                      primed=True  jrsx(14)=74.0709
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.6783
   jvel(10)                                      primed=True  jvel(10)=1.1581
@@ -33632,6 +33827,7 @@ Bar[175] 2020-06-25  O=132.3800 H=133.5600 L=131.9400 C=133.3100 V=4591100
   ulsi(14)                                      primed=True  ulsi(14)=0.3851
   unosc(20)                                     primed=True  unosc(20)=0.8901
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=0.4568
   jrsx(14)                                      primed=True  jrsx(14)=73.8584
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.6839
   jvel(10)                                      primed=True  jvel(10)=1.1840
@@ -33797,6 +33993,7 @@ Bar[176] 2020-06-26  O=133.3100 H=135.0000 L=131.9400 C=131.9400 V=5658400
   ulsi(14)                                      primed=True  ulsi(14)=0.1454
   unosc(20)                                     primed=True  unosc(20)=0.7170
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.3681
+  elosc(20)                                     primed=True  elosc(20)=0.3478
   jrsx(14)                                      primed=True  jrsx(14)=72.3277
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.4667
   jvel(10)                                      primed=True  jvel(10)=1.0732
@@ -33962,6 +34159,7 @@ Bar[177] 2020-06-27  O=131.9400 H=132.3800 L=129.5600 C=130.0000 V=6094100
   ulsi(14)                                      primed=True  ulsi(14)=-0.3640
   unosc(20)                                     primed=True  unosc(20)=0.4900
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.6126
+  elosc(20)                                     primed=True  elosc(20)=0.2157
   jrsx(14)                                      primed=True  jrsx(14)=69.0751
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.4598
   jvel(10)                                      primed=True  jvel(10)=0.7689
@@ -34127,6 +34325,7 @@ Bar[178] 2020-06-28  O=130.0000 H=131.4400 L=123.7500 C=125.3700 V=14862200
   ulsi(14)                                      primed=True  ulsi(14)=-0.8215
   unosc(20)                                     primed=True  unosc(20)=0.1472
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.8811
+  elosc(20)                                     primed=True  elosc(20)=0.0466
   jrsx(14)                                      primed=True  jrsx(14)=62.5553
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.6549
   jvel(10)                                      primed=True  jvel(10)=0.2077
@@ -34292,6 +34491,7 @@ Bar[179] 2020-06-29  O=125.3700 H=130.8800 L=126.0000 C=130.1300 V=7544700
   ulsi(14)                                      primed=True  ulsi(14)=-0.7908
   unosc(20)                                     primed=True  unosc(20)=-0.1912
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9973
+  elosc(20)                                     primed=True  elosc(20)=-0.1018
   jrsx(14)                                      primed=True  jrsx(14)=57.6898
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.5978
   jvel(10)                                      primed=True  jvel(10)=-0.1901
@@ -34457,6 +34657,7 @@ Bar[180] 2020-06-30  O=130.1300 H=129.6300 L=126.2500 C=127.1200 V=6985600
   ulsi(14)                                      primed=True  ulsi(14)=-0.5836
   unosc(20)                                     primed=True  unosc(20)=-0.3671
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9410
+  elosc(20)                                     primed=True  elosc(20)=-0.1687
   jrsx(14)                                      primed=True  jrsx(14)=53.1006
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.0274
   jvel(10)                                      primed=True  jvel(10)=-0.4650
@@ -34622,6 +34823,7 @@ Bar[181] 2020-07-01  O=127.1200 H=127.2500 L=124.3700 C=125.1900 V=8093000
   ulsi(14)                                      primed=True  ulsi(14)=-0.4856
   unosc(20)                                     primed=True  unosc(20)=-0.5060
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.8075
+  elosc(20)                                     primed=True  elosc(20)=-0.2148
   jrsx(14)                                      primed=True  jrsx(14)=48.7343
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.9361
   jvel(10)                                      primed=True  jvel(10)=-0.6665
@@ -34787,6 +34989,7 @@ Bar[182] 2020-07-02  O=125.1900 H=127.8100 L=121.4400 C=122.0000 V=7590000
   ulsi(14)                                      primed=True  ulsi(14)=-0.4092
   unosc(20)                                     primed=True  unosc(20)=-0.7237
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.6354
+  elosc(20)                                     primed=True  elosc(20)=-0.2978
   jrsx(14)                                      primed=True  jrsx(14)=44.0688
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.9309
   jvel(10)                                      primed=True  jvel(10)=-0.8607
@@ -34952,6 +35155,7 @@ Bar[183] 2020-07-03  O=122.0000 H=125.0000 L=120.4400 C=125.0000 V=7451300
   ulsi(14)                                      primed=True  ulsi(14)=-0.3857
   unosc(20)                                     primed=True  unosc(20)=-0.8988
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.4234
+  elosc(20)                                     primed=True  elosc(20)=-0.3649
   jrsx(14)                                      primed=True  jrsx(14)=41.3508
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.9902
   jvel(10)                                      primed=True  jvel(10)=-0.9722
@@ -35117,6 +35321,7 @@ Bar[184] 2020-07-04  O=125.0000 H=126.8100 L=121.3700 C=123.0000 V=7078000
   ulsi(14)                                      primed=True  ulsi(14)=-0.4058
   unosc(20)                                     primed=True  unosc(20)=-0.9307
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1848
+  elosc(20)                                     primed=True  elosc(20)=-0.3704
   jrsx(14)                                      primed=True  jrsx(14)=39.2562
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.8586
   jvel(10)                                      primed=True  jvel(10)=-1.0327
@@ -35282,6 +35487,7 @@ Bar[185] 2020-07-05  O=123.0000 H=124.7500 L=121.6900 C=123.5000 V=7105300
   ulsi(14)                                      primed=True  ulsi(14)=-0.3632
   unosc(20)                                     primed=True  unosc(20)=-0.8888
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.0654
+  elosc(20)                                     primed=True  elosc(20)=-0.3496
   jrsx(14)                                      primed=True  jrsx(14)=37.9130
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.2299
   jvel(10)                                      primed=True  jvel(10)=-1.0512
@@ -35447,6 +35653,7 @@ Bar[186] 2020-07-06  O=123.5000 H=122.8100 L=120.0000 C=120.0600 V=8778800
   ulsi(14)                                      primed=True  ulsi(14)=-0.2757
   unosc(20)                                     primed=True  unosc(20)=-0.8692
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.3520
   jrsx(14)                                      primed=True  jrsx(14)=36.1326
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.3224
   jvel(10)                                      primed=True  jvel(10)=-1.0546
@@ -35612,6 +35819,7 @@ Bar[187] 2020-07-07  O=120.0600 H=122.2500 L=119.6200 C=121.0000 V=6643900
   ulsi(14)                                      primed=True  ulsi(14)=-0.2954
   unosc(20)                                     primed=True  unosc(20)=-0.8837
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4089
+  elosc(20)                                     primed=True  elosc(20)=-0.3787
   jrsx(14)                                      primed=True  jrsx(14)=34.8036
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.2828
   jvel(10)                                      primed=True  jvel(10)=-1.0396
@@ -35777,6 +35985,7 @@ Bar[188] 2020-07-08  O=121.0000 H=121.0600 L=115.5000 C=117.7500 V=10563900
   ulsi(14)                                      primed=True  ulsi(14)=-0.4558
   unosc(20)                                     primed=True  unosc(20)=-0.9093
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6814
+  elosc(20)                                     primed=True  elosc(20)=-0.4151
   jrsx(14)                                      primed=True  jrsx(14)=33.0174
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.4102
   jvel(10)                                      primed=True  jvel(10)=-1.0304
@@ -35942,6 +36151,7 @@ Bar[189] 2020-07-09  O=117.7500 H=120.0000 L=116.7500 C=119.8700 V=7043100
   ulsi(14)                                      primed=True  ulsi(14)=-0.5115
   unosc(20)                                     primed=True  unosc(20)=-0.9167
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8670
+  elosc(20)                                     primed=True  elosc(20)=-0.4430
   jrsx(14)                                      primed=True  jrsx(14)=32.2848
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.0740
   jvel(10)                                      primed=True  jvel(10)=-1.0150
@@ -36107,6 +36317,7 @@ Bar[190] 2020-07-10  O=119.8700 H=123.2500 L=119.0600 C=122.0000 V=6438900
   ulsi(14)                                      primed=True  ulsi(14)=-0.2851
   unosc(20)                                     primed=True  unosc(20)=-0.7961
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9637
+  elosc(20)                                     primed=True  elosc(20)=-0.4051
   jrsx(14)                                      primed=True  jrsx(14)=33.1859
   jcfb(2,10)                                    primed=True  jcfb(2,10)=10.9493
   jvel(10)                                      primed=True  jvel(10)=-0.9162
@@ -36272,6 +36483,7 @@ Bar[191] 2020-07-11  O=122.0000 H=122.7500 L=119.0600 C=119.1900 V=8057700
   ulsi(14)                                      primed=True  ulsi(14)=-0.0861
   unosc(20)                                     primed=True  unosc(20)=-0.5926
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9998
+  elosc(20)                                     primed=True  elosc(20)=-0.3229
   jrsx(14)                                      primed=True  jrsx(14)=34.0003
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.9404
   jvel(10)                                      primed=True  jvel(10)=-0.8009
@@ -36437,6 +36649,7 @@ Bar[192] 2020-07-12  O=119.1900 H=119.1900 L=115.0600 C=116.3700 V=14240000
   ulsi(14)                                      primed=True  ulsi(14)=-0.0754
   unosc(20)                                     primed=True  unosc(20)=-0.5282
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9731
+  elosc(20)                                     primed=True  elosc(20)=-0.2898
   jrsx(14)                                      primed=True  jrsx(14)=33.9216
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.6298
   jvel(10)                                      primed=True  jvel(10)=-0.7323
@@ -36602,6 +36815,7 @@ Bar[193] 2020-07-13  O=116.3700 H=115.0600 L=111.0600 C=113.5000 V=17872300
   ulsi(14)                                      primed=True  ulsi(14)=-0.2065
   unosc(20)                                     primed=True  unosc(20)=-0.6518
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8853
+  elosc(20)                                     primed=True  elosc(20)=-0.3197
   jrsx(14)                                      primed=True  jrsx(14)=32.7159
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.1086
   jvel(10)                                      primed=True  jvel(10)=-0.7131
@@ -36767,6 +36981,7 @@ Bar[194] 2020-07-14  O=113.5000 H=116.6900 L=113.1200 C=114.2500 V=7831100
   ulsi(14)                                      primed=True  ulsi(14)=-0.4693
   unosc(20)                                     primed=True  unosc(20)=-0.8260
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.3725
   jrsx(14)                                      primed=True  jrsx(14)=31.5566
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.7334
   jvel(10)                                      primed=True  jvel(10)=-0.7295
@@ -36932,6 +37147,7 @@ Bar[195] 2020-07-15  O=114.2500 H=114.8700 L=110.0000 C=110.0000 V=8277700
   ulsi(14)                                      primed=True  ulsi(14)=-0.7127
   unosc(20)                                     primed=True  unosc(20)=-0.9808
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.3681
+  elosc(20)                                     primed=True  elosc(20)=-0.4297
   jrsx(14)                                      primed=True  jrsx(14)=29.5636
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.4667
   jvel(10)                                      primed=True  jvel(10)=-0.8436
@@ -37097,6 +37313,7 @@ Bar[196] 2020-07-16  O=110.0000 H=110.8700 L=105.0000 C=105.0600 V=15017800
   ulsi(14)                                      primed=True  ulsi(14)=-0.8721
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.5878
+  elosc(20)                                     primed=True  elosc(20)=-0.5022
   jrsx(14)                                      primed=True  jrsx(14)=26.4845
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.6632
   jvel(10)                                      primed=True  jvel(10)=-1.1680
@@ -37262,6 +37479,7 @@ Bar[197] 2020-07-17  O=105.0600 H=107.2500 L=104.6900 C=107.0000 V=14183300
   ulsi(14)                                      primed=True  ulsi(14)=-0.8601
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.7705
+  elosc(20)                                     primed=True  elosc(20)=-0.5757
   jrsx(14)                                      primed=True  jrsx(14)=24.5431
   jcfb(2,10)                                    primed=True  jcfb(2,10)=16.8547
   jvel(10)                                      primed=True  jvel(10)=-1.4472
@@ -37427,6 +37645,7 @@ Bar[198] 2020-07-18  O=107.0000 H=108.8700 L=103.8700 C=107.8700 V=13921100
   ulsi(14)                                      primed=True  ulsi(14)=-0.7417
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9632
+  elosc(20)                                     primed=True  elosc(20)=-0.5783
   jrsx(14)                                      primed=True  jrsx(14)=23.8331
   jcfb(2,10)                                    primed=True  jcfb(2,10)=17.8826
   jvel(10)                                      primed=True  jvel(10)=-1.6034
@@ -37592,6 +37811,7 @@ Bar[199] 2020-07-19  O=107.8700 H=109.0000 L=104.6900 C=107.0000 V=9683000
   ulsi(14)                                      primed=True  ulsi(14)=-0.6206
   unosc(20)                                     primed=True  unosc(20)=-0.9245
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9893
+  elosc(20)                                     primed=True  elosc(20)=-0.5079
   jrsx(14)                                      primed=True  jrsx(14)=23.5803
   jcfb(2,10)                                    primed=True  jcfb(2,10)=18.8407
   jvel(10)                                      primed=True  jvel(10)=-1.6760
@@ -37757,6 +37977,7 @@ Bar[200] 2020-07-20  O=107.0000 H=108.5000 L=105.4400 C=107.1200 V=9187300
   ulsi(14)                                      primed=True  ulsi(14)=-0.3976
   unosc(20)                                     primed=True  unosc(20)=-0.8133
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.4311
   jrsx(14)                                      primed=True  jrsx(14)=23.6153
   jcfb(2,10)                                    primed=True  jcfb(2,10)=20.4356
   jvel(10)                                      primed=True  jvel(10)=-1.6122
@@ -37922,6 +38143,7 @@ Bar[201] 2020-07-21  O=107.1200 H=113.0600 L=107.0000 C=107.0000 V=11380500
   ulsi(14)                                      primed=True  ulsi(14)=-0.0512
   unosc(20)                                     primed=True  unosc(20)=-0.6874
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.3681
+  elosc(20)                                     primed=True  elosc(20)=-0.3564
   jrsx(14)                                      primed=True  jrsx(14)=23.7535
   jcfb(2,10)                                    primed=True  jcfb(2,10)=21.3414
   jvel(10)                                      primed=True  jvel(10)=-1.3832
@@ -38087,6 +38309,7 @@ Bar[202] 2020-07-22  O=107.0000 H=93.0000 L=89.0000 C=91.0000 V=69447300
   ulsi(14)                                      primed=True  ulsi(14)=-0.5439
   unosc(20)                                     primed=True  unosc(20)=-0.7471
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.3199
   jrsx(14)                                      primed=True  jrsx(14)=21.0464
   jcfb(2,10)                                    primed=True  jcfb(2,10)=22.6040
   jvel(10)                                      primed=True  jvel(10)=-1.3574
@@ -38252,6 +38475,7 @@ Bar[203] 2020-07-23  O=91.0000 H=94.6200 L=92.5000 C=93.9400 V=26673600
   ulsi(14)                                      primed=True  ulsi(14)=-0.7732
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.4119
+  elosc(20)                                     primed=True  elosc(20)=-0.3499
   jrsx(14)                                      primed=True  jrsx(14)=19.5584
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.9292
   jvel(10)                                      primed=True  jvel(10)=-1.5454
@@ -38417,6 +38641,7 @@ Bar[204] 2020-07-24  O=93.9400 H=95.1200 L=92.1200 C=93.8700 V=13768400
   ulsi(14)                                      primed=True  ulsi(14)=-0.7441
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.6744
+  elosc(20)                                     primed=True  elosc(20)=-0.3584
   jrsx(14)                                      primed=True  jrsx(14)=18.8420
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.8685
   jvel(10)                                      primed=True  jvel(10)=-1.7582
@@ -38582,6 +38807,7 @@ Bar[205] 2020-07-25  O=93.8700 H=96.0000 L=94.6200 C=95.5000 V=11371600
   ulsi(14)                                      primed=True  ulsi(14)=-0.6904
   unosc(20)                                     primed=True  unosc(20)=-1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.8368
+  elosc(20)                                     primed=True  elosc(20)=-0.2995
   jrsx(14)                                      primed=True  jrsx(14)=19.3511
   jcfb(2,10)                                    primed=True  jcfb(2,10)=25.7147
   jvel(10)                                      primed=True  jvel(10)=-1.8775
@@ -38747,6 +38973,7 @@ Bar[206] 2020-07-26  O=95.5000 H=95.5600 L=92.8100 C=93.0000 V=9872200
   ulsi(14)                                      primed=True  ulsi(14)=-0.5500
   unosc(20)                                     primed=True  unosc(20)=-0.9235
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.2324
   jrsx(14)                                      primed=True  jrsx(14)=19.9578
   jcfb(2,10)                                    primed=True  jcfb(2,10)=26.7414
   jvel(10)                                      primed=True  jvel(10)=-1.9410
@@ -38912,6 +39139,7 @@ Bar[207] 2020-07-27  O=93.0000 H=95.3100 L=94.2500 C=94.9400 V=9450500
   ulsi(14)                                      primed=True  ulsi(14)=-0.3066
   unosc(20)                                     primed=True  unosc(20)=-0.8161
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.5180
+  elosc(20)                                     primed=True  elosc(20)=-0.1841
   jrsx(14)                                      primed=True  jrsx(14)=21.4661
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.4636
   jvel(10)                                      primed=True  jvel(10)=-1.9016
@@ -39077,6 +39305,7 @@ Bar[208] 2020-07-28  O=94.9400 H=99.0000 L=96.2500 C=98.2500 V=11083300
   ulsi(14)                                      primed=True  ulsi(14)=0.0768
   unosc(20)                                     primed=True  unosc(20)=-0.6396
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8211
+  elosc(20)                                     primed=True  elosc(20)=-0.1103
   jrsx(14)                                      primed=True  jrsx(14)=24.7561
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.5416
   jvel(10)                                      primed=True  jvel(10)=-1.5146
@@ -39242,6 +39471,7 @@ Bar[209] 2020-07-29  O=98.2500 H=98.8100 L=96.3700 C=96.7500 V=9552800
   ulsi(14)                                      primed=True  ulsi(14)=0.4187
   unosc(20)                                     primed=True  unosc(20)=-0.4086
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9373
+  elosc(20)                                     primed=True  elosc(20)=-0.0053
   jrsx(14)                                      primed=True  jrsx(14)=28.1735
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.9610
   jvel(10)                                      primed=True  jvel(10)=-0.9910
@@ -39407,6 +39637,7 @@ Bar[210] 2020-07-30  O=96.7500 H=96.8100 L=93.6900 C=94.8100 V=11108400
   ulsi(14)                                      primed=True  ulsi(14)=0.5425
   unosc(20)                                     primed=True  unosc(20)=-0.2421
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9993
+  elosc(20)                                     primed=True  elosc(20)=0.0520
   jrsx(14)                                      primed=True  jrsx(14)=30.8937
   jcfb(2,10)                                    primed=True  jcfb(2,10)=28.1793
   jvel(10)                                      primed=True  jvel(10)=-0.5740
@@ -39572,6 +39803,7 @@ Bar[211] 2020-07-31  O=94.8100 H=95.9400 L=93.5000 C=94.3700 V=10374200
   ulsi(14)                                      primed=True  ulsi(14)=0.5260
   unosc(20)                                     primed=True  unosc(20)=-0.1708
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8975
+  elosc(20)                                     primed=True  elosc(20)=0.0386
   jrsx(14)                                      primed=True  jrsx(14)=32.9065
   jcfb(2,10)                                    primed=True  jcfb(2,10)=28.0698
   jvel(10)                                      primed=True  jvel(10)=-0.2929
@@ -39737,6 +39969,7 @@ Bar[212] 2020-08-01  O=94.3700 H=94.4400 L=90.0000 C=91.5600 V=16701900
   ulsi(14)                                      primed=True  ulsi(14)=0.1112
   unosc(20)                                     primed=True  unosc(20)=-0.1659
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.7454
+  elosc(20)                                     primed=True  elosc(20)=-0.0180
   jrsx(14)                                      primed=True  jrsx(14)=33.7428
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.7968
   jvel(10)                                      primed=True  jvel(10)=-0.1406
@@ -39902,6 +40135,7 @@ Bar[213] 2020-08-02  O=91.5600 H=92.9400 L=90.1900 C=90.2500 V=13741900
   ulsi(14)                                      primed=True  ulsi(14)=-0.5477
   unosc(20)                                     primed=True  unosc(20)=-0.2222
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.5561
+  elosc(20)                                     primed=True  elosc(20)=-0.1072
   jrsx(14)                                      primed=True  jrsx(14)=33.5854
   jcfb(2,10)                                    primed=True  jcfb(2,10)=27.0958
   jvel(10)                                      primed=True  jvel(10)=-0.1506
@@ -40067,6 +40301,7 @@ Bar[214] 2020-08-03  O=90.2500 H=93.9400 L=90.5000 C=93.9400 V=8523600
   ulsi(14)                                      primed=True  ulsi(14)=-0.6846
   unosc(20)                                     primed=True  unosc(20)=-0.2592
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.1655
   jrsx(14)                                      primed=True  jrsx(14)=34.8030
   jcfb(2,10)                                    primed=True  jcfb(2,10)=26.9147
   jvel(10)                                      primed=True  jvel(10)=-0.1951
@@ -40232,6 +40467,7 @@ Bar[215] 2020-08-04  O=93.9400 H=95.5000 L=92.1200 C=93.6200 V=9551900
   ulsi(14)                                      primed=True  ulsi(14)=-0.4430
   unosc(20)                                     primed=True  unosc(20)=-0.2061
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.1446
   jrsx(14)                                      primed=True  jrsx(14)=36.4755
   jcfb(2,10)                                    primed=True  jcfb(2,10)=26.9606
   jvel(10)                                      primed=True  jvel(10)=-0.2321
@@ -40397,6 +40633,7 @@ Bar[216] 2020-08-05  O=93.6200 H=97.0600 L=94.1200 C=97.0000 V=8680500
   ulsi(14)                                      primed=True  ulsi(14)=-0.0517
   unosc(20)                                     primed=True  unosc(20)=-0.0909
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.3947
+  elosc(20)                                     primed=True  elosc(20)=-0.0706
   jrsx(14)                                      primed=True  jrsx(14)=39.9167
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.6465
   jvel(10)                                      primed=True  jvel(10)=-0.2321
@@ -40562,6 +40799,7 @@ Bar[217] 2020-08-06  O=97.0000 H=97.5000 L=94.8700 C=95.0000 V=7151700
   ulsi(14)                                      primed=True  ulsi(14)=0.3446
   unosc(20)                                     primed=True  unosc(20)=0.0364
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6753
+  elosc(20)                                     primed=True  elosc(20)=0.0182
   jrsx(14)                                      primed=True  jrsx(14)=43.0825
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.7830
   jvel(10)                                      primed=True  jvel(10)=-0.1938
@@ -40727,6 +40965,7 @@ Bar[218] 2020-08-07  O=95.0000 H=96.2500 L=93.0000 C=95.8700 V=9673100
   ulsi(14)                                      primed=True  ulsi(14)=0.4785
   unosc(20)                                     primed=True  unosc(20)=0.1193
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8725
+  elosc(20)                                     primed=True  elosc(20)=0.0758
   jrsx(14)                                      primed=True  jrsx(14)=46.1350
   jcfb(2,10)                                    primed=True  jcfb(2,10)=24.7031
   jvel(10)                                      primed=True  jvel(10)=-0.0993
@@ -40892,6 +41131,7 @@ Bar[219] 2020-08-08  O=95.8700 H=96.3700 L=93.8700 C=94.0600 V=6264700
   ulsi(14)                                      primed=True  ulsi(14)=0.4192
   unosc(20)                                     primed=True  unosc(20)=0.1429
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9666
+  elosc(20)                                     primed=True  elosc(20)=0.0884
   jrsx(14)                                      primed=True  jrsx(14)=48.0565
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.3756
   jvel(10)                                      primed=True  jvel(10)=-0.0102
@@ -41057,6 +41297,7 @@ Bar[220] 2020-08-09  O=94.0600 H=95.0000 L=93.0000 C=94.6200 V=8541600
   ulsi(14)                                      primed=True  ulsi(14)=0.2045
   unosc(20)                                     primed=True  unosc(20)=0.1245
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=1.0000
+  elosc(20)                                     primed=True  elosc(20)=0.0699
   jrsx(14)                                      primed=True  jrsx(14)=49.4978
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.2398
   jvel(10)                                      primed=True  jvel(10)=0.0570
@@ -41222,6 +41463,7 @@ Bar[221] 2020-08-10  O=94.6200 H=94.8700 L=92.6200 C=93.7500 V=8358000
   ulsi(14)                                      primed=True  ulsi(14)=-0.0545
   unosc(20)                                     primed=True  unosc(20)=0.0865
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=0.0385
   jrsx(14)                                      primed=True  jrsx(14)=50.1731
   jcfb(2,10)                                    primed=True  jcfb(2,10)=23.0746
   jvel(10)                                      primed=True  jvel(10)=0.0939
@@ -41387,6 +41629,7 @@ Bar[222] 2020-08-11  O=93.7500 H=98.2500 L=93.5600 C=98.0000 V=18720800
   ulsi(14)                                      primed=True  ulsi(14)=-0.0484
   unosc(20)                                     primed=True  unosc(20)=0.0877
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.3681
+  elosc(20)                                     primed=True  elosc(20)=0.0385
   jrsx(14)                                      primed=True  jrsx(14)=52.5039
   jcfb(2,10)                                    primed=True  jcfb(2,10)=21.6099
   jvel(10)                                      primed=True  jvel(10)=0.1326
@@ -41552,6 +41795,7 @@ Bar[223] 2020-08-12  O=98.0000 H=105.1200 L=98.3700 C=103.9400 V=19683100
   ulsi(14)                                      primed=True  ulsi(14)=0.3965
   unosc(20)                                     primed=True  unosc(20)=0.2274
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.2079
+  elosc(20)                                     primed=True  elosc(20)=0.1000
   jrsx(14)                                      primed=True  jrsx(14)=57.8828
   jcfb(2,10)                                    primed=True  jcfb(2,10)=18.7883
   jvel(10)                                      primed=True  jvel(10)=0.3420
@@ -41717,6 +41961,7 @@ Bar[224] 2020-08-13  O=103.9400 H=108.4400 L=104.4400 C=107.8700 V=13682500
   ulsi(14)                                      primed=True  ulsi(14)=0.7530
   unosc(20)                                     primed=True  unosc(20)=0.5184
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.5878
+  elosc(20)                                     primed=True  elosc(20)=0.2086
   jrsx(14)                                      primed=True  jrsx(14)=64.7175
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.6766
   jvel(10)                                      primed=True  jvel(10)=0.8248
@@ -41882,6 +42127,7 @@ Bar[225] 2020-08-14  O=107.8700 H=109.8700 L=106.0000 C=106.0600 V=10668100
   ulsi(14)                                      primed=True  ulsi(14)=0.8516
   unosc(20)                                     primed=True  unosc(20)=0.7997
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8660
+  elosc(20)                                     primed=True  elosc(20)=0.3168
   jrsx(14)                                      primed=True  jrsx(14)=69.5656
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.2175
   jvel(10)                                      primed=True  jvel(10)=1.2342
@@ -42047,6 +42293,7 @@ Bar[226] 2020-08-15  O=106.0600 H=105.0000 L=101.8100 C=104.5000 V=9710600
   ulsi(14)                                      primed=True  ulsi(14)=0.7920
   unosc(20)                                     primed=True  unosc(20)=0.9084
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9945
+  elosc(20)                                     primed=True  elosc(20)=0.3537
   jrsx(14)                                      primed=True  jrsx(14)=71.9114
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.1302
   jvel(10)                                      primed=True  jvel(10)=1.4684
@@ -42212,6 +42459,7 @@ Bar[227] 2020-08-16  O=104.5000 H=106.0000 L=104.1200 C=105.0000 V=3113100
   ulsi(14)                                      primed=True  ulsi(14)=0.6444
   unosc(20)                                     primed=True  unosc(20)=0.8606
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9511
+  elosc(20)                                     primed=True  elosc(20)=0.3164
   jrsx(14)                                      primed=True  jrsx(14)=73.0718
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.2091
   jvel(10)                                      primed=True  jvel(10)=1.5907
@@ -42377,6 +42625,7 @@ Bar[228] 2020-08-17  O=105.0000 H=104.9400 L=103.3700 C=104.1900 V=5682000
   ulsi(14)                                      primed=True  ulsi(14)=0.3617
   unosc(20)                                     primed=True  unosc(20)=0.7481
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.2079
+  elosc(20)                                     primed=True  elosc(20)=0.2560
   jrsx(14)                                      primed=True  jrsx(14)=73.1646
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.4399
   jvel(10)                                      primed=True  jvel(10)=1.5644
@@ -42542,6 +42791,7 @@ Bar[229] 2020-08-18  O=104.1900 H=104.5000 L=102.1200 C=103.0600 V=5763600
   ulsi(14)                                      primed=True  ulsi(14)=-0.1333
   unosc(20)                                     primed=True  unosc(20)=0.5919
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.5878
+  elosc(20)                                     primed=True  elosc(20)=0.1787
   jrsx(14)                                      primed=True  jrsx(14)=72.1278
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.7272
   jvel(10)                                      primed=True  jvel(10)=1.3070
@@ -42707,6 +42957,7 @@ Bar[230] 2020-08-19  O=103.0600 H=104.4400 L=102.2500 C=103.4200 V=5340000
   ulsi(14)                                      primed=True  ulsi(14)=-0.7520
   unosc(20)                                     primed=True  unosc(20)=0.4136
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.7705
+  elosc(20)                                     primed=True  elosc(20)=0.0927
   jrsx(14)                                      primed=True  jrsx(14)=70.7545
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.6262
   jvel(10)                                      primed=True  jvel(10)=0.9201
@@ -42872,6 +43123,7 @@ Bar[231] 2020-08-20  O=103.4200 H=106.3100 L=103.3700 C=105.2700 V=6220800
   ulsi(14)                                      primed=True  ulsi(14)=-0.7520
   unosc(20)                                     primed=True  unosc(20)=0.2821
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9048
+  elosc(20)                                     primed=True  elosc(20)=0.0415
   jrsx(14)                                      primed=True  jrsx(14)=69.8370
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.8517
   jvel(10)                                      primed=True  jvel(10)=0.5938
@@ -43037,6 +43289,7 @@ Bar[232] 2020-08-21  O=105.2700 H=112.8700 L=107.9400 C=111.8700 V=14680500
   ulsi(14)                                      primed=True  ulsi(14)=-0.0989
   unosc(20)                                     primed=True  unosc(20)=0.2988
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9950
+  elosc(20)                                     primed=True  elosc(20)=0.0606
   jrsx(14)                                      primed=True  jrsx(14)=71.1097
   jcfb(2,10)                                    primed=True  jcfb(2,10)=12.9082
   jvel(10)                                      primed=True  jvel(10)=0.4208
@@ -43202,6 +43455,7 @@ Bar[233] 2020-08-22  O=111.8700 H=116.5000 L=112.5000 C=116.0000 V=9933000
   ulsi(14)                                      primed=True  ulsi(14)=0.7033
   unosc(20)                                     primed=True  unosc(20)=0.5120
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1782
+  elosc(20)                                     primed=True  elosc(20)=0.1441
   jrsx(14)                                      primed=True  jrsx(14)=74.1810
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.8952
   jvel(10)                                      primed=True  jvel(10)=0.5498
@@ -43367,6 +43621,7 @@ Bar[234] 2020-08-23  O=116.0000 H=119.1900 L=115.4400 C=116.6200 V=11329500
   ulsi(14)                                      primed=True  ulsi(14)=0.9666
   unosc(20)                                     primed=True  unosc(20)=0.7955
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.4531
+  elosc(20)                                     primed=True  elosc(20)=0.2542
   jrsx(14)                                      primed=True  jrsx(14)=77.5198
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.6933
   jvel(10)                                      primed=True  jvel(10)=0.9467
@@ -43532,6 +43787,7 @@ Bar[235] 2020-08-24  O=116.6200 H=121.0000 L=115.5000 C=118.2800 V=8145300
   ulsi(14)                                      primed=True  ulsi(14)=0.9666
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6606
+  elosc(20)                                     primed=True  elosc(20)=0.3511
   jrsx(14)                                      primed=True  jrsx(14)=80.7431
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.3505
   jvel(10)                                      primed=True  jvel(10)=1.3970
@@ -43697,6 +43953,7 @@ Bar[236] 2020-08-25  O=118.2800 H=122.1200 L=112.2500 C=113.3700 V=16644700
   ulsi(14)                                      primed=True  ulsi(14)=0.8840
   unosc(20)                                     primed=True  unosc(20)=1.0000
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8265
+  elosc(20)                                     primed=True  elosc(20)=0.3798
   jrsx(14)                                      primed=True  jrsx(14)=80.1777
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.8144
   jvel(10)                                      primed=True  jvel(10)=1.6429
@@ -43862,6 +44119,7 @@ Bar[237] 2020-08-26  O=113.3700 H=111.9400 L=107.5600 C=109.0000 V=12593800
   ulsi(14)                                      primed=True  ulsi(14)=0.3765
   unosc(20)                                     primed=True  unosc(20)=0.8078
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.1253
+  elosc(20)                                     primed=True  elosc(20)=0.3079
   jrsx(14)                                      primed=True  jrsx(14)=75.5617
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.1224
   jvel(10)                                      primed=True  jvel(10)=1.5720
@@ -44027,6 +44285,7 @@ Bar[238] 2020-08-27  O=109.0000 H=112.7500 L=106.5600 C=109.7000 V=7138100
   ulsi(14)                                      primed=True  ulsi(14)=-0.1625
   unosc(20)                                     primed=True  unosc(20)=0.4691
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.5180
+  elosc(20)                                     primed=True  elosc(20)=0.1758
   jrsx(14)                                      primed=True  jrsx(14)=70.4079
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.9517
   jvel(10)                                      primed=True  jvel(10)=1.1462
@@ -44192,6 +44451,7 @@ Bar[239] 2020-08-28  O=109.7000 H=110.1900 L=106.8700 C=109.2500 V=7442300
   ulsi(14)                                      primed=True  ulsi(14)=-0.5804
   unosc(20)                                     primed=True  unosc(20)=0.1717
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.8211
+  elosc(20)                                     primed=True  elosc(20)=0.0548
   jrsx(14)                                      primed=True  jrsx(14)=65.5720
   jcfb(2,10)                                    primed=True  jcfb(2,10)=15.2162
   jvel(10)                                      primed=True  jvel(10)=0.5832
@@ -44357,6 +44617,7 @@ Bar[240] 2020-08-29  O=109.2500 H=107.9400 L=104.5000 C=107.0000 V=9442300
   ulsi(14)                                      primed=True  ulsi(14)=-0.9133
   unosc(20)                                     primed=True  unosc(20)=-0.0648
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9373
+  elosc(20)                                     primed=True  elosc(20)=-0.0443
   jrsx(14)                                      primed=True  jrsx(14)=60.3849
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.4963
   jvel(10)                                      primed=True  jvel(10)=-0.0157
@@ -44522,6 +44783,7 @@ Bar[241] 2020-08-30  O=107.0000 H=109.6900 L=105.7500 C=109.1900 V=7123600
   ulsi(14)                                      primed=True  ulsi(14)=-0.9133
   unosc(20)                                     primed=True  unosc(20)=-0.2474
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9980
+  elosc(20)                                     primed=True  elosc(20)=-0.1240
   jrsx(14)                                      primed=True  jrsx(14)=56.3331
   jcfb(2,10)                                    primed=True  jcfb(2,10)=14.5767
   jvel(10)                                      primed=True  jvel(10)=-0.4343
@@ -44687,6 +44949,7 @@ Bar[242] 2020-08-31  O=109.1900 H=111.0600 L=108.6200 C=110.0000 V=7680600
   ulsi(14)                                      primed=True  ulsi(14)=-0.8068
   unosc(20)                                     primed=True  unosc(20)=-0.3121
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.9511
+  elosc(20)                                     primed=True  elosc(20)=-0.1447
   jrsx(14)                                      primed=True  jrsx(14)=53.5458
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.9748
   jvel(10)                                      primed=True  jvel(10)=-0.6687
@@ -44852,6 +45115,7 @@ Bar[243] 2020-09-01  O=110.0000 H=110.4400 L=107.7500 C=109.2000 V=4839800
   ulsi(14)                                      primed=True  ulsi(14)=-0.4940
   unosc(20)                                     primed=True  unosc(20)=-0.2936
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.8443
+  elosc(20)                                     primed=True  elosc(20)=-0.1255
   jrsx(14)                                      primed=True  jrsx(14)=51.2878
   jcfb(2,10)                                    primed=True  jcfb(2,10)=13.1184
   jvel(10)                                      primed=True  jvel(10)=-0.7882
@@ -45017,6 +45281,7 @@ Bar[244] 2020-09-02  O=109.2000 H=110.1200 L=108.0600 C=110.1200 V=4775500
   ulsi(14)                                      primed=True  ulsi(14)=-0.0196
   unosc(20)                                     primed=True  unosc(20)=-0.2575
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=-0.6845
+  elosc(20)                                     primed=True  elosc(20)=-0.1022
   jrsx(14)                                      primed=True  jrsx(14)=49.8501
   jcfb(2,10)                                    primed=True  jcfb(2,10)=11.8968
   jvel(10)                                      primed=True  jvel(10)=-0.7704
@@ -45182,6 +45447,7 @@ Bar[245] 2020-09-03  O=110.1200 H=110.3100 L=108.0000 C=108.0000 V=4008800
   ulsi(14)                                      primed=True  ulsi(14)=0.3010
   unosc(20)                                     primed=True  unosc(20)=-0.2276
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.1253
+  elosc(20)                                     primed=True  elosc(20)=-0.0876
   jrsx(14)                                      primed=True  jrsx(14)=48.0076
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.7720
   jvel(10)                                      primed=True  jvel(10)=-0.6747
@@ -45347,6 +45613,7 @@ Bar[246] 2020-09-04  O=108.0000 H=110.4400 L=108.1900 C=108.6200 V=4533600
   ulsi(14)                                      primed=True  ulsi(14)=0.1574
   unosc(20)                                     primed=True  unosc(20)=-0.2246
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.3681
+  elosc(20)                                     primed=True  elosc(20)=-0.0927
   jrsx(14)                                      primed=True  jrsx(14)=46.4169
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.9554
   jvel(10)                                      primed=True  jvel(10)=-0.5372
@@ -45512,6 +45779,7 @@ Bar[247] 2020-09-05  O=108.6200 H=110.0000 L=108.1200 C=109.7500 V=3741100
   ulsi(14)                                      primed=True  ulsi(14)=0.1245
   unosc(20)                                     primed=True  unosc(20)=-0.2023
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.6313
+  elosc(20)                                     primed=True  elosc(20)=-0.0867
   jrsx(14)                                      primed=True  jrsx(14)=45.6911
   jcfb(2,10)                                    primed=True  jcfb(2,10)=9.2815
   jvel(10)                                      primed=True  jvel(10)=-0.3874
@@ -45677,6 +45945,7 @@ Bar[248] 2020-09-06  O=109.7500 H=110.7500 L=109.0600 C=109.8100 V=4084800
   ulsi(14)                                      primed=True  ulsi(14)=0.1525
   unosc(20)                                     primed=True  unosc(20)=-0.1346
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8922
+  elosc(20)                                     primed=True  elosc(20)=-0.0525
   jrsx(14)                                      primed=True  jrsx(14)=45.5064
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.8767
   jvel(10)                                      primed=True  jvel(10)=-0.2593
@@ -45842,6 +46111,7 @@ Bar[249] 2020-09-07  O=109.8100 H=110.5000 L=108.7500 C=109.0000 V=2685200
   ulsi(14)                                      primed=True  ulsi(14)=0.2114
   unosc(20)                                     primed=True  unosc(20)=-0.0745
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9988
+  elosc(20)                                     primed=True  elosc(20)=-0.0230
   jrsx(14)                                      primed=True  jrsx(14)=45.1710
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.3888
   jvel(10)                                      primed=True  jvel(10)=-0.1718
@@ -46007,6 +46277,7 @@ Bar[250] 2020-09-08  O=109.0000 H=110.5000 L=108.5600 C=108.7500 V=3438000
   ulsi(14)                                      primed=True  ulsi(14)=0.3241
   unosc(20)                                     primed=True  unosc(20)=-0.0530
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.9583
+  elosc(20)                                     primed=True  elosc(20)=-0.0170
   jrsx(14)                                      primed=True  jrsx(14)=44.5957
   jcfb(2,10)                                    primed=True  jcfb(2,10)=8.2623
   jvel(10)                                      primed=True  jvel(10)=-0.1202
@@ -46172,6 +46443,7 @@ Bar[251] 2020-09-09  O=108.7500 H=109.5000 L=106.6200 C=107.8700 V=2870500
   ulsi(14)                                      primed=True  ulsi(14)=0.0275
   unosc(20)                                     primed=True  unosc(20)=-0.0638
   syosc(15, 25, 4)                              primed=True  syosc(15, 25, 4)=0.8571
+  elosc(20)                                     primed=True  elosc(20)=-0.0296
   jrsx(14)                                      primed=True  jrsx(14)=43.3138
   jcfb(2,10)                                    primed=True  jcfb(2,10)=7.5033
   jvel(10)                                      primed=True  jvel(10)=-0.0927

@@ -71,6 +71,7 @@ import (
 	"zpano/indicators/johnehlers/deviationscaledoscillator"
 	"zpano/indicators/johnehlers/discretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/dominantcycle"
+	"zpano/indicators/johnehlers/elegantoscillator"
 	"zpano/indicators/johnehlers/empiricalmodedecomposition"
 	"zpano/indicators/johnehlers/filterbankspectrum"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
@@ -1156,6 +1157,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return syntheticoscillator.NewSyntheticOscillatorParams(params)
+
+	case core.ElegantOscillator:
+		if isEmptyObject(b) {
+			return elegantoscillator.NewElegantOscillatorDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"bandEdge":       {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := elegantoscillator.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return elegantoscillator.NewElegantOscillatorParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

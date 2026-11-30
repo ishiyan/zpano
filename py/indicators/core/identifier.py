@@ -257,6 +257,10 @@ class Identifier(IntEnum):
     # bounded sine-wave oscillator from measured dominant cycle and bandpass resets.
     SYNTHETIC_OSCILLATOR = 158
 
+    # Identifies Ehlers' Elegant Oscillator (ELOSC) indicator, combining two-bar
+    # whitening, 50-bar RMS normalization, inverse Fisher soft-limiting, and SuperSmoother filtering.
+    ELEGANT_OSCILLATOR = 159
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

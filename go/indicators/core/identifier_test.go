@@ -87,6 +87,7 @@ func TestIdentifierString(t *testing.T) {
 		{UltimateStrengthIndex, ultimateStrengthIndex},
 		{UniversalOscillator, universalOscillator},
 		{SyntheticOscillator, syntheticOscillator},
+		{ElegantOscillator, elegantOscillator},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -286,6 +287,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{UltimateStrengthIndex, true},
 		{UniversalOscillator, true},
 		{SyntheticOscillator, true},
+		{ElegantOscillator, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -489,6 +491,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{UltimateStrengthIndex, dqs + ultimateStrengthIndex + dqs, true},
 		{UniversalOscillator, dqs + universalOscillator + dqs, true},
 		{SyntheticOscillator, dqs + syntheticOscillator + dqs, true},
+		{ElegantOscillator, dqs + elegantOscillator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -705,6 +708,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{UltimateStrengthIndex, dqs + ultimateStrengthIndex + dqs, true},
 		{UniversalOscillator, dqs + universalOscillator + dqs, true},
 		{SyntheticOscillator, dqs + syntheticOscillator + dqs, true},
+		{ElegantOscillator, dqs + elegantOscillator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

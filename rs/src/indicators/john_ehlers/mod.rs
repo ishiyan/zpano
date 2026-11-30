@@ -42,3 +42,4 @@ pub mod ultimate_channel;
 pub mod ultimate_strength_index;
 pub mod universal_oscillator;
 pub mod synthetic_oscillator;
+pub mod elegant_oscillator;
