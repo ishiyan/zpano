@@ -539,6 +539,17 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
 		},
 	},
+	ProjectedMovingAverage: {
+		Identifier: ProjectedMovingAverage, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 2 /* Slope */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 3 /* Prediction */, Shape: shape.Scalar, Role: Forecast, Pane: Price},
+			{Kind: 4 /* SlopePrediction */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+			{Kind: 5 /* Sma */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

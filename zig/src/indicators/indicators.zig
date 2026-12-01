@@ -156,6 +156,7 @@ pub const elegant_oscillator = @import("john_ehlers/elegant_oscillator/elegant_o
 pub const cybernetic_oscillator = @import("john_ehlers/cybernetic_oscillator/cybernetic_oscillator.zig");
 pub const reflex = @import("john_ehlers/reflex/reflex.zig");
 pub const trendflex = @import("john_ehlers/trendflex/trendflex.zig");
+pub const projected_moving_average = @import("john_ehlers/projected_moving_average/projected_moving_average.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -325,6 +326,7 @@ comptime {
     _ = cybernetic_oscillator;
     _ = reflex;
     _ = trendflex;
+    _ = projected_moving_average;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

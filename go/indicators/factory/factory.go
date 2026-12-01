@@ -83,6 +83,7 @@ import (
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
+	"zpano/indicators/johnehlers/projectedmovingaverage"
 	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
@@ -1233,6 +1234,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return trendflex.NewTrendflexParams(params)
+
+	case core.ProjectedMovingAverage:
+		if isEmptyObject(b) {
+			return projectedmovingaverage.NewProjectedMovingAverageDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := projectedmovingaverage.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return projectedmovingaverage.NewProjectedMovingAverageParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

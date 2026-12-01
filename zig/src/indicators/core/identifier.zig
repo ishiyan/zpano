@@ -174,6 +174,8 @@ pub const Identifier = enum(u8) {
     reflex = 161,
     /// Identifies Ehlers' Trendflex (TRFL) indicator.
     trendflex = 162,
+    /// Identifies Ehlers' Projected Moving Average (PMA) indicator.
+    projected_moving_average = 163,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -493,6 +495,7 @@ pub const Identifier = enum(u8) {
             .cybernetic_oscillator => "cyberneticOscillator",
             .reflex => "reflex",
             .trendflex => "trendflex",
+            .projected_moving_average => "projectedMovingAverage",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -709,6 +712,7 @@ pub const Identifier = enum(u8) {
             .{ "cyberneticOscillator", Identifier.cybernetic_oscillator },
             .{ "reflex", Identifier.reflex },
             .{ "trendflex", Identifier.trendflex },
+            .{ "projectedMovingAverage", Identifier.projected_moving_average },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

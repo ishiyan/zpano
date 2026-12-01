@@ -1342,6 +1342,45 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             pane: Own,
         }],
     },
+    Descriptor {
+        identifier: ProjectedMovingAverage,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor {
+                kind: 1,
+                shape: Scalar,
+                role: Smoother,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 2,
+                shape: Scalar,
+                role: Oscillator,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 3,
+                shape: Scalar,
+                role: Forecast,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 4,
+                shape: Scalar,
+                role: Signal,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 5,
+                shape: Scalar,
+                role: Smoother,
+                pane: Price,
+            },
+        ],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

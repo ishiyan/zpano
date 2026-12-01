@@ -200,6 +200,8 @@ pub enum Identifier {
     /// Identifies Ehlers' Trendflex (TRFL) indicator, a trend-retaining SuperSmoother
     /// oscillator normalized by an exponential root mean square.
     Trendflex = 162,
+    /// Identifies Ehlers' Projected Moving Average (PMA) indicator.
+    ProjectedMovingAverage = 163,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -507,6 +509,7 @@ impl Identifier {
             Self::CyberneticOscillator => "cyberneticOscillator",
             Self::Reflex => "reflex",
             Self::Trendflex => "trendflex",
+            Self::ProjectedMovingAverage => "projectedMovingAverage",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -687,6 +690,7 @@ impl Identifier {
             "cyberneticOscillator" => Some(Self::CyberneticOscillator),
             "reflex" => Some(Self::Reflex),
             "trendflex" => Some(Self::Trendflex),
+            "projectedMovingAverage" => Some(Self::ProjectedMovingAverage),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

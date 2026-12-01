@@ -191,6 +191,7 @@ use crate::indicators::john_ehlers::cybernetic_oscillator::{
 };
 use crate::indicators::john_ehlers::reflex::{Reflex, ReflexParams};
 use crate::indicators::john_ehlers::trendflex::{Trendflex, TrendflexParams};
+use crate::indicators::john_ehlers::projected_moving_average::{ProjectedMovingAverage, ProjectedMovingAverageParams};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3050,6 +3051,55 @@ pub fn create_indicator(
             }
             Ok(Box::new(Trendflex::new(&options)?))
         }
+        Identifier::ProjectedMovingAverage => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(ProjectedMovingAverage::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = ProjectedMovingAverageParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be an integer >= 2".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(ProjectedMovingAverage::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -5215,6 +5265,32 @@ mod tests {
             assert!(
                 create_indicator(Identifier::Trendflex, bad_trfl_json).is_err(),
                 "expected error for {bad_trfl_json}"
+            );
+        }
+
+        let pma_default = create_indicator(Identifier::ProjectedMovingAverage, "{}").unwrap();
+        assert_eq!(pma_default.metadata().mnemonic, "pma(20)");
+        assert_eq!(pma_default.metadata().description, "Projected moving average pma(20)");
+        assert_eq!(pma_default.metadata().outputs.len(), 5);
+
+        let pma_custom =
+            create_indicator(Identifier::ProjectedMovingAverage, r#"{"length": 14, "barComponent": 5}"#).unwrap();
+        assert_eq!(pma_custom.metadata().mnemonic, "pma(14, hl/2)");
+
+        for bad_pma_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"length": null}"#,
+            r#"{"length": true}"#,
+            r#"{"length": 20.5}"#,
+            r#"{"length": 1}"#,
+            r#"{"length": 0}"#,
+            r#"{"length": -5}"#,
+            r#"{"length": "20"}"#,
+            r#"{"length": 20, "length": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::ProjectedMovingAverage, bad_pma_json).is_err(),
+                "expected error for {bad_pma_json}"
             );
         }
     }

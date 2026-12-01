@@ -325,6 +325,13 @@ _descriptors: dict[Id, Descriptor] = {
     Id.TRENDFLEX: _d(
         Id.TRENDFLEX, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.PROJECTED_MOVING_AVERAGE: _d(
+        Id.PROJECTED_MOVING_AVERAGE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE),
+         _o(1, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(2, S.SCALAR, R.FORECAST, P.PRICE),
+         _o(3, S.SCALAR, R.SIGNAL, P.OWN),
+         _o(4, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

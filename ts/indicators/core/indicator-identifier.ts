@@ -240,6 +240,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Trendflex__ (TRFL) indicator. */
     Trendflex = 162,
 
+    /** Identifies Ehlers' __Projected Moving Average__ (PMA) indicator. */
+    ProjectedMovingAverage = 163,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

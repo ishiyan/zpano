@@ -1303,3 +1303,45 @@ func TestFactoryTrendflexStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryProjectedMovingAverageStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.ProjectedMovingAverage, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "pma(20)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "pma(20)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 5 {
+		t.Fatalf("len(outputs) = %d, want 5", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.ProjectedMovingAverage,
+		`{"length": 14, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "pma(14, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "pma(14, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"length": null}`,
+		`{"length": 20.5}`,
+		`{"length": 1}`,
+		`{"length": 0}`,
+		`{"length": -1}`,
+		`{"length": true}`,
+		`{"length": "20"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.ProjectedMovingAverage, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

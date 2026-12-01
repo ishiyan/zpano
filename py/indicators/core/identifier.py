@@ -273,6 +273,9 @@ class Identifier(IntEnum):
     # oscillator normalized by an exponential root mean square.
     TRENDFLEX = 162
 
+    # Identifies Ehlers' Projected Moving Average (PMA) indicator.
+    PROJECTED_MOVING_AVERAGE = 163
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

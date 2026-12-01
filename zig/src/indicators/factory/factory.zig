@@ -106,6 +106,7 @@ const elosc_mod = @import("../john_ehlers/elegant_oscillator/elegant_oscillator.
 const cyosc_mod = @import("../john_ehlers/cybernetic_oscillator/cybernetic_oscillator.zig");
 const refl_mod = @import("../john_ehlers/reflex/reflex.zig");
 const trfl_mod = @import("../john_ehlers/trendflex/trendflex.zig");
+const pma_mod = @import("../john_ehlers/projected_moving_average/projected_moving_average.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2398,6 +2399,51 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(trfl_mod.Trendflex) };
         },
 
+        .projected_moving_average => blk: {
+            var options = pma_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = pma_mod.ProjectedMovingAverage.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(pma_mod.ProjectedMovingAverage, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(pma_mod.ProjectedMovingAverage) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4547,6 +4593,49 @@ test "create auto correlation periodogram strict params" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .trendflex,
             \\{"length": 0}
+        ),
+    );
+}
+
+test "create projected moving average strict" {
+    const allocator = std.testing.allocator;
+    const pma_default = try create(allocator, .projected_moving_average, "{}");
+    defer pma_default.deinit(allocator);
+    var pma_default_meta: metadata_mod.Metadata = undefined;
+    pma_default.indicator.metadata(&pma_default_meta);
+    try std.testing.expectEqualStrings("pma(20)", pma_default_meta.mnemonic);
+    try std.testing.expectEqual(@as(usize, 5), pma_default_meta.outputs_len);
+
+    const pma_custom = try create(allocator, .projected_moving_average,
+        \\{"length": 14, "barComponent": 5}
+    );
+    defer pma_custom.deinit(allocator);
+    var pma_custom_meta: metadata_mod.Metadata = undefined;
+    pma_custom.indicator.metadata(&pma_custom_meta);
+    try std.testing.expectEqualStrings("pma(14, hl/2)", pma_custom_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .projected_moving_average,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .projected_moving_average,
+            \\{"length": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .projected_moving_average,
+            \\{"length": 20.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .projected_moving_average,
+            \\{"length": 1}
         ),
     );
 }

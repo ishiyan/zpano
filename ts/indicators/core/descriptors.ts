@@ -283,6 +283,13 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.Trendflex, desc(IndicatorIdentifier.Trendflex, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Oscillator, P.Own),
   ])],
+  [IndicatorIdentifier.ProjectedMovingAverage, desc(IndicatorIdentifier.ProjectedMovingAverage, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Smoother, P.Price),
+    out(1, S.Scalar, R.Oscillator, P.Own),
+    out(2, S.Scalar, R.Forecast, P.Price),
+    out(3, S.Scalar, R.Signal, P.Own),
+    out(4, S.Scalar, R.Smoother, P.Price),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 
