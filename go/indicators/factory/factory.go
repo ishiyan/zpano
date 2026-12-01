@@ -82,6 +82,7 @@ import (
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
+	"zpano/indicators/johnehlers/laguerrefilter"
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
 	"zpano/indicators/johnehlers/projectedmovingaverage"
 	"zpano/indicators/johnehlers/reflex"
@@ -1252,6 +1253,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return projectedmovingaverage.NewProjectedMovingAverageParams(params)
+
+	case core.LaguerreFilter:
+		if isEmptyObject(b) {
+			return laguerrefilter.NewLaguerreFilterDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"length":         {},
+			"gamma":          {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := laguerrefilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return laguerrefilter.NewLaguerreFilterParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

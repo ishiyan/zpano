@@ -107,6 +107,7 @@ const cyosc_mod = @import("../john_ehlers/cybernetic_oscillator/cybernetic_oscil
 const refl_mod = @import("../john_ehlers/reflex/reflex.zig");
 const trfl_mod = @import("../john_ehlers/trendflex/trendflex.zig");
 const pma_mod = @import("../john_ehlers/projected_moving_average/projected_moving_average.zig");
+const lgfil_mod = @import("../john_ehlers/laguerre_filter/laguerre_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2444,6 +2445,54 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(pma_mod.ProjectedMovingAverage) };
         },
 
+        .laguerre_filter => blk: {
+            var options = lgfil_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "gamma")) {
+                    options.gamma = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = lgfil_mod.LaguerreFilter.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(lgfil_mod.LaguerreFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(lgfil_mod.LaguerreFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4636,6 +4685,55 @@ test "create projected moving average strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .projected_moving_average,
             \\{"length": 1}
+        ),
+    );
+}
+
+test "create laguerre filter strict" {
+    const allocator = std.testing.allocator;
+    const lgfil_default = try create(allocator, .laguerre_filter, "{}");
+    defer lgfil_default.deinit(allocator);
+    var lgfil_default_meta: metadata_mod.Metadata = undefined;
+    lgfil_default.indicator.metadata(&lgfil_default_meta);
+    try std.testing.expectEqualStrings("lgfil(40, 0.8)", lgfil_default_meta.mnemonic);
+    try std.testing.expectEqual(@as(usize, 2), lgfil_default_meta.outputs_len);
+
+    const lgfil_custom = try create(allocator, .laguerre_filter,
+        \\{"length": 20.5, "gamma": 0, "barComponent": 5}
+    );
+    defer lgfil_custom.deinit(allocator);
+    var lgfil_custom_meta: metadata_mod.Metadata = undefined;
+    lgfil_custom.indicator.metadata(&lgfil_custom_meta);
+    try std.testing.expectEqualStrings("lgfil(20.5, 0, hl/2)", lgfil_custom_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .laguerre_filter,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .laguerre_filter,
+            \\{"length": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .laguerre_filter,
+            \\{"gamma": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .laguerre_filter,
+            \\{"length": 0.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .laguerre_filter,
+            \\{"gamma": 1.0}
         ),
     );
 }

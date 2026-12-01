@@ -243,6 +243,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Projected Moving Average__ (PMA) indicator. */
     ProjectedMovingAverage = 163,
 
+    /** Identifies Ehlers' __Laguerre Filter__ (LGFIL) indicator. */
+    LaguerreFilter = 164,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

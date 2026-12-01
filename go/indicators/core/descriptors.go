@@ -550,6 +550,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 5 /* Sma */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
 		},
 	},
+	LaguerreFilter: {
+		Identifier: LaguerreFilter, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 2 /* UltimateSmoother */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

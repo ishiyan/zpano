@@ -1345,3 +1345,47 @@ func TestFactoryProjectedMovingAverageStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryLaguerreFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.LaguerreFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "lgfil(40, 0.8)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "lgfil(40, 0.8)")
+	}
+	if got := len(defaultIndicator.Metadata().Outputs); got != 2 {
+		t.Fatalf("len(outputs) = %d, want 2", got)
+	}
+
+	customIndicator, err := factory.New(
+		core.LaguerreFilter,
+		`{"length": 20.5, "gamma": 0, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "lgfil(20.5, 0, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "lgfil(20.5, 0, hl/2)")
+	}
+
+	invalidJSONCases := []string{
+		`{"length": null}`,
+		`{"gamma": null}`,
+		`{"length": 0.5}`,
+		`{"length": 0}`,
+		`{"gamma": -0.1}`,
+		`{"gamma": 1.0}`,
+		`{"length": true}`,
+		`{"gamma": false}`,
+		`{"length": "40"}`,
+		`{"unknownField": 1}`,
+	}
+	for _, payload := range invalidJSONCases {
+		if _, err := factory.New(core.LaguerreFilter, payload); err == nil {
+			t.Fatalf("expected error for payload %s", payload)
+		}
+	}
+}

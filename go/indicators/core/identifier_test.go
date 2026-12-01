@@ -92,6 +92,7 @@ func TestIdentifierString(t *testing.T) {
 		{Reflex, reflex},
 		{Trendflex, trendflex},
 		{ProjectedMovingAverage, projectedMovingAverage},
+		{LaguerreFilter, laguerreFilter},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -296,6 +297,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{Reflex, true},
 		{Trendflex, true},
 		{ProjectedMovingAverage, true},
+		{LaguerreFilter, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -504,6 +506,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{Reflex, dqs + reflex + dqs, true},
 		{Trendflex, dqs + trendflex + dqs, true},
 		{ProjectedMovingAverage, dqs + projectedMovingAverage + dqs, true},
+		{LaguerreFilter, dqs + laguerreFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -725,6 +728,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{Reflex, dqs + reflex + dqs, true},
 		{Trendflex, dqs + trendflex + dqs, true},
 		{ProjectedMovingAverage, dqs + projectedMovingAverage + dqs, true},
+		{LaguerreFilter, dqs + laguerreFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

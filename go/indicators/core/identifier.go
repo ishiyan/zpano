@@ -254,10 +254,13 @@ const (
 	// ProjectedMovingAverage identifies Ehlers' Projected Moving Average (PMA) indicator.
 	ProjectedMovingAverage Identifier = 164
 
+	// LaguerreFilter identifies Ehlers' Laguerre Filter (LGFIL) indicator.
+	LaguerreFilter Identifier = 165
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 25
+	OnBalanceVolume Identifier = iota - 26
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -308,7 +311,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 43
+	NewMovingAverage Identifier = iota - 44
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -559,7 +562,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 165
+	last Identifier = 166
 )
 
 const (
@@ -654,6 +657,7 @@ const (
 	reflex                                         = "reflex"
 	trendflex                                      = "trendflex"
 	projectedMovingAverage                         = "projectedMovingAverage"
+	laguerreFilter                                 = "laguerreFilter"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -935,6 +939,8 @@ func (i Identifier) String() string {
 		return trendflex
 	case ProjectedMovingAverage:
 		return projectedMovingAverage
+	case LaguerreFilter:
+		return laguerreFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1330,6 +1336,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = Trendflex
 	case projectedMovingAverage:
 		*i = ProjectedMovingAverage
+	case laguerreFilter:
+		*i = LaguerreFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

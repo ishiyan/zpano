@@ -47,3 +47,4 @@ pub mod cybernetic_oscillator;
 pub mod reflex;
 pub mod trendflex;
 pub mod projected_moving_average;
+pub mod laguerre_filter;

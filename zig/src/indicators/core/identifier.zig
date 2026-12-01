@@ -176,6 +176,8 @@ pub const Identifier = enum(u8) {
     trendflex = 162,
     /// Identifies Ehlers' Projected Moving Average (PMA) indicator.
     projected_moving_average = 163,
+    /// Identifies Ehlers' Laguerre Filter (LGFIL) indicator.
+    laguerre_filter = 164,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -496,6 +498,7 @@ pub const Identifier = enum(u8) {
             .reflex => "reflex",
             .trendflex => "trendflex",
             .projected_moving_average => "projectedMovingAverage",
+            .laguerre_filter => "laguerreFilter",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -713,6 +716,7 @@ pub const Identifier = enum(u8) {
             .{ "reflex", Identifier.reflex },
             .{ "trendflex", Identifier.trendflex },
             .{ "projectedMovingAverage", Identifier.projected_moving_average },
+            .{ "laguerreFilter", Identifier.laguerre_filter },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

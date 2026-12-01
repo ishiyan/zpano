@@ -332,6 +332,10 @@ _descriptors: dict[Id, Descriptor] = {
          _o(2, S.SCALAR, R.FORECAST, P.PRICE),
          _o(3, S.SCALAR, R.SIGNAL, P.OWN),
          _o(4, S.SCALAR, R.SMOOTHER, P.PRICE)]),
+    Id.LAGUERRE_FILTER: _d(
+        Id.LAGUERRE_FILTER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE),
+         _o(1, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

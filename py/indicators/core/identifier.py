@@ -276,6 +276,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Projected Moving Average (PMA) indicator.
     PROJECTED_MOVING_AVERAGE = 163
 
+    # Identifies Ehlers' Laguerre Filter (LGFIL) indicator.
+    LAGUERRE_FILTER = 164
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

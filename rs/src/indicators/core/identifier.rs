@@ -202,6 +202,8 @@ pub enum Identifier {
     Trendflex = 162,
     /// Identifies Ehlers' Projected Moving Average (PMA) indicator.
     ProjectedMovingAverage = 163,
+    /// Identifies Ehlers' Laguerre Filter (LGFIL) indicator.
+    LaguerreFilter = 164,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -510,6 +512,7 @@ impl Identifier {
             Self::Reflex => "reflex",
             Self::Trendflex => "trendflex",
             Self::ProjectedMovingAverage => "projectedMovingAverage",
+            Self::LaguerreFilter => "laguerreFilter",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -691,6 +694,7 @@ impl Identifier {
             "reflex" => Some(Self::Reflex),
             "trendflex" => Some(Self::Trendflex),
             "projectedMovingAverage" => Some(Self::ProjectedMovingAverage),
+            "laguerreFilter" => Some(Self::LaguerreFilter),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),
