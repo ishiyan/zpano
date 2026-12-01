@@ -180,6 +180,7 @@ import { Reflex } from '../john-ehlers/reflex/reflex.js';
 import { Trendflex } from '../john-ehlers/trendflex/trendflex.js';
 import { ProjectedMovingAverage } from '../john-ehlers/projected-moving-average/projected-moving-average.js';
 import { LaguerreFilter } from '../john-ehlers/laguerre-filter/laguerre-filter.js';
+import { LaguerreOscillator } from '../john-ehlers/laguerre-oscillator/laguerre-oscillator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -689,6 +690,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.LaguerreFilter:
             if (isEmpty(p)) return LaguerreFilter.default();
             return LaguerreFilter.fromParams(p as any);
+
+        case IndicatorIdentifier.LaguerreOscillator:
+            if (isEmpty(p)) return LaguerreOscillator.default();
+            return LaguerreOscillator.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

@@ -1389,3 +1389,42 @@ func TestFactoryLaguerreFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryLaguerreOscillatorStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.LaguerreOscillator, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "lgosc(30, 0.5)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "lgosc(30, 0.5)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Laguerre Oscillator lgosc(30, 0.5)" {
+		t.Fatalf("default description = %q, want %q", got, "Laguerre Oscillator lgosc(30, 0.5)")
+	}
+
+	customIndicator, err := factory.New(core.LaguerreOscillator, `{"length": 20.5, "gamma": 0, "barComponent": "median"}`)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "lgosc(20.5, 0, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "lgosc(20.5, 0, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"length": null}`,
+		`{"gamma": null}`,
+		`{"length": true}`,
+		`{"gamma": false}`,
+		`{"length": 0.5}`,
+		`{"gamma": 1.0}`,
+		`{"gamma": -0.1}`,
+		`{"length": "30"}`,
+	} {
+		if _, err := factory.New(core.LaguerreOscillator, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

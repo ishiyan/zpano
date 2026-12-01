@@ -246,6 +246,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Laguerre Filter__ (LGFIL) indicator. */
     LaguerreFilter = 164,
 
+    /** Identifies Ehlers' __Laguerre Oscillator__ (LGOSC) indicator. */
+    LaguerreOscillator = 165,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

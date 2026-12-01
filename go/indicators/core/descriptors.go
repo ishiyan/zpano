@@ -558,6 +558,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 2 /* UltimateSmoother */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
 		},
 	},
+	LaguerreOscillator: {
+		Identifier: LaguerreOscillator, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

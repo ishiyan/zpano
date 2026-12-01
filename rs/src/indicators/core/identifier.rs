@@ -204,6 +204,8 @@ pub enum Identifier {
     ProjectedMovingAverage = 163,
     /// Identifies Ehlers' Laguerre Filter (LGFIL) indicator.
     LaguerreFilter = 164,
+    /// Identifies Ehlers' Laguerre Oscillator (LGOSC) indicator.
+    LaguerreOscillator = 165,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -513,6 +515,7 @@ impl Identifier {
             Self::Trendflex => "trendflex",
             Self::ProjectedMovingAverage => "projectedMovingAverage",
             Self::LaguerreFilter => "laguerreFilter",
+            Self::LaguerreOscillator => "laguerreOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -695,6 +698,7 @@ impl Identifier {
             "trendflex" => Some(Self::Trendflex),
             "projectedMovingAverage" => Some(Self::ProjectedMovingAverage),
             "laguerreFilter" => Some(Self::LaguerreFilter),
+            "laguerreOscillator" => Some(Self::LaguerreOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

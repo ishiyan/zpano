@@ -279,6 +279,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Laguerre Filter (LGFIL) indicator.
     LAGUERRE_FILTER = 164
 
+    # Identifies Ehlers' Laguerre Oscillator (LGOSC) indicator.
+    LAGUERRE_OSCILLATOR = 165
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

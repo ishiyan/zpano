@@ -193,6 +193,9 @@ use crate::indicators::john_ehlers::reflex::{Reflex, ReflexParams};
 use crate::indicators::john_ehlers::trendflex::{Trendflex, TrendflexParams};
 use crate::indicators::john_ehlers::projected_moving_average::{ProjectedMovingAverage, ProjectedMovingAverageParams};
 use crate::indicators::john_ehlers::laguerre_filter::{LaguerreFilter, LaguerreFilterParams};
+use crate::indicators::john_ehlers::laguerre_oscillator::{
+    LaguerreOscillator, LaguerreOscillatorParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3151,6 +3154,56 @@ pub fn create_indicator(
             }
             Ok(Box::new(LaguerreFilter::new(&options)?))
         }
+        Identifier::LaguerreOscillator => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(LaguerreOscillator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = LaguerreOscillatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.length = *number;
+                        }
+                        _ => return Err("length must be a finite real >= 1".to_string()),
+                    },
+                    "gamma" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.gamma = *number;
+                        }
+                        _ => return Err("gamma must satisfy 0 <= gamma < 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(LaguerreOscillator::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -5384,6 +5437,44 @@ mod tests {
             assert!(
                 create_indicator(Identifier::LaguerreFilter, bad_lgfil_json).is_err(),
                 "expected error for {bad_lgfil_json}"
+            );
+        }
+
+        let lgosc_default = create_indicator(Identifier::LaguerreOscillator, "{}").unwrap();
+        assert_eq!(lgosc_default.metadata().mnemonic, "lgosc(30, 0.5)");
+        assert_eq!(
+            lgosc_default.metadata().description,
+            "Laguerre Oscillator lgosc(30, 0.5)"
+        );
+        assert_eq!(lgosc_default.metadata().outputs.len(), 1);
+
+        let lgosc_custom = create_indicator(
+            Identifier::LaguerreOscillator,
+            r#"{"length": 20.5, "gamma": 0, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(lgosc_custom.metadata().mnemonic, "lgosc(20.5, 0, hl/2)");
+
+        for bad_lgosc_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"length": null}"#,
+            r#"{"length": true}"#,
+            r#"{"length": 0.5}"#,
+            r#"{"length": 0}"#,
+            r#"{"length": -5}"#,
+            r#"{"length": "30"}"#,
+            r#"{"gamma": null}"#,
+            r#"{"gamma": true}"#,
+            r#"{"gamma": -0.1}"#,
+            r#"{"gamma": 1.0}"#,
+            r#"{"gamma": 1.5}"#,
+            r#"{"gamma": "0.5"}"#,
+            r#"{"length": 20, "length": 30}"#,
+            r#"{"gamma": 0.5, "gamma": 0.8}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::LaguerreOscillator, bad_lgosc_json).is_err(),
+                "expected error for {bad_lgosc_json}"
             );
         }
     }
