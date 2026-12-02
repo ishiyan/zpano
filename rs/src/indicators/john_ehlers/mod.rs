@@ -50,3 +50,4 @@ pub mod projected_moving_average;
 pub mod laguerre_filter;
 pub mod laguerre_oscillator;
 pub mod moving_average_difference;
+pub mod moving_average_difference_hann;

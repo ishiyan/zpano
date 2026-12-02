@@ -160,6 +160,7 @@ pub const projected_moving_average = @import("john_ehlers/projected_moving_avera
 pub const laguerre_filter = @import("john_ehlers/laguerre_filter/laguerre_filter.zig");
 pub const laguerre_oscillator = @import("john_ehlers/laguerre_oscillator/laguerre_oscillator.zig");
 pub const moving_average_difference = @import("john_ehlers/moving_average_difference/moving_average_difference.zig");
+pub const moving_average_difference_hann = @import("john_ehlers/moving_average_difference_hann/moving_average_difference_hann.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -333,6 +334,7 @@ comptime {
     _ = laguerre_filter;
     _ = laguerre_oscillator;
     _ = moving_average_difference;
+    _ = moving_average_difference_hann;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

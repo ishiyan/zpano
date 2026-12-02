@@ -2955,7 +2955,27 @@
     ]
   }
 
-[111] alma(9, 6, 0.85)
+[111] madh(8, 27)
+  Identifier:  MovingAverageDifferenceHann
+  Description: Moving Average Difference Hann madh(8, 27)
+  Outputs (1):
+    [0] kind=0 shape=0 mnemonic="madh(8, 27)" description="Moving Average Difference Hann madh(8, 27)"
+  Full metadata JSON:
+  {
+    "identifier": 167,
+    "mnemonic": "madh(8, 27)",
+    "description": "Moving Average Difference Hann madh(8, 27)",
+    "outputs": [
+      {
+        "kind": 0,
+        "shape": 0,
+        "mnemonic": "madh(8, 27)",
+        "description": "Moving Average Difference Hann madh(8, 27)"
+      }
+    ]
+  }
+
+[112] alma(9, 6, 0.85)
   Identifier:  ArnaudLegouxMovingAverage
   Description: Arnaud Legoux moving average alma(9, 6, 0.85)
   Outputs (1):
@@ -2975,7 +2995,7 @@
     ]
   }
 
-[112] nma(32, 8, 3)
+[113] nma(32, 8, 3)
   Identifier:  NewMovingAverage
   Description: New moving average nma(32, 8, 3)
   Outputs (1):
@@ -2995,7 +3015,7 @@
     ]
   }
 
-[113] fdi(30)
+[114] fdi(30)
   Identifier:  FractalDimensionIndex
   Description: Fractal dimension index fdi(30)
   Outputs (1):
@@ -3015,7 +3035,7 @@
     ]
   }
 
-[114] rsfrasma(64,30,1.0)
+[115] rsfrasma(64,30,1.0)
   Identifier:  RescaledFractalAdaptiveSimpleMovingAverage
   Description: RS fractal adaptive simple moving average rsfrasma(64,30,1.0)
   Outputs (1):
@@ -3035,7 +3055,7 @@
     ]
   }
 
-[115] fgdi(30)
+[116] fgdi(30)
   Identifier:  FractalGraphDimensionIndex
   Description: Fractal graph dimension index fgdi(30)
   Outputs (5):
@@ -3083,7 +3103,7 @@
     ]
   }
 
-[116] frasma(30,20)
+[117] frasma(30,20)
   Identifier:  FractalAdaptiveSimpleMovingAverage
   Description: Fractal adaptive simple moving average frasma(30,20)
   Outputs (1):
@@ -3103,7 +3123,7 @@
     ]
   }
 
-[117] frasma2(30,20)
+[118] frasma2(30,20)
   Identifier:  FractalAdaptiveSimpleMovingAverage2
   Description: Fractal adaptive simple moving average 2 frasma2(30,20)
   Outputs (1):
@@ -3123,7 +3143,7 @@
     ]
   }
 
-[118] fban(30,20,2)
+[119] fban(30,20,2)
   Identifier:  FractalBands
   Description: Fractal bands fban(30,20,2)
   Outputs (4):
@@ -3164,7 +3184,7 @@
     ]
   }
 
-[119] fbanha(30,30,2,0.5,0.07)
+[120] fbanha(30,30,2,0.5,0.07)
   Identifier:  FractalBandsHybrideAdaptive
   Description: Fractal bands hybride adaptive fbanha(30,30,2,0.5,0.07)
   Outputs (4):
@@ -3205,7 +3225,7 @@
     ]
   }
 
-[120] fctban(30,1)
+[121] fctban(30,1)
   Identifier:  FractionalBands
   Description: Fractional bands fctban(30,1)
   Outputs (4):
@@ -3246,7 +3266,7 @@
     ]
   }
 
-[121] hurdif(30)
+[122] hurdif(30)
   Identifier:  HurstDifference
   Description: Hurst difference hurdif(30)
   Outputs (2):
@@ -3273,7 +3293,7 @@
     ]
   }
 
-[122] stc(23,50,10,0.50)
+[123] stc(23,50,10,0.50)
   Identifier:  SchaffTrendCycle
   Description: Schaff Trend Cycle stc(23,50,10,0.50)
   Outputs (3):
@@ -3307,7 +3327,7 @@
     ]
   }
 
-[123] aema(0.50,0.05,1.00,3)
+[124] aema(0.50,0.05,1.00,3)
   Identifier:  AdaptiveExponentialMovingAverage
   Description: Adaptive Exponential Moving Average aema(0.50,0.05,1.00,3)
   Outputs (3):
@@ -3341,7 +3361,7 @@
     ]
   }
 
-[124] iswp(0,4.00,50.00,20.00,0.01)
+[125] iswp(0,4.00,50.00,20.00,0.01)
   Identifier:  InstantaneousSineWavePeriod
   Description: Instantaneous Sine Wave Period iswp(0,4.00,50.00,20.00,0.01)
   Outputs (7):
@@ -3403,7 +3423,7 @@
     ]
   }
 
-[125] pfd(3,1,6)
+[126] pfd(3,1,6)
   Identifier:  PolynomialFitDerivative
   Description: Polynomial fit derivative pfd(3,1,6)
   Outputs (1):
@@ -3423,7 +3443,7 @@
     ]
   }
 
-[126] mhw(mid)
+[127] mhw(mid)
   Identifier:  MexicanHatWavelet
   Description: Mexican hat wavelet mhw(mid)
   Outputs (1):
@@ -3443,7 +3463,7 @@
     ]
   }
 
-[127] swb(mid)
+[128] swb(mid)
   Identifier:  SincWaveletBandpass
   Description: Sinc wavelet band-pass swb(mid)
   Outputs (1):
@@ -3463,7 +3483,7 @@
     ]
   }
 
-[128] mema(6,3,1)
+[129] mema(6,3,1)
   Identifier:  ModifiedExponentialMovingAverage
   Description: Modified exponential moving average mema(6,3,1)
   Outputs (1):
@@ -3483,7 +3503,7 @@
     ]
   }
 
-[129] vcema(6,3)
+[130] vcema(6,3)
   Identifier:  VelocityCorrectedExponentialMovingAverage
   Description: Velocity-corrected exponential moving average vcema(6,3)
   Outputs (1):
@@ -3503,7 +3523,7 @@
     ]
   }
 
-[130] pof(3,1,0)
+[131] pof(3,1,0)
   Identifier:  PolynomialForecast
   Description: Polynomial forecast pof(3,1,0)
   Outputs (1):
@@ -3523,7 +3543,7 @@
     ]
   }
 
-[131] pvtx
+[132] pvtx
   Identifier:  ParabolicVertex
   Description: Parabolic vertex pvtx
   Outputs (1):
@@ -3543,7 +3563,7 @@
     ]
   }
 
-[132] cvtx
+[133] cvtx
   Identifier:  CubicVertex
   Description: Cubic vertex cvtx
   Outputs (2):
@@ -3570,7 +3590,7 @@
     ]
   }
 
-[133] qpl(100,21,100,0.21)
+[134] qpl(100,21,100,0.21)
   Identifier:  QuantumPriceLevels
   Description: Quantum price levels qpl(100,21,100,0.21)
   Outputs (5):
@@ -3618,7 +3638,7 @@
     ]
   }
 
-[134] mmm(5,50,3)
+[135] mmm(5,50,3)
   Identifier:  MovingMiniMax
   Description: Moving mini-max mmm(5,50,3)
   Outputs (6):
@@ -3673,7 +3693,7 @@
     ]
   }
 
-[135] tsi(2,20,5,3)
+[136] tsi(2,20,5,3)
   Identifier:  TrueStrengthIndex
   Description: True Strength Index tsi(2,20,5,3)
   Outputs (2):
@@ -3700,7 +3720,7 @@
     ]
   }
 
-[136] ergodic(2,20,5,3,3)
+[137] ergodic(2,20,5,3,3)
   Identifier:  ErgodicOscillator
   Description: Ergodic Oscillator ergodic(2,20,5,3,3)
   Outputs (2):
@@ -3727,7 +3747,7 @@
     ]
   }
 
-[137] mdi(20,5,3)
+[138] mdi(20,5,3)
   Identifier:  MeanDeviationIndex
   Description: Mean Deviation Index mdi(20,5,3)
   Outputs (2):
@@ -3754,7 +3774,7 @@
     ]
   }
 
-[138] macdi(20,5,3)
+[139] macdi(20,5,3)
   Identifier:  MacdIndex
   Description: MACD Index macdi(20,5,3)
   Outputs (2):
@@ -3781,7 +3801,7 @@
     ]
   }
 
-[139] dm(2,2,14)
+[140] dm(2,2,14)
   Identifier:  DoubleSmoothedMomenta
   Description: Double-Smoothed Momenta dm(2,2,14)
   Outputs (1):
@@ -3801,7 +3821,7 @@
     ]
   }
 
-[140] cmi(20,5,3,3)
+[141] cmi(20,5,3,3)
   Identifier:  CandlestickMomentumIndex
   Description: Candlestick Momentum Index cmi(20,5,3,3)
   Outputs (2):
@@ -3828,7 +3848,7 @@
     ]
   }
 
-[141] csi(20,5,3,3)
+[142] csi(20,5,3,3)
   Identifier:  CandlestickStrengthIndex
   Description: Candlestick Strength Index csi(20,5,3,3)
   Outputs (2):
@@ -3855,7 +3875,7 @@
     ]
   }
 
-[142] smi(5,20,5,3,3)
+[143] smi(5,20,5,3,3)
   Identifier:  StochasticMomentumIndex
   Description: Stochastic Momentum Index smi(5,20,5,3,3)
   Outputs (2):
@@ -3882,7 +3902,7 @@
     ]
   }
 
-[143] dss(5,7,3,3)
+[144] dss(5,7,3,3)
   Identifier:  DoubleSmoothedStochastic
   Description: Double Smoothed Stochastic dss(5,7,3,3)
   Outputs (2):
@@ -3909,7 +3929,7 @@
     ]
   }
 
-[144] dti(2,20,5,3,3)
+[145] dti(2,20,5,3,3)
   Identifier:  DirectionalTrendIndex
   Description: Directional Trend Index dti(2,20,5,3,3)
   Outputs (2):
@@ -3936,7 +3956,7 @@
     ]
   }
 
-[145] tvi(12,12,1)
+[146] tvi(12,12,1)
   Identifier:  TickVolumeIndicator
   Description: Tick Volume Indicator tvi(12,12,1)
   Outputs (1):
@@ -3956,7 +3976,7 @@
     ]
   }
 
-[146] sdtsi(2,32,32,7,32,7)
+[147] sdtsi(2,32,32,7,32,7)
   Identifier:  SlopeDivergenceTsiFilter
   Description: Slope Divergence TSI Filter sdtsi(2,32,32,7,32,7)
   Outputs (1):
@@ -3976,7 +3996,7 @@
     ]
   }
 
-[147] atf.tsi(2,32,32)
+[148] atf.tsi(2,32,32)
   Identifier:  AdxTypeFilter
   Description: ADX-Type Filter atf.tsi(2,32,32)
   Outputs (1):
@@ -3996,7 +4016,7 @@
     ]
   }
 
-[148] atf.smi(32,32,32)
+[149] atf.smi(32,32,32)
   Identifier:  AdxTypeFilter
   Description: ADX-Type Filter atf.smi(32,32,32)
   Outputs (1):
@@ -4016,7 +4036,7 @@
     ]
   }
 
-[149] ntf.tsi(2,32,13,3)
+[150] ntf.tsi(2,32,13,3)
   Identifier:  NonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tsi(2,32,13,3)
   Outputs (1):
@@ -4036,7 +4056,7 @@
     ]
   }
 
-[150] ntf.smi(32,64,7,1)
+[151] ntf.smi(32,64,7,1)
   Identifier:  NonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.smi(32,64,7,1)
   Outputs (1):
@@ -4056,7 +4076,7 @@
     ]
   }
 
-[151] ntf.dti(2,28,28,5)
+[152] ntf.dti(2,28,28,5)
   Identifier:  NonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.dti(2,28,28,5)
   Outputs (1):
@@ -4076,7 +4096,7 @@
     ]
   }
 
-[152] ntf.tvi(32,32,5)
+[153] ntf.tvi(32,32,5)
   Identifier:  NonambiguousTrendFilter
   Description: Nonambiguous Trend Filter ntf.tvi(32,32,5)
   Outputs (1):
@@ -4096,7 +4116,7 @@
     ]
   }
 
-[153] bps(20,5,0)
+[154] bps(20,5,0)
   Identifier:  BartelsPeriodicityScore
   Description: Bartels periodicity score bps(20,5,0)
   Outputs (3):
@@ -4130,7 +4150,7 @@
     ]
   }
 
-[154] cscan(200,5,80,1600,49,2,3,2,5)
+[155] cscan(200,5,80,1600,49,2,3,2,5)
   Identifier:  CompleteCycleScanner
   Description: Complete cycle scanner cscan(200,5,80,1600,49,2,3,2,5)
   Outputs (4):
@@ -4171,7 +4191,7 @@
     ]
   }
 
-[155] ccyc(100,20_40,1600)
+[156] ccyc(100,20_40,1600)
   Identifier:  CompositeCycle
   Description: Composite cycle ccyc(100,20_40,1600)
   Outputs (3):
@@ -4205,7 +4225,7 @@
     ]
   }
 
-[156] cphase(200,5,80,1600,49,2,3,2,5)
+[157] cphase(200,5,80,1600,49,2,3,2,5)
   Identifier:  CyclePhaseScore
   Description: Cycle phase score cphase(200,5,80,1600,49,2,3,2,5)
   Outputs (3):
@@ -4239,7 +4259,7 @@
     ]
   }
 
-[157] cpol(100,20,40,1600,0)
+[158] cpol(100,20,40,1600,0)
   Identifier:  CyclePolarity
   Description: Cycle polarity cpol(100,20,40,1600,0)
   Outputs (5):
@@ -4287,7 +4307,7 @@
     ]
   }
 
-[158] cstr(100,20,1600)
+[159] cstr(100,20,1600)
   Identifier:  CycleStrength
   Description: Cycle strength cstr(100,20,1600)
   Outputs (3):
@@ -4321,7 +4341,7 @@
     ]
   }
 
-[159] csmo(50,160,1600,34,10)
+[160] csmo(50,160,1600,34,10)
   Identifier:  CycleSwingMomentum
   Description: Cycle swing momentum csmo(50,160,1600,34,10)
   Outputs (5):
@@ -4369,7 +4389,7 @@
     ]
   }
 
-[160] crsi(20,10,10)
+[161] crsi(20,10,10)
   Identifier:  CyclicSmoothedRelativeStrengthIndex
   Description: Cyclic smoothed relative strength index crsi(20,10,10)
   Outputs (4):
@@ -4410,7 +4430,7 @@
     ]
   }
 
-[161] dro(3,50,30,15,1)
+[162] dro(3,50,30,15,1)
   Identifier:  DetrendedRhythmOscillators
   Description: Detrended rhythm oscillators dro(3,50,30,15,1)
   Outputs (5):
@@ -4458,7 +4478,7 @@
     ]
   }
 
-[162] dmv(200,5,80,1600,49,2,3,2,5)
+[163] dmv(200,5,80,1600,49,2,3,2,5)
   Identifier:  DominantMarketVibration
   Description: Dominant market vibration dmv(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4534,7 +4554,7 @@
     ]
   }
 
-[163] dce(200,5,80,1600,49,2,3,2,5)
+[164] dce(200,5,80,1600,49,2,3,2,5)
   Identifier:  DynamicCycleExplorer
   Description: Dynamic cycle explorer dce(200,5,80,1600,49,2,3,2,5)
   Outputs (9):
@@ -4610,7 +4630,7 @@
     ]
   }
 
-[164] gcs(128,5,50,1,1600)
+[165] gcs(128,5,50,1,1600)
   Identifier:  GoertzelCycleSpectrum
   Description: Goertzel cycle spectrum gcs(128,5,50,1,1600)
   Outputs (6):
@@ -4665,7 +4685,7 @@
     ]
   }
 
-[165] hpsd(50,1600)
+[166] hpsd(50,1600)
   Identifier:  HodrickPrescottSmoothingAndDetrending
   Description: Hodrick prescott smoothing and detrending hpsd(50,1600)
   Outputs (2):
@@ -4692,7 +4712,7 @@
     ]
   }
 
-[166] mrsi(13,6939,4016,2922)
+[167] mrsi(13,6939,4016,2922)
   Identifier:  MetonicRelativeStrengthIndex
   Description: Metonic relative strength index mrsi(13,6939,4016,2922)
   Outputs (2):
@@ -4719,7 +4739,7 @@
     ]
   }
 
-[167] msent(13,6939,4016,2922,0)
+[168] msent(13,6939,4016,2922,0)
   Identifier:  MetonicSentimentIndex
   Description: Metonic sentiment index msent(13,6939,4016,2922,0)
   Outputs (4):
@@ -4760,7 +4780,7 @@
     ]
   }
 
-[168] mwillr(13,6939,4016,2922)
+[169] mwillr(13,6939,4016,2922)
   Identifier:  MetonicWilliamsPercentR
   Description: Metonic williams percent r mwillr(13,6939,4016,2922)
   Outputs (2):
@@ -4787,7 +4807,7 @@
     ]
   }
 
-[169] phosc(200,5,30,31,80,1600,49,2)
+[170] phosc(200,5,30,31,80,1600,49,2)
   Identifier:  PhasingOscillator
   Description: Phasing oscillator phosc(200,5,30,31,80,1600,49,2)
   Outputs (5):
@@ -4835,7 +4855,7 @@
     ]
   }
 
-[170] lzlema(13)
+[171] lzlema(13)
   Identifier:  LarsVonThienenZeroLagExponentialMovingAverage
   Description: Zero lag exponential moving average lzlema(13)
   Outputs (1):
@@ -4970,6 +4990,7 @@ Bar[  0] 2020-01-02  O=91.5000 H=93.2500 L=90.7500 C=91.5000 V=4077500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=5.7188 lgfil-ulsm(40, 0.8)=91.5000
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -5143,6 +5164,7 @@ Bar[  1] 2020-01-03  O=91.5000 H=94.9400 L=91.4050 C=94.8150 V=4955900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=10.5009 lgfil-ulsm(40, 0.8)=94.8150
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -5316,6 +5338,7 @@ Bar[  2] 2020-01-04  O=94.8150 H=96.3750 L=94.2500 C=94.3750 V=4775300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=15.6717 lgfil-ulsm(40, 0.8)=94.3750
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -5489,6 +5512,7 @@ Bar[  3] 2020-01-05  O=94.3750 H=96.1900 L=93.5000 C=95.0950 V=4155300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=21.1191 lgfil-ulsm(40, 0.8)=94.0569
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -5662,6 +5686,7 @@ Bar[  4] 2020-01-06  O=95.0950 H=96.0000 L=92.8150 C=93.7800 V=4593100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=26.6784 lgfil-ulsm(40, 0.8)=93.7547
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -5835,6 +5860,7 @@ Bar[  5] 2020-01-07  O=93.7800 H=94.7200 L=93.5000 C=94.6250 V=3631300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=32.2163 lgfil-ulsm(40, 0.8)=93.4783
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -6008,6 +6034,7 @@ Bar[  6] 2020-01-08  O=94.6250 H=95.0000 L=92.0000 C=92.5300 V=3382800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=37.6221 lgfil-ulsm(40, 0.8)=93.1415
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -6181,6 +6208,7 @@ Bar[  7] 2020-01-09  O=92.5300 H=93.7200 L=89.7500 C=92.7500 V=4954200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=42.8071 lgfil-ulsm(40, 0.8)=92.6844
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=false alma(9, 6, 0.85)=NaN
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -6354,6 +6382,7 @@ Bar[  8] 2020-01-10  O=92.7500 H=92.4700 L=89.4400 C=90.3150 V=4500000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=47.7037 lgfil-ulsm(40, 0.8)=92.0845
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.5191
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -6527,6 +6556,7 @@ Bar[  9] 2020-01-11  O=90.3150 H=92.7500 L=90.6250 C=92.4700 V=3397500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=52.2768 lgfil-ulsm(40, 0.8)=91.5625
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.0399
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -6700,6 +6730,7 @@ Bar[ 10] 2020-01-12  O=92.4700 H=96.2500 L=92.7500 C=96.1250 V=4204500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=56.5435 lgfil-ulsm(40, 0.8)=91.7514
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.7821
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -6873,6 +6904,7 @@ Bar[ 11] 2020-01-13  O=96.1250 H=99.6250 L=96.3150 C=97.2500 V=6321400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=60.5148 lgfil-ulsm(40, 0.8)=92.4614
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.3251
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -7046,6 +7078,7 @@ Bar[ 12] 2020-01-14  O=97.2500 H=99.1250 L=96.0300 C=98.5000 V=10203600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=64.1984 lgfil-ulsm(40, 0.8)=93.3730
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.0899
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -7219,6 +7252,7 @@ Bar[ 13] 2020-01-15  O=98.5000 H=92.7500 L=88.8150 C=89.8750 V=19043900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=67.5492 lgfil-ulsm(40, 0.8)=93.4271
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.4857
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -7392,6 +7426,7 @@ Bar[ 14] 2020-01-16  O=89.8750 H=91.3150 L=86.7500 C=91.0000 V=11692000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=70.5449 lgfil-ulsm(40, 0.8)=92.6988
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=93.8500
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -7565,6 +7600,7 @@ Bar[ 15] 2020-01-17  O=91.0000 H=93.2500 L=90.9400 C=92.8150 V=9553300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=73.2342 lgfil-ulsm(40, 0.8)=92.3747
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.6100
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -7738,6 +7774,7 @@ Bar[ 16] 2020-01-18  O=92.8150 H=93.4050 L=88.9050 C=89.1550 V=8920300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=75.6160 lgfil-ulsm(40, 0.8)=91.9110
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.4582
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -7911,6 +7948,7 @@ Bar[ 17] 2020-01-19  O=89.1550 H=90.6550 L=88.7800 C=89.3450 V=5970900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=77.6918 lgfil-ulsm(40, 0.8)=91.1543
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.6023
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -8084,6 +8122,7 @@ Bar[ 18] 2020-01-20  O=89.3450 H=91.9700 L=89.2500 C=91.6250 V=5062300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=79.5070 lgfil-ulsm(40, 0.8)=90.7660
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4230
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -8257,6 +8296,7 @@ Bar[ 19] 2020-01-21  O=91.6250 H=92.2500 L=89.7500 C=89.8750 V=3705600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=81.0834 lgfil-ulsm(40, 0.8)=90.5046
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=false madh(8, 27)=NaN
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.3273
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -8430,6 +8470,7 @@ Bar[ 20] 2020-01-22  O=89.8750 H=90.3450 L=87.5000 C=88.3750 V=5865600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=82.4227 lgfil-ulsm(40, 0.8)=89.9590
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.0855
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.9268
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -8603,6 +8644,7 @@ Bar[ 21] 2020-01-23  O=88.3750 H=88.5000 L=86.5300 C=87.6250 V=5603000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=83.5406 lgfil-ulsm(40, 0.8)=89.2672
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=false mad(8, 23)=NaN
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.2031
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.1547
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -8776,6 +8818,7 @@ Bar[ 22] 2020-01-24  O=87.6250 H=88.2500 L=84.6250 C=84.7800 V=5811900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=84.4411 lgfil-ulsm(40, 0.8)=88.3073
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.1631
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.4740
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7653
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -8949,6 +8992,7 @@ Bar[ 23] 2020-01-25  O=84.7800 H=85.5000 L=82.2800 C=83.0000 V=8483800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.1237 lgfil-ulsm(40, 0.8)=87.0059
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.1104
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.9865
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.0321
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -9122,6 +9166,7 @@ Bar[ 24] 2020-01-26  O=83.0000 H=84.4400 L=81.5650 C=83.5000 V=5995200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.6116 lgfil-ulsm(40, 0.8)=85.7604
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.3680
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.7994
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.6495
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -9295,6 +9340,7 @@ Bar[ 25] 2020-01-27  O=83.5000 H=84.7500 L=80.8750 C=81.3750 V=5408800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.9190 lgfil-ulsm(40, 0.8)=84.5368
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.8706
+  madh(8, 27)                                   primed=true  madh(8, 27)=-5.7897
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=83.3811
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -9468,6 +9514,7 @@ Bar[ 26] 2020-01-28  O=81.3750 H=84.4400 L=81.2500 C=84.4400 V=5430500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.0784 lgfil-ulsm(40, 0.8)=83.6094
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.3776
+  madh(8, 27)                                   primed=true  madh(8, 27)=-6.5911
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=83.1226
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -9641,6 +9688,7 @@ Bar[ 27] 2020-01-29  O=84.4400 H=89.4050 L=84.0650 C=89.2500 V=6283800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.1623 lgfil-ulsm(40, 0.8)=83.6790
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.2573
+  madh(8, 27)                                   primed=true  madh(8, 27)=-6.7438
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.4884
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -9814,6 +9862,7 @@ Bar[ 28] 2020-01-30  O=89.2500 H=88.1250 L=85.5950 C=86.3750 V=5834800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.1896 lgfil-ulsm(40, 0.8)=84.0081
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.1571
+  madh(8, 27)                                   primed=true  madh(8, 27)=-6.0199
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.7947
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -9987,6 +10036,7 @@ Bar[ 29] 2020-01-31  O=86.3750 H=89.1250 L=85.9700 C=86.2500 V=4515500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.1573 lgfil-ulsm(40, 0.8)=84.0403
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.0597
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.5755
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.5111
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=false fdi(30)=NaN
@@ -10160,6 +10210,7 @@ Bar[ 30] 2020-02-01  O=86.2500 H=87.1550 L=84.4050 C=85.2500 V=4493300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.0817 lgfil-ulsm(40, 0.8)=83.9980
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.6462
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.8790
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.3442
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4932
@@ -10333,6 +10384,7 @@ Bar[ 31] 2020-02-02  O=85.2500 H=87.2500 L=85.0950 C=87.1250 V=4346100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.9845 lgfil-ulsm(40, 0.8)=84.0947
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.9176
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.4131
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.2884
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4879
@@ -10506,6 +10558,7 @@ Bar[ 32] 2020-02-03  O=87.1250 H=87.3750 L=85.5000 C=85.8150 V=3700300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.8787 lgfil-ulsm(40, 0.8)=84.2778
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.2775
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.4243
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.1933
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4906
@@ -10679,6 +10732,7 @@ Bar[ 33] 2020-02-04  O=85.8150 H=88.9700 L=85.5300 C=88.9700 V=4600200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.7844 lgfil-ulsm(40, 0.8)=84.6668
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.8621
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.1253
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.8081
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4992
@@ -10852,6 +10906,7 @@ Bar[ 34] 2020-02-05  O=88.9700 H=90.0000 L=87.8750 C=88.4700 V=4557200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.7221 lgfil-ulsm(40, 0.8)=85.3176
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.8633
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.5682
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.5203
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4967
@@ -11025,6 +11080,7 @@ Bar[ 35] 2020-02-06  O=88.4700 H=89.8450 L=86.5650 C=86.8750 V=4323600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.6773 lgfil-ulsm(40, 0.8)=85.6936
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.6298
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.1426
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7423
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4992
@@ -11198,6 +11254,7 @@ Bar[ 36] 2020-02-07  O=86.8750 H=86.9700 L=84.6550 C=86.8150 V=5237500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.6462 lgfil-ulsm(40, 0.8)=85.8645
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.4154
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.6777
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.5351
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4932
@@ -11371,6 +11428,7 @@ Bar[ 37] 2020-02-08  O=86.8150 H=85.9400 L=83.2500 C=84.8750 V=7404100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.6192 lgfil-ulsm(40, 0.8)=85.8127
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.3082
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.8623
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.7503
   nma(32, 8, 3)                                 primed=false nma(32, 8, 3)=NaN
   fdi(30)                                       primed=true  fdi(30)=1.4985
@@ -11544,6 +11602,7 @@ Bar[ 38] 2020-02-09  O=84.8750 H=84.7500 L=82.5650 C=84.1900 V=4798400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.5826 lgfil-ulsm(40, 0.8)=85.4960
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0297
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.5210
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.7740
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=84.7775
   fdi(30)                                       primed=true  fdi(30)=1.4925
@@ -11717,6 +11776,7 @@ Bar[ 39] 2020-02-10  O=84.1900 H=85.4700 L=83.4400 C=83.8750 V=4372800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.5340 lgfil-ulsm(40, 0.8)=85.1160
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.2342
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.6940
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.8932
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=84.1984
   fdi(30)                                       primed=true  fdi(30)=1.4864
@@ -11890,6 +11950,7 @@ Bar[ 40] 2020-02-11  O=83.8750 H=84.4700 L=82.5300 C=83.3750 V=3872300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.4689 lgfil-ulsm(40, 0.8)=84.7021
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.2876
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.4143
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.1979
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=83.6489
   fdi(30)                                       primed=true  fdi(30)=1.4747
@@ -12063,6 +12124,7 @@ Bar[ 41] 2020-02-12  O=83.3750 H=88.5000 L=85.0650 C=85.5000 V=10750800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.3998 lgfil-ulsm(40, 0.8)=84.5177
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.4834
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.4427
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.2249
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=83.8288
   fdi(30)                                       primed=true  fdi(30)=1.4785
@@ -12236,6 +12298,7 @@ Bar[ 42] 2020-02-13  O=85.5000 H=89.4700 L=86.8750 C=89.1900 V=5804800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.3621 lgfil-ulsm(40, 0.8)=84.9795
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.3441
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.9561
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.4391
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.0085
   fdi(30)                                       primed=true  fdi(30)=1.4878
@@ -12409,6 +12472,7 @@ Bar[ 43] 2020-02-14  O=89.1900 H=90.0000 L=88.5300 C=89.4400 V=3785500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.3712 lgfil-ulsm(40, 0.8)=85.8157
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0247
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.7153
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.0617
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.0479
   fdi(30)                                       primed=true  fdi(30)=1.5425
@@ -12582,6 +12646,7 @@ Bar[ 44] 2020-02-15  O=89.4400 H=92.4400 L=89.2800 C=91.0950 V=5014800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.4327 lgfil-ulsm(40, 0.8)=86.7629
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=0.4216
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.7040
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.7557
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.3387
   fdi(30)                                       primed=true  fdi(30)=1.5448
@@ -12755,6 +12820,7 @@ Bar[ 45] 2020-02-16  O=91.0950 H=91.4400 L=90.1250 C=90.7500 V=3507700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.5511 lgfil-ulsm(40, 0.8)=87.7365
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=0.9703
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.8247
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.8950
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.2721
   fdi(30)                                       primed=true  fdi(30)=1.5386
@@ -12928,6 +12994,7 @@ Bar[ 46] 2020-02-17  O=90.7500 H=92.9700 L=90.7500 C=91.4400 V=4298800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.7234 lgfil-ulsm(40, 0.8)=88.6228
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=1.5882
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.4429
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.6374
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.1223
   fdi(30)                                       primed=true  fdi(30)=1.5492
@@ -13101,6 +13168,7 @@ Bar[ 47] 2020-02-18  O=91.4400 H=91.7200 L=89.0000 C=89.0000 V=4842500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=85.9331 lgfil-ulsm(40, 0.8)=89.2031
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.0456
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.6942
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.5231
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.0767
   fdi(30)                                       primed=true  fdi(30)=1.5594
@@ -13274,6 +13342,7 @@ Bar[ 48] 2020-02-19  O=89.0000 H=91.1550 L=88.5650 C=91.0000 V=3952200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.1746 lgfil-ulsm(40, 0.8)=89.6440
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.6478
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.2888
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4587
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.5618
   fdi(30)                                       primed=true  fdi(30)=1.5580
@@ -13447,6 +13516,7 @@ Bar[ 49] 2020-02-20  O=91.0000 H=91.7500 L=90.0950 C=90.5000 V=3304700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.4517 lgfil-ulsm(40, 0.8)=90.1627
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=3.0524
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.2953
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.4127
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.7959
   fdi(30)                                       primed=true  fdi(30)=1.5564
@@ -13620,6 +13690,7 @@ Bar[ 50] 2020-02-21  O=90.5000 H=90.0000 L=89.0000 C=89.0300 V=3462000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=86.7409 lgfil-ulsm(40, 0.8)=90.3839
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=3.0408
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.9234
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.1398
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.6012
   fdi(30)                                       primed=true  fdi(30)=1.5562
@@ -13793,6 +13864,7 @@ Bar[ 51] 2020-02-22  O=89.0300 H=88.8750 L=86.4700 C=88.8150 V=7253900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.0281 lgfil-ulsm(40, 0.8)=90.3703
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.8271
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.3018
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.6923
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.4408
   fdi(30)                                       primed=true  fdi(30)=1.5541
@@ -13966,6 +14038,7 @@ Bar[ 52] 2020-02-23  O=88.8150 H=89.0000 L=84.0000 C=84.2800 V=9753100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.2786 lgfil-ulsm(40, 0.8)=89.8280
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=1.9556
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.4016
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.2444
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.1456
   fdi(30)                                       primed=true  fdi(30)=1.5624
@@ -14139,6 +14212,7 @@ Bar[ 53] 2020-02-24  O=84.2800 H=85.2500 L=83.3150 C=83.5000 V=5953000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.4615 lgfil-ulsm(40, 0.8)=88.7627
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=1.0092
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.1135
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.4274
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.9727
   fdi(30)                                       primed=true  fdi(30)=1.5577
@@ -14312,6 +14386,7 @@ Bar[ 54] 2020-02-25  O=83.5000 H=83.8150 L=82.0000 C=82.6900 V=5011700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5731 lgfil-ulsm(40, 0.8)=87.6348
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0198
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.5648
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.7069
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.9008
   fdi(30)                                       primed=true  fdi(30)=1.5591
@@ -14485,6 +14560,7 @@ Bar[ 55] 2020-02-26  O=82.6900 H=85.2500 L=83.2500 C=84.7500 V=5910800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.6233 lgfil-ulsm(40, 0.8)=86.7628
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.5751
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.4024
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.0116
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.6641
   fdi(30)                                       primed=true  fdi(30)=1.5587
@@ -14658,6 +14734,7 @@ Bar[ 56] 2020-02-27  O=84.7500 H=86.6250 L=84.7500 C=85.6550 V=4916900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.6308 lgfil-ulsm(40, 0.8)=86.3090
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.1771
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.9196
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.2559
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=85.7642
   fdi(30)                                       primed=true  fdi(30)=1.5798
@@ -14831,6 +14908,7 @@ Bar[ 57] 2020-02-28  O=85.6550 H=87.9400 L=85.2800 C=86.1900 V=4135000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.6032 lgfil-ulsm(40, 0.8)=86.0725
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.6833
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.6871
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=84.9713
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.0096
   fdi(30)                                       primed=true  fdi(30)=1.5569
@@ -15004,6 +15082,7 @@ Bar[ 58] 2020-02-29  O=86.1900 H=89.3750 L=87.1900 C=88.9400 V=4054200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5654 lgfil-ulsm(40, 0.8)=86.2251
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.7975
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.5221
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.2205
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.9165
   fdi(30)                                       primed=true  fdi(30)=1.5562
@@ -15177,6 +15256,7 @@ Bar[ 59] 2020-03-01  O=88.9400 H=90.6250 L=88.4400 C=89.2800 V=3735300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5371 lgfil-ulsm(40, 0.8)=86.7017
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.8515
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.4790
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.4951
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.6840
   fdi(30)                                       primed=true  fdi(30)=1.5569
@@ -15350,6 +15430,7 @@ Bar[ 60] 2020-03-02  O=89.2800 H=90.7500 L=88.2500 C=88.6250 V=2921900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5157 lgfil-ulsm(40, 0.8)=87.1035
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.4133
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.9407
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.3281
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.0728
   fdi(30)                                       primed=true  fdi(30)=1.5551
@@ -15523,6 +15604,7 @@ Bar[ 61] 2020-03-03  O=88.6250 H=88.8450 L=87.3450 C=88.5000 V=2658400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5013 lgfil-ulsm(40, 0.8)=87.3840
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.9109
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.3795
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.6425
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=88.2778
   fdi(30)                                       primed=true  fdi(30)=1.5458
@@ -15696,6 +15778,7 @@ Bar[ 62] 2020-03-04  O=88.5000 H=91.9700 L=89.2800 C=91.9700 V=4624400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5201 lgfil-ulsm(40, 0.8)=87.9864
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=0.0112
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.9756
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=89.4024
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.3141
   fdi(30)                                       primed=true  fdi(30)=1.5451
@@ -15869,6 +15952,7 @@ Bar[ 63] 2020-03-05  O=91.9700 H=93.3750 L=91.0950 C=91.5000 V=4372200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.5858 lgfil-ulsm(40, 0.8)=88.8337
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=0.5664
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.1117
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.2663
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.9457
   fdi(30)                                       primed=true  fdi(30)=1.5299
@@ -16042,6 +16126,7 @@ Bar[ 64] 2020-03-06  O=91.5000 H=93.8150 L=89.5300 C=93.2500 V=5831600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.7005 lgfil-ulsm(40, 0.8)=89.7109
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=1.2549
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.0936
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.3805
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.8753
   fdi(30)                                       primed=true  fdi(30)=1.5084
@@ -16215,6 +16300,7 @@ Bar[ 65] 2020-03-07  O=93.2500 H=94.0300 L=91.1550 C=93.5000 V=4268600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=87.8731 lgfil-ulsm(40, 0.8)=90.6824
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.0697
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.9801
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.3377
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.6274
   fdi(30)                                       primed=true  fdi(30)=1.4963
@@ -16388,6 +16474,7 @@ Bar[ 66] 2020-03-08  O=93.5000 H=94.0300 L=92.0000 C=93.1550 V=3059200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=88.0948 lgfil-ulsm(40, 0.8)=91.5098
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.4764
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.7669
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.9102
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.1119
   fdi(30)                                       primed=true  fdi(30)=1.4971
@@ -16561,6 +16648,7 @@ Bar[ 67] 2020-03-09  O=93.1550 H=91.8150 L=90.5300 C=91.7200 V=4495500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=88.3488 lgfil-ulsm(40, 0.8)=92.0255
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.7877
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.2809
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.8317
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.0869
   fdi(30)                                       primed=true  fdi(30)=1.4942
@@ -16734,6 +16822,7 @@ Bar[ 68] 2020-03-10  O=91.7200 H=92.0000 L=89.9700 C=90.0000 V=3425000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=88.6110 lgfil-ulsm(40, 0.8)=92.1158
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=3.0184
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.2345
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.0603
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5794
   fdi(30)                                       primed=true  fdi(30)=1.5000
@@ -16907,6 +16996,7 @@ Bar[ 69] 2020-03-11  O=90.0000 H=91.9400 L=88.8150 C=89.6900 V=3630800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=88.8670 lgfil-ulsm(40, 0.8)=91.9471
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=3.2738
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.5042
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=91.0799
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.0963
   fdi(30)                                       primed=true  fdi(30)=1.4999
@@ -17080,6 +17170,7 @@ Bar[ 70] 2020-03-12  O=89.6900 H=89.7500 L=86.7500 C=88.8750 V=4168100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.1062 lgfil-ulsm(40, 0.8)=91.6473
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.8451
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.2448
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=90.1297
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.5123
   fdi(30)                                       primed=true  fdi(30)=1.5015
@@ -17253,6 +17344,7 @@ Bar[ 71] 2020-03-13  O=88.8750 H=88.7500 L=85.0650 C=85.1900 V=5966900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.2953 lgfil-ulsm(40, 0.8)=90.8819
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.2486
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.6263
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=88.6564
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.0805
   fdi(30)                                       primed=true  fdi(30)=1.5104
@@ -17426,6 +17518,7 @@ Bar[ 72] 2020-03-14  O=85.1900 H=86.1550 L=82.0300 C=83.3750 V=7692800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.4031 lgfil-ulsm(40, 0.8)=89.6059
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=1.2102
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.2427
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=86.7772
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=87.5054
   fdi(30)                                       primed=true  fdi(30)=1.4997
@@ -17599,6 +17692,7 @@ Bar[ 73] 2020-03-15  O=83.3750 H=84.8750 L=81.5000 C=84.8750 V=7362500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.4366 lgfil-ulsm(40, 0.8)=88.4334
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=0.1950
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.1463
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.4305
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.7200
   fdi(30)                                       primed=true  fdi(30)=1.5061
@@ -17772,6 +17866,7 @@ Bar[ 74] 2020-03-16  O=84.8750 H=85.9400 L=82.5650 C=85.9400 V=6581300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.4140 lgfil-ulsm(40, 0.8)=87.6689
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.6869
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.7900
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=85.0436
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=86.4518
   fdi(30)                                       primed=true  fdi(30)=1.5028
@@ -17945,6 +18040,7 @@ Bar[ 75] 2020-03-17  O=85.9400 H=99.3750 L=96.3450 C=97.2500 V=19587700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.4153 lgfil-ulsm(40, 0.8)=88.3077
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.5389
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.6019
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=87.7777
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=89.3589
   fdi(30)                                       primed=true  fdi(30)=1.4929
@@ -18118,6 +18214,7 @@ Bar[ 76] 2020-03-18  O=97.2500 H=103.2800 L=96.4700 C=99.8750 V=10378600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.5125 lgfil-ulsm(40, 0.8)=90.3566
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=0.0502
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.9049
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.1189
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.3658
   fdi(30)                                       primed=true  fdi(30)=1.4658
@@ -18291,6 +18388,7 @@ Bar[ 77] 2020-03-19  O=99.8750 H=105.3750 L=101.1550 C=104.9400 V=9334700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=89.7340 lgfil-ulsm(40, 0.8)=92.9870
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=1.0893
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.3799
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=97.2123
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=96.0491
   fdi(30)                                       primed=true  fdi(30)=1.4238
@@ -18464,6 +18562,7 @@ Bar[ 78] 2020-03-20  O=104.9400 H=107.6250 L=104.2500 C=106.0000 V=10467200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=90.1075 lgfil-ulsm(40, 0.8)=95.9453
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=2.4119
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.6709
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=101.4041
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=99.1069
   fdi(30)                                       primed=true  fdi(30)=1.4116
@@ -18637,6 +18736,7 @@ Bar[ 79] 2020-03-21  O=106.0000 H=105.2500 L=101.7500 C=102.5000 V=5671400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=90.6017 lgfil-ulsm(40, 0.8)=98.2680
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=3.9492
+  madh(8, 27)                                   primed=true  madh(8, 27)=7.1575
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.2902
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=100.3910
   fdi(30)                                       primed=true  fdi(30)=1.4217
@@ -18810,6 +18910,7 @@ Bar[ 80] 2020-03-22  O=102.5000 H=104.5000 L=101.7200 C=102.4050 V=5645000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=91.1892 lgfil-ulsm(40, 0.8)=99.8823
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=5.7253
+  madh(8, 27)                                   primed=true  madh(8, 27)=10.7517
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5242
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.1826
   fdi(30)                                       primed=true  fdi(30)=1.4184
@@ -18983,6 +19084,7 @@ Bar[ 81] 2020-03-23  O=102.4050 H=105.5000 L=101.7200 C=104.5950 V=4518600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=91.8769 lgfil-ulsm(40, 0.8)=101.4520
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=7.5951
+  madh(8, 27)                                   primed=true  madh(8, 27)=12.6806
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5355
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.2746
   fdi(30)                                       primed=true  fdi(30)=1.4240
@@ -19156,6 +19258,7 @@ Bar[ 82] 2020-03-24  O=104.5950 H=106.1250 L=103.1550 C=106.1250 V=4519500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=92.6672 lgfil-ulsm(40, 0.8)=103.1453
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.4393
+  madh(8, 27)                                   primed=true  madh(8, 27)=12.9663
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.1148
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=103.4888
   fdi(30)                                       primed=true  fdi(30)=1.4121
@@ -19329,6 +19432,7 @@ Bar[ 83] 2020-03-25  O=106.1250 H=107.9400 L=105.6900 C=106.0000 V=5569700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=93.5430 lgfil-ulsm(40, 0.8)=104.6978
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.7209
+  madh(8, 27)                                   primed=true  madh(8, 27)=12.2528
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.9471
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=104.4208
   fdi(30)                                       primed=true  fdi(30)=1.4109
@@ -19502,6 +19606,7 @@ Bar[ 84] 2020-03-26  O=106.0000 H=106.2500 L=103.6550 C=106.0650 V=4239700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=94.4818 lgfil-ulsm(40, 0.8)=105.9649
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.6538
+  madh(8, 27)                                   primed=true  madh(8, 27)=11.1829
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.6053
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.2020
   fdi(30)                                       primed=true  fdi(30)=1.4096
@@ -19675,6 +19780,7 @@ Bar[ 85] 2020-03-27  O=106.0650 H=107.0000 L=104.0000 C=104.6250 V=4175300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=95.4549 lgfil-ulsm(40, 0.8)=106.8366
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=8.9853
+  madh(8, 27)                                   primed=true  madh(8, 27)=10.0339
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.6097
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.4366
   fdi(30)                                       primed=true  fdi(30)=1.4131
@@ -19848,6 +19954,7 @@ Bar[ 86] 2020-03-28  O=104.6250 H=108.7500 L=105.5300 C=108.6250 V=4995300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=96.4624 lgfil-ulsm(40, 0.8)=107.7708
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=8.4865
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.8964
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=106.1644
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=106.6909
   fdi(30)                                       primed=true  fdi(30)=1.4041
@@ -20021,6 +20128,7 @@ Bar[ 87] 2020-03-29  O=108.6250 H=110.9400 L=108.5300 C=109.3150 V=4776600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=97.5113 lgfil-ulsm(40, 0.8)=108.9866
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=8.5829
+  madh(8, 27)                                   primed=true  madh(8, 27)=7.7673
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.1666
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.8228
   fdi(30)                                       primed=true  fdi(30)=1.3994
@@ -20194,6 +20302,7 @@ Bar[ 88] 2020-03-30  O=109.3150 H=110.9400 L=108.7500 C=110.5000 V=4190000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=98.5874 lgfil-ulsm(40, 0.8)=110.1570
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=8.7958
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.7376
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.4813
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=109.0019
   fdi(30)                                       primed=true  fdi(30)=1.3859
@@ -20367,6 +20476,7 @@ Bar[ 89] 2020-03-31  O=110.5000 H=114.2200 L=107.7500 C=112.7500 V=6035300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=99.6941 lgfil-ulsm(40, 0.8)=111.4498
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=8.8890
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.0345
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=110.0311
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=110.5126
   fdi(30)                                       primed=true  fdi(30)=1.3766
@@ -20540,6 +20650,7 @@ Bar[ 90] 2020-04-01  O=112.7500 H=123.0000 L=117.0000 C=123.0000 V=12168900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=100.8916 lgfil-ulsm(40, 0.8)=113.8029
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.5141
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.9937
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.5773
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.4293
   fdi(30)                                       primed=true  fdi(30)=1.3532
@@ -20713,6 +20824,7 @@ Bar[ 91] 2020-04-02  O=123.0000 H=121.7500 L=118.0000 C=119.6250 V=9040800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=102.1851 lgfil-ulsm(40, 0.8)=116.4999
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.8014
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.7337
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.7686
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.5412
   fdi(30)                                       primed=true  fdi(30)=1.3598
@@ -20886,6 +20998,7 @@ Bar[ 92] 2020-04-03  O=119.6250 H=119.8150 L=116.0000 C=118.7500 V=5780300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=103.5178 lgfil-ulsm(40, 0.8)=118.3192
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.9937
+  madh(8, 27)                                   primed=true  madh(8, 27)=7.9079
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.6706
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.8736
   fdi(30)                                       primed=true  fdi(30)=1.3537
@@ -21059,6 +21172,7 @@ Bar[ 93] 2020-04-04  O=118.7500 H=120.3150 L=118.5000 C=119.2500 V=4320800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=104.8795 lgfil-ulsm(40, 0.8)=119.7558
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=10.3533
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.9937
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.2795
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.9533
   fdi(30)                                       primed=true  fdi(30)=1.3538
@@ -21232,6 +21346,7 @@ Bar[ 94] 2020-04-05  O=119.2500 H=119.3750 L=116.5300 C=117.9400 V=3899100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=106.2466 lgfil-ulsm(40, 0.8)=120.8044
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.9688
+  madh(8, 27)                                   primed=true  madh(8, 27)=9.5484
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.9869
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.3722
   fdi(30)                                       primed=true  fdi(30)=1.3528
@@ -21405,6 +21520,7 @@ Bar[ 95] 2020-04-06  O=117.9400 H=118.1900 L=116.2500 C=116.4400 V=3221400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=107.5833 lgfil-ulsm(40, 0.8)=121.3000
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=9.3254
+  madh(8, 27)                                   primed=true  madh(8, 27)=9.2697
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.2149
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.2712
   fdi(30)                                       primed=true  fdi(30)=1.3547
@@ -21578,6 +21694,7 @@ Bar[ 96] 2020-04-07  O=116.4400 H=116.6900 L=114.5950 C=115.1900 V=3455500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=108.8594 lgfil-ulsm(40, 0.8)=121.3170
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=8.5383
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.0827
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.1479
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.8646
   fdi(30)                                       primed=true  fdi(30)=1.3560
@@ -21751,6 +21868,7 @@ Bar[ 97] 2020-04-08  O=115.1900 H=115.3450 L=110.8750 C=111.8750 V=4304200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.0348 lgfil-ulsm(40, 0.8)=120.7293
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=7.3232
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.2128
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.4637
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.7242
   fdi(30)                                       primed=true  fdi(30)=1.3606
@@ -21924,6 +22042,7 @@ Bar[ 98] 2020-04-09  O=111.8750 H=113.0000 L=110.5000 C=110.5950 V=4703900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=111.0759 lgfil-ulsm(40, 0.8)=119.6167
   lgosc(30, 0.5)                                primed=false lgosc(30, 0.5)=NaN
   mad(8, 23)                                    primed=true  mad(8, 23)=5.3529
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.0473
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.5674
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.6080
   fdi(30)                                       primed=true  fdi(30)=1.3597
@@ -22097,6 +22216,7 @@ Bar[ 99] 2020-04-10  O=110.5950 H=118.3150 L=110.7200 C=118.1250 V=8316300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=112.0245 lgfil-ulsm(40, 0.8)=119.1977
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1696
   mad(8, 23)                                    primed=true  mad(8, 23)=4.4317
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.9843
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.6895
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.8645
   fdi(30)                                       primed=true  fdi(30)=1.3768
@@ -22270,6 +22390,7 @@ Bar[100] 2020-04-11  O=118.1250 H=116.8700 L=112.6200 C=116.0000 V=10553900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=112.8990 lgfil-ulsm(40, 0.8)=119.3234
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1369
   mad(8, 23)                                    primed=true  mad(8, 23)=3.6735
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.3757
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.5728
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.3433
   fdi(30)                                       primed=true  fdi(30)=1.3793
@@ -22443,6 +22564,7 @@ Bar[101] 2020-04-12  O=116.0000 H=116.7500 L=114.1900 C=116.0000 V=6384800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=113.6746 lgfil-ulsm(40, 0.8)=119.1509
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1866
   mad(8, 23)                                    primed=true  mad(8, 23)=2.9084
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.5394
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.5328
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.7300
   fdi(30)                                       primed=true  fdi(30)=1.3724
@@ -22616,6 +22738,7 @@ Bar[102] 2020-04-13  O=116.0000 H=113.8700 L=111.1900 C=112.0000 V=7163300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=114.3319 lgfil-ulsm(40, 0.8)=118.5226
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4493
   mad(8, 23)                                    primed=true  mad(8, 23)=1.8699
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.8625
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.0928
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.9240
   fdi(30)                                       primed=true  fdi(30)=1.3777
@@ -22789,6 +22912,7 @@ Bar[103] 2020-04-14  O=112.0000 H=114.6200 L=109.4400 C=113.7500 V=7007800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=114.8678 lgfil-ulsm(40, 0.8)=117.6832
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7175
   mad(8, 23)                                    primed=true  mad(8, 23)=1.1271
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.9252
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.3393
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.7007
   fdi(30)                                       primed=true  fdi(30)=1.3852
@@ -22962,6 +23086,7 @@ Bar[104] 2020-04-15  O=113.7500 H=115.3100 L=111.5600 C=112.9400 V=5114100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=115.2978 lgfil-ulsm(40, 0.8)=117.0036
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7111
   mad(8, 23)                                    primed=true  mad(8, 23)=0.5550
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.0203
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.6103
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.2004
   fdi(30)                                       primed=true  fdi(30)=1.3901
@@ -23135,6 +23260,7 @@ Bar[105] 2020-04-16  O=112.9400 H=116.0000 L=112.4400 C=116.0000 V=5263800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=115.6412 lgfil-ulsm(40, 0.8)=116.6151
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4871
   mad(8, 23)                                    primed=true  mad(8, 23)=0.6287
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.2493
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.8983
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.4980
   fdi(30)                                       primed=true  fdi(30)=1.4374
@@ -23308,6 +23434,7 @@ Bar[106] 2020-04-17  O=116.0000 H=121.6900 L=117.5000 C=120.5000 V=6666100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=115.9514 lgfil-ulsm(40, 0.8)=117.0513
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.1723
   mad(8, 23)                                    primed=true  mad(8, 23)=1.1567
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.3338
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.6413
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.8260
   fdi(30)                                       primed=true  fdi(30)=1.4654
@@ -23481,6 +23608,7 @@ Bar[107] 2020-04-18  O=120.5000 H=119.8700 L=116.0600 C=116.6200 V=7398400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.2257 lgfil-ulsm(40, 0.8)=117.4923
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.4905
   mad(8, 23)                                    primed=true  mad(8, 23)=0.5885
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.9052
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.8700
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.7132
   fdi(30)                                       primed=true  fdi(30)=1.4863
@@ -23654,6 +23782,7 @@ Bar[108] 2020-04-19  O=116.6200 H=120.8700 L=116.5600 C=117.0000 V=5575000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.4488 lgfil-ulsm(40, 0.8)=117.5011
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.3522
   mad(8, 23)                                    primed=true  mad(8, 23)=0.2276
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.0186
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.3946
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.6668
   fdi(30)                                       primed=true  fdi(30)=1.4847
@@ -23827,6 +23956,7 @@ Bar[109] 2020-04-20  O=117.0000 H=116.7500 L=113.3100 C=115.2500 V=4852300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.6255 lgfil-ulsm(40, 0.8)=117.3489
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.1700
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.1031
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.9183
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.9216
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.1021
   fdi(30)                                       primed=true  fdi(30)=1.4792
@@ -24000,6 +24130,7 @@ Bar[110] 2020-04-21  O=115.2500 H=116.5000 L=112.5600 C=114.3100 V=4298100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.7460 lgfil-ulsm(40, 0.8)=116.9172
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1079
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0411
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.4575
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.9900
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.3764
   fdi(30)                                       primed=true  fdi(30)=1.4807
@@ -24173,6 +24304,7 @@ Bar[111] 2020-04-22  O=114.3100 H=116.0000 L=114.0000 C=115.5000 V=4900500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.8219 lgfil-ulsm(40, 0.8)=116.5505
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.2038
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0399
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.4176
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.4191
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.1276
   fdi(30)                                       primed=true  fdi(30)=1.5019
@@ -24346,6 +24478,7 @@ Bar[112] 2020-04-23  O=115.5000 H=118.3100 L=114.7500 C=115.8700 V=4887700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.8673 lgfil-ulsm(40, 0.8)=116.3846
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1230
   mad(8, 23)                                    primed=true  mad(8, 23)=0.1586
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.9661
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.3338
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=117.0113
   fdi(30)                                       primed=true  fdi(30)=1.4990
@@ -24519,6 +24652,7 @@ Bar[113] 2020-04-24  O=115.8700 H=121.5000 L=118.8700 C=120.6900 V=6964800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.9176 lgfil-ulsm(40, 0.8)=116.7819
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.2775
   mad(8, 23)                                    primed=true  mad(8, 23)=0.7502
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.5364
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=116.5877
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.2081
   fdi(30)                                       primed=true  fdi(30)=1.5132
@@ -24692,6 +24826,7 @@ Bar[114] 2020-04-25  O=120.6900 H=122.0000 L=119.0000 C=120.1900 V=4679200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.9953 lgfil-ulsm(40, 0.8)=117.5872
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.7201
   mad(8, 23)                                    primed=true  mad(8, 23)=0.6955
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.5626
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=118.1299
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.0012
   fdi(30)                                       primed=true  fdi(30)=1.5138
@@ -24865,6 +25000,7 @@ Bar[115] 2020-04-26  O=120.1900 H=121.4400 L=119.7500 C=120.7500 V=9165000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=117.0959 lgfil-ulsm(40, 0.8)=118.3014
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.8485
   mad(8, 23)                                    primed=true  mad(8, 23)=1.0644
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.0730
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.4756
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.7200
   fdi(30)                                       primed=true  fdi(30)=1.5114
@@ -25038,6 +25174,7 @@ Bar[116] 2020-04-27  O=120.7500 H=125.7500 L=122.6200 C=124.7500 V=6469800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=117.2514 lgfil-ulsm(40, 0.8)=119.4005
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.1282
   mad(8, 23)                                    primed=true  mad(8, 23)=1.6888
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.9304
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.1390
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2827
   fdi(30)                                       primed=true  fdi(30)=1.5403
@@ -25211,6 +25348,7 @@ Bar[117] 2020-04-28  O=124.7500 H=127.7500 L=123.0000 C=123.3700 V=6792000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=117.4694 lgfil-ulsm(40, 0.8)=120.6301
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3099
   mad(8, 23)                                    primed=true  mad(8, 23)=2.3529
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.9458
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.3749
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.0289
   fdi(30)                                       primed=true  fdi(30)=1.5521
@@ -25384,6 +25522,7 @@ Bar[118] 2020-04-29  O=123.3700 H=124.1900 L=121.7500 C=122.9400 V=4423800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=117.7302 lgfil-ulsm(40, 0.8)=121.5002
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.1323
   mad(8, 23)                                    primed=true  mad(8, 23)=3.0279
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.8256
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.0344
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.3662
   fdi(30)                                       primed=true  fdi(30)=1.5681
@@ -25557,6 +25696,7 @@ Bar[119] 2020-04-30  O=122.9400 H=124.4400 L=121.5600 C=122.5600 V=5231900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=118.0276 lgfil-ulsm(40, 0.8)=122.1484
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.8788
   mad(8, 23)                                    primed=true  mad(8, 23)=3.4989
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.3567
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.0814
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.4432
   fdi(30)                                       primed=true  fdi(30)=1.5639
@@ -25730,6 +25870,7 @@ Bar[120] 2020-05-01  O=122.5600 H=125.7500 L=123.1200 C=123.1200 V=4565600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=118.3576 lgfil-ulsm(40, 0.8)=122.6996
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.6773
   mad(8, 23)                                    primed=true  mad(8, 23)=3.8387
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.4597
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9928
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5953
   fdi(30)                                       primed=true  fdi(30)=1.5288
@@ -25903,6 +26044,7 @@ Bar[121] 2020-05-02  O=123.1200 H=124.6900 L=122.1900 C=122.5600 V=6235200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=118.7120 lgfil-ulsm(40, 0.8)=123.1442
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.5018
   mad(8, 23)                                    primed=true  mad(8, 23)=3.5797
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.2074
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.8509
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5426
   fdi(30)                                       primed=true  fdi(30)=1.5180
@@ -26076,6 +26218,7 @@ Bar[122] 2020-05-03  O=122.5600 H=125.3100 L=122.7500 C=124.6200 V=5225900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=119.0925 lgfil-ulsm(40, 0.8)=123.6512
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.4524
   mad(8, 23)                                    primed=true  mad(8, 23)=3.8000
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.7430
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.1954
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.0569
   fdi(30)                                       primed=true  fdi(30)=1.5225
@@ -26249,6 +26392,7 @@ Bar[123] 2020-05-04  O=124.6200 H=132.0000 L=124.3700 C=129.2500 V=8261400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=119.5323 lgfil-ulsm(40, 0.8)=124.7590
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.8111
   mad(8, 23)                                    primed=true  mad(8, 23)=4.1898
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.3316
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7441
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.8008
   fdi(30)                                       primed=true  fdi(30)=1.4779
@@ -26422,6 +26566,7 @@ Bar[124] 2020-05-05  O=129.2500 H=131.3100 L=128.0000 C=131.0000 V=5912500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=120.0517 lgfil-ulsm(40, 0.8)=126.3649
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.2926
   mad(8, 23)                                    primed=true  mad(8, 23)=4.2748
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.3215
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=127.0072
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.6971
   fdi(30)                                       primed=true  fdi(30)=1.4605
@@ -26595,6 +26740,7 @@ Bar[125] 2020-05-06  O=131.0000 H=132.2500 L=129.5000 C=132.2500 V=3545600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=120.6497 lgfil-ulsm(40, 0.8)=128.0493
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.5515
   mad(8, 23)                                    primed=true  mad(8, 23)=4.4338
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.8135
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.3096
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.5262
   fdi(30)                                       primed=true  fdi(30)=1.4473
@@ -26768,6 +26914,7 @@ Bar[126] 2020-05-07  O=132.2500 H=133.8800 L=130.8100 C=131.0000 V=5714500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=121.3111 lgfil-ulsm(40, 0.8)=129.4771
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.4861
   mad(8, 23)                                    primed=true  mad(8, 23)=4.6184
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.5994
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=130.6589
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.6015
   fdi(30)                                       primed=true  fdi(30)=1.4473
@@ -26941,6 +27088,7 @@ Bar[127] 2020-05-08  O=131.0000 H=133.5000 L=130.6300 C=132.8100 V=6653900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.0285 lgfil-ulsm(40, 0.8)=130.7268
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3166
   mad(8, 23)                                    primed=true  mad(8, 23)=4.9271
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.3686
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.5402
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.8853
   fdi(30)                                       primed=true  fdi(30)=1.4369
@@ -27114,6 +27262,7 @@ Bar[128] 2020-05-09  O=132.8100 H=135.5000 L=132.1300 C=134.0000 V=6094500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.8076 lgfil-ulsm(40, 0.8)=132.0689
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.2758
   mad(8, 23)                                    primed=true  mad(8, 23)=5.3648
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.8885
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.3563
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.1558
   fdi(30)                                       primed=true  fdi(30)=1.4261
@@ -27287,6 +27436,7 @@ Bar[129] 2020-05-10  O=134.0000 H=137.4400 L=133.8800 C=137.3800 V=4799200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.6584 lgfil-ulsm(40, 0.8)=133.6536
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3890
   mad(8, 23)                                    primed=true  mad(8, 23)=6.2365
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.1139
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.8482
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=134.0024
   fdi(30)                                       primed=true  fdi(30)=1.3949
@@ -27460,6 +27610,7 @@ Bar[130] 2020-05-11  O=137.3800 H=138.6900 L=135.3800 C=137.8100 V=5050800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=124.5823 lgfil-ulsm(40, 0.8)=135.3681
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.5018
   mad(8, 23)                                    primed=true  mad(8, 23)=6.7736
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.1888
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=135.4939
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=135.4961
   fdi(30)                                       primed=true  fdi(30)=1.3866
@@ -27633,6 +27784,7 @@ Bar[131] 2020-05-12  O=137.8100 H=139.1900 L=135.7500 C=137.8800 V=5648900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=125.5602 lgfil-ulsm(40, 0.8)=136.8428
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3926
   mad(8, 23)                                    primed=true  mad(8, 23)=6.8607
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.2846
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.7884
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=136.6200
   fdi(30)                                       primed=true  fdi(30)=1.3861
@@ -27806,6 +27958,7 @@ Bar[132] 2020-05-13  O=137.8800 H=138.5000 L=136.1900 C=137.2500 V=4726300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=126.5718 lgfil-ulsm(40, 0.8)=137.9869
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.1329
   mad(8, 23)                                    primed=true  mad(8, 23)=6.6704
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.3913
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=137.3667
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.3276
   fdi(30)                                       primed=true  fdi(30)=1.3740
@@ -27979,6 +28132,7 @@ Bar[133] 2020-05-14  O=137.2500 H=138.1300 L=134.5000 C=136.3100 V=5585600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=127.5918 lgfil-ulsm(40, 0.8)=138.7289
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.7687
   mad(8, 23)                                    primed=true  mad(8, 23)=6.2684
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.3211
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=137.2493
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.6099
   fdi(30)                                       primed=true  fdi(30)=1.3780
@@ -28152,6 +28306,7 @@ Bar[134] 2020-05-15  O=136.3100 H=137.5000 L=135.3800 C=136.2500 V=5124800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.6006 lgfil-ulsm(40, 0.8)=139.1748
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.4269
   mad(8, 23)                                    primed=true  mad(8, 23)=6.0329
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.8852
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.8644
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.8016
   fdi(30)                                       primed=true  fdi(30)=1.3766
@@ -28325,6 +28480,7 @@ Bar[135] 2020-05-16  O=136.2500 H=138.8800 L=133.6900 C=134.6300 V=7630200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=129.5740 lgfil-ulsm(40, 0.8)=139.2914
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.0827
   mad(8, 23)                                    primed=true  mad(8, 23)=5.5399
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.0404
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=136.1639
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=137.4920
   fdi(30)                                       primed=true  fdi(30)=1.3812
@@ -28498,6 +28654,7 @@ Bar[136] 2020-05-17  O=134.6300 H=132.1300 L=126.0600 C=128.2500 V=14311600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=130.4498 lgfil-ulsm(40, 0.8)=138.4588
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.6258
   mad(8, 23)                                    primed=true  mad(8, 23)=4.7177
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.7875
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=134.0837
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=135.5425
   fdi(30)                                       primed=true  fdi(30)=1.3892
@@ -28671,6 +28828,7 @@ Bar[137] 2020-05-18  O=128.2500 H=129.7500 L=126.8700 C=129.0000 V=8793600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=131.1965 lgfil-ulsm(40, 0.8)=137.0453
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2634
   mad(8, 23)                                    primed=true  mad(8, 23)=3.6032
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.1759
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.8361
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=134.2555
   fdi(30)                                       primed=true  fdi(30)=1.3768
@@ -28844,6 +29002,7 @@ Bar[138] 2020-05-19  O=129.0000 H=128.5000 L=123.5000 C=123.8700 V=8874200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=131.7893 lgfil-ulsm(40, 0.8)=135.2669
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.7102
   mad(8, 23)                                    primed=true  mad(8, 23)=2.1561
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.2966
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.9953
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=131.9473
   fdi(30)                                       primed=true  fdi(30)=1.3952
@@ -29017,6 +29176,7 @@ Bar[139] 2020-05-20  O=123.8700 H=125.4400 L=122.6200 C=124.8100 V=6966600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=132.2070 lgfil-ulsm(40, 0.8)=133.2074
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.9976
   mad(8, 23)                                    primed=true  mad(8, 23)=0.8986
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.7267
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.8247
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.5226
   fdi(30)                                       primed=true  fdi(30)=1.3923
@@ -29190,6 +29350,7 @@ Bar[140] 2020-05-21  O=124.8100 H=125.1200 L=122.7500 C=123.0000 V=5525500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=132.4550 lgfil-ulsm(40, 0.8)=131.2708
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.9796
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.4580
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.6607
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.1088
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.0206
   fdi(30)                                       primed=true  fdi(30)=1.3954
@@ -29363,6 +29524,7 @@ Bar[141] 2020-05-22  O=123.0000 H=126.5000 L=123.5600 C=126.2500 V=6515500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=132.5524 lgfil-ulsm(40, 0.8)=129.7088
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.6955
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.5334
+  madh(8, 27)                                   primed=true  madh(8, 27)=-5.1963
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7288
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.8102
   fdi(30)                                       primed=true  fdi(30)=1.4131
@@ -29536,6 +29698,7 @@ Bar[142] 2020-05-23  O=126.2500 H=128.6900 L=125.8100 C=128.3800 V=5291900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=132.5441 lgfil-ulsm(40, 0.8)=128.9112
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.0937
   mad(8, 23)                                    primed=true  mad(8, 23)=-2.4781
+  madh(8, 27)                                   primed=true  madh(8, 27)=-5.9959
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.5632
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.2640
   fdi(30)                                       primed=true  fdi(30)=1.4221
@@ -29709,6 +29872,7 @@ Bar[143] 2020-05-24  O=128.3800 H=126.6200 L=124.6200 C=125.3700 V=5711700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=132.4293 lgfil-ulsm(40, 0.8)=128.1448
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7625
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.4374
+  madh(8, 27)                                   primed=true  madh(8, 27)=-5.9787
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.1163
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.7827
   fdi(30)                                       primed=true  fdi(30)=1.4593
@@ -29882,6 +30046,7 @@ Bar[144] 2020-05-25  O=125.3700 H=126.6900 L=124.3700 C=125.6900 V=4327700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=132.2096 lgfil-ulsm(40, 0.8)=127.2202
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.6764
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.7826
+  madh(8, 27)                                   primed=true  madh(8, 27)=-5.3898
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.2284
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.4139
   fdi(30)                                       primed=true  fdi(30)=1.4589
@@ -30055,6 +30220,7 @@ Bar[145] 2020-05-26  O=125.6900 H=126.0000 L=121.8100 C=122.2500 V=4568000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=131.8872 lgfil-ulsm(40, 0.8)=126.1145
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7274
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.3526
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.5832
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.2397
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.1068
   fdi(30)                                       primed=true  fdi(30)=1.4768
@@ -30228,6 +30394,7 @@ Bar[146] 2020-05-27  O=122.2500 H=123.1200 L=118.1900 C=119.3700 V=6859200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=131.4437 lgfil-ulsm(40, 0.8)=124.5173
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.0164
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.4691
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.9780
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.3590
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.2372
   fdi(30)                                       primed=true  fdi(30)=1.4560
@@ -30401,6 +30568,7 @@ Bar[147] 2020-05-28  O=119.3700 H=121.8700 L=118.0600 C=118.5000 V=5757500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=130.8836 lgfil-ulsm(40, 0.8)=122.7622
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2285
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.6770
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.8553
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.3134
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.4928
   fdi(30)                                       primed=true  fdi(30)=1.4446
@@ -30574,6 +30742,7 @@ Bar[148] 2020-05-29  O=118.5000 H=124.0000 L=117.5600 C=123.1900 V=7367000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=130.2562 lgfil-ulsm(40, 0.8)=121.6738
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.9548
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.3681
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.0972
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.8033
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.3728
   fdi(30)                                       primed=true  fdi(30)=1.4603
@@ -30747,6 +30916,7 @@ Bar[149] 2020-05-30  O=123.1900 H=127.0000 L=121.0000 C=123.5000 V=6144100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=129.6037 lgfil-ulsm(40, 0.8)=121.3096
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4282
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.3929
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.2881
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.4442
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.3975
   fdi(30)                                       primed=true  fdi(30)=1.4602
@@ -30920,6 +31090,7 @@ Bar[150] 2020-05-31  O=123.5000 H=124.4400 L=121.1200 C=122.1900 V=4052700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.9272 lgfil-ulsm(40, 0.8)=120.9577
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1804
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.6515
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.0770
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.1600
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.0648
   fdi(30)                                       primed=true  fdi(30)=1.4625
@@ -31093,6 +31264,7 @@ Bar[151] 2020-06-01  O=122.1900 H=122.5000 L=118.9400 C=119.3100 V=5849700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.2180 lgfil-ulsm(40, 0.8)=120.2771
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.2602
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.7677
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.5007
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.8178
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9841
   fdi(30)                                       primed=true  fdi(30)=1.4703
@@ -31266,6 +31438,7 @@ Bar[152] 2020-06-02  O=119.3100 H=123.7500 L=119.8100 C=123.3100 V=5544700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=127.5064 lgfil-ulsm(40, 0.8)=119.8602
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1736
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.5436
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.7519
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.7667
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.1513
   fdi(30)                                       primed=true  fdi(30)=1.4772
@@ -31439,6 +31612,7 @@ Bar[153] 2020-06-03  O=123.3100 H=123.8100 L=121.0000 C=121.1200 V=5032200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=126.8142 lgfil-ulsm(40, 0.8)=119.7487
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.0141
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.1077
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.0466
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.6074
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6070
   fdi(30)                                       primed=true  fdi(30)=1.4685
@@ -31612,6 +31786,7 @@ Bar[154] 2020-06-04  O=121.1200 H=124.5000 L=122.0000 C=123.3700 V=4400600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=126.1488 lgfil-ulsm(40, 0.8)=119.7202
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.1264
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.2299
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.5484
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.0147
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6849
   fdi(30)                                       primed=true  fdi(30)=1.4702
@@ -31785,6 +31960,7 @@ Bar[155] 2020-06-05  O=123.3700 H=127.8700 L=124.5000 C=127.3700 V=4894100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=125.5603 lgfil-ulsm(40, 0.8)=120.4101
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.5519
   mad(8, 23)                                    primed=true  mad(8, 23)=-2.0147
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.1016
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.4202
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.7501
   fdi(30)                                       primed=true  fdi(30)=1.4797
@@ -31958,6 +32134,7 @@ Bar[156] 2020-06-06  O=127.3700 H=128.5600 L=126.5600 C=128.5000 V=5140000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=125.0760 lgfil-ulsm(40, 0.8)=121.6113
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.0025
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.2182
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.3768
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.3171
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.8624
   fdi(30)                                       primed=true  fdi(30)=1.4794
@@ -32131,6 +32308,7 @@ Bar[157] 2020-06-07  O=128.5000 H=129.6300 L=123.5000 C=123.8700 V=6610900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=124.6669 lgfil-ulsm(40, 0.8)=122.3450
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.9169
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.7542
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.6415
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.9496
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.4465
   fdi(30)                                       primed=true  fdi(30)=1.4889
@@ -32304,6 +32482,7 @@ Bar[158] 2020-06-08  O=123.8700 H=124.8700 L=121.2500 C=122.9400 V=7585200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=124.3043 lgfil-ulsm(40, 0.8)=122.4328
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.4838
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.2721
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.5713
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.3395
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.8252
   fdi(30)                                       primed=true  fdi(30)=1.4882
@@ -32477,6 +32656,7 @@ Bar[159] 2020-06-09  O=122.9400 H=124.3700 L=121.0600 C=121.7500 V=5963100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.9831 lgfil-ulsm(40, 0.8)=122.3018
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.1306
   mad(8, 23)                                    primed=true  mad(8, 23)=0.2020
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.0132
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.9818
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9758
   fdi(30)                                       primed=true  fdi(30)=1.4809
@@ -32650,6 +32830,7 @@ Bar[160] 2020-06-10  O=121.7500 H=124.8700 L=122.3100 C=124.4400 V=6045500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.7128 lgfil-ulsm(40, 0.8)=122.3555
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.0484
   mad(8, 23)                                    primed=true  mad(8, 23)=0.4771
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.8833
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.4005
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.0489
   fdi(30)                                       primed=true  fdi(30)=1.4878
@@ -32823,6 +33004,7 @@ Bar[161] 2020-06-11  O=124.4400 H=123.6200 L=121.0000 C=122.0000 V=8443300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.4870 lgfil-ulsm(40, 0.8)=122.4411
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.0178
   mad(8, 23)                                    primed=true  mad(8, 23)=0.6323
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.3187
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9965
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.4856
   fdi(30)                                       primed=true  fdi(30)=1.4942
@@ -32996,6 +33178,7 @@ Bar[162] 2020-06-12  O=122.0000 H=124.0600 L=120.8700 C=122.3700 V=6464700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.2874 lgfil-ulsm(40, 0.8)=122.3092
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1218
   mad(8, 23)                                    primed=true  mad(8, 23)=0.6175
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.5593
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.7729
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2362
   fdi(30)                                       primed=true  fdi(30)=1.5009
@@ -33169,6 +33352,7 @@ Bar[163] 2020-06-13  O=122.3700 H=125.8700 L=122.0600 C=122.9400 V=6248300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.1200 lgfil-ulsm(40, 0.8)=122.2997
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1216
   mad(8, 23)                                    primed=true  mad(8, 23)=0.1709
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.0616
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.6820
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.3105
   fdi(30)                                       primed=true  fdi(30)=1.5113
@@ -33342,6 +33526,7 @@ Bar[164] 2020-06-14  O=122.9400 H=125.1900 L=122.7500 C=124.0000 V=4357200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.9897 lgfil-ulsm(40, 0.8)=122.4713
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.0190
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.2059
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.3788
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.9500
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.7572
   fdi(30)                                       primed=true  fdi(30)=1.5141
@@ -33515,6 +33700,7 @@ Bar[165] 2020-06-15  O=124.0000 H=125.6200 L=122.6900 C=123.1900 V=4774700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.8914 lgfil-ulsm(40, 0.8)=122.6570
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.0401
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0920
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.4758
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.1961
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.9537
   fdi(30)                                       primed=true  fdi(30)=1.5330
@@ -33688,6 +33874,7 @@ Bar[166] 2020-06-16  O=123.1900 H=126.0000 L=122.8700 C=124.5600 V=6216900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.8251 lgfil-ulsm(40, 0.8)=122.8853
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.0939
   mad(8, 23)                                    primed=true  mad(8, 23)=0.1012
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.4504
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.6122
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.5271
   fdi(30)                                       primed=true  fdi(30)=1.6139
@@ -33861,6 +34048,7 @@ Bar[167] 2020-06-17  O=124.5600 H=128.5000 L=125.5000 C=127.2500 V=6266900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.8134 lgfil-ulsm(40, 0.8)=123.5168
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.3463
   mad(8, 23)                                    primed=true  mad(8, 23)=0.6045
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.2525
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.5918
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.7503
   fdi(30)                                       primed=true  fdi(30)=1.6209
@@ -34034,6 +34222,7 @@ Bar[168] 2020-06-18  O=127.2500 H=126.7500 L=124.2500 C=125.8700 V=5584800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.8532 lgfil-ulsm(40, 0.8)=124.2129
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.4994
   mad(8, 23)                                    primed=true  mad(8, 23)=0.6211
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.1618
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.4018
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.3737
   fdi(30)                                       primed=true  fdi(30)=1.6183
@@ -34207,6 +34396,7 @@ Bar[169] 2020-06-19  O=125.8700 H=129.7500 L=128.0000 C=128.8600 V=5284500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.9487 lgfil-ulsm(40, 0.8)=124.9914
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.6112
   mad(8, 23)                                    primed=true  mad(8, 23)=0.9788
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.7385
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=126.5277
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.6352
   fdi(30)                                       primed=true  fdi(30)=1.6177
@@ -34380,6 +34570,7 @@ Bar[170] 2020-06-20  O=128.8600 H=132.6900 L=128.3800 C=132.0000 V=7554500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.1324 lgfil-ulsm(40, 0.8)=126.3117
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.9549
   mad(8, 23)                                    primed=true  mad(8, 23)=1.4705
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.4676
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.2188
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.4463
   fdi(30)                                       primed=true  fdi(30)=1.5611
@@ -34553,6 +34744,7 @@ Bar[171] 2020-06-21  O=132.0000 H=133.9400 L=130.6900 C=130.7500 V=7209500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.3983 lgfil-ulsm(40, 0.8)=127.6585
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.1158
   mad(8, 23)                                    primed=true  mad(8, 23)=1.9864
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.3448
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.6302
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.4576
   fdi(30)                                       primed=true  fdi(30)=1.5539
@@ -34726,6 +34918,7 @@ Bar[172] 2020-06-22  O=130.7500 H=136.5000 L=131.6300 C=134.7500 V=8424800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.7535 lgfil-ulsm(40, 0.8)=129.1082
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.2311
   mad(8, 23)                                    primed=true  mad(8, 23)=2.6619
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.3108
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=131.3668
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.2623
   fdi(30)                                       primed=true  fdi(30)=1.5187
@@ -34899,6 +35092,7 @@ Bar[173] 2020-06-23  O=134.7500 H=137.6900 L=134.3800 C=135.0000 V=5094500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=124.2113 lgfil-ulsm(40, 0.8)=130.7963
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3955
   mad(8, 23)                                    primed=true  mad(8, 23)=3.3819
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.2790
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.9076
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=131.6619
   fdi(30)                                       primed=true  fdi(30)=1.5063
@@ -35072,6 +35266,7 @@ Bar[174] 2020-06-24  O=135.0000 H=135.5600 L=132.0000 C=132.3800 V=4443600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=124.7362 lgfil-ulsm(40, 0.8)=131.9891
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.1793
   mad(8, 23)                                    primed=true  mad(8, 23)=3.6909
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.0741
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.4756
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.0057
   fdi(30)                                       primed=true  fdi(30)=1.5138
@@ -35245,6 +35440,7 @@ Bar[175] 2020-06-25  O=132.3800 H=133.5600 L=131.9400 C=133.3100 V=4591100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=125.3095 lgfil-ulsm(40, 0.8)=132.8041
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.8513
   mad(8, 23)                                    primed=true  mad(8, 23)=3.9331
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.5171
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.5264
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.5179
   fdi(30)                                       primed=true  fdi(30)=1.5049
@@ -35418,6 +35614,7 @@ Bar[176] 2020-06-26  O=133.3100 H=135.0000 L=131.9400 C=131.9400 V=5658400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=125.9175 lgfil-ulsm(40, 0.8)=133.4115
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.5789
   mad(8, 23)                                    primed=true  mad(8, 23)=4.1454
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.4591
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=133.0547
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.5361
   fdi(30)                                       primed=true  fdi(30)=1.4994
@@ -35591,6 +35788,7 @@ Bar[177] 2020-06-27  O=131.9400 H=132.3800 L=129.5600 C=130.0000 V=6094100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=126.5250 lgfil-ulsm(40, 0.8)=133.5325
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.1846
   mad(8, 23)                                    primed=true  mad(8, 23)=4.0216
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.8676
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=132.1331
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=132.0526
   fdi(30)                                       primed=true  fdi(30)=1.5032
@@ -35764,6 +35962,7 @@ Bar[178] 2020-06-28  O=130.0000 H=131.4400 L=123.7500 C=125.3700 V=14862200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=127.0821 lgfil-ulsm(40, 0.8)=132.8822
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4464
   mad(8, 23)                                    primed=true  mad(8, 23)=3.4416
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.7836
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=130.1760
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.4538
   fdi(30)                                       primed=true  fdi(30)=1.5141
@@ -35937,6 +36136,7 @@ Bar[179] 2020-06-29  O=125.3700 H=130.8800 L=126.0000 C=130.1300 V=7544700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=127.5915 lgfil-ulsm(40, 0.8)=132.2604
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7308
   mad(8, 23)                                    primed=true  mad(8, 23)=3.3232
+  madh(8, 27)                                   primed=true  madh(8, 27)=2.3450
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=129.1371
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=130.5107
   fdi(30)                                       primed=true  fdi(30)=1.5295
@@ -36110,6 +36310,7 @@ Bar[180] 2020-06-30  O=130.1300 H=129.6300 L=126.2500 C=127.1200 V=6985600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.0551 lgfil-ulsm(40, 0.8)=131.8468
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7138
   mad(8, 23)                                    primed=true  mad(8, 23)=2.4608
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.8538
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=128.3337
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=129.7922
   fdi(30)                                       primed=true  fdi(30)=1.5353
@@ -36283,6 +36484,7 @@ Bar[181] 2020-07-01  O=127.1200 H=127.2500 L=124.3700 C=125.1900 V=8093000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.4315 lgfil-ulsm(40, 0.8)=130.9252
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.9857
   mad(8, 23)                                    primed=true  mad(8, 23)=1.4214
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.4890
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=127.4531
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=128.7834
   fdi(30)                                       primed=true  fdi(30)=1.5320
@@ -36456,6 +36658,7 @@ Bar[182] 2020-07-02  O=125.1900 H=127.8100 L=121.4400 C=122.0000 V=7590000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.6950 lgfil-ulsm(40, 0.8)=129.5436
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.3651
   mad(8, 23)                                    primed=true  mad(8, 23)=0.3961
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.6887
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=125.8074
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=127.1998
   fdi(30)                                       primed=true  fdi(30)=1.5571
@@ -36629,6 +36832,7 @@ Bar[183] 2020-07-03  O=122.0000 H=125.0000 L=120.4400 C=125.0000 V=7451300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.8552 lgfil-ulsm(40, 0.8)=128.2859
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.4246
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.4368
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.7180
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=124.7482
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.8292
   fdi(30)                                       primed=true  fdi(30)=1.5600
@@ -36802,6 +37006,7 @@ Bar[184] 2020-07-04  O=125.0000 H=126.8100 L=121.3700 C=123.0000 V=7078000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.9228 lgfil-ulsm(40, 0.8)=127.2782
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2519
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.3458
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.5174
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.9743
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=126.0236
   fdi(30)                                       primed=true  fdi(30)=1.5698
@@ -36975,6 +37180,7 @@ Bar[185] 2020-07-05  O=123.0000 H=124.7500 L=121.6900 C=123.5000 V=7105300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.8925 lgfil-ulsm(40, 0.8)=126.2411
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.1472
   mad(8, 23)                                    primed=true  mad(8, 23)=-2.0198
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.0881
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=123.6696
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=125.5602
   fdi(30)                                       primed=true  fdi(30)=1.5575
@@ -37148,6 +37354,7 @@ Bar[186] 2020-07-06  O=123.5000 H=122.8100 L=120.0000 C=120.0600 V=8778800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.7578 lgfil-ulsm(40, 0.8)=125.0356
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.1686
   mad(8, 23)                                    primed=true  mad(8, 23)=-2.4438
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.4629
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=122.7803
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=124.2677
   fdi(30)                                       primed=true  fdi(30)=1.5384
@@ -37321,6 +37528,7 @@ Bar[187] 2020-07-07  O=120.0600 H=122.2500 L=119.6200 C=121.0000 V=6643900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.5190 lgfil-ulsm(40, 0.8)=123.7355
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2091
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.2391
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.6234
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=121.9048
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=123.5368
   fdi(30)                                       primed=true  fdi(30)=1.5251
@@ -37494,6 +37702,7 @@ Bar[188] 2020-07-08  O=121.0000 H=121.0600 L=115.5000 C=117.7500 V=10563900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=128.1784 lgfil-ulsm(40, 0.8)=122.3807
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2369
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.9797
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.6458
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.5634
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=122.1292
   fdi(30)                                       primed=true  fdi(30)=1.5012
@@ -37667,6 +37876,7 @@ Bar[189] 2020-07-09  O=117.7500 H=120.0000 L=116.7500 C=119.8700 V=7043100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=127.7466 lgfil-ulsm(40, 0.8)=121.1107
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.1782
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.3490
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.6826
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.7989
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.6395
   fdi(30)                                       primed=true  fdi(30)=1.5044
@@ -37840,6 +38050,7 @@ Bar[190] 2020-07-10  O=119.8700 H=123.2500 L=119.0600 C=122.0000 V=6438900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=127.2682 lgfil-ulsm(40, 0.8)=120.4897
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7463
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.1769
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.6667
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.0095
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.8302
   fdi(30)                                       primed=true  fdi(30)=1.5024
@@ -38013,6 +38224,7 @@ Bar[191] 2020-07-11  O=122.0000 H=122.7500 L=119.0600 C=119.1900 V=8057700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=126.7453 lgfil-ulsm(40, 0.8)=119.9307
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.5039
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.5309
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.4413
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=120.1174
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=121.2141
   fdi(30)                                       primed=true  fdi(30)=1.5037
@@ -38186,6 +38398,7 @@ Bar[192] 2020-07-12  O=119.1900 H=119.1900 L=115.0600 C=116.3700 V=14240000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=126.1575 lgfil-ulsm(40, 0.8)=118.9059
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.6953
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.7772
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.0364
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=119.3568
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=119.9289
   fdi(30)                                       primed=true  fdi(30)=1.4943
@@ -38359,6 +38572,7 @@ Bar[193] 2020-07-13  O=116.3700 H=115.0600 L=111.0600 C=113.5000 V=17872300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=125.4932 lgfil-ulsm(40, 0.8)=117.4622
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.0698
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.1639
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.7004
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=117.5241
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=118.1276
   fdi(30)                                       primed=true  fdi(30)=1.4698
@@ -38532,6 +38746,7 @@ Bar[194] 2020-07-14  O=113.5000 H=116.6900 L=113.1200 C=114.2500 V=7831100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=124.7630 lgfil-ulsm(40, 0.8)=116.0275
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2405
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.2008
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.6687
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.8013
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=116.8782
   fdi(30)                                       primed=true  fdi(30)=1.4690
@@ -38705,6 +38920,7 @@ Bar[195] 2020-07-15  O=114.2500 H=114.8700 L=110.0000 C=110.0000 V=8277700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.9612 lgfil-ulsm(40, 0.8)=114.4631
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.3938
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.4884
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.0475
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=113.7974
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.7373
   fdi(30)                                       primed=true  fdi(30)=1.4469
@@ -38878,6 +39094,7 @@ Bar[196] 2020-07-16  O=110.0000 H=110.8700 L=105.0000 C=105.0600 V=15017800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=123.0483 lgfil-ulsm(40, 0.8)=112.1927
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.8909
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.7799
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.8905
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=111.0224
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.7272
   fdi(30)                                       primed=true  fdi(30)=1.4193
@@ -39051,6 +39268,7 @@ Bar[197] 2020-07-17  O=105.0600 H=107.2500 L=104.6900 C=107.0000 V=14183300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=122.0380 lgfil-ulsm(40, 0.8)=109.9562
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-2.0622
   mad(8, 23)                                    primed=true  mad(8, 23)=-6.2503
+  madh(8, 27)                                   primed=true  madh(8, 27)=-6.0468
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.7632
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=109.9408
   fdi(30)                                       primed=true  fdi(30)=1.4173
@@ -39224,6 +39442,7 @@ Bar[198] 2020-07-18  O=107.0000 H=108.8700 L=103.8700 C=107.8700 V=13921100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=120.9706 lgfil-ulsm(40, 0.8)=108.3739
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.7188
   mad(8, 23)                                    primed=true  mad(8, 23)=-6.8587
+  madh(8, 27)                                   primed=true  madh(8, 27)=-7.1266
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.6087
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=108.8347
   fdi(30)                                       primed=true  fdi(30)=1.4161
@@ -39397,6 +39616,7 @@ Bar[199] 2020-07-19  O=107.8700 H=109.0000 L=104.6900 C=107.0000 V=9683000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=119.8580 lgfil-ulsm(40, 0.8)=107.0861
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.3615
   mad(8, 23)                                    primed=true  mad(8, 23)=-7.2912
+  madh(8, 27)                                   primed=true  madh(8, 27)=-7.8515
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.2371
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.7745
   fdi(30)                                       primed=true  fdi(30)=1.4107
@@ -39570,6 +39790,7 @@ Bar[200] 2020-07-20  O=107.0000 H=108.5000 L=105.4400 C=107.1200 V=9187300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=118.7143 lgfil-ulsm(40, 0.8)=105.9837
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.0732
   mad(8, 23)                                    primed=true  mad(8, 23)=-7.4898
+  madh(8, 27)                                   primed=true  madh(8, 27)=-8.0964
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.2036
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=107.0085
   fdi(30)                                       primed=true  fdi(30)=1.4036
@@ -39743,6 +39964,7 @@ Bar[201] 2020-07-21  O=107.1200 H=113.0600 L=107.0000 C=107.0000 V=11380500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=117.5600 lgfil-ulsm(40, 0.8)=105.1246
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7929
   mad(8, 23)                                    primed=true  mad(8, 23)=-7.5527
+  madh(8, 27)                                   primed=true  madh(8, 27)=-7.8172
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=107.1476
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=106.3708
   fdi(30)                                       primed=true  fdi(30)=1.4017
@@ -39916,6 +40138,7 @@ Bar[202] 2020-07-22  O=107.0000 H=93.0000 L=89.0000 C=91.0000 V=69447300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=116.3071 lgfil-ulsm(40, 0.8)=102.7849
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.5624
   mad(8, 23)                                    primed=true  mad(8, 23)=-8.7093
+  madh(8, 27)                                   primed=true  madh(8, 27)=-7.4089
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.5474
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.5622
   fdi(30)                                       primed=true  fdi(30)=1.3626
@@ -40089,6 +40312,7 @@ Bar[203] 2020-07-23  O=91.0000 H=94.6200 L=92.5000 C=93.9400 V=26673600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=114.9194 lgfil-ulsm(40, 0.8)=99.4548
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-2.4624
   mad(8, 23)                                    primed=true  mad(8, 23)=-9.3157
+  madh(8, 27)                                   primed=true  madh(8, 27)=-7.5565
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=99.3338
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=98.6168
   fdi(30)                                       primed=true  fdi(30)=1.3671
@@ -40262,6 +40486,7 @@ Bar[204] 2020-07-24  O=93.9400 H=95.1200 L=92.1200 C=93.8700 V=13768400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=113.4586 lgfil-ulsm(40, 0.8)=96.9355
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-2.3542
   mad(8, 23)                                    primed=true  mad(8, 23)=-9.4614
+  madh(8, 27)                                   primed=true  madh(8, 27)=-8.5452
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.9690
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=96.3558
   fdi(30)                                       primed=true  fdi(30)=1.3703
@@ -40435,6 +40660,7 @@ Bar[205] 2020-07-25  O=93.8700 H=96.0000 L=94.6200 C=95.5000 V=11371600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=111.9468 lgfil-ulsm(40, 0.8)=95.0152
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.9335
   mad(8, 23)                                    primed=true  mad(8, 23)=-9.8156
+  madh(8, 27)                                   primed=true  madh(8, 27)=-10.0003
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.7107
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=95.1680
   fdi(30)                                       primed=true  fdi(30)=1.3715
@@ -40608,6 +40834,7 @@ Bar[206] 2020-07-26  O=95.5000 H=95.5600 L=92.8100 C=93.0000 V=9872200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.3966 lgfil-ulsm(40, 0.8)=93.3786
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.5614
   mad(8, 23)                                    primed=true  mad(8, 23)=-10.3649
+  madh(8, 27)                                   primed=true  madh(8, 27)=-11.2374
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.2140
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.7195
   fdi(30)                                       primed=true  fdi(30)=1.3799
@@ -40781,6 +41008,7 @@ Bar[207] 2020-07-27  O=93.0000 H=95.3100 L=94.2500 C=94.9400 V=9450500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=108.8286 lgfil-ulsm(40, 0.8)=92.0284
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-1.2246
   mad(8, 23)                                    primed=true  mad(8, 23)=-10.7457
+  madh(8, 27)                                   primed=true  madh(8, 27)=-11.7115
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.2681
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.2250
   fdi(30)                                       primed=true  fdi(30)=1.3884
@@ -40954,6 +41182,7 @@ Bar[208] 2020-07-28  O=94.9400 H=99.0000 L=96.2500 C=98.2500 V=11083300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=107.3007 lgfil-ulsm(40, 0.8)=91.5419
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.5969
   mad(8, 23)                                    primed=true  mad(8, 23)=-10.8654
+  madh(8, 27)                                   primed=true  madh(8, 27)=-11.0866
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.1675
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.8260
   fdi(30)                                       primed=true  fdi(30)=1.3852
@@ -41127,6 +41356,7 @@ Bar[209] 2020-07-29  O=98.2500 H=98.8100 L=96.3700 C=96.7500 V=9552800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=105.8347 lgfil-ulsm(40, 0.8)=91.4542
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.0976
   mad(8, 23)                                    primed=true  mad(8, 23)=-11.2198
+  madh(8, 27)                                   primed=true  madh(8, 27)=-9.4711
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.0627
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.9170
   fdi(30)                                       primed=true  fdi(30)=1.3775
@@ -41300,6 +41530,7 @@ Bar[210] 2020-07-30  O=96.7500 H=96.8100 L=93.6900 C=94.8100 V=11108400
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=104.4231 lgfil-ulsm(40, 0.8)=91.1558
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.0069
   mad(8, 23)                                    primed=true  mad(8, 23)=-9.8099
+  madh(8, 27)                                   primed=true  madh(8, 27)=-7.5400
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=96.2293
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=93.3940
   fdi(30)                                       primed=true  fdi(30)=1.3900
@@ -41473,6 +41704,7 @@ Bar[211] 2020-07-31  O=94.8100 H=95.9400 L=93.5000 C=94.3700 V=10374200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=103.0725 lgfil-ulsm(40, 0.8)=90.7688
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.0473
   mad(8, 23)                                    primed=true  mad(8, 23)=-8.8808
+  madh(8, 27)                                   primed=true  madh(8, 27)=-5.8123
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.7181
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.7909
   fdi(30)                                       primed=true  fdi(30)=1.3977
@@ -41646,6 +41878,7 @@ Bar[212] 2020-08-01  O=94.3700 H=94.4400 L=90.0000 C=91.5600 V=16701900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=101.7775 lgfil-ulsm(40, 0.8)=90.2016
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1990
   mad(8, 23)                                    primed=true  mad(8, 23)=-8.0741
+  madh(8, 27)                                   primed=true  madh(8, 27)=-4.4874
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.4291
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5538
   fdi(30)                                       primed=true  fdi(30)=1.3977
@@ -41819,6 +42052,7 @@ Bar[213] 2020-08-02  O=91.5600 H=92.9400 L=90.1900 C=90.2500 V=13741900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=100.5263 lgfil-ulsm(40, 0.8)=89.3753
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4420
   mad(8, 23)                                    primed=true  mad(8, 23)=-7.4725
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.7834
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.8560
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.2367
   fdi(30)                                       primed=true  fdi(30)=1.3894
@@ -41992,6 +42226,7 @@ Bar[214] 2020-08-03  O=90.2500 H=93.9400 L=90.5000 C=93.9400 V=8523600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=99.3493 lgfil-ulsm(40, 0.8)=88.9976
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.3318
   mad(8, 23)                                    primed=true  mad(8, 23)=-6.3477
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.6539
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.3550
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.2205
   fdi(30)                                       primed=true  fdi(30)=1.4023
@@ -42165,6 +42400,7 @@ Bar[215] 2020-08-04  O=93.9400 H=95.5000 L=92.1200 C=93.6200 V=9551900
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=98.2688 lgfil-ulsm(40, 0.8)=89.1177
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.0230
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.5846
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.7176
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=92.5853
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=90.1546
   fdi(30)                                       primed=true  fdi(30)=1.4021
@@ -42338,6 +42574,7 @@ Bar[216] 2020-08-05  O=93.6200 H=97.0600 L=94.1200 C=97.0000 V=8680500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=97.3026 lgfil-ulsm(40, 0.8)=89.6386
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.3256
   mad(8, 23)                                    primed=true  mad(8, 23)=-5.0585
+  madh(8, 27)                                   primed=true  madh(8, 27)=-3.4463
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=93.8538
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.0835
   fdi(30)                                       primed=true  fdi(30)=1.4109
@@ -42511,6 +42748,7 @@ Bar[217] 2020-08-06  O=97.0000 H=97.5000 L=94.8700 C=95.0000 V=7151700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=96.4563 lgfil-ulsm(40, 0.8)=90.3259
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.5602
   mad(8, 23)                                    primed=true  mad(8, 23)=-4.4721
+  madh(8, 27)                                   primed=true  madh(8, 27)=-2.6232
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.7858
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.3045
   fdi(30)                                       primed=true  fdi(30)=1.4133
@@ -42684,6 +42922,7 @@ Bar[218] 2020-08-07  O=95.0000 H=96.2500 L=93.0000 C=95.8700 V=9673100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=95.7204 lgfil-ulsm(40, 0.8)=90.8829
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.5704
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.7350
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.4403
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.3936
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.7292
   fdi(30)                                       primed=true  fdi(30)=1.4075
@@ -42857,6 +43096,7 @@ Bar[219] 2020-08-08  O=95.8700 H=96.3700 L=93.8700 C=94.0600 V=6264700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=95.0888 lgfil-ulsm(40, 0.8)=91.3306
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.4857
   mad(8, 23)                                    primed=true  mad(8, 23)=-3.3009
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.2584
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.2545
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5607
   fdi(30)                                       primed=true  fdi(30)=1.4067
@@ -43030,6 +43270,7 @@ Bar[220] 2020-08-09  O=94.0600 H=95.0000 L=93.0000 C=94.6200 V=8541600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=94.5509 lgfil-ulsm(40, 0.8)=91.6380
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.3430
   mad(8, 23)                                    primed=true  mad(8, 23)=-2.3659
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.5383
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.9491
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.5779
   fdi(30)                                       primed=true  fdi(30)=1.4032
@@ -43203,6 +43444,7 @@ Bar[221] 2020-08-10  O=94.6200 H=94.8700 L=92.6200 C=93.7500 V=8358000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=94.1008 lgfil-ulsm(40, 0.8)=91.9112
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.2385
   mad(8, 23)                                    primed=true  mad(8, 23)=-1.2854
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.7761
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=94.5129
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=91.3578
   fdi(30)                                       primed=true  fdi(30)=1.4163
@@ -43376,6 +43618,7 @@ Bar[222] 2020-08-11  O=93.7500 H=98.2500 L=93.5600 C=98.0000 V=18720800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=93.7543 lgfil-ulsm(40, 0.8)=92.5355
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.3745
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.3503
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.7042
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=95.0959
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=92.3915
   fdi(30)                                       primed=true  fdi(30)=1.4410
@@ -43549,6 +43792,7 @@ Bar[223] 2020-08-12  O=98.0000 H=105.1200 L=98.3700 C=103.9400 V=19683100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=93.5639 lgfil-ulsm(40, 0.8)=94.1803
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.0006
   mad(8, 23)                                    primed=true  mad(8, 23)=1.1458
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.8860
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=97.4495
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=94.8945
   fdi(30)                                       primed=true  fdi(30)=1.4676
@@ -43722,6 +43966,7 @@ Bar[224] 2020-08-13  O=103.9400 H=108.4400 L=104.4400 C=107.8700 V=13682500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=93.5653 lgfil-ulsm(40, 0.8)=96.6850
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.7470
   mad(8, 23)                                    primed=true  mad(8, 23)=2.5288
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.8731
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=101.1031
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=97.9784
   fdi(30)                                       primed=true  fdi(30)=1.4762
@@ -43895,6 +44140,7 @@ Bar[225] 2020-08-14  O=107.8700 H=109.8700 L=106.0000 C=106.0600 V=10668100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=93.7427 lgfil-ulsm(40, 0.8)=99.1171
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=2.0114
   mad(8, 23)                                    primed=true  mad(8, 23)=3.2686
+  madh(8, 27)                                   primed=true  madh(8, 27)=3.7480
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.0366
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=99.9039
   fdi(30)                                       primed=true  fdi(30)=1.5110
@@ -44068,6 +44314,7 @@ Bar[226] 2020-08-15  O=106.0600 H=105.0000 L=101.8100 C=104.5000 V=9710600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=94.0572 lgfil-ulsm(40, 0.8)=100.8838
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.7315
   mad(8, 23)                                    primed=true  mad(8, 23)=3.8946
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.0012
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.2769
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=100.9450
   fdi(30)                                       primed=true  fdi(30)=1.5258
@@ -44241,6 +44488,7 @@ Bar[227] 2020-08-16  O=104.5000 H=106.0000 L=104.1200 C=105.0000 V=3113100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=94.4915 lgfil-ulsm(40, 0.8)=102.2843
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3698
   mad(8, 23)                                    primed=true  mad(8, 23)=4.7854
+  madh(8, 27)                                   primed=true  madh(8, 27)=7.8887
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.3883
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=101.8560
   fdi(30)                                       primed=true  fdi(30)=1.5217
@@ -44414,6 +44662,7 @@ Bar[228] 2020-08-17  O=105.0000 H=104.9400 L=103.3700 C=104.1900 V=5682000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=95.0259 lgfil-ulsm(40, 0.8)=103.4276
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.0411
   mad(8, 23)                                    primed=true  mad(8, 23)=5.6067
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.7932
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.9712
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.3103
   fdi(30)                                       primed=true  fdi(30)=1.5215
@@ -44587,6 +44836,7 @@ Bar[229] 2020-08-18  O=104.1900 H=104.5000 L=102.1200 C=103.0600 V=5763600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=95.6272 lgfil-ulsm(40, 0.8)=104.1650
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.6580
   mad(8, 23)                                    primed=true  mad(8, 23)=6.3237
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.4861
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=104.3430
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.3251
   fdi(30)                                       primed=true  fdi(30)=1.5222
@@ -44760,6 +45010,7 @@ Bar[230] 2020-08-19  O=103.0600 H=104.4400 L=102.2500 C=103.4200 V=5340000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=96.2736 lgfil-ulsm(40, 0.8)=104.6626
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.3477
   mad(8, 23)                                    primed=true  mad(8, 23)=6.6143
+  madh(8, 27)                                   primed=true  madh(8, 27)=7.2528
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.8459
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=102.4854
   fdi(30)                                       primed=true  fdi(30)=1.5225
@@ -44933,6 +45184,7 @@ Bar[231] 2020-08-20  O=103.4200 H=106.3100 L=103.3700 C=105.2700 V=6220800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=96.9614 lgfil-ulsm(40, 0.8)=105.2620
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.2690
   mad(8, 23)                                    primed=true  mad(8, 23)=6.4528
+  madh(8, 27)                                   primed=true  madh(8, 27)=5.7329
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=103.9497
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=103.2258
   fdi(30)                                       primed=true  fdi(30)=1.5269
@@ -45106,6 +45358,7 @@ Bar[232] 2020-08-21  O=105.2700 H=112.8700 L=107.9400 C=111.8700 V=14680500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=97.7242 lgfil-ulsm(40, 0.8)=106.6101
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.6678
   mad(8, 23)                                    primed=true  mad(8, 23)=6.2514
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.5963
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=105.8493
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=105.7071
   fdi(30)                                       primed=true  fdi(30)=1.4510
@@ -45279,6 +45532,7 @@ Bar[233] 2020-08-22  O=111.8700 H=116.5000 L=112.5000 C=116.0000 V=9933000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=98.5994 lgfil-ulsm(40, 0.8)=108.8608
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.3656
   mad(8, 23)                                    primed=true  mad(8, 23)=6.5146
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.3113
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2171
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=108.8520
   fdi(30)                                       primed=true  fdi(30)=1.4192
@@ -45452,6 +45706,7 @@ Bar[234] 2020-08-23  O=116.0000 H=119.1900 L=115.4400 C=116.6200 V=11329500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=99.5821 lgfil-ulsm(40, 0.8)=111.2745
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.7635
   mad(8, 23)                                    primed=true  mad(8, 23)=6.9939
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.9893
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=112.6121
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5226
   fdi(30)                                       primed=true  fdi(30)=1.4151
@@ -45625,6 +45880,7 @@ Bar[235] 2020-08-24  O=116.6200 H=121.0000 L=115.5000 C=118.2800 V=8145300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=100.6629 lgfil-ulsm(40, 0.8)=113.5583
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.8484
   mad(8, 23)                                    primed=true  mad(8, 23)=7.4017
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.4156
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.3284
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=113.9320
   fdi(30)                                       primed=true  fdi(30)=1.4031
@@ -45798,6 +46054,7 @@ Bar[236] 2020-08-25  O=118.2800 H=122.1200 L=112.2500 C=113.3700 V=16644700
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=101.7988 lgfil-ulsm(40, 0.8)=115.1314
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=1.4927
   mad(8, 23)                                    primed=true  mad(8, 23)=7.4674
+  madh(8, 27)                                   primed=true  madh(8, 27)=7.9697
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=115.8932
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=114.3636
   fdi(30)                                       primed=true  fdi(30)=1.4107
@@ -45971,6 +46228,7 @@ Bar[237] 2020-08-26  O=113.3700 H=111.9400 L=107.5600 C=109.0000 V=12593800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=102.9165 lgfil-ulsm(40, 0.8)=115.4310
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=0.6487
   mad(8, 23)                                    primed=true  mad(8, 23)=7.5047
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.7681
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=114.2849
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=113.3981
   fdi(30)                                       primed=true  fdi(30)=1.4181
@@ -46144,6 +46402,7 @@ Bar[238] 2020-08-27  O=109.0000 H=112.7500 L=106.5600 C=109.7000 V=7138100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=103.9910 lgfil-ulsm(40, 0.8)=115.1914
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.0359
   mad(8, 23)                                    primed=true  mad(8, 23)=7.5367
+  madh(8, 27)                                   primed=true  madh(8, 27)=8.2625
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=112.1723
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=112.7757
   fdi(30)                                       primed=true  fdi(30)=1.4109
@@ -46317,6 +46576,7 @@ Bar[239] 2020-08-28  O=109.7000 H=110.1900 L=106.8700 C=109.2500 V=7442300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=105.0124 lgfil-ulsm(40, 0.8)=114.8967
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.3756
   mad(8, 23)                                    primed=true  mad(8, 23)=7.4651
+  madh(8, 27)                                   primed=true  madh(8, 27)=6.5554
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=110.5117
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=112.1690
   fdi(30)                                       primed=true  fdi(30)=1.4085
@@ -46490,6 +46750,7 @@ Bar[240] 2020-08-29  O=109.2500 H=107.9400 L=104.5000 C=107.0000 V=9442300
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=105.9472 lgfil-ulsm(40, 0.8)=114.2573
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.7020
   mad(8, 23)                                    primed=true  mad(8, 23)=6.3586
+  madh(8, 27)                                   primed=true  madh(8, 27)=4.2081
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.1799
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.1748
   fdi(30)                                       primed=true  fdi(30)=1.4094
@@ -46663,6 +46924,7 @@ Bar[241] 2020-08-30  O=107.0000 H=109.6900 L=105.7500 C=109.1900 V=7123600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=106.7897 lgfil-ulsm(40, 0.8)=113.6035
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.8285
   mad(8, 23)                                    primed=true  mad(8, 23)=4.9778
+  madh(8, 27)                                   primed=true  madh(8, 27)=1.8972
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.6811
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.1308
   fdi(30)                                       primed=true  fdi(30)=1.4138
@@ -46836,6 +47098,7 @@ Bar[242] 2020-08-31  O=109.1900 H=111.0600 L=108.6200 C=110.0000 V=7680600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=107.5529 lgfil-ulsm(40, 0.8)=113.2737
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.6586
   mad(8, 23)                                    primed=true  mad(8, 23)=3.5239
+  madh(8, 27)                                   primed=true  madh(8, 27)=0.1293
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.8347
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4382
   fdi(30)                                       primed=true  fdi(30)=1.4082
@@ -47009,6 +47272,7 @@ Bar[243] 2020-09-01  O=110.0000 H=110.4400 L=107.7500 C=109.2000 V=4839800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=108.2280 lgfil-ulsm(40, 0.8)=112.9294
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.5446
   mad(8, 23)                                    primed=true  mad(8, 23)=1.8590
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.9046
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.1222
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5345
   fdi(30)                                       primed=true  fdi(30)=1.4069
@@ -47182,6 +47446,7 @@ Bar[244] 2020-09-02  O=109.2000 H=110.1200 L=108.0600 C=110.1200 V=4775500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=108.8162 lgfil-ulsm(40, 0.8)=112.5928
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4519
   mad(8, 23)                                    primed=true  mad(8, 23)=0.8145
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.3470
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.4966
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.8651
   fdi(30)                                       primed=true  fdi(30)=1.4237
@@ -47355,6 +47620,7 @@ Bar[245] 2020-09-03  O=110.1200 H=110.3100 L=108.0000 C=108.0000 V=4008800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=109.3118 lgfil-ulsm(40, 0.8)=112.1323
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.4506
   mad(8, 23)                                    primed=true  mad(8, 23)=0.2964
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.4967
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.3032
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.5015
   fdi(30)                                       primed=true  fdi(30)=1.4285
@@ -47528,6 +47794,7 @@ Bar[246] 2020-09-04  O=108.0000 H=110.4400 L=108.1900 C=108.6200 V=4533600
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=109.7116 lgfil-ulsm(40, 0.8)=111.5381
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.5044
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0149
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.5378
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.9917
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.3155
   fdi(30)                                       primed=true  fdi(30)=1.4210
@@ -47701,6 +47968,7 @@ Bar[247] 2020-09-05  O=108.6200 H=110.0000 L=108.1200 C=109.7500 V=3741100
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.0353 lgfil-ulsm(40, 0.8)=111.1749
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.3785
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0325
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.5257
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.9761
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4309
   fdi(30)                                       primed=true  fdi(30)=1.4183
@@ -47874,6 +48142,7 @@ Bar[248] 2020-09-06  O=109.7500 H=110.7500 L=109.0600 C=109.8100 V=4084800
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.2936 lgfil-ulsm(40, 0.8)=110.9652
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.2135
   mad(8, 23)                                    primed=true  mad(8, 23)=0.1399
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.4746
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2202
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.4836
   fdi(30)                                       primed=true  fdi(30)=1.4169
@@ -48047,6 +48316,7 @@ Bar[249] 2020-09-07  O=109.8100 H=110.5000 L=108.7500 C=109.0000 V=2685200
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.4865 lgfil-ulsm(40, 0.8)=110.6922
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1621
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.0609
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.3251
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.3462
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.2872
   fdi(30)                                       primed=true  fdi(30)=1.4139
@@ -48220,6 +48490,7 @@ Bar[250] 2020-09-08  O=109.0000 H=110.5000 L=108.5600 C=108.7500 V=3438000
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.6160 lgfil-ulsm(40, 0.8)=110.3338
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.1833
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.3523
+  madh(8, 27)                                   primed=true  madh(8, 27)=-1.0484
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=109.2387
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=111.0248
   fdi(30)                                       primed=true  fdi(30)=1.4134
@@ -48393,6 +48664,7 @@ Bar[251] 2020-09-09  O=108.7500 H=109.5000 L=106.6200 C=107.8700 V=2870500
   lgfil(40, 0.8)                                primed=true  lgfil(40, 0.8)=110.6844 lgfil-ulsm(40, 0.8)=109.8958
   lgosc(30, 0.5)                                primed=true  lgosc(30, 0.5)=-0.2381
   mad(8, 23)                                    primed=true  mad(8, 23)=-0.6492
+  madh(8, 27)                                   primed=true  madh(8, 27)=-0.7479
   alma(9, 6, 0.85)                              primed=true  alma(9, 6, 0.85)=108.8289
   nma(32, 8, 3)                                 primed=true  nma(32, 8, 3)=110.5389
   fdi(30)                                       primed=true  fdi(30)=1.4134

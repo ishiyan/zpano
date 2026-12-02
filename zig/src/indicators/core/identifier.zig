@@ -182,6 +182,8 @@ pub const Identifier = enum(u8) {
     laguerre_oscillator = 165,
     /// Identifies Ehlers' Moving Average Difference (MAD) indicator.
     moving_average_difference = 166,
+    /// Identifies Ehlers' Moving Average Difference-Hann (MADH) indicator.
+    moving_average_difference_hann = 167,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -505,6 +507,7 @@ pub const Identifier = enum(u8) {
             .laguerre_filter => "laguerreFilter",
             .laguerre_oscillator => "laguerreOscillator",
             .moving_average_difference => "movingAverageDifference",
+            .moving_average_difference_hann => "movingAverageDifferenceHann",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -725,6 +728,7 @@ pub const Identifier = enum(u8) {
             .{ "laguerreFilter", Identifier.laguerre_filter },
             .{ "laguerreOscillator", Identifier.laguerre_oscillator },
             .{ "movingAverageDifference", Identifier.moving_average_difference },
+            .{ "movingAverageDifferenceHann", Identifier.moving_average_difference_hann },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

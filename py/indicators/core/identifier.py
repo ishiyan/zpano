@@ -285,6 +285,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Moving Average Difference (MAD) indicator.
     MOVING_AVERAGE_DIFFERENCE = 166
 
+    # Identifies Ehlers' Moving Average Difference-Hann (MADH) indicator.
+    MOVING_AVERAGE_DIFFERENCE_HANN = 167
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

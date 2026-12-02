@@ -252,6 +252,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Moving Average Difference__ (MAD) indicator. */
     MovingAverageDifference = 166,
 
+    /** Identifies Ehlers' __Moving Average Difference-Hann__ (MADH) indicator. */
+    MovingAverageDifferenceHann = 167,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

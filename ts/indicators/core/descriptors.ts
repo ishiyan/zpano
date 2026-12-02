@@ -300,6 +300,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.MovingAverageDifference, desc(IndicatorIdentifier.MovingAverageDifference, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Oscillator, P.Own),
   ])],
+  [IndicatorIdentifier.MovingAverageDifferenceHann, desc(IndicatorIdentifier.MovingAverageDifferenceHann, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

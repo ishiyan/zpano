@@ -263,10 +263,13 @@ const (
 	// MovingAverageDifference identifies Ehlers' Moving Average Difference (MAD) indicator.
 	MovingAverageDifference Identifier = 167
 
+	// MovingAverageDifferenceHann identifies Ehlers' Moving Average Difference-Hann (MADH) indicator.
+	MovingAverageDifferenceHann Identifier = 168
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 28
+	OnBalanceVolume Identifier = iota - 29
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -317,7 +320,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 46
+	NewMovingAverage Identifier = iota - 47
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -568,7 +571,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 168
+	last Identifier = 169
 )
 
 const (
@@ -666,6 +669,7 @@ const (
 	laguerreFilter                                 = "laguerreFilter"
 	laguerreOscillator                             = "laguerreOscillator"
 	movingAverageDifference                        = "movingAverageDifference"
+	movingAverageDifferenceHann                    = "movingAverageDifferenceHann"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -953,6 +957,8 @@ func (i Identifier) String() string {
 		return laguerreOscillator
 	case MovingAverageDifference:
 		return movingAverageDifference
+	case MovingAverageDifferenceHann:
+		return movingAverageDifferenceHann
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1354,6 +1360,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = LaguerreOscillator
 	case movingAverageDifference:
 		*i = MovingAverageDifference
+	case movingAverageDifferenceHann:
+		*i = MovingAverageDifferenceHann
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

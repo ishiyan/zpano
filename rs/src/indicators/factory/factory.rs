@@ -199,6 +199,9 @@ use crate::indicators::john_ehlers::laguerre_oscillator::{
 use crate::indicators::john_ehlers::moving_average_difference::{
     MovingAverageDifference, MovingAverageDifferenceParams,
 };
+use crate::indicators::john_ehlers::moving_average_difference_hann::{
+    MovingAverageDifferenceHann, MovingAverageDifferenceHannParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3268,6 +3271,62 @@ pub fn create_indicator(
             Ok(Box::new(MovingAverageDifference::new(&options)?))
         }
 
+        Identifier::MovingAverageDifferenceHann => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(MovingAverageDifferenceHann::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = MovingAverageDifferenceHannParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "shortLength" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.short_length = *number as i32;
+                        }
+                        _ => return Err("shortLength must be a positive integer".to_string()),
+                    },
+                    "dominantCycle" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.dominant_cycle = *number;
+                        }
+                        _ => return Err("dominantCycle must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(MovingAverageDifferenceHann::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5576,6 +5635,43 @@ mod tests {
             assert!(
                 create_indicator(Identifier::MovingAverageDifference, bad_mad_json).is_err(),
                 "expected error for {bad_mad_json}"
+            );
+        }
+
+        let madh_default = create_indicator(Identifier::MovingAverageDifferenceHann, "{}").unwrap();
+        assert_eq!(madh_default.metadata().mnemonic, "madh(8, 27)");
+        assert_eq!(
+            madh_default.metadata().description,
+            "Moving Average Difference Hann madh(8, 27)"
+        );
+        assert_eq!(madh_default.metadata().outputs.len(), 1);
+
+        let madh_custom = create_indicator(
+            Identifier::MovingAverageDifferenceHann,
+            r#"{"shortLength": 5, "dominantCycle": 27.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(madh_custom.metadata().mnemonic, "madh(5, 27.5, hl/2)");
+
+        for bad_madh_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"shortLength": null}"#,
+            r#"{"shortLength": true}"#,
+            r#"{"shortLength": 1.5}"#,
+            r#"{"shortLength": 0}"#,
+            r#"{"shortLength": -3}"#,
+            r#"{"shortLength": "8"}"#,
+            r#"{"dominantCycle": null}"#,
+            r#"{"dominantCycle": true}"#,
+            r#"{"dominantCycle": 0.5}"#,
+            r#"{"dominantCycle": -10}"#,
+            r#"{"dominantCycle": "27"}"#,
+            r#"{"shortLength": 8, "shortLength": 10}"#,
+            r#"{"dominantCycle": 20, "dominantCycle": 27}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::MovingAverageDifferenceHann, bad_madh_json).is_err(),
+                "expected error for {bad_madh_json}"
             );
         }
     }

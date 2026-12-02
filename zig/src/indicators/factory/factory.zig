@@ -110,6 +110,7 @@ const pma_mod = @import("../john_ehlers/projected_moving_average/projected_movin
 const lgfil_mod = @import("../john_ehlers/laguerre_filter/laguerre_filter.zig");
 const lgosc_mod = @import("../john_ehlers/laguerre_oscillator/laguerre_oscillator.zig");
 const mad_mod = @import("../john_ehlers/moving_average_difference/moving_average_difference.zig");
+const madh_mod = @import("../john_ehlers/moving_average_difference_hann/moving_average_difference_hann.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2595,6 +2596,58 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(mad_mod.MovingAverageDifference) };
         },
 
+        .moving_average_difference_hann => blk: {
+            var options = madh_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "shortLength")) {
+                    options.short_length = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "dominantCycle")) {
+                    options.dominant_cycle = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = madh_mod.MovingAverageDifferenceHann.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(madh_mod.MovingAverageDifferenceHann, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(madh_mod.MovingAverageDifferenceHann) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4965,6 +5018,62 @@ test "create moving average difference strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .moving_average_difference,
             \\{"longLength": 0}
+        ),
+    );
+}
+
+test "create moving average difference hann strict" {
+    const allocator = std.testing.allocator;
+    const madh_default = try create(allocator, .moving_average_difference_hann, "{}");
+    defer madh_default.deinit(allocator);
+    var madh_meta: metadata_mod.Metadata = undefined;
+    madh_default.indicator.metadata(&madh_meta);
+    try std.testing.expectEqualStrings("madh(8, 27)", madh_meta.mnemonic);
+
+    const madh_custom = try create(
+        allocator,
+        .moving_average_difference_hann,
+        \\{"shortLength": 5, "dominantCycle": 27.5, "barComponent": 5}
+        ,
+    );
+    defer madh_custom.deinit(allocator);
+    madh_custom.indicator.metadata(&madh_meta);
+    try std.testing.expectEqualStrings("madh(5, 27.5, hl/2)", madh_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference_hann,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference_hann,
+            \\{"shortLength": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference_hann,
+            \\{"dominantCycle": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference_hann,
+            \\{"shortLength": 8.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .moving_average_difference_hann,
+            \\{"shortLength": 0}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .moving_average_difference_hann,
+            \\{"dominantCycle": 0.5}
         ),
     );
 }

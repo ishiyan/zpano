@@ -95,6 +95,7 @@ func TestIdentifierString(t *testing.T) {
 		{LaguerreFilter, laguerreFilter},
 		{LaguerreOscillator, laguerreOscillator},
 		{MovingAverageDifference, movingAverageDifference},
+		{MovingAverageDifferenceHann, movingAverageDifferenceHann},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -302,6 +303,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{LaguerreFilter, true},
 		{LaguerreOscillator, true},
 		{MovingAverageDifference, true},
+		{MovingAverageDifferenceHann, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -513,6 +515,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{LaguerreFilter, dqs + laguerreFilter + dqs, true},
 		{LaguerreOscillator, dqs + laguerreOscillator + dqs, true},
 		{MovingAverageDifference, dqs + movingAverageDifference + dqs, true},
+		{MovingAverageDifferenceHann, dqs + movingAverageDifferenceHann + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -737,6 +740,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{LaguerreFilter, dqs + laguerreFilter + dqs, true},
 		{LaguerreOscillator, dqs + laguerreOscillator + dqs, true},
 		{MovingAverageDifference, dqs + movingAverageDifference + dqs, true},
+		{MovingAverageDifferenceHann, dqs + movingAverageDifferenceHann + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
