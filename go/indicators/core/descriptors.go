@@ -579,6 +579,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
 		},
 	},
+	AutoCorrelationReversals: {
+		Identifier: AutoCorrelationReversals, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Reversal */, Shape: shape.Scalar, Role: Reversal, Pane: Own},
+			{Kind: 2 /* SignChanges */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

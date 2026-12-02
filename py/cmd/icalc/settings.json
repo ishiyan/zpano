@@ -101,6 +101,7 @@
   { "identifier": "laguerreOscillator", "params": {} },
   { "identifier": "movingAverageDifference", "params": {} },
   { "identifier": "movingAverageDifferenceHann", "params": {} },
+  { "identifier": "autoCorrelationReversals", "params": {} },
   { "identifier": "jurikRelativeTrendStrengthIndex", "params": { "length": 14 } },
   { "identifier": "jurikCompositeFractalBehaviorIndex", "params": { "fractalType": 2, "smooth": 10 } },
   { "identifier": "jurikZeroLagVelocity", "params": { "depth": 10 } },

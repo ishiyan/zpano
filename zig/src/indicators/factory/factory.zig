@@ -111,6 +111,7 @@ const lgfil_mod = @import("../john_ehlers/laguerre_filter/laguerre_filter.zig");
 const lgosc_mod = @import("../john_ehlers/laguerre_oscillator/laguerre_oscillator.zig");
 const mad_mod = @import("../john_ehlers/moving_average_difference/moving_average_difference.zig");
 const madh_mod = @import("../john_ehlers/moving_average_difference_hann/moving_average_difference_hann.zig");
+const acr_mod = @import("../john_ehlers/auto_correlation_reversals/auto_correlation_reversals.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2648,6 +2649,87 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(madh_mod.MovingAverageDifferenceHann) };
         },
 
+        .auto_correlation_reversals => blk: {
+            var options = acr_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "minLag")) {
+                    options.min_lag = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "maxLag")) {
+                    options.max_lag = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "averagingLength")) {
+                    options.averaging_length = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "highpassPeriod")) {
+                    options.highpass_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "smoothingPeriod")) {
+                    options.smoothing_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "signChangeThreshold")) {
+                    options.sign_change_threshold = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "source")) {
+                    options.source = switch (raw) {
+                        .string => |text| acr_mod.Source.fromStr(text) orelse return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = acr_mod.AutoCorrelationReversals.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(acr_mod.AutoCorrelationReversals, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(acr_mod.AutoCorrelationReversals) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5074,6 +5156,62 @@ test "create moving average difference hann strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .moving_average_difference_hann,
             \\{"dominantCycle": 0.5}
+        ),
+    );
+}
+
+test "create auto correlation reversals strict" {
+    const allocator = std.testing.allocator;
+    const acr_default = try create(allocator, .auto_correlation_reversals, "{}");
+    defer acr_default.deinit(allocator);
+    var acr_meta: metadata_mod.Metadata = undefined;
+    acr_default.indicator.metadata(&acr_meta);
+    try std.testing.expectEqualStrings("acr(3, 48, 3, 48, 10, 24)", acr_meta.mnemonic);
+
+    const acr_custom = try create(
+        allocator,
+        .auto_correlation_reversals,
+        \\{"minLag": 3, "maxLag": 24, "averagingLength": 0, "highpassPeriod": 80, "smoothingPeriod": 10.5, "signChangeThreshold": 12, "source": "configured-highpass", "barComponent": 5}
+        ,
+    );
+    defer acr_custom.deinit(allocator);
+    acr_custom.indicator.metadata(&acr_meta);
+    try std.testing.expectEqualStrings("acr(3, 24, 0, 80, 10.5, 12, configured-highpass, hl/2)", acr_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_correlation_reversals,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_correlation_reversals,
+            \\{"minLag": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_correlation_reversals,
+            \\{"source": "invalid"}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_correlation_reversals,
+            \\{"minLag": 3.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .auto_correlation_reversals,
+            \\{"minLag": 2}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .auto_correlation_reversals,
+            \\{"highpassPeriod": 4.9}
         ),
     );
 }

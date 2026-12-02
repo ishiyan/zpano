@@ -1516,3 +1516,49 @@ func TestFactoryMovingAverageDifferenceHannStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryAutoCorrelationReversalsStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.AutoCorrelationReversals, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "acr(3, 48, 3, 48, 10, 24)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "acr(3, 48, 3, 48, 10, 24)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Autocorrelation reversals acr(3, 48, 3, 48, 10, 24)" {
+		t.Fatalf("default description = %q, want %q", got, "Autocorrelation reversals acr(3, 48, 3, 48, 10, 24)")
+	}
+
+	customIndicator, err := factory.New(
+		core.AutoCorrelationReversals,
+		`{"minLag": 3, "maxLag": 24, "averagingLength": 0, "highpassPeriod": 80, "smoothingPeriod": 10.5, "signChangeThreshold": 12, "source": "configured-highpass", "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "acr(3, 24, 0, 80, 10.5, 12, configured-highpass, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "acr(3, 24, 0, 80, 10.5, 12, configured-highpass, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"minLag": null}`,
+		`{"source": null}`,
+		`{"minLag": 2}`,
+		`{"maxLag": 2}`,
+		`{"averagingLength": -1}`,
+		`{"highpassPeriod": 4.9}`,
+		`{"smoothingPeriod": 1.9}`,
+		`{"signChangeThreshold": -1}`,
+		`{"minLag": 3.5}`,
+		`{"minLag": true}`,
+		`{"source": "invalid"}`,
+		`{"source": 1}`,
+	} {
+		if _, err := factory.New(core.AutoCorrelationReversals, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

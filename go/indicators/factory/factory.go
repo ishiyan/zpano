@@ -57,6 +57,7 @@ import (
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
 	"zpano/indicators/johnehlers/autocorrelationindicator"
 	"zpano/indicators/johnehlers/autocorrelationperiodogram"
+	"zpano/indicators/johnehlers/autocorrelationreversals"
 	"zpano/indicators/johnehlers/bandpassindicator"
 	"zpano/indicators/johnehlers/centerofgravityoscillator"
 	"zpano/indicators/johnehlers/combbandpassspectrum"
@@ -1332,6 +1333,30 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return movingaveragedifferencehann.NewMovingAverageDifferenceHannParams(params)
+
+	case core.AutoCorrelationReversals:
+		if isEmptyObject(b) {
+			return autocorrelationreversals.NewAutoCorrelationReversalsDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"minLag":              {},
+			"maxLag":              {},
+			"averagingLength":     {},
+			"highpassPeriod":      {},
+			"smoothingPeriod":     {},
+			"signChangeThreshold": {},
+			"source":              {},
+			"barComponent":        {},
+			"quoteComponent":      {},
+			"tradeComponent":      {},
+		}
+		params := autocorrelationreversals.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return autocorrelationreversals.NewAutoCorrelationReversalsParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

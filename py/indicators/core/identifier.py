@@ -288,6 +288,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Moving Average Difference-Hann (MADH) indicator.
     MOVING_AVERAGE_DIFFERENCE_HANN = 167
 
+    # Identifies Ehlers' Autocorrelation Reversals (ACR) indicator.
+    AUTO_CORRELATION_REVERSALS = 168
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

@@ -210,6 +210,8 @@ pub enum Identifier {
     MovingAverageDifference = 166,
     /// Identifies Ehlers' Moving Average Difference-Hann (MADH) indicator.
     MovingAverageDifferenceHann = 167,
+    /// Identifies Ehlers' Autocorrelation Reversals (ACR) indicator.
+    AutoCorrelationReversals = 168,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -522,6 +524,7 @@ impl Identifier {
             Self::LaguerreOscillator => "laguerreOscillator",
             Self::MovingAverageDifference => "movingAverageDifference",
             Self::MovingAverageDifferenceHann => "movingAverageDifferenceHann",
+            Self::AutoCorrelationReversals => "autoCorrelationReversals",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -707,6 +710,7 @@ impl Identifier {
             "laguerreOscillator" => Some(Self::LaguerreOscillator),
             "movingAverageDifference" => Some(Self::MovingAverageDifference),
             "movingAverageDifferenceHann" => Some(Self::MovingAverageDifferenceHann),
+            "autoCorrelationReversals" => Some(Self::AutoCorrelationReversals),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

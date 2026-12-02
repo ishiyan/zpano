@@ -345,6 +345,10 @@ _descriptors: dict[Id, Descriptor] = {
     Id.MOVING_AVERAGE_DIFFERENCE_HANN: _d(
         Id.MOVING_AVERAGE_DIFFERENCE_HANN, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.AUTO_CORRELATION_REVERSALS: _d(
+        Id.AUTO_CORRELATION_REVERSALS, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.REVERSAL, P.OWN),
+         _o(1, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

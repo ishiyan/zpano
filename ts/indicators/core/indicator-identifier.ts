@@ -255,6 +255,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Moving Average Difference-Hann__ (MADH) indicator. */
     MovingAverageDifferenceHann = 167,
 
+    /** Identifies Ehlers' __Autocorrelation Reversals__ (ACR) indicator. */
+    AutoCorrelationReversals = 168,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

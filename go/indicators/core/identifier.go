@@ -266,10 +266,13 @@ const (
 	// MovingAverageDifferenceHann identifies Ehlers' Moving Average Difference-Hann (MADH) indicator.
 	MovingAverageDifferenceHann Identifier = 168
 
+	// AutoCorrelationReversals identifies Ehlers' Autocorrelation Reversals (ACR) indicator.
+	AutoCorrelationReversals Identifier = 169
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 29
+	OnBalanceVolume Identifier = iota - 30
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -320,7 +323,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 47
+	NewMovingAverage Identifier = iota - 48
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -571,7 +574,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 169
+	last Identifier = 170
 )
 
 const (
@@ -670,6 +673,7 @@ const (
 	laguerreOscillator                             = "laguerreOscillator"
 	movingAverageDifference                        = "movingAverageDifference"
 	movingAverageDifferenceHann                    = "movingAverageDifferenceHann"
+	autoCorrelationReversals                       = "autoCorrelationReversals"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -959,6 +963,8 @@ func (i Identifier) String() string {
 		return movingAverageDifference
 	case MovingAverageDifferenceHann:
 		return movingAverageDifferenceHann
+	case AutoCorrelationReversals:
+		return autoCorrelationReversals
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1362,6 +1368,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = MovingAverageDifference
 	case movingAverageDifferenceHann:
 		*i = MovingAverageDifferenceHann
+	case autoCorrelationReversals:
+		*i = AutoCorrelationReversals
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

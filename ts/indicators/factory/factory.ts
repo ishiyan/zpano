@@ -183,6 +183,7 @@ import { LaguerreFilter } from '../john-ehlers/laguerre-filter/laguerre-filter.j
 import { LaguerreOscillator } from '../john-ehlers/laguerre-oscillator/laguerre-oscillator.js';
 import { MovingAverageDifference } from '../john-ehlers/moving-average-difference/moving-average-difference.js';
 import { MovingAverageDifferenceHann } from '../john-ehlers/moving-average-difference-hann/moving-average-difference-hann.js';
+import { AutoCorrelationReversals } from '../john-ehlers/auto-correlation-reversals/auto-correlation-reversals.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -704,6 +705,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.MovingAverageDifferenceHann:
             if (isEmpty(p)) return MovingAverageDifferenceHann.default();
             return MovingAverageDifferenceHann.fromParams(p as any);
+
+        case IndicatorIdentifier.AutoCorrelationReversals:
+            if (isEmpty(p)) return AutoCorrelationReversals.default();
+            return AutoCorrelationReversals.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 
