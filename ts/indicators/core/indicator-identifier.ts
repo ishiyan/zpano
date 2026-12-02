@@ -249,6 +249,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Laguerre Oscillator__ (LGOSC) indicator. */
     LaguerreOscillator = 165,
 
+    /** Identifies Ehlers' __Moving Average Difference__ (MAD) indicator. */
+    MovingAverageDifference = 166,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

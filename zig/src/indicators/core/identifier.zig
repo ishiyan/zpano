@@ -180,6 +180,8 @@ pub const Identifier = enum(u8) {
     laguerre_filter = 164,
     /// Identifies Ehlers' Laguerre Oscillator (LGOSC) indicator.
     laguerre_oscillator = 165,
+    /// Identifies Ehlers' Moving Average Difference (MAD) indicator.
+    moving_average_difference = 166,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -502,6 +504,7 @@ pub const Identifier = enum(u8) {
             .projected_moving_average => "projectedMovingAverage",
             .laguerre_filter => "laguerreFilter",
             .laguerre_oscillator => "laguerreOscillator",
+            .moving_average_difference => "movingAverageDifference",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -721,6 +724,7 @@ pub const Identifier = enum(u8) {
             .{ "projectedMovingAverage", Identifier.projected_moving_average },
             .{ "laguerreFilter", Identifier.laguerre_filter },
             .{ "laguerreOscillator", Identifier.laguerre_oscillator },
+            .{ "movingAverageDifference", Identifier.moving_average_difference },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

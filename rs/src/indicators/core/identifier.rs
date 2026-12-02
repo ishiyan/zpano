@@ -206,6 +206,8 @@ pub enum Identifier {
     LaguerreFilter = 164,
     /// Identifies Ehlers' Laguerre Oscillator (LGOSC) indicator.
     LaguerreOscillator = 165,
+    /// Identifies Ehlers' Moving Average Difference (MAD) indicator.
+    MovingAverageDifference = 166,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -516,6 +518,7 @@ impl Identifier {
             Self::ProjectedMovingAverage => "projectedMovingAverage",
             Self::LaguerreFilter => "laguerreFilter",
             Self::LaguerreOscillator => "laguerreOscillator",
+            Self::MovingAverageDifference => "movingAverageDifference",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -699,6 +702,7 @@ impl Identifier {
             "projectedMovingAverage" => Some(Self::ProjectedMovingAverage),
             "laguerreFilter" => Some(Self::LaguerreFilter),
             "laguerreOscillator" => Some(Self::LaguerreOscillator),
+            "movingAverageDifference" => Some(Self::MovingAverageDifference),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

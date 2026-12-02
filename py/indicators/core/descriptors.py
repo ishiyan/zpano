@@ -339,6 +339,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.LAGUERRE_OSCILLATOR: _d(
         Id.LAGUERRE_OSCILLATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.MOVING_AVERAGE_DIFFERENCE: _d(
+        Id.MOVING_AVERAGE_DIFFERENCE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

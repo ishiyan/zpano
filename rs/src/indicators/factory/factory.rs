@@ -196,6 +196,9 @@ use crate::indicators::john_ehlers::laguerre_filter::{LaguerreFilter, LaguerreFi
 use crate::indicators::john_ehlers::laguerre_oscillator::{
     LaguerreOscillator, LaguerreOscillatorParams,
 };
+use crate::indicators::john_ehlers::moving_average_difference::{
+    MovingAverageDifference, MovingAverageDifferenceParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3204,6 +3207,66 @@ pub fn create_indicator(
             }
             Ok(Box::new(LaguerreOscillator::new(&options)?))
         }
+        Identifier::MovingAverageDifference => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(MovingAverageDifference::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = MovingAverageDifferenceParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "shortLength" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.short_length = *number as i32;
+                        }
+                        _ => return Err("shortLength must be a positive integer".to_string()),
+                    },
+                    "longLength" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.long_length = *number as i32;
+                        }
+                        _ => return Err("longLength must be a positive integer".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(MovingAverageDifference::new(&options)?))
+        }
 
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
@@ -5475,6 +5538,44 @@ mod tests {
             assert!(
                 create_indicator(Identifier::LaguerreOscillator, bad_lgosc_json).is_err(),
                 "expected error for {bad_lgosc_json}"
+            );
+        }
+
+        let mad_default = create_indicator(Identifier::MovingAverageDifference, "{}").unwrap();
+        assert_eq!(mad_default.metadata().mnemonic, "mad(8, 23)");
+        assert_eq!(
+            mad_default.metadata().description,
+            "Moving Average Difference mad(8, 23)"
+        );
+        assert_eq!(mad_default.metadata().outputs.len(), 1);
+
+        let mad_custom = create_indicator(
+            Identifier::MovingAverageDifference,
+            r#"{"shortLength": 5, "longLength": 20, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(mad_custom.metadata().mnemonic, "mad(5, 20, hl/2)");
+
+        for bad_mad_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"shortLength": null}"#,
+            r#"{"shortLength": true}"#,
+            r#"{"shortLength": 1.5}"#,
+            r#"{"shortLength": 0}"#,
+            r#"{"shortLength": -3}"#,
+            r#"{"shortLength": "8"}"#,
+            r#"{"longLength": null}"#,
+            r#"{"longLength": true}"#,
+            r#"{"longLength": 2.5}"#,
+            r#"{"longLength": 0}"#,
+            r#"{"longLength": -10}"#,
+            r#"{"longLength": "23"}"#,
+            r#"{"shortLength": 8, "shortLength": 10}"#,
+            r#"{"longLength": 20, "longLength": 23}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::MovingAverageDifference, bad_mad_json).is_err(),
+                "expected error for {bad_mad_json}"
             );
         }
     }

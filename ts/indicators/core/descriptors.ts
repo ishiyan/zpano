@@ -297,6 +297,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.LaguerreOscillator, desc(IndicatorIdentifier.LaguerreOscillator, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Oscillator, P.Own),
   ])],
+  [IndicatorIdentifier.MovingAverageDifference, desc(IndicatorIdentifier.MovingAverageDifference, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

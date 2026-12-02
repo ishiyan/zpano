@@ -1428,3 +1428,47 @@ func TestFactoryLaguerreOscillatorStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryMovingAverageDifferenceStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.MovingAverageDifference, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "mad(8, 23)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "mad(8, 23)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Moving Average Difference mad(8, 23)" {
+		t.Fatalf("default description = %q, want %q", got, "Moving Average Difference mad(8, 23)")
+	}
+
+	customIndicator, err := factory.New(
+		core.MovingAverageDifference,
+		`{"shortLength": 5, "longLength": 20, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "mad(5, 20, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "mad(5, 20, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"shortLength": null}`,
+		`{"longLength": null}`,
+		`{"shortLength": 0}`,
+		`{"shortLength": -1}`,
+		`{"longLength": 0}`,
+		`{"longLength": -1}`,
+		`{"shortLength": 8.5}`,
+		`{"longLength": 23.5}`,
+		`{"shortLength": true}`,
+		`{"shortLength": "8"}`,
+	} {
+		if _, err := factory.New(core.MovingAverageDifference, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

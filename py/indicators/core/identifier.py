@@ -282,6 +282,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Laguerre Oscillator (LGOSC) indicator.
     LAGUERRE_OSCILLATOR = 165
 
+    # Identifies Ehlers' Moving Average Difference (MAD) indicator.
+    MOVING_AVERAGE_DIFFERENCE = 166
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

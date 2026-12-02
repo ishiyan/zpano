@@ -109,6 +109,7 @@ const trfl_mod = @import("../john_ehlers/trendflex/trendflex.zig");
 const pma_mod = @import("../john_ehlers/projected_moving_average/projected_moving_average.zig");
 const lgfil_mod = @import("../john_ehlers/laguerre_filter/laguerre_filter.zig");
 const lgosc_mod = @import("../john_ehlers/laguerre_oscillator/laguerre_oscillator.zig");
+const mad_mod = @import("../john_ehlers/moving_average_difference/moving_average_difference.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2542,6 +2543,58 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(lgosc_mod.LaguerreOscillator) };
         },
 
+        .moving_average_difference => blk: {
+            var options = mad_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "shortLength")) {
+                    options.short_length = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "longLength")) {
+                    options.long_length = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = mad_mod.MovingAverageDifference.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(mad_mod.MovingAverageDifference, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(mad_mod.MovingAverageDifference) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4863,3 +4916,55 @@ const lvt_msent=@import("../lars_von_thienen/metonic_sentiment_index/metonic_sen
 const lvt_mwillr=@import("../lars_von_thienen/metonic_williams_percent_r/metonic_williams_percent_r.zig");
 const lvt_phosc=@import("../lars_von_thienen/phasing_oscillator/phasing_oscillator.zig");
 const lvt_lzlema=@import("../lars_von_thienen/zero_lag_exponential_moving_average/zero_lag_exponential_moving_average.zig");
+
+test "create moving average difference strict" {
+    const allocator = std.testing.allocator;
+    const mad_default = try create(allocator, .moving_average_difference, "{}");
+    defer mad_default.deinit(allocator);
+    var mad_meta: metadata_mod.Metadata = undefined;
+    mad_default.indicator.metadata(&mad_meta);
+    try std.testing.expectEqualStrings("mad(8, 23)", mad_meta.mnemonic);
+    try std.testing.expectEqualStrings("Moving Average Difference mad(8, 23)", mad_meta.description);
+    try std.testing.expectEqual(@as(usize, 1), mad_meta.outputs_len);
+
+    const mad_custom = try create(
+        allocator,
+        .moving_average_difference,
+        \\{"shortLength": 5, "longLength": 20, "barComponent": 5}
+        ,
+    );
+    defer mad_custom.deinit(allocator);
+    mad_custom.indicator.metadata(&mad_meta);
+    try std.testing.expectEqualStrings("mad(5, 20, hl/2)", mad_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference,
+            \\{"shortLength": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .moving_average_difference,
+            \\{"shortLength": 8.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .moving_average_difference,
+            \\{"shortLength": 0}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .moving_average_difference,
+            \\{"longLength": 0}
+        ),
+    );
+}

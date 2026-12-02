@@ -85,6 +85,7 @@ import (
 	"zpano/indicators/johnehlers/laguerrefilter"
 	"zpano/indicators/johnehlers/laguerreoscillator"
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
+	"zpano/indicators/johnehlers/movingaveragedifference"
 	"zpano/indicators/johnehlers/projectedmovingaverage"
 	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
@@ -1292,6 +1293,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return laguerreoscillator.NewLaguerreOscillatorParams(params)
+
+	case core.MovingAverageDifference:
+		if isEmptyObject(b) {
+			return movingaveragedifference.NewMovingAverageDifferenceDefault()
+		}
+
+		allowed := map[string]struct{}{
+			"shortLength":    {},
+			"longLength":     {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		params := movingaveragedifference.DefaultParams()
+		if err := unmarshalStrictAllowed(b, params, allowed); err != nil {
+			return nil, err
+		}
+
+		return movingaveragedifference.NewMovingAverageDifferenceParams(params)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

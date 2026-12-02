@@ -260,10 +260,13 @@ const (
 	// LaguerreOscillator identifies Ehlers' Laguerre Oscillator (LGOSC) indicator.
 	LaguerreOscillator Identifier = 166
 
+	// MovingAverageDifference identifies Ehlers' Moving Average Difference (MAD) indicator.
+	MovingAverageDifference Identifier = 167
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 27
+	OnBalanceVolume Identifier = iota - 28
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -314,7 +317,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 45
+	NewMovingAverage Identifier = iota - 46
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -565,7 +568,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 167
+	last Identifier = 168
 )
 
 const (
@@ -662,6 +665,7 @@ const (
 	projectedMovingAverage                         = "projectedMovingAverage"
 	laguerreFilter                                 = "laguerreFilter"
 	laguerreOscillator                             = "laguerreOscillator"
+	movingAverageDifference                        = "movingAverageDifference"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -947,6 +951,8 @@ func (i Identifier) String() string {
 		return laguerreFilter
 	case LaguerreOscillator:
 		return laguerreOscillator
+	case MovingAverageDifference:
+		return movingAverageDifference
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1346,6 +1352,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = LaguerreFilter
 	case laguerreOscillator:
 		*i = LaguerreOscillator
+	case movingAverageDifference:
+		*i = MovingAverageDifference
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume
