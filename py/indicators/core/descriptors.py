@@ -349,6 +349,12 @@ _descriptors: dict[Id, Descriptor] = {
         Id.AUTO_CORRELATION_REVERSALS, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.REVERSAL, P.OWN),
          _o(1, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
+    Id.CORRELATION_ANGLE: _d(
+        Id.CORRELATION_ANGLE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.CYCLE_PHASE, P.OWN),
+         _o(1, S.SCALAR, R.REGIME_FLAG, P.OWN),
+         _o(2, S.SCALAR, R.CORRELATION, P.OWN),
+         _o(3, S.SCALAR, R.CORRELATION, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

@@ -269,10 +269,13 @@ const (
 	// AutoCorrelationReversals identifies Ehlers' Autocorrelation Reversals (ACR) indicator.
 	AutoCorrelationReversals Identifier = 169
 
+	// CorrelationAngle identifies Ehlers' Correlation Angle (CORA) indicator.
+	CorrelationAngle Identifier = 170
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 30
+	OnBalanceVolume Identifier = iota - 31
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -323,7 +326,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 48
+	NewMovingAverage Identifier = iota - 49
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -574,7 +577,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 170
+	last Identifier = 171
 )
 
 const (
@@ -674,6 +677,7 @@ const (
 	movingAverageDifference                        = "movingAverageDifference"
 	movingAverageDifferenceHann                    = "movingAverageDifferenceHann"
 	autoCorrelationReversals                       = "autoCorrelationReversals"
+	correlationAngle                               = "correlationAngle"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -965,6 +969,8 @@ func (i Identifier) String() string {
 		return movingAverageDifferenceHann
 	case AutoCorrelationReversals:
 		return autoCorrelationReversals
+	case CorrelationAngle:
+		return correlationAngle
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1370,6 +1376,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = MovingAverageDifferenceHann
 	case autoCorrelationReversals:
 		*i = AutoCorrelationReversals
+	case correlationAngle:
+		*i = CorrelationAngle
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

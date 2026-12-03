@@ -97,6 +97,7 @@ func TestIdentifierString(t *testing.T) {
 		{MovingAverageDifference, movingAverageDifference},
 		{MovingAverageDifferenceHann, movingAverageDifferenceHann},
 		{AutoCorrelationReversals, autoCorrelationReversals},
+		{CorrelationAngle, correlationAngle},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -306,6 +307,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{MovingAverageDifference, true},
 		{MovingAverageDifferenceHann, true},
 		{AutoCorrelationReversals, true},
+		{CorrelationAngle, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -519,6 +521,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{MovingAverageDifference, dqs + movingAverageDifference + dqs, true},
 		{MovingAverageDifferenceHann, dqs + movingAverageDifferenceHann + dqs, true},
 		{AutoCorrelationReversals, dqs + autoCorrelationReversals + dqs, true},
+		{CorrelationAngle, dqs + correlationAngle + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -745,6 +748,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{MovingAverageDifference, dqs + movingAverageDifference + dqs, true},
 		{MovingAverageDifferenceHann, dqs + movingAverageDifferenceHann + dqs, true},
 		{AutoCorrelationReversals, dqs + autoCorrelationReversals + dqs, true},
+		{CorrelationAngle, dqs + correlationAngle + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

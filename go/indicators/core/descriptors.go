@@ -587,6 +587,16 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 2 /* SignChanges */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
 		},
 	},
+	CorrelationAngle: {
+		Identifier: CorrelationAngle, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Angle */, Shape: shape.Scalar, Role: CyclePhase, Pane: Own},
+			{Kind: 2 /* State */, Shape: shape.Scalar, Role: RegimeFlag, Pane: Own},
+			{Kind: 3 /* Real */, Shape: shape.Scalar, Role: Correlation, Pane: Own},
+			{Kind: 4 /* Imag */, Shape: shape.Scalar, Role: Correlation, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

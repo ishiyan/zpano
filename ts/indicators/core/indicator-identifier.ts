@@ -258,6 +258,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Autocorrelation Reversals__ (ACR) indicator. */
     AutoCorrelationReversals = 168,
 
+    /** Identifies Ehlers' __Correlation Angle__ (CORA) indicator. */
+    CorrelationAngle = 169,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

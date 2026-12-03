@@ -112,6 +112,7 @@ const lgosc_mod = @import("../john_ehlers/laguerre_oscillator/laguerre_oscillato
 const mad_mod = @import("../john_ehlers/moving_average_difference/moving_average_difference.zig");
 const madh_mod = @import("../john_ehlers/moving_average_difference_hann/moving_average_difference_hann.zig");
 const acr_mod = @import("../john_ehlers/auto_correlation_reversals/auto_correlation_reversals.zig");
+const cora_mod = @import("../john_ehlers/correlation_angle/correlation_angle.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2730,6 +2731,58 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(acr_mod.AutoCorrelationReversals) };
         },
 
+        .correlation_angle => blk: {
+            var options = cora_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "inputPeriod")) {
+                    options.input_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = cora_mod.CorrelationAngle.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(cora_mod.CorrelationAngle, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(cora_mod.CorrelationAngle) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5212,6 +5265,58 @@ test "create auto correlation reversals strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .auto_correlation_reversals,
             \\{"highpassPeriod": 4.9}
+        ),
+    );
+}
+
+
+test "create correlation angle strict" {
+    const allocator = std.testing.allocator;
+    const cora_default = try create(allocator, .correlation_angle, "{}");
+    defer cora_default.deinit(allocator);
+    var cora_meta: metadata_mod.Metadata = undefined;
+    cora_default.indicator.metadata(&cora_meta);
+    try std.testing.expectEqualStrings("cora(20, 20)", cora_meta.mnemonic);
+    try std.testing.expectEqualStrings("Correlation angle cora(20, 20)", cora_meta.description);
+
+    const cora_custom = try create(
+        allocator,
+        .correlation_angle,
+        \\{"period": 14, "inputPeriod": 0, "barComponent": 5}
+        ,
+    );
+    defer cora_custom.deinit(allocator);
+    cora_custom.indicator.metadata(&cora_meta);
+    try std.testing.expectEqualStrings("cora(14, 0, hl/2)", cora_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .correlation_angle,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .correlation_angle,
+            \\{"period": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .correlation_angle,
+            \\{"period": 3.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .correlation_angle,
+            \\{"period": 0}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .correlation_angle,
+            \\{"inputPeriod": -1}
         ),
     );
 }

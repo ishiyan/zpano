@@ -291,6 +291,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Autocorrelation Reversals (ACR) indicator.
     AUTO_CORRELATION_REVERSALS = 168
 
+    # Identifies Ehlers' Correlation Angle (CORA) indicator.
+    CORRELATION_ANGLE = 169
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

@@ -1462,6 +1462,39 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             },
         ],
     },
+    Descriptor {
+        identifier: CorrelationAngle,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor {
+                kind: 1,
+                shape: Scalar,
+                role: CyclePhase,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 2,
+                shape: Scalar,
+                role: RegimeFlag,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 3,
+                shape: Scalar,
+                role: Correlation,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 4,
+                shape: Scalar,
+                role: Correlation,
+                pane: Own,
+            },
+        ],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

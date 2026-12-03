@@ -205,6 +205,9 @@ use crate::indicators::john_ehlers::moving_average_difference_hann::{
 use crate::indicators::john_ehlers::auto_correlation_reversals::{
     AutoCorrelationReversals, AutoCorrelationReversalsParams, AutoCorrelationReversalsSource,
 };
+use crate::indicators::john_ehlers::correlation_angle::{
+    CorrelationAngle, CorrelationAngleParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3438,6 +3441,62 @@ pub fn create_indicator(
             Ok(Box::new(AutoCorrelationReversals::new(&options)?))
         }
 
+        Identifier::CorrelationAngle => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(CorrelationAngle::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = CorrelationAngleParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.period = *number as i32;
+                        }
+                        _ => return Err("period must be a positive integer".to_string()),
+                    },
+                    "inputPeriod" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.input_period = *number;
+                        }
+                        _ => return Err("inputPeriod must be a finite number >= 0".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(CorrelationAngle::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5823,6 +5882,38 @@ mod tests {
             assert!(
                 create_indicator(Identifier::AutoCorrelationReversals, bad_acr_json).is_err(),
                 "expected error for {bad_acr_json}"
+            );
+        }
+
+        let cora_default = create_indicator(Identifier::CorrelationAngle, "{}").unwrap();
+        assert_eq!(cora_default.metadata().mnemonic, "cora(20, 20)");
+        assert_eq!(
+            cora_default.metadata().description,
+            "Correlation angle cora(20, 20)"
+        );
+        assert_eq!(cora_default.metadata().outputs.len(), 4);
+
+        let cora_custom = create_indicator(
+            Identifier::CorrelationAngle,
+            r#"{"period": 14, "inputPeriod": 0, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(cora_custom.metadata().mnemonic, "cora(14, 0, hl/2)");
+
+        for bad_cora_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"period": null}"#,
+            r#"{"inputPeriod": null}"#,
+            r#"{"period": true}"#,
+            r#"{"period": 3.5}"#,
+            r#"{"period": 0}"#,
+            r#"{"period": -2}"#,
+            r#"{"inputPeriod": -0.5}"#,
+            r#"{"period": 10, "period": 12}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::CorrelationAngle, bad_cora_json).is_err(),
+                "expected error for {bad_cora_json}"
             );
         }
     }

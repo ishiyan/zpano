@@ -1562,3 +1562,45 @@ func TestFactoryAutoCorrelationReversalsStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryCorrelationAngleStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.CorrelationAngle, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "cora(20, 20)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "cora(20, 20)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Correlation angle cora(20, 20)" {
+		t.Fatalf("default description = %q, want %q", got, "Correlation angle cora(20, 20)")
+	}
+
+	customIndicator, err := factory.New(
+		core.CorrelationAngle,
+		`{"period": 14, "inputPeriod": 0, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "cora(14, 0, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "cora(14, 0, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"period": null}`,
+		`{"inputPeriod": null}`,
+		`{"period": 0}`,
+		`{"period": -3}`,
+		`{"period": 3.5}`,
+		`{"period": true}`,
+		`{"inputPeriod": -0.1}`,
+		`{"inputPeriod": true}`,
+	} {
+		if _, err := factory.New(core.CorrelationAngle, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}
