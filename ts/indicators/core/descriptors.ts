@@ -313,6 +313,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(2, S.Scalar, R.Correlation, P.Own),
     out(3, S.Scalar, R.Correlation, P.Own),
   ])],
+  [IndicatorIdentifier.CorrelationTrend, desc(IndicatorIdentifier.CorrelationTrend, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Correlation, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

@@ -272,10 +272,13 @@ const (
 	// CorrelationAngle identifies Ehlers' Correlation Angle (CORA) indicator.
 	CorrelationAngle Identifier = 170
 
+	// CorrelationTrend identifies Ehlers' Correlation Trend (CORT) indicator.
+	CorrelationTrend Identifier = 171
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 31
+	OnBalanceVolume Identifier = iota - 32
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -326,7 +329,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 49
+	NewMovingAverage Identifier = iota - 50
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -577,7 +580,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 171
+	last Identifier = 172
 )
 
 const (
@@ -678,6 +681,7 @@ const (
 	movingAverageDifferenceHann                    = "movingAverageDifferenceHann"
 	autoCorrelationReversals                       = "autoCorrelationReversals"
 	correlationAngle                               = "correlationAngle"
+	correlationTrend                               = "correlationTrend"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -971,6 +975,8 @@ func (i Identifier) String() string {
 		return autoCorrelationReversals
 	case CorrelationAngle:
 		return correlationAngle
+	case CorrelationTrend:
+		return correlationTrend
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1378,6 +1384,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = AutoCorrelationReversals
 	case correlationAngle:
 		*i = CorrelationAngle
+	case correlationTrend:
+		*i = CorrelationTrend
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

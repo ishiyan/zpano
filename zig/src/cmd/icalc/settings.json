@@ -113,6 +113,7 @@
   { "identifier": "movingAverageDifferenceHann", "params": {} },
   { "identifier": "autoCorrelationReversals", "params": {} },
   { "identifier": "correlationAngle", "params": {} },
+  { "identifier": "correlationTrend", "params": {} },
   { "identifier": "arnaudLegouxMovingAverage", "params": { "window": 9, "sigma": 6, "offset": 0.85 } },
   { "identifier": "newMovingAverage", "params": { "primary_period": 0, "secondary_period": 8, "ma_type": 3 } },
   { "identifier": "fractalDimensionIndex", "params": { "period": 30 } },

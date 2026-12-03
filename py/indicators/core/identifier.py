@@ -294,6 +294,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Correlation Angle (CORA) indicator.
     CORRELATION_ANGLE = 169
 
+    # Identifies Ehlers' Correlation Trend (CORT) indicator.
+    CORRELATION_TREND = 170
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

@@ -261,6 +261,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Correlation Angle__ (CORA) indicator. */
     CorrelationAngle = 169,
 
+    /** Identifies Ehlers' __Correlation Trend__ (CORT) indicator. */
+    CorrelationTrend = 170,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

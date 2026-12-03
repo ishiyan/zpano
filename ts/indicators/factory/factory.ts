@@ -185,6 +185,7 @@ import { MovingAverageDifference } from '../john-ehlers/moving-average-differenc
 import { MovingAverageDifferenceHann } from '../john-ehlers/moving-average-difference-hann/moving-average-difference-hann.js';
 import { AutoCorrelationReversals } from '../john-ehlers/auto-correlation-reversals/auto-correlation-reversals.js';
 import { CorrelationAngle } from '../john-ehlers/correlation-angle/correlation-angle.js';
+import { CorrelationTrend } from '../john-ehlers/correlation-trend/correlation-trend.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -714,6 +715,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.CorrelationAngle:
             if (isEmpty(p)) return CorrelationAngle.default();
             return CorrelationAngle.fromParams(p as any);
+
+        case IndicatorIdentifier.CorrelationTrend:
+            if (isEmpty(p)) return CorrelationTrend.default();
+            return CorrelationTrend.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

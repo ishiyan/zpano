@@ -66,6 +66,7 @@ import (
 	"zpano/indicators/johnehlers/coronaswingposition"
 	"zpano/indicators/johnehlers/coronatrendvigor"
 	"zpano/indicators/johnehlers/correlationangle"
+	"zpano/indicators/johnehlers/correlationtrend"
 	"zpano/indicators/johnehlers/cybercycle"
 	"zpano/indicators/johnehlers/cyberneticoscillator"
 	"zpano/indicators/johnehlers/decycler"
@@ -1377,6 +1378,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return correlationangle.NewCorrelationAngleParams(parameters)
+
+	case core.CorrelationTrend:
+		if isEmptyObject(b) {
+			return correlationtrend.NewCorrelationTrendDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := correlationtrend.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return correlationtrend.NewCorrelationTrendParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

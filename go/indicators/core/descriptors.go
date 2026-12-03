@@ -597,6 +597,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 4 /* Imag */, Shape: shape.Scalar, Role: Correlation, Pane: Own},
 		},
 	},
+	CorrelationTrend: {
+		Identifier: CorrelationTrend, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Correlation, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

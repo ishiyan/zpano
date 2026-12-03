@@ -1604,3 +1604,43 @@ func TestFactoryCorrelationAngleStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryCorrelationTrendStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.CorrelationTrend, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "cort(20)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "cort(20)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Correlation trend cort(20)" {
+		t.Fatalf("default description = %q, want %q", got, "Correlation trend cort(20)")
+	}
+
+	customIndicator, err := factory.New(
+		core.CorrelationTrend,
+		`{"length": 14, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "cort(14, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "cort(14, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"length": null}`,
+		`{"length": 0}`,
+		`{"length": -3}`,
+		`{"length": 20.5}`,
+		`{"length": true}`,
+		`{"length": "20"}`,
+	} {
+		if _, err := factory.New(core.CorrelationTrend, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

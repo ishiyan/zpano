@@ -188,6 +188,8 @@ pub const Identifier = enum(u8) {
     auto_correlation_reversals = 168,
     /// Identifies Ehlers' Correlation Angle (CORA) indicator.
     correlation_angle = 169,
+    /// Identifies Ehlers' Correlation Trend (CORT) indicator.
+    correlation_trend = 170,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -514,6 +516,7 @@ pub const Identifier = enum(u8) {
             .moving_average_difference_hann => "movingAverageDifferenceHann",
             .auto_correlation_reversals => "autoCorrelationReversals",
             .correlation_angle => "correlationAngle",
+            .correlation_trend => "correlationTrend",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -737,6 +740,7 @@ pub const Identifier = enum(u8) {
             .{ "movingAverageDifferenceHann", Identifier.moving_average_difference_hann },
             .{ "autoCorrelationReversals", Identifier.auto_correlation_reversals },
             .{ "correlationAngle", Identifier.correlation_angle },
+            .{ "correlationTrend", Identifier.correlation_trend },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

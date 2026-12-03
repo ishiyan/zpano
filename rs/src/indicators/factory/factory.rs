@@ -208,6 +208,9 @@ use crate::indicators::john_ehlers::auto_correlation_reversals::{
 use crate::indicators::john_ehlers::correlation_angle::{
     CorrelationAngle, CorrelationAngleParams,
 };
+use crate::indicators::john_ehlers::correlation_trend::{
+    CorrelationTrend, CorrelationTrendParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3497,6 +3500,56 @@ pub fn create_indicator(
             Ok(Box::new(CorrelationAngle::new(&options)?))
         }
 
+        Identifier::CorrelationTrend => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(CorrelationTrend::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = CorrelationTrendParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be a positive integer".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(CorrelationTrend::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5914,6 +5967,36 @@ mod tests {
             assert!(
                 create_indicator(Identifier::CorrelationAngle, bad_cora_json).is_err(),
                 "expected error for {bad_cora_json}"
+            );
+        }
+
+        let cort_default = create_indicator(Identifier::CorrelationTrend, "{}").unwrap();
+        assert_eq!(cort_default.metadata().mnemonic, "cort(20)");
+        assert_eq!(
+            cort_default.metadata().description,
+            "Correlation trend cort(20)"
+        );
+        assert_eq!(cort_default.metadata().outputs.len(), 1);
+
+        let cort_custom = create_indicator(
+            Identifier::CorrelationTrend,
+            r#"{"length": 14, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(cort_custom.metadata().mnemonic, "cort(14, hl/2)");
+
+        for bad_cort_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"length": null}"#,
+            r#"{"length": 0}"#,
+            r#"{"length": -2}"#,
+            r#"{"length": 2.5}"#,
+            r#"{"length": true}"#,
+            r#"{"length": 10, "length": 12}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::CorrelationTrend, bad_cort_json).is_err(),
+                "expected error for {bad_cort_json}"
             );
         }
     }

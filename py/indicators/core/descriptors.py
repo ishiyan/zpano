@@ -355,6 +355,9 @@ _descriptors: dict[Id, Descriptor] = {
          _o(1, S.SCALAR, R.REGIME_FLAG, P.OWN),
          _o(2, S.SCALAR, R.CORRELATION, P.OWN),
          _o(3, S.SCALAR, R.CORRELATION, P.OWN)]),
+    Id.CORRELATION_TREND: _d(
+        Id.CORRELATION_TREND, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.CORRELATION, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

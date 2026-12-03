@@ -214,6 +214,8 @@ pub enum Identifier {
     AutoCorrelationReversals = 168,
     /// Identifies Ehlers' Correlation Angle (CORA) indicator.
     CorrelationAngle = 169,
+    /// Identifies Ehlers' Correlation Trend (CORT) indicator.
+    CorrelationTrend = 170,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -528,6 +530,7 @@ impl Identifier {
             Self::MovingAverageDifferenceHann => "movingAverageDifferenceHann",
             Self::AutoCorrelationReversals => "autoCorrelationReversals",
             Self::CorrelationAngle => "correlationAngle",
+            Self::CorrelationTrend => "correlationTrend",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -715,6 +718,7 @@ impl Identifier {
             "movingAverageDifferenceHann" => Some(Self::MovingAverageDifferenceHann),
             "autoCorrelationReversals" => Some(Self::AutoCorrelationReversals),
             "correlationAngle" => Some(Self::CorrelationAngle),
+            "correlationTrend" => Some(Self::CorrelationTrend),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),
