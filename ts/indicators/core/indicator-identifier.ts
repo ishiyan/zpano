@@ -267,6 +267,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Voss Predictive Filter__ (VOSS) indicator. */
     VossPredictiveFilter = 171,
 
+    /** Identifies Ehlers' __Recursive Median Filter__ (RMF) indicator. */
+    RecursiveMedianFilter = 172,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

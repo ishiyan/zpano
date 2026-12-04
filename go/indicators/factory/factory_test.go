@@ -1692,3 +1692,43 @@ func TestFactoryVossPredictiveFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryRecursiveMedianFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.RecursiveMedianFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "rmf(12)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "rmf(12)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Recursive median filter rmf(12)" {
+		t.Fatalf("default description = %q, want %q", got, "Recursive median filter rmf(12)")
+	}
+
+	customIndicator, err := factory.New(
+		core.RecursiveMedianFilter,
+		`{"lowpassPeriod": 4.5, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "rmf(4.5, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "rmf(4.5, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"lowpassPeriod": null}`,
+		`{"lowpassPeriod": 4}`,
+		`{"lowpassPeriod": -2}`,
+		`{"lowpassPeriod": true}`,
+		`{"lowpassPeriod": "12"}`,
+		`{"lowpass_period": 16}`,
+	} {
+		if _, err := factory.New(core.RecursiveMedianFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

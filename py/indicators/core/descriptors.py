@@ -362,6 +362,9 @@ _descriptors: dict[Id, Descriptor] = {
         Id.VOSS_PREDICTIVE_FILTER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
          _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
+    Id.RECURSIVE_MEDIAN_FILTER: _d(
+        Id.RECURSIVE_MEDIAN_FILTER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

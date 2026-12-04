@@ -2120,6 +2120,54 @@ def create_indicator(
             normalized[mapped] = item
         return VossPredictiveFilter.create(_apply(default_params(), normalized))
 
+    if identifier == Identifier.RECURSIVE_MEDIAN_FILTER:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.recursive_median_filter.params import default_params
+        from ..john_ehlers.recursive_median_filter.recursive_median_filter import (
+            RecursiveMedianFilter,
+        )
+
+        if _is_empty(params):
+            return RecursiveMedianFilter.create_default()
+        assert params is not None
+        alias_map = {
+            "lowpassPeriod": "lowpass_period",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        allowed_keys = {
+            "lowpass_period",
+            "bar_component",
+            "quote_component",
+            "trade_component",
+        }
+        normalized: dict[str, Any] = {}
+        for key, item in params.items():
+            mapped = alias_map.get(key, key)
+            if mapped not in allowed_keys:
+                raise ValueError(
+                    f"invalid recursive median filter parameters: unsupported key {key!r}"
+                )
+            if mapped in normalized:
+                raise ValueError(
+                    f"invalid recursive median filter parameters: duplicate key {key!r}"
+                )
+            if item is None:
+                raise ValueError(
+                    f"invalid recursive median filter parameters: {key!r} cannot be None"
+                )
+            if mapped == "bar_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = BarComponent(item)
+            elif mapped == "quote_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = QuoteComponent(item)
+            elif mapped == "trade_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = TradeComponent(item)
+            normalized[mapped] = item
+        return RecursiveMedianFilter.create(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

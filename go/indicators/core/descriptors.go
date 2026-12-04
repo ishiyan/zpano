@@ -612,6 +612,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 2 /* Bandpass */, Shape: shape.Scalar, Role: Signal, Pane: Own},
 		},
 	},
+	RecursiveMedianFilter: {
+		Identifier: RecursiveMedianFilter, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

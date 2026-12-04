@@ -300,6 +300,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Voss Predictive Filter (VOSS) indicator.
     VOSS_PREDICTIVE_FILTER = 171
 
+    # Identifies Ehlers' Recursive Median Filter (RMF) indicator.
+    RECURSIVE_MEDIAN_FILTER = 172
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

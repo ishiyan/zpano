@@ -115,6 +115,7 @@ const acr_mod = @import("../john_ehlers/auto_correlation_reversals/auto_correlat
 const cora_mod = @import("../john_ehlers/correlation_angle/correlation_angle.zig");
 const cort_mod = @import("../john_ehlers/correlation_trend/correlation_trend.zig");
 const voss_mod = @import("../john_ehlers/voss_predictive_filter/voss_predictive_filter.zig");
+const rmf_mod = @import("../john_ehlers/recursive_median_filter/recursive_median_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2889,6 +2890,48 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(voss_mod.VossPredictiveFilter) };
         },
 
+        .recursive_median_filter => blk: {
+            var options = rmf_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "lowpassPeriod")) {
+                    options.lowpass_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = rmf_mod.RecursiveMedianFilter.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(rmf_mod.RecursiveMedianFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(rmf_mod.RecursiveMedianFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5531,6 +5574,57 @@ test "create voss predictive filter strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .voss_predictive_filter,
             \\{"bandwidth": 0}
+        ),
+    );
+}
+
+test "create recursive median filter strict" {
+    const allocator = std.testing.allocator;
+    const rmf_default = try create(allocator, .recursive_median_filter, "{}");
+    defer rmf_default.deinit(allocator);
+    var rmf_meta: metadata_mod.Metadata = undefined;
+    rmf_default.indicator.metadata(&rmf_meta);
+    try std.testing.expectEqualStrings("rmf(12)", rmf_meta.mnemonic);
+    try std.testing.expectEqualStrings("Recursive median filter rmf(12)", rmf_meta.description);
+
+    const rmf_custom = try create(
+        allocator,
+        .recursive_median_filter,
+        \\{"lowpassPeriod": 4.5, "barComponent": 5}
+        ,
+    );
+    defer rmf_custom.deinit(allocator);
+    rmf_custom.indicator.metadata(&rmf_meta);
+    try std.testing.expectEqualStrings("rmf(4.5, hl/2)", rmf_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .recursive_median_filter,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .recursive_median_filter,
+            \\{"lowpassPeriod": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .recursive_median_filter,
+            \\{"lowpassPeriod": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .recursive_median_filter,
+            \\{"lowpass_period": 16}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .recursive_median_filter,
+            \\{"lowpassPeriod": 4}
         ),
     );
 }

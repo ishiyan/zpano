@@ -214,6 +214,9 @@ use crate::indicators::john_ehlers::correlation_trend::{
 use crate::indicators::john_ehlers::voss_predictive_filter::{
     VossPredictiveFilter, VossPredictiveFilterParams,
 };
+use crate::indicators::john_ehlers::recursive_median_filter::{
+    RecursiveMedianFilter, RecursiveMedianFilterParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3620,6 +3623,51 @@ pub fn create_indicator(
             Ok(Box::new(VossPredictiveFilter::new(&options)?))
         }
 
+        Identifier::RecursiveMedianFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(RecursiveMedianFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = RecursiveMedianFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "lowpassPeriod" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.lowpass_period = *number;
+                        }
+                        _ => return Err("lowpassPeriod must be a finite real > 4".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(RecursiveMedianFilter::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6102,6 +6150,37 @@ mod tests {
             assert!(
                 create_indicator(Identifier::VossPredictiveFilter, bad_voss_json).is_err(),
                 "expected error for {bad_voss_json}"
+            );
+        }
+
+        let rmf_default = create_indicator(Identifier::RecursiveMedianFilter, "{}").unwrap();
+        assert_eq!(rmf_default.metadata().mnemonic, "rmf(12)");
+        assert_eq!(
+            rmf_default.metadata().description,
+            "Recursive median filter rmf(12)"
+        );
+        assert_eq!(rmf_default.metadata().outputs.len(), 1);
+
+        let rmf_custom = create_indicator(
+            Identifier::RecursiveMedianFilter,
+            r#"{"lowpassPeriod": 4.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(rmf_custom.metadata().mnemonic, "rmf(4.5, hl/2)");
+
+        for bad_rmf_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"lowpassPeriod": null}"#,
+            r#"{"lowpassPeriod": 4}"#,
+            r#"{"lowpassPeriod": -2}"#,
+            r#"{"lowpassPeriod": true}"#,
+            r#"{"lowpassPeriod": "12"}"#,
+            r#"{"lowpass_period": 16}"#,
+            r#"{"lowpassPeriod": 12, "lowpassPeriod": 16}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::RecursiveMedianFilter, bad_rmf_json).is_err(),
+                "expected error for {bad_rmf_json}"
             );
         }
     }

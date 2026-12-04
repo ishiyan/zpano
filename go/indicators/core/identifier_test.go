@@ -100,6 +100,7 @@ func TestIdentifierString(t *testing.T) {
 		{CorrelationAngle, correlationAngle},
 		{CorrelationTrend, correlationTrend},
 		{VossPredictiveFilter, vossPredictiveFilter},
+		{RecursiveMedianFilter, recursiveMedianFilter},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -312,6 +313,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{CorrelationAngle, true},
 		{CorrelationTrend, true},
 		{VossPredictiveFilter, true},
+		{RecursiveMedianFilter, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -528,6 +530,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{CorrelationAngle, dqs + correlationAngle + dqs, true},
 		{CorrelationTrend, dqs + correlationTrend + dqs, true},
 		{VossPredictiveFilter, dqs + vossPredictiveFilter + dqs, true},
+		{RecursiveMedianFilter, dqs + recursiveMedianFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -757,6 +760,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{CorrelationAngle, dqs + correlationAngle + dqs, true},
 		{CorrelationTrend, dqs + correlationTrend + dqs, true},
 		{VossPredictiveFilter, dqs + vossPredictiveFilter + dqs, true},
+		{RecursiveMedianFilter, dqs + recursiveMedianFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

@@ -91,6 +91,7 @@ import (
 	"zpano/indicators/johnehlers/movingaveragedifference"
 	"zpano/indicators/johnehlers/movingaveragedifferencehann"
 	"zpano/indicators/johnehlers/projectedmovingaverage"
+	"zpano/indicators/johnehlers/recursivemedianfilter"
 	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
@@ -1417,6 +1418,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return vosspredictivefilter.NewVossPredictiveFilterParams(parameters)
+
+	case core.RecursiveMedianFilter:
+		if isEmptyObject(b) {
+			return recursivemedianfilter.NewRecursiveMedianFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"lowpassPeriod":  {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := recursivemedianfilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return recursivemedianfilter.NewRecursiveMedianFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

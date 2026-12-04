@@ -192,6 +192,8 @@ pub const Identifier = enum(u8) {
     correlation_trend = 170,
     /// Identifies Ehlers' Voss Predictive Filter (VOSS) indicator.
     voss_predictive_filter = 171,
+    /// Identifies Ehlers' Recursive Median Filter (RMF) indicator.
+    recursive_median_filter = 172,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -520,6 +522,7 @@ pub const Identifier = enum(u8) {
             .correlation_angle => "correlationAngle",
             .correlation_trend => "correlationTrend",
             .voss_predictive_filter => "vossPredictiveFilter",
+            .recursive_median_filter => "recursiveMedianFilter",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -745,6 +748,7 @@ pub const Identifier = enum(u8) {
             .{ "correlationAngle", Identifier.correlation_angle },
             .{ "correlationTrend", Identifier.correlation_trend },
             .{ "vossPredictiveFilter", Identifier.voss_predictive_filter },
+            .{ "recursiveMedianFilter", Identifier.recursive_median_filter },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },
