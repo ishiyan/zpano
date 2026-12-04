@@ -211,6 +211,9 @@ use crate::indicators::john_ehlers::correlation_angle::{
 use crate::indicators::john_ehlers::correlation_trend::{
     CorrelationTrend, CorrelationTrendParams,
 };
+use crate::indicators::john_ehlers::voss_predictive_filter::{
+    VossPredictiveFilter, VossPredictiveFilterParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3550,6 +3553,73 @@ pub fn create_indicator(
             Ok(Box::new(CorrelationTrend::new(&options)?))
         }
 
+        Identifier::VossPredictiveFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(VossPredictiveFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = VossPredictiveFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.period = *number as i32;
+                        }
+                        _ => return Err("period must be an integer >= 3".to_string()),
+                    },
+                    "predict" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.predict = *number as i32;
+                        }
+                        _ => return Err("predict must be an integer >= 0".to_string()),
+                    },
+                    "bandwidth" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.bandwidth = *number;
+                        }
+                        _ => return Err("bandwidth must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(VossPredictiveFilter::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5997,6 +6067,41 @@ mod tests {
             assert!(
                 create_indicator(Identifier::CorrelationTrend, bad_cort_json).is_err(),
                 "expected error for {bad_cort_json}"
+            );
+        }
+
+        let voss_default = create_indicator(Identifier::VossPredictiveFilter, "{}").unwrap();
+        assert_eq!(voss_default.metadata().mnemonic, "voss(20, 3, 0.25)");
+        assert_eq!(
+            voss_default.metadata().description,
+            "Voss predictive filter voss(20, 3, 0.25)"
+        );
+        assert_eq!(voss_default.metadata().outputs.len(), 2);
+
+        let voss_custom = create_indicator(
+            Identifier::VossPredictiveFilter,
+            r#"{"period": 14, "predict": 1, "bandwidth": 0.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(voss_custom.metadata().mnemonic, "voss(14, 1, 0.5, hl/2)");
+
+        for bad_voss_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"period": null}"#,
+            r#"{"predict": null}"#,
+            r#"{"bandwidth": null}"#,
+            r#"{"period": 2}"#,
+            r#"{"period": 20.5}"#,
+            r#"{"predict": -1}"#,
+            r#"{"predict": 1.5}"#,
+            r#"{"bandwidth": 0}"#,
+            r#"{"bandwidth": 5.0}"#,
+            r#"{"period": true}"#,
+            r#"{"period": 20, "period": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::VossPredictiveFilter, bad_voss_json).is_err(),
+                "expected error for {bad_voss_json}"
             );
         }
     }

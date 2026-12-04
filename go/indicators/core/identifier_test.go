@@ -99,6 +99,7 @@ func TestIdentifierString(t *testing.T) {
 		{AutoCorrelationReversals, autoCorrelationReversals},
 		{CorrelationAngle, correlationAngle},
 		{CorrelationTrend, correlationTrend},
+		{VossPredictiveFilter, vossPredictiveFilter},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -310,6 +311,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AutoCorrelationReversals, true},
 		{CorrelationAngle, true},
 		{CorrelationTrend, true},
+		{VossPredictiveFilter, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -525,6 +527,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AutoCorrelationReversals, dqs + autoCorrelationReversals + dqs, true},
 		{CorrelationAngle, dqs + correlationAngle + dqs, true},
 		{CorrelationTrend, dqs + correlationTrend + dqs, true},
+		{VossPredictiveFilter, dqs + vossPredictiveFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -753,6 +756,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AutoCorrelationReversals, dqs + autoCorrelationReversals + dqs, true},
 		{CorrelationAngle, dqs + correlationAngle + dqs, true},
 		{CorrelationTrend, dqs + correlationTrend + dqs, true},
+		{VossPredictiveFilter, dqs + vossPredictiveFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

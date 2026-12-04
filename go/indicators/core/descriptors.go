@@ -604,6 +604,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Correlation, Pane: Own},
 		},
 	},
+	VossPredictiveFilter: {
+		Identifier: VossPredictiveFilter, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Voss */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* Bandpass */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

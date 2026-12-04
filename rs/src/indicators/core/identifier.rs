@@ -216,6 +216,8 @@ pub enum Identifier {
     CorrelationAngle = 169,
     /// Identifies Ehlers' Correlation Trend (CORT) indicator.
     CorrelationTrend = 170,
+    /// Identifies Ehlers' Voss Predictive Filter (VOSS) indicator.
+    VossPredictiveFilter = 171,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -531,6 +533,7 @@ impl Identifier {
             Self::AutoCorrelationReversals => "autoCorrelationReversals",
             Self::CorrelationAngle => "correlationAngle",
             Self::CorrelationTrend => "correlationTrend",
+            Self::VossPredictiveFilter => "vossPredictiveFilter",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -719,6 +722,7 @@ impl Identifier {
             "autoCorrelationReversals" => Some(Self::AutoCorrelationReversals),
             "correlationAngle" => Some(Self::CorrelationAngle),
             "correlationTrend" => Some(Self::CorrelationTrend),
+            "vossPredictiveFilter" => Some(Self::VossPredictiveFilter),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

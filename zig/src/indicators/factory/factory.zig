@@ -114,6 +114,7 @@ const madh_mod = @import("../john_ehlers/moving_average_difference_hann/moving_a
 const acr_mod = @import("../john_ehlers/auto_correlation_reversals/auto_correlation_reversals.zig");
 const cora_mod = @import("../john_ehlers/correlation_angle/correlation_angle.zig");
 const cort_mod = @import("../john_ehlers/correlation_trend/correlation_trend.zig");
+const voss_mod = @import("../john_ehlers/voss_predictive_filter/voss_predictive_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2830,6 +2831,64 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(cort_mod.CorrelationTrend) };
         },
 
+        .voss_predictive_filter => blk: {
+            var options = voss_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "predict")) {
+                    options.predict = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "bandwidth")) {
+                    options.bandwidth = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = voss_mod.VossPredictiveFilter.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(voss_mod.VossPredictiveFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(voss_mod.VossPredictiveFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5415,6 +5474,63 @@ test "create correlation trend strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .correlation_trend,
             \\{"length": -2}
+        ),
+    );
+}
+
+test "create voss predictive filter strict" {
+    const allocator = std.testing.allocator;
+    const voss_default = try create(allocator, .voss_predictive_filter, "{}");
+    defer voss_default.deinit(allocator);
+    var voss_meta: metadata_mod.Metadata = undefined;
+    voss_default.indicator.metadata(&voss_meta);
+    try std.testing.expectEqualStrings("voss(20, 3, 0.25)", voss_meta.mnemonic);
+    try std.testing.expectEqualStrings("Voss predictive filter voss(20, 3, 0.25)", voss_meta.description);
+
+    const voss_custom = try create(
+        allocator,
+        .voss_predictive_filter,
+        \\{"period": 14, "predict": 1, "bandwidth": 0.5, "barComponent": 5}
+        ,
+    );
+    defer voss_custom.deinit(allocator);
+    voss_custom.indicator.metadata(&voss_meta);
+    try std.testing.expectEqualStrings("voss(14, 1, 0.5, hl/2)", voss_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .voss_predictive_filter,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .voss_predictive_filter,
+            \\{"period": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .voss_predictive_filter,
+            \\{"period": 3.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .voss_predictive_filter,
+            \\{"predict": 1.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .voss_predictive_filter,
+            \\{"period": 2}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .voss_predictive_filter,
+            \\{"bandwidth": 0}
         ),
     );
 }

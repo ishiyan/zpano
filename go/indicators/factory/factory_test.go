@@ -1644,3 +1644,51 @@ func TestFactoryCorrelationTrendStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryVossPredictiveFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.VossPredictiveFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "voss(20, 3, 0.25)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "voss(20, 3, 0.25)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Voss predictive filter voss(20, 3, 0.25)" {
+		t.Fatalf("default description = %q, want %q", got, "Voss predictive filter voss(20, 3, 0.25)")
+	}
+
+	customIndicator, err := factory.New(
+		core.VossPredictiveFilter,
+		`{"period": 14, "predict": 1, "bandwidth": 0.5, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "voss(14, 1, 0.5, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "voss(14, 1, 0.5, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"period": null}`,
+		`{"predict": null}`,
+		`{"bandwidth": null}`,
+		`{"period": 2}`,
+		`{"period": -3}`,
+		`{"period": 3.5}`,
+		`{"period": true}`,
+		`{"predict": -1}`,
+		`{"predict": 1.5}`,
+		`{"predict": true}`,
+		`{"bandwidth": 0.0}`,
+		`{"bandwidth": -0.25}`,
+		`{"bandwidth": 5.0}`,
+		`{"bandwidth": true}`,
+	} {
+		if _, err := factory.New(core.VossPredictiveFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

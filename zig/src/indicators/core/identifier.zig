@@ -190,6 +190,8 @@ pub const Identifier = enum(u8) {
     correlation_angle = 169,
     /// Identifies Ehlers' Correlation Trend (CORT) indicator.
     correlation_trend = 170,
+    /// Identifies Ehlers' Voss Predictive Filter (VOSS) indicator.
+    voss_predictive_filter = 171,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -517,6 +519,7 @@ pub const Identifier = enum(u8) {
             .auto_correlation_reversals => "autoCorrelationReversals",
             .correlation_angle => "correlationAngle",
             .correlation_trend => "correlationTrend",
+            .voss_predictive_filter => "vossPredictiveFilter",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -741,6 +744,7 @@ pub const Identifier = enum(u8) {
             .{ "autoCorrelationReversals", Identifier.auto_correlation_reversals },
             .{ "correlationAngle", Identifier.correlation_angle },
             .{ "correlationTrend", Identifier.correlation_trend },
+            .{ "vossPredictiveFilter", Identifier.voss_predictive_filter },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

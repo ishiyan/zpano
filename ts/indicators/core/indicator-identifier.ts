@@ -264,6 +264,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Correlation Trend__ (CORT) indicator. */
     CorrelationTrend = 170,
 
+    /** Identifies Ehlers' __Voss Predictive Filter__ (VOSS) indicator. */
+    VossPredictiveFilter = 171,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

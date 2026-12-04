@@ -275,10 +275,13 @@ const (
 	// CorrelationTrend identifies Ehlers' Correlation Trend (CORT) indicator.
 	CorrelationTrend Identifier = 171
 
+	// VossPredictiveFilter identifies Ehlers' Voss Predictive Filter (VOSS) indicator.
+	VossPredictiveFilter Identifier = 172
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 32
+	OnBalanceVolume Identifier = iota - 33
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -329,7 +332,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 50
+	NewMovingAverage Identifier = iota - 51
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -580,7 +583,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 172
+	last Identifier = 173
 )
 
 const (
@@ -682,6 +685,7 @@ const (
 	autoCorrelationReversals                       = "autoCorrelationReversals"
 	correlationAngle                               = "correlationAngle"
 	correlationTrend                               = "correlationTrend"
+	vossPredictiveFilter                           = "vossPredictiveFilter"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -977,6 +981,8 @@ func (i Identifier) String() string {
 		return correlationAngle
 	case CorrelationTrend:
 		return correlationTrend
+	case VossPredictiveFilter:
+		return vossPredictiveFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1386,6 +1392,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = CorrelationAngle
 	case correlationTrend:
 		*i = CorrelationTrend
+	case vossPredictiveFilter:
+		*i = VossPredictiveFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

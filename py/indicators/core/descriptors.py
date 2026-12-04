@@ -358,6 +358,10 @@ _descriptors: dict[Id, Descriptor] = {
     Id.CORRELATION_TREND: _d(
         Id.CORRELATION_TREND, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.CORRELATION, P.OWN)]),
+    Id.VOSS_PREDICTIVE_FILTER: _d(
+        Id.VOSS_PREDICTIVE_FILTER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

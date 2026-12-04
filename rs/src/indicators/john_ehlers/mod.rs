@@ -54,3 +54,4 @@ pub mod moving_average_difference_hann;
 pub mod auto_correlation_reversals;
 pub mod correlation_angle;
 pub mod correlation_trend;
+pub mod voss_predictive_filter;

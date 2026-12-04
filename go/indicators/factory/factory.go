@@ -106,6 +106,7 @@ import (
 	"zpano/indicators/johnehlers/ultimatesmoother"
 	"zpano/indicators/johnehlers/ultimatestrengthindex"
 	"zpano/indicators/johnehlers/universaloscillator"
+	"zpano/indicators/johnehlers/vosspredictivefilter"
 	"zpano/indicators/johnehlers/zerolagerrorcorrectingexponentialmovingaverage"
 	"zpano/indicators/johnehlers/zerolagexponentialmovingaverage"
 	"zpano/indicators/josephgranville/onbalancevolume"
@@ -1396,6 +1397,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return correlationtrend.NewCorrelationTrendParams(parameters)
+
+	case core.VossPredictiveFilter:
+		if isEmptyObject(b) {
+			return vosspredictivefilter.NewVossPredictiveFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"period":         {},
+			"predict":        {},
+			"bandwidth":      {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := vosspredictivefilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return vosspredictivefilter.NewVossPredictiveFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

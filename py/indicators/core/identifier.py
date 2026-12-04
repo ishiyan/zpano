@@ -297,6 +297,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Correlation Trend (CORT) indicator.
     CORRELATION_TREND = 170
 
+    # Identifies Ehlers' Voss Predictive Filter (VOSS) indicator.
+    VOSS_PREDICTIVE_FILTER = 171
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
