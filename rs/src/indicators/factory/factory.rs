@@ -217,6 +217,9 @@ use crate::indicators::john_ehlers::voss_predictive_filter::{
 use crate::indicators::john_ehlers::recursive_median_filter::{
     RecursiveMedianFilter, RecursiveMedianFilterParams,
 };
+use crate::indicators::john_ehlers::median_average_adaptive_filter::{
+    MedianAverageAdaptiveFilter, MedianAverageAdaptiveFilterParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3668,6 +3671,51 @@ pub fn create_indicator(
             Ok(Box::new(RecursiveMedianFilter::new(&options)?))
         }
 
+        Identifier::MedianAverageAdaptiveFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(MedianAverageAdaptiveFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = MedianAverageAdaptiveFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "threshold" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.threshold = *number;
+                        }
+                        _ => return Err("threshold must be a finite real >= 0".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(MedianAverageAdaptiveFilter::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6181,6 +6229,45 @@ mod tests {
             assert!(
                 create_indicator(Identifier::RecursiveMedianFilter, bad_rmf_json).is_err(),
                 "expected error for {bad_rmf_json}"
+            );
+        }
+
+
+        let maaf_default =
+            create_indicator(Identifier::MedianAverageAdaptiveFilter, "{}").unwrap();
+        assert_eq!(maaf_default.metadata().mnemonic, "maaf(0.002)");
+        assert_eq!(
+            maaf_default.metadata().description,
+            "Median-average adaptive filter maaf(0.002)"
+        );
+        assert_eq!(maaf_default.metadata().outputs.len(), 1);
+
+        let maaf_zero = create_indicator(
+            Identifier::MedianAverageAdaptiveFilter,
+            r#"{"threshold": 0}"#,
+        )
+        .unwrap();
+        assert_eq!(maaf_zero.metadata().mnemonic, "maaf(0)");
+
+        let maaf_custom = create_indicator(
+            Identifier::MedianAverageAdaptiveFilter,
+            r#"{"threshold": 0.005, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(maaf_custom.metadata().mnemonic, "maaf(0.005, hl/2)");
+
+        for bad_maaf_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"threshold": null}"#,
+            r#"{"threshold": -0.001}"#,
+            r#"{"threshold": true}"#,
+            r#"{"threshold": "0.002"}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"threshold": 0.002, "threshold": 0.005}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::MedianAverageAdaptiveFilter, bad_maaf_json).is_err(),
+                "expected error for {bad_maaf_json}"
             );
         }
     }

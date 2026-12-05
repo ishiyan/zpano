@@ -323,6 +323,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.RecursiveMedianFilter, desc(IndicatorIdentifier.RecursiveMedianFilter, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Smoother, P.Price),
   ])],
+  [IndicatorIdentifier.MedianAverageAdaptiveFilter, desc(IndicatorIdentifier.MedianAverageAdaptiveFilter, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Smoother, P.Price),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

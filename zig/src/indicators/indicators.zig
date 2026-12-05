@@ -166,6 +166,7 @@ pub const correlation_angle = @import("john_ehlers/correlation_angle/correlation
 pub const correlation_trend = @import("john_ehlers/correlation_trend/correlation_trend.zig");
 pub const voss_predictive_filter = @import("john_ehlers/voss_predictive_filter/voss_predictive_filter.zig");
 pub const recursive_median_filter = @import("john_ehlers/recursive_median_filter/recursive_median_filter.zig");
+pub const median_average_adaptive_filter = @import("john_ehlers/median_average_adaptive_filter/median_average_adaptive_filter.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -345,6 +346,7 @@ comptime {
     _ = correlation_trend;
     _ = voss_predictive_filter;
     _ = recursive_median_filter;
+    _ = median_average_adaptive_filter;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

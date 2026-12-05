@@ -281,10 +281,13 @@ const (
 	// RecursiveMedianFilter identifies Ehlers' Recursive Median Filter (RMF) indicator.
 	RecursiveMedianFilter Identifier = 173
 
+	// MedianAverageAdaptiveFilter identifies Ehlers' Median-Average Adaptive Filter (MAAF) indicator.
+	MedianAverageAdaptiveFilter Identifier = 174
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 34
+	OnBalanceVolume Identifier = iota - 35
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -335,7 +338,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 52
+	NewMovingAverage Identifier = iota - 53
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -586,7 +589,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 174
+	last Identifier = 175
 )
 
 const (
@@ -690,6 +693,7 @@ const (
 	correlationTrend                               = "correlationTrend"
 	vossPredictiveFilter                           = "vossPredictiveFilter"
 	recursiveMedianFilter                          = "recursiveMedianFilter"
+	medianAverageAdaptiveFilter                    = "medianAverageAdaptiveFilter"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -989,6 +993,8 @@ func (i Identifier) String() string {
 		return vossPredictiveFilter
 	case RecursiveMedianFilter:
 		return recursiveMedianFilter
+	case MedianAverageAdaptiveFilter:
+		return medianAverageAdaptiveFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1402,6 +1408,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = VossPredictiveFilter
 	case recursiveMedianFilter:
 		*i = RecursiveMedianFilter
+	case medianAverageAdaptiveFilter:
+		*i = MedianAverageAdaptiveFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

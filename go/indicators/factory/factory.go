@@ -87,6 +87,7 @@ import (
 	"zpano/indicators/johnehlers/instantaneoustrendline"
 	"zpano/indicators/johnehlers/laguerrefilter"
 	"zpano/indicators/johnehlers/laguerreoscillator"
+	"zpano/indicators/johnehlers/medianaverageadaptivefilter"
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
 	"zpano/indicators/johnehlers/movingaveragedifference"
 	"zpano/indicators/johnehlers/movingaveragedifferencehann"
@@ -1436,6 +1437,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return recursivemedianfilter.NewRecursiveMedianFilterParams(parameters)
+
+	case core.MedianAverageAdaptiveFilter:
+		if isEmptyObject(b) {
+			return medianaverageadaptivefilter.NewMedianAverageAdaptiveFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"threshold":      {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := medianaverageadaptivefilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return medianaverageadaptivefilter.NewMedianAverageAdaptiveFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

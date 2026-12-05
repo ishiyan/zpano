@@ -1542,6 +1542,19 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             pane: Price,
         }],
     },
+    Descriptor {
+        identifier: MedianAverageAdaptiveFilter,
+        family: "John Ehlers",
+        adaptivity: Adaptive,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[OutputDescriptor {
+            kind: 1,
+            shape: Scalar,
+            role: Smoother,
+            pane: Price,
+        }],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

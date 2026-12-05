@@ -619,6 +619,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
 		},
 	},
+	MedianAverageAdaptiveFilter: {
+		Identifier: MedianAverageAdaptiveFilter, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

@@ -365,6 +365,9 @@ _descriptors: dict[Id, Descriptor] = {
     Id.RECURSIVE_MEDIAN_FILTER: _d(
         Id.RECURSIVE_MEDIAN_FILTER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
+    Id.MEDIAN_AVERAGE_ADAPTIVE_FILTER: _d(
+        Id.MEDIAN_AVERAGE_ADAPTIVE_FILTER, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

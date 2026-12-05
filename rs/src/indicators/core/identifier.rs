@@ -220,6 +220,8 @@ pub enum Identifier {
     VossPredictiveFilter = 171,
     /// Identifies Ehlers' Recursive Median Filter (RMF) indicator.
     RecursiveMedianFilter = 172,
+    /// Identifies Ehlers' Median-Average Adaptive Filter (MAAF) indicator.
+    MedianAverageAdaptiveFilter = 173,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -537,6 +539,7 @@ impl Identifier {
             Self::CorrelationTrend => "correlationTrend",
             Self::VossPredictiveFilter => "vossPredictiveFilter",
             Self::RecursiveMedianFilter => "recursiveMedianFilter",
+            Self::MedianAverageAdaptiveFilter => "medianAverageAdaptiveFilter",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -727,6 +730,7 @@ impl Identifier {
             "correlationTrend" => Some(Self::CorrelationTrend),
             "vossPredictiveFilter" => Some(Self::VossPredictiveFilter),
             "recursiveMedianFilter" => Some(Self::RecursiveMedianFilter),
+            "medianAverageAdaptiveFilter" => Some(Self::MedianAverageAdaptiveFilter),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

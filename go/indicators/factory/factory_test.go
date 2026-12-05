@@ -1732,3 +1732,50 @@ func TestFactoryRecursiveMedianFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryMedianAverageAdaptiveFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.MedianAverageAdaptiveFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "maaf(0.002)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "maaf(0.002)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Median-average adaptive filter maaf(0.002)" {
+		t.Fatalf("default description = %q, want %q", got, "Median-average adaptive filter maaf(0.002)")
+	}
+
+	zeroIndicator, err := factory.New(core.MedianAverageAdaptiveFilter, `{"threshold": 0}`)
+	if err != nil {
+		t.Fatalf("zero-threshold factory construction failed: %v", err)
+	}
+	if got := zeroIndicator.Metadata().Mnemonic; got != "maaf(0)" {
+		t.Fatalf("zero mnemonic = %q, want %q", got, "maaf(0)")
+	}
+
+	customIndicator, err := factory.New(
+		core.MedianAverageAdaptiveFilter,
+		`{"threshold": 0.005, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "maaf(0.005, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "maaf(0.005, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"threshold": null}`,
+		`{"threshold": -0.001}`,
+		`{"threshold": true}`,
+		`{"threshold": "0.002"}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.MedianAverageAdaptiveFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

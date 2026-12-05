@@ -139,6 +139,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'correlationTrend': Identifier.CORRELATION_TREND,
     'vossPredictiveFilter': Identifier.VOSS_PREDICTIVE_FILTER,
     'recursiveMedianFilter': Identifier.RECURSIVE_MEDIAN_FILTER,
+    'medianAverageAdaptiveFilter': Identifier.MEDIAN_AVERAGE_ADAPTIVE_FILTER,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

@@ -270,6 +270,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Recursive Median Filter__ (RMF) indicator. */
     RecursiveMedianFilter = 172,
 
+    /** Identifies Ehlers' __Median-Average Adaptive Filter__ (MAAF) indicator. */
+    MedianAverageAdaptiveFilter = 173,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

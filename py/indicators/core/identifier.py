@@ -303,6 +303,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Recursive Median Filter (RMF) indicator.
     RECURSIVE_MEDIAN_FILTER = 172
 
+    # Identifies Ehlers' Median-Average Adaptive Filter (MAAF) indicator.
+    MEDIAN_AVERAGE_ADAPTIVE_FILTER = 173
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

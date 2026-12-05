@@ -116,6 +116,7 @@ const cora_mod = @import("../john_ehlers/correlation_angle/correlation_angle.zig
 const cort_mod = @import("../john_ehlers/correlation_trend/correlation_trend.zig");
 const voss_mod = @import("../john_ehlers/voss_predictive_filter/voss_predictive_filter.zig");
 const rmf_mod = @import("../john_ehlers/recursive_median_filter/recursive_median_filter.zig");
+const maaf_mod = @import("../john_ehlers/median_average_adaptive_filter/median_average_adaptive_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2932,6 +2933,48 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(rmf_mod.RecursiveMedianFilter) };
         },
 
+        .median_average_adaptive_filter => blk: {
+            var options = maaf_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "threshold")) {
+                    options.threshold = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = maaf_mod.MedianAverageAdaptiveFilter.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(maaf_mod.MedianAverageAdaptiveFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(maaf_mod.MedianAverageAdaptiveFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5625,6 +5668,79 @@ test "create recursive median filter strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .recursive_median_filter,
             \\{"lowpassPeriod": 4}
+        ),
+    );
+}
+
+test "create median average adaptive filter strict" {
+    const allocator = std.testing.allocator;
+    const maaf_default = try create(allocator, .median_average_adaptive_filter, "{}");
+    defer maaf_default.deinit(allocator);
+    var maaf_meta: metadata_mod.Metadata = undefined;
+    maaf_default.indicator.metadata(&maaf_meta);
+    try std.testing.expectEqualStrings("maaf(0.002)", maaf_meta.mnemonic);
+    try std.testing.expectEqualStrings("Median-average adaptive filter maaf(0.002)", maaf_meta.description);
+
+    const maaf_zero = try create(
+        allocator,
+        .median_average_adaptive_filter,
+        \\{"threshold": 0}
+        ,
+    );
+    defer maaf_zero.deinit(allocator);
+    maaf_zero.indicator.metadata(&maaf_meta);
+    try std.testing.expectEqualStrings("maaf(0)", maaf_meta.mnemonic);
+
+    const maaf_custom = try create(
+        allocator,
+        .median_average_adaptive_filter,
+        \\{"threshold": 0.005, "barComponent": 5}
+        ,
+    );
+    defer maaf_custom.deinit(allocator);
+    maaf_custom.indicator.metadata(&maaf_meta);
+    try std.testing.expectEqualStrings("maaf(0.005, hl/2)", maaf_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"threshold": 0.002, "threshold": 0.005}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"threshold": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"threshold": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"threshold": "0.002"}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"bar_component": 5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .median_average_adaptive_filter,
+            \\{"threshold": -0.001}
         ),
     );
 }
