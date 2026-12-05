@@ -256,6 +256,13 @@ pub const descriptors = [_]Descriptor{
     } },
     .{ .identifier = .recursive_median_filter, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .smoother, .pane = .price }} },
     .{ .identifier = .median_average_adaptive_filter, .family = "John Ehlers", .adaptivity = .adaptive, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .smoother, .pane = .price }} },
+    .{ .identifier = .auto_tune_filter, .family = "John Ehlers", .adaptivity = .adaptive, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{
+        .{ .kind = 1, .shape = .scalar, .role = .oscillator, .pane = .own },
+        .{ .kind = 2, .shape = .scalar, .role = .signal, .pane = .own },
+        .{ .kind = 3, .shape = .scalar, .role = .cycle_period, .pane = .own },
+        .{ .kind = 4, .shape = .scalar, .role = .correlation, .pane = .own },
+        .{ .kind = 5, .shape = .scalar, .role = .oscillator, .pane = .own },
+    } },
     // ── joseph granville ──────────────────────────────────────────────────────────
     .{ .identifier = .on_balance_volume, .family = "Joseph Granville", .adaptivity = .static_, .input_requirement = .bar_input, .volume_usage = .aggregate_bar_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .volume_flow, .pane = .own }} },
     // ── larry williams ──────────────────────────────────────────────────────────

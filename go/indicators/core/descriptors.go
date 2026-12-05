@@ -626,6 +626,17 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
 		},
 	},
+	AutoTuneFilter: {
+		Identifier: AutoTuneFilter, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Bandpass */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* Roc */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+			{Kind: 3 /* DominantCycle */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+			{Kind: 4 /* MinCorr */, Shape: shape.Scalar, Role: Correlation, Pane: Own},
+			{Kind: 5 /* Filt */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

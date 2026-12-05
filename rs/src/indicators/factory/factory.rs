@@ -220,6 +220,9 @@ use crate::indicators::john_ehlers::recursive_median_filter::{
 use crate::indicators::john_ehlers::median_average_adaptive_filter::{
     MedianAverageAdaptiveFilter, MedianAverageAdaptiveFilterParams,
 };
+use crate::indicators::john_ehlers::autotune_filter::{
+    AutoTuneFilter, AutoTuneFilterParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3716,6 +3719,62 @@ pub fn create_indicator(
             Ok(Box::new(MedianAverageAdaptiveFilter::new(&options)?))
         }
 
+        Identifier::AutoTuneFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(AutoTuneFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = AutoTuneFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "window" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.window = *number as i32;
+                        }
+                        _ => return Err("window must be an integer >= 2".to_string()),
+                    },
+                    "bandwidth" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.bandwidth = *number;
+                        }
+                        _ => return Err("bandwidth must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(AutoTuneFilter::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6268,6 +6327,39 @@ mod tests {
             assert!(
                 create_indicator(Identifier::MedianAverageAdaptiveFilter, bad_maaf_json).is_err(),
                 "expected error for {bad_maaf_json}"
+            );
+        }
+
+        let autf_default = create_indicator(Identifier::AutoTuneFilter, "{}").unwrap();
+        assert_eq!(autf_default.metadata().mnemonic, "autf(20, 0.25)");
+        assert_eq!(
+            autf_default.metadata().description,
+            "AutoTune filter autf(20, 0.25)"
+        );
+        assert_eq!(autf_default.metadata().outputs.len(), 5);
+
+        let autf_custom = create_indicator(
+            Identifier::AutoTuneFilter,
+            r#"{"window": 19, "bandwidth": 0.2, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(autf_custom.metadata().mnemonic, "autf(19, 0.2, hl/2)");
+
+        for bad_autf_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"window": null}"#,
+            r#"{"bandwidth": null}"#,
+            r#"{"window": 1}"#,
+            r#"{"window": 20.5}"#,
+            r#"{"bandwidth": 0}"#,
+            r#"{"bandwidth": 0.5}"#,
+            r#"{"window": true}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"window": 20, "window": 19}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::AutoTuneFilter, bad_autf_json).is_err(),
+                "expected error for {bad_autf_json}"
             );
         }
     }

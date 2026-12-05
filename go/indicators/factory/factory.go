@@ -58,6 +58,7 @@ import (
 	"zpano/indicators/johnehlers/autocorrelationindicator"
 	"zpano/indicators/johnehlers/autocorrelationperiodogram"
 	"zpano/indicators/johnehlers/autocorrelationreversals"
+	"zpano/indicators/johnehlers/autotunefilter"
 	"zpano/indicators/johnehlers/bandpassindicator"
 	"zpano/indicators/johnehlers/centerofgravityoscillator"
 	"zpano/indicators/johnehlers/combbandpassspectrum"
@@ -1455,6 +1456,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return medianaverageadaptivefilter.NewMedianAverageAdaptiveFilterParams(parameters)
+
+	case core.AutoTuneFilter:
+		if isEmptyObject(b) {
+			return autotunefilter.NewAutoTuneFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"window":         {},
+			"bandwidth":      {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := autotunefilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return autotunefilter.NewAutoTuneFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

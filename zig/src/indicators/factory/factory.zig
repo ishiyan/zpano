@@ -117,6 +117,7 @@ const cort_mod = @import("../john_ehlers/correlation_trend/correlation_trend.zig
 const voss_mod = @import("../john_ehlers/voss_predictive_filter/voss_predictive_filter.zig");
 const rmf_mod = @import("../john_ehlers/recursive_median_filter/recursive_median_filter.zig");
 const maaf_mod = @import("../john_ehlers/median_average_adaptive_filter/median_average_adaptive_filter.zig");
+const autf_mod = @import("../john_ehlers/autotune_filter/autotune_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -2975,6 +2976,58 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(maaf_mod.MedianAverageAdaptiveFilter) };
         },
 
+        .auto_tune_filter => blk: {
+            var options = autf_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "window")) {
+                    options.window = switch (raw) {
+                        .integer => |number| if (number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= std.math.minInt(i32) and number <= std.math.maxInt(i32)) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "bandwidth")) {
+                    options.bandwidth = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = autf_mod.AutoTuneFilter.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(autf_mod.AutoTuneFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(autf_mod.AutoTuneFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5741,6 +5794,57 @@ test "create median average adaptive filter strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .median_average_adaptive_filter,
             \\{"threshold": -0.001}
+        ),
+    );
+}
+
+test "create autotune filter strict" {
+    const allocator = std.testing.allocator;
+    const autf_default = try create(allocator, .auto_tune_filter, "{}");
+    defer autf_default.deinit(allocator);
+    var autf_meta: metadata_mod.Metadata = undefined;
+    autf_default.indicator.metadata(&autf_meta);
+    try std.testing.expectEqualStrings("autf(20, 0.25)", autf_meta.mnemonic);
+    try std.testing.expectEqualStrings("AutoTune filter autf(20, 0.25)", autf_meta.description);
+
+    const autf_custom = try create(
+        allocator,
+        .auto_tune_filter,
+        \\{"window": 19, "bandwidth": 0.2, "barComponent": 5}
+        ,
+    );
+    defer autf_custom.deinit(allocator);
+    autf_custom.indicator.metadata(&autf_meta);
+    try std.testing.expectEqualStrings("autf(19, 0.2, hl/2)", autf_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_tune_filter,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_tune_filter,
+            \\{"window": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .auto_tune_filter,
+            \\{"window": 3.5}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .auto_tune_filter,
+            \\{"window": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .auto_tune_filter,
+            \\{"bandwidth": 0.5}
         ),
     );
 }

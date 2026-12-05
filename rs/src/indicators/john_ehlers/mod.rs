@@ -57,3 +57,4 @@ pub mod correlation_trend;
 pub mod voss_predictive_filter;
 pub mod recursive_median_filter;
 pub mod median_average_adaptive_filter;
+pub mod autotune_filter;

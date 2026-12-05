@@ -189,6 +189,7 @@ import { CorrelationTrend } from '../john-ehlers/correlation-trend/correlation-t
 import { VossPredictiveFilter } from '../john-ehlers/voss-predictive-filter/voss-predictive-filter.js';
 import { RecursiveMedianFilter } from '../john-ehlers/recursive-median-filter/recursive-median-filter.js';
 import { MedianAverageAdaptiveFilter } from '../john-ehlers/median-average-adaptive-filter/median-average-adaptive-filter.js';
+import { AutoTuneFilter } from '../john-ehlers/autotune-filter/autotune-filter.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -734,6 +735,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.MedianAverageAdaptiveFilter:
             if (isEmpty(p)) return MedianAverageAdaptiveFilter.default();
             return MedianAverageAdaptiveFilter.fromParams(p as any);
+
+        case IndicatorIdentifier.AutoTuneFilter:
+            if (isEmpty(p)) return AutoTuneFilter.default();
+            return AutoTuneFilter.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

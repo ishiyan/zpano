@@ -326,6 +326,13 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.MedianAverageAdaptiveFilter, desc(IndicatorIdentifier.MedianAverageAdaptiveFilter, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Smoother, P.Price),
   ])],
+  [IndicatorIdentifier.AutoTuneFilter, desc(IndicatorIdentifier.AutoTuneFilter, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+    out(1, S.Scalar, R.Signal, P.Own),
+    out(2, S.Scalar, R.CyclePeriod, P.Own),
+    out(3, S.Scalar, R.Correlation, P.Own),
+    out(4, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

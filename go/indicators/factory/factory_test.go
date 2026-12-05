@@ -1779,3 +1779,48 @@ func TestFactoryMedianAverageAdaptiveFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryAutoTuneFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.AutoTuneFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "autf(20, 0.25)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "autf(20, 0.25)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "AutoTune filter autf(20, 0.25)" {
+		t.Fatalf("default description = %q, want %q", got, "AutoTune filter autf(20, 0.25)")
+	}
+
+	customIndicator, err := factory.New(
+		core.AutoTuneFilter,
+		`{"window": 19, "bandwidth": 0.2, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "autf(19, 0.2, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "autf(19, 0.2, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"window": null}`,
+		`{"bandwidth": null}`,
+		`{"window": 1}`,
+		`{"window": -5}`,
+		`{"window": 20.5}`,
+		`{"window": true}`,
+		`{"bandwidth": 0.0}`,
+		`{"bandwidth": -0.25}`,
+		`{"bandwidth": 0.5}`,
+		`{"bandwidth": true}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.AutoTuneFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

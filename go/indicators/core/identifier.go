@@ -284,10 +284,13 @@ const (
 	// MedianAverageAdaptiveFilter identifies Ehlers' Median-Average Adaptive Filter (MAAF) indicator.
 	MedianAverageAdaptiveFilter Identifier = 174
 
+	// AutoTuneFilter identifies Ehlers' AutoTune Filter (AUTF) indicator.
+	AutoTuneFilter Identifier = 175
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 35
+	OnBalanceVolume Identifier = iota - 36
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -338,7 +341,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 53
+	NewMovingAverage Identifier = iota - 54
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -589,7 +592,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 175
+	last Identifier = 176
 )
 
 const (
@@ -694,6 +697,7 @@ const (
 	vossPredictiveFilter                           = "vossPredictiveFilter"
 	recursiveMedianFilter                          = "recursiveMedianFilter"
 	medianAverageAdaptiveFilter                    = "medianAverageAdaptiveFilter"
+	autoTuneFilter                                 = "autoTuneFilter"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -995,6 +999,8 @@ func (i Identifier) String() string {
 		return recursiveMedianFilter
 	case MedianAverageAdaptiveFilter:
 		return medianAverageAdaptiveFilter
+	case AutoTuneFilter:
+		return autoTuneFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1410,6 +1416,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = RecursiveMedianFilter
 	case medianAverageAdaptiveFilter:
 		*i = MedianAverageAdaptiveFilter
+	case autoTuneFilter:
+		*i = AutoTuneFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

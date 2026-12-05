@@ -368,6 +368,13 @@ _descriptors: dict[Id, Descriptor] = {
     Id.MEDIAN_AVERAGE_ADAPTIVE_FILTER: _d(
         Id.MEDIAN_AVERAGE_ADAPTIVE_FILTER, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
+    Id.AUTO_TUNE_FILTER: _d(
+        Id.AUTO_TUNE_FILTER, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN),
+         _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
+         _o(3, S.SCALAR, R.CORRELATION, P.OWN),
+         _o(4, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

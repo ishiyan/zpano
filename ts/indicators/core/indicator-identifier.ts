@@ -273,6 +273,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Median-Average Adaptive Filter__ (MAAF) indicator. */
     MedianAverageAdaptiveFilter = 173,
 
+    /** Identifies Ehlers' __AutoTune Filter__ (AUTF) indicator. */
+    AutoTuneFilter = 174,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

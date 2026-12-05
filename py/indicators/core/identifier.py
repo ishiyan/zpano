@@ -306,6 +306,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Median-Average Adaptive Filter (MAAF) indicator.
     MEDIAN_AVERAGE_ADAPTIVE_FILTER = 173
 
+    # Identifies Ehlers' AutoTune Filter (AUTF) indicator.
+    AUTO_TUNE_FILTER = 174
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
