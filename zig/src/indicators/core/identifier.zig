@@ -198,6 +198,8 @@ pub const Identifier = enum(u8) {
     median_average_adaptive_filter = 173,
     /// Identifies Ehlers' AutoTune Filter (AUTF) indicator.
     auto_tune_filter = 174,
+    /// Identifies Ehlers' One Euro Filter (OEF) indicator.
+    one_euro_filter = 175,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -529,6 +531,7 @@ pub const Identifier = enum(u8) {
             .recursive_median_filter => "recursiveMedianFilter",
             .median_average_adaptive_filter => "medianAverageAdaptiveFilter",
             .auto_tune_filter => "autoTuneFilter",
+            .one_euro_filter => "oneEuroFilter",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -757,6 +760,7 @@ pub const Identifier = enum(u8) {
             .{ "recursiveMedianFilter", Identifier.recursive_median_filter },
             .{ "medianAverageAdaptiveFilter", Identifier.median_average_adaptive_filter },
             .{ "autoTuneFilter", Identifier.auto_tune_filter },
+            .{ "oneEuroFilter", Identifier.one_euro_filter },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

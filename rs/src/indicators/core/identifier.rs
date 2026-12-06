@@ -224,6 +224,8 @@ pub enum Identifier {
     MedianAverageAdaptiveFilter = 173,
     /// Identifies Ehlers' AutoTune Filter (AUTF) indicator.
     AutoTuneFilter = 174,
+    /// Identifies Ehlers' One Euro Filter (OEF) indicator.
+    OneEuroFilter = 175,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -543,6 +545,7 @@ impl Identifier {
             Self::RecursiveMedianFilter => "recursiveMedianFilter",
             Self::MedianAverageAdaptiveFilter => "medianAverageAdaptiveFilter",
             Self::AutoTuneFilter => "autoTuneFilter",
+            Self::OneEuroFilter => "oneEuroFilter",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -735,6 +738,7 @@ impl Identifier {
             "recursiveMedianFilter" => Some(Self::RecursiveMedianFilter),
             "medianAverageAdaptiveFilter" => Some(Self::MedianAverageAdaptiveFilter),
             "autoTuneFilter" => Some(Self::AutoTuneFilter),
+            "oneEuroFilter" => Some(Self::OneEuroFilter),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

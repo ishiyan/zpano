@@ -92,6 +92,7 @@ import (
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
 	"zpano/indicators/johnehlers/movingaveragedifference"
 	"zpano/indicators/johnehlers/movingaveragedifferencehann"
+	"zpano/indicators/johnehlers/oneeurofilter"
 	"zpano/indicators/johnehlers/projectedmovingaverage"
 	"zpano/indicators/johnehlers/recursivemedianfilter"
 	"zpano/indicators/johnehlers/reflex"
@@ -1475,6 +1476,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return autotunefilter.NewAutoTuneFilterParams(parameters)
+
+	case core.OneEuroFilter:
+		if isEmptyObject(b) {
+			return oneeurofilter.NewOneEuroFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"periodMin":      {},
+			"beta":           {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := oneeurofilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return oneeurofilter.NewOneEuroFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

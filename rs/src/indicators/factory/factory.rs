@@ -223,6 +223,9 @@ use crate::indicators::john_ehlers::median_average_adaptive_filter::{
 use crate::indicators::john_ehlers::autotune_filter::{
     AutoTuneFilter, AutoTuneFilterParams,
 };
+use crate::indicators::john_ehlers::one_euro_filter::{
+    OneEuroFilter, OneEuroFilterParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3775,6 +3778,57 @@ pub fn create_indicator(
             Ok(Box::new(AutoTuneFilter::new(&options)?))
         }
 
+        Identifier::OneEuroFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(OneEuroFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = OneEuroFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "periodMin" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.period_min = *number;
+                        }
+                        _ => return Err("periodMin must be a finite number".to_string()),
+                    },
+                    "beta" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.beta = *number;
+                        }
+                        _ => return Err("beta must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(OneEuroFilter::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6360,6 +6414,45 @@ mod tests {
             assert!(
                 create_indicator(Identifier::AutoTuneFilter, bad_autf_json).is_err(),
                 "expected error for {bad_autf_json}"
+            );
+        }
+
+        let oef_default = create_indicator(Identifier::OneEuroFilter, "{}").unwrap();
+        assert_eq!(oef_default.metadata().mnemonic, "oef(10, 0.2)");
+        assert_eq!(
+            oef_default.metadata().description,
+            "One Euro filter oef(10, 0.2)"
+        );
+        assert_eq!(oef_default.metadata().outputs.len(), 1);
+
+        let oef_zero_beta =
+            create_indicator(Identifier::OneEuroFilter, r#"{"beta": 0}"#).unwrap();
+        assert_eq!(oef_zero_beta.metadata().mnemonic, "oef(10, 0)");
+
+        let oef_custom = create_indicator(
+            Identifier::OneEuroFilter,
+            r#"{"periodMin": 2.5, "beta": -0.2, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(oef_custom.metadata().mnemonic, "oef(2.5, -0.2, hl/2)");
+
+        for bad_oef_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"periodMin": null}"#,
+            r#"{"beta": null}"#,
+            r#"{"periodMin": 0}"#,
+            r#"{"periodMin": -5}"#,
+            r#"{"periodMin": true}"#,
+            r#"{"periodMin": "10"}"#,
+            r#"{"beta": true}"#,
+            r#"{"beta": "0.2"}"#,
+            r#"{"period_min": 10}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"periodMin": 10, "periodMin": 20}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::OneEuroFilter, bad_oef_json).is_err(),
+                "expected error for {bad_oef_json}"
             );
         }
     }

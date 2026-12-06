@@ -108,6 +108,7 @@
   { "identifier": "recursiveMedianFilter", "params": {} },
   { "identifier": "medianAverageAdaptiveFilter", "params": {} },
   { "identifier": "autoTuneFilter", "params": {} },
+  { "identifier": "oneEuroFilter", "params": {} },
   { "identifier": "jurikRelativeTrendStrengthIndex", "params": { "length": 14 } },
   { "identifier": "jurikCompositeFractalBehaviorIndex", "params": { "fractalType": 2, "smooth": 10 } },
   { "identifier": "jurikZeroLagVelocity", "params": { "depth": 10 } },

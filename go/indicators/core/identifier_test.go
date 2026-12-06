@@ -103,6 +103,7 @@ func TestIdentifierString(t *testing.T) {
 		{RecursiveMedianFilter, recursiveMedianFilter},
 		{MedianAverageAdaptiveFilter, medianAverageAdaptiveFilter},
 		{AutoTuneFilter, autoTuneFilter},
+		{OneEuroFilter, oneEuroFilter},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -318,6 +319,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{RecursiveMedianFilter, true},
 		{MedianAverageAdaptiveFilter, true},
 		{AutoTuneFilter, true},
+		{OneEuroFilter, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -537,6 +539,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{RecursiveMedianFilter, dqs + recursiveMedianFilter + dqs, true},
 		{MedianAverageAdaptiveFilter, dqs + medianAverageAdaptiveFilter + dqs, true},
 		{AutoTuneFilter, dqs + autoTuneFilter + dqs, true},
+		{OneEuroFilter, dqs + oneEuroFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -769,6 +772,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{RecursiveMedianFilter, dqs + recursiveMedianFilter + dqs, true},
 		{MedianAverageAdaptiveFilter, dqs + medianAverageAdaptiveFilter + dqs, true},
 		{AutoTuneFilter, dqs + autoTuneFilter + dqs, true},
+		{OneEuroFilter, dqs + oneEuroFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

@@ -1824,3 +1824,55 @@ func TestFactoryAutoTuneFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryOneEuroFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.OneEuroFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "oef(10, 0.2)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "oef(10, 0.2)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "One Euro filter oef(10, 0.2)" {
+		t.Fatalf("default description = %q, want %q", got, "One Euro filter oef(10, 0.2)")
+	}
+
+	zeroBetaIndicator, err := factory.New(core.OneEuroFilter, `{"beta": 0}`)
+	if err != nil {
+		t.Fatalf("zero-beta factory construction failed: %v", err)
+	}
+	if got := zeroBetaIndicator.Metadata().Mnemonic; got != "oef(10, 0)" {
+		t.Fatalf("zero-beta mnemonic = %q, want %q", got, "oef(10, 0)")
+	}
+
+	customIndicator, err := factory.New(
+		core.OneEuroFilter,
+		`{"periodMin": 2.5, "beta": -0.2, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "oef(2.5, -0.2, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "oef(2.5, -0.2, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"periodMin": null}`,
+		`{"beta": null}`,
+		`{"periodMin": 0}`,
+		`{"periodMin": -5}`,
+		`{"periodMin": true}`,
+		`{"periodMin": "10"}`,
+		`{"beta": true}`,
+		`{"beta": "0.2"}`,
+		`{"period_min": 10}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.OneEuroFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

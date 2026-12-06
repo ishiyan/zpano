@@ -263,6 +263,7 @@ pub const descriptors = [_]Descriptor{
         .{ .kind = 4, .shape = .scalar, .role = .correlation, .pane = .own },
         .{ .kind = 5, .shape = .scalar, .role = .oscillator, .pane = .own },
     } },
+    .{ .identifier = .one_euro_filter, .family = "John Ehlers", .adaptivity = .adaptive, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .smoother, .pane = .price }} },
     // ── joseph granville ──────────────────────────────────────────────────────────
     .{ .identifier = .on_balance_volume, .family = "Joseph Granville", .adaptivity = .static_, .input_requirement = .bar_input, .volume_usage = .aggregate_bar_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .volume_flow, .pane = .own }} },
     // ── larry williams ──────────────────────────────────────────────────────────

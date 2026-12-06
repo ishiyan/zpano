@@ -637,6 +637,13 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 5 /* Filt */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
 		},
 	},
+	OneEuroFilter: {
+		Identifier: OneEuroFilter, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

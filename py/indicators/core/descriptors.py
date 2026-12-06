@@ -375,6 +375,9 @@ _descriptors: dict[Id, Descriptor] = {
          _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
          _o(3, S.SCALAR, R.CORRELATION, P.OWN),
          _o(4, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+    Id.ONE_EURO_FILTER: _d(
+        Id.ONE_EURO_FILTER, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

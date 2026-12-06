@@ -309,6 +309,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' AutoTune Filter (AUTF) indicator.
     AUTO_TUNE_FILTER = 174
 
+    # Identifies Ehlers' One Euro Filter (OEF) indicator.
+    ONE_EURO_FILTER = 175
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

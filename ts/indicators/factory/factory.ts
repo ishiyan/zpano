@@ -190,6 +190,7 @@ import { VossPredictiveFilter } from '../john-ehlers/voss-predictive-filter/voss
 import { RecursiveMedianFilter } from '../john-ehlers/recursive-median-filter/recursive-median-filter.js';
 import { MedianAverageAdaptiveFilter } from '../john-ehlers/median-average-adaptive-filter/median-average-adaptive-filter.js';
 import { AutoTuneFilter } from '../john-ehlers/autotune-filter/autotune-filter.js';
+import { OneEuroFilter } from '../john-ehlers/one-euro-filter/one-euro-filter.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -739,6 +740,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.AutoTuneFilter:
             if (isEmpty(p)) return AutoTuneFilter.default();
             return AutoTuneFilter.fromParams(p as any);
+
+        case IndicatorIdentifier.OneEuroFilter:
+            if (isEmpty(p)) return OneEuroFilter.default();
+            return OneEuroFilter.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

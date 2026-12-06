@@ -118,6 +118,7 @@ const voss_mod = @import("../john_ehlers/voss_predictive_filter/voss_predictive_
 const rmf_mod = @import("../john_ehlers/recursive_median_filter/recursive_median_filter.zig");
 const maaf_mod = @import("../john_ehlers/median_average_adaptive_filter/median_average_adaptive_filter.zig");
 const autf_mod = @import("../john_ehlers/autotune_filter/autotune_filter.zig");
+const oef_mod = @import("../john_ehlers/one_euro_filter/one_euro_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -3028,6 +3029,54 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(autf_mod.AutoTuneFilter) };
         },
 
+        .one_euro_filter => blk: {
+            var options = oef_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "periodMin")) {
+                    options.period_min = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "beta")) {
+                    options.beta = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = oef_mod.OneEuroFilter.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(oef_mod.OneEuroFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(oef_mod.OneEuroFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5845,6 +5894,85 @@ test "create autotune filter strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .auto_tune_filter,
             \\{"bandwidth": 0.5}
+        ),
+    );
+}
+
+test "create one euro filter strict" {
+    const allocator = std.testing.allocator;
+    const oef_default = try create(allocator, .one_euro_filter, "{}");
+    defer oef_default.deinit(allocator);
+    var oef_meta: metadata_mod.Metadata = undefined;
+    oef_default.indicator.metadata(&oef_meta);
+    try std.testing.expectEqualStrings("oef(10, 0.2)", oef_meta.mnemonic);
+    try std.testing.expectEqualStrings("One Euro filter oef(10, 0.2)", oef_meta.description);
+
+    const oef_zero_beta = try create(
+        allocator,
+        .one_euro_filter,
+        \\{"beta": 0}
+        ,
+    );
+    defer oef_zero_beta.deinit(allocator);
+    oef_zero_beta.indicator.metadata(&oef_meta);
+    try std.testing.expectEqualStrings("oef(10, 0)", oef_meta.mnemonic);
+
+    const oef_custom = try create(
+        allocator,
+        .one_euro_filter,
+        \\{"periodMin": 2.5, "beta": -0.2, "barComponent": 5}
+        ,
+    );
+    defer oef_custom.deinit(allocator);
+    oef_custom.indicator.metadata(&oef_meta);
+    try std.testing.expectEqualStrings("oef(2.5, -0.2, hl/2)", oef_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .one_euro_filter,
+            \\{"unknown": 1}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .one_euro_filter,
+            \\{"periodMin": 10, "periodMin": 20}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .one_euro_filter,
+            \\{"periodMin": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .one_euro_filter,
+            \\{"beta": null}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .one_euro_filter,
+            \\{"periodMin": true}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .one_euro_filter,
+            \\{"period_min": 10}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .one_euro_filter,
+            \\{"periodMin": 0}
+        ),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .one_euro_filter,
+            \\{"periodMin": -5}
         ),
     );
 }

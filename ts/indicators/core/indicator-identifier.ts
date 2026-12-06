@@ -276,6 +276,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __AutoTune Filter__ (AUTF) indicator. */
     AutoTuneFilter = 174,
 
+    /** Identifies Ehlers' __One Euro Filter__ (OEF) indicator. */
+    OneEuroFilter = 175,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */
