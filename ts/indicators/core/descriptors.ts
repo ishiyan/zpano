@@ -336,6 +336,12 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
   [IndicatorIdentifier.OneEuroFilter, desc(IndicatorIdentifier.OneEuroFilter, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
     out(0, S.Scalar, R.Smoother, P.Price),
   ])],
+  [IndicatorIdentifier.SuperPassbandFilter, desc(IndicatorIdentifier.SuperPassbandFilter, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+    out(1, S.Scalar, R.Envelope, P.Own),
+    out(2, S.Scalar, R.Envelope, P.Own),
+    out(3, S.Band, R.Envelope, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

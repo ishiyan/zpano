@@ -290,10 +290,13 @@ const (
 	// OneEuroFilter identifies Ehlers' One Euro Filter (OEF) indicator.
 	OneEuroFilter Identifier = 176
 
+	// SuperPassbandFilter identifies Ehlers' Super Passband Filter (SPBF) indicator.
+	SuperPassbandFilter Identifier = 177
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 37
+	OnBalanceVolume Identifier = iota - 38
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -344,7 +347,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 55
+	NewMovingAverage Identifier = iota - 56
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -595,7 +598,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 177
+	last Identifier = 178
 )
 
 const (
@@ -702,6 +705,7 @@ const (
 	medianAverageAdaptiveFilter                    = "medianAverageAdaptiveFilter"
 	autoTuneFilter                                 = "autoTuneFilter"
 	oneEuroFilter                                  = "oneEuroFilter"
+	superPassbandFilter                            = "superPassbandFilter"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1007,6 +1011,8 @@ func (i Identifier) String() string {
 		return autoTuneFilter
 	case OneEuroFilter:
 		return oneEuroFilter
+	case SuperPassbandFilter:
+		return superPassbandFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1426,6 +1432,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = AutoTuneFilter
 	case oneEuroFilter:
 		*i = OneEuroFilter
+	case superPassbandFilter:
+		*i = SuperPassbandFilter
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

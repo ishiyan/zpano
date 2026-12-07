@@ -99,6 +99,7 @@ import (
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
 	"zpano/indicators/johnehlers/sinewave"
+	"zpano/indicators/johnehlers/superpassbandfilter"
 	"zpano/indicators/johnehlers/supersmoother"
 	"zpano/indicators/johnehlers/syntheticoscillator"
 	"zpano/indicators/johnehlers/transformeddiscretefouriertransformspectrum"
@@ -1495,6 +1496,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return oneeurofilter.NewOneEuroFilterParams(parameters)
+
+	case core.SuperPassbandFilter:
+		if isEmptyObject(b) {
+			return superpassbandfilter.NewSuperPassbandFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"period1":        {},
+			"period2":        {},
+			"rmsWindow":      {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := superpassbandfilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return superpassbandfilter.NewSuperPassbandFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

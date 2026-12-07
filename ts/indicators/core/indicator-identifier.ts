@@ -279,6 +279,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __One Euro Filter__ (OEF) indicator. */
     OneEuroFilter = 175,
 
+    /** Identifies Ehlers' __Super Passband Filter__ (SPBF) indicator. */
+    SuperPassbandFilter = 176,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

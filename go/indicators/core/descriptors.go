@@ -644,6 +644,16 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
 		},
 	},
+	SuperPassbandFilter: {
+		Identifier: SuperPassbandFilter, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Passband */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* Rms */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
+			{Kind: 3 /* NegativeRms */, Shape: shape.Scalar, Role: Envelope, Pane: Own},
+			{Kind: 4 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

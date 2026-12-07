@@ -226,6 +226,8 @@ pub enum Identifier {
     AutoTuneFilter = 174,
     /// Identifies Ehlers' One Euro Filter (OEF) indicator.
     OneEuroFilter = 175,
+    /// Identifies Ehlers' Super Passband Filter (SPBF) indicator.
+    SuperPassbandFilter = 176,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -546,6 +548,7 @@ impl Identifier {
             Self::MedianAverageAdaptiveFilter => "medianAverageAdaptiveFilter",
             Self::AutoTuneFilter => "autoTuneFilter",
             Self::OneEuroFilter => "oneEuroFilter",
+            Self::SuperPassbandFilter => "superPassbandFilter",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -739,6 +742,7 @@ impl Identifier {
             "medianAverageAdaptiveFilter" => Some(Self::MedianAverageAdaptiveFilter),
             "autoTuneFilter" => Some(Self::AutoTuneFilter),
             "oneEuroFilter" => Some(Self::OneEuroFilter),
+            "superPassbandFilter" => Some(Self::SuperPassbandFilter),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

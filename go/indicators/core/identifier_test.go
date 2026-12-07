@@ -104,6 +104,7 @@ func TestIdentifierString(t *testing.T) {
 		{MedianAverageAdaptiveFilter, medianAverageAdaptiveFilter},
 		{AutoTuneFilter, autoTuneFilter},
 		{OneEuroFilter, oneEuroFilter},
+		{SuperPassbandFilter, superPassbandFilter},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -320,6 +321,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{MedianAverageAdaptiveFilter, true},
 		{AutoTuneFilter, true},
 		{OneEuroFilter, true},
+		{SuperPassbandFilter, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -540,6 +542,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{MedianAverageAdaptiveFilter, dqs + medianAverageAdaptiveFilter + dqs, true},
 		{AutoTuneFilter, dqs + autoTuneFilter + dqs, true},
 		{OneEuroFilter, dqs + oneEuroFilter + dqs, true},
+		{SuperPassbandFilter, dqs + superPassbandFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -773,6 +776,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{MedianAverageAdaptiveFilter, dqs + medianAverageAdaptiveFilter + dqs, true},
 		{AutoTuneFilter, dqs + autoTuneFilter + dqs, true},
 		{OneEuroFilter, dqs + oneEuroFilter + dqs, true},
+		{SuperPassbandFilter, dqs + superPassbandFilter + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

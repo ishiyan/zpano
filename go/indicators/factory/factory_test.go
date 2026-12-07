@@ -1876,3 +1876,48 @@ func TestFactoryOneEuroFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactorySuperPassbandFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.SuperPassbandFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "spbf(40, 60, 50)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "spbf(40, 60, 50)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Super Passband Filter spbf(40, 60, 50)" {
+		t.Fatalf("default description = %q, want %q", got, "Super Passband Filter spbf(40, 60, 50)")
+	}
+
+	customIndicator, err := factory.New(
+		core.SuperPassbandFilter,
+		`{"period1": 20.5, "period2": 40.5, "rmsWindow": 30, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "spbf(20.5, 40.5, 30, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "spbf(20.5, 40.5, 30, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"period1": null}`,
+		`{"period2": null}`,
+		`{"rmsWindow": null}`,
+		`{"period1": 2.5}`,
+		`{"period2": 2.5}`,
+		`{"rmsWindow": 0}`,
+		`{"rmsWindow": 1.5}`,
+		`{"rmsWindow": true}`,
+		`{"rmsWindow": "50"}`,
+		`{"rms_window": 50}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.SuperPassbandFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

@@ -312,6 +312,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' One Euro Filter (OEF) indicator.
     ONE_EURO_FILTER = 175
 
+    # Identifies Ehlers' Super Passband Filter (SPBF) indicator.
+    SUPER_PASSBAND_FILTER = 176
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
