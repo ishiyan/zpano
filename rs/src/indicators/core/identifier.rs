@@ -230,6 +230,8 @@ pub enum Identifier {
     SuperPassbandFilter = 176,
     /// Identifies Ehlers' Truncated Bandpass Filter (TBPF) indicator.
     TruncatedBandpassFilter = 177,
+    /// Identifies Ehlers' Jack and Jill (JNJ) indicator.
+    JackAndJill = 178,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -552,6 +554,7 @@ impl Identifier {
             Self::OneEuroFilter => "oneEuroFilter",
             Self::SuperPassbandFilter => "superPassbandFilter",
             Self::TruncatedBandpassFilter => "truncatedBandpassFilter",
+            Self::JackAndJill => "jackAndJill",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -747,6 +750,7 @@ impl Identifier {
             "oneEuroFilter" => Some(Self::OneEuroFilter),
             "superPassbandFilter" => Some(Self::SuperPassbandFilter),
             "truncatedBandpassFilter" => Some(Self::TruncatedBandpassFilter),
+            "jackAndJill" => Some(Self::JackAndJill),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

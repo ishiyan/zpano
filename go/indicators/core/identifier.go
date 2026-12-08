@@ -296,10 +296,13 @@ const (
 	// TruncatedBandpassFilter identifies Ehlers' Truncated Bandpass Filter (TBPF) indicator.
 	TruncatedBandpassFilter Identifier = 178
 
+	// JackAndJill identifies Ehlers' Jack and Jill (JNJ) indicator.
+	JackAndJill Identifier = 179
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 39
+	OnBalanceVolume Identifier = iota - 40
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -350,7 +353,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 57
+	NewMovingAverage Identifier = iota - 58
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -601,7 +604,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 179
+	last Identifier = 180
 )
 
 const (
@@ -710,6 +713,7 @@ const (
 	oneEuroFilter                                  = "oneEuroFilter"
 	superPassbandFilter                            = "superPassbandFilter"
 	truncatedBandpassFilter                        = "truncatedBandpassFilter"
+	jackAndJill                                    = "jackAndJill"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1019,6 +1023,8 @@ func (i Identifier) String() string {
 		return superPassbandFilter
 	case TruncatedBandpassFilter:
 		return truncatedBandpassFilter
+	case JackAndJill:
+		return jackAndJill
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1442,6 +1448,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = SuperPassbandFilter
 	case truncatedBandpassFilter:
 		*i = TruncatedBandpassFilter
+	case jackAndJill:
+		*i = JackAndJill
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

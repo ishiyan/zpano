@@ -61,3 +61,4 @@ pub mod autotune_filter;
 pub mod one_euro_filter;
 pub mod super_passband_filter;
 pub mod truncated_bandpass_filter;
+pub mod jack_and_jill;

@@ -318,6 +318,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Truncated Bandpass Filter (TBPF) indicator.
     TRUNCATED_BANDPASS_FILTER = 177
 
+    # Identifies Ehlers' Jack and Jill (JNJ) indicator.
+    JACK_AND_JILL = 178
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

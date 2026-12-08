@@ -232,6 +232,9 @@ use crate::indicators::john_ehlers::super_passband_filter::{
 use crate::indicators::john_ehlers::truncated_bandpass_filter::{
     TruncatedBandpassFilter, TruncatedBandpassFilterParams,
 };
+use crate::indicators::john_ehlers::jack_and_jill::{
+    JackAndJill, JackAndJillParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3964,6 +3967,62 @@ pub fn create_indicator(
             Ok(Box::new(TruncatedBandpassFilter::new(&options)?))
         }
 
+        Identifier::JackAndJill => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(JackAndJill::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = JackAndJillParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period0" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.period0 = *number;
+                        }
+                        _ => return Err("period0 must be a finite number".to_string()),
+                    },
+                    "rmsLength" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.rms_length = *number as i32;
+                        }
+                        _ => return Err("rmsLength must be an integer >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(JackAndJill::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6655,6 +6714,40 @@ mod tests {
             assert!(
                 create_indicator(Identifier::TruncatedBandpassFilter, bad_tbpf_json).is_err(),
                 "expected error for {bad_tbpf_json}"
+            );
+        }
+
+        let jnj_default = create_indicator(Identifier::JackAndJill, "{}").unwrap();
+        assert_eq!(jnj_default.metadata().mnemonic, "jnj(20, 81)");
+        assert_eq!(
+            jnj_default.metadata().description,
+            "Jack and Jill jnj(20, 81)"
+        );
+        assert_eq!(jnj_default.metadata().outputs.len(), 4);
+
+        let jnj_custom = create_indicator(
+            Identifier::JackAndJill,
+            r#"{"period0": 12.5, "rmsLength": 20, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(jnj_custom.metadata().mnemonic, "jnj(12.5, 20, hl/2)");
+
+        for bad_jnj_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"period0": null}"#,
+            r#"{"rmsLength": null}"#,
+            r#"{"period0": 1.9}"#,
+            r#"{"rmsLength": 0}"#,
+            r#"{"rmsLength": 1.5}"#,
+            r#"{"rmsLength": true}"#,
+            r#"{"rmsLength": "81"}"#,
+            r#"{"rms_length": 81}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"period0": 20, "period0": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::JackAndJill, bad_jnj_json).is_err(),
+                "expected error for {bad_jnj_json}"
             );
         }
     }

@@ -193,6 +193,7 @@ import { AutoTuneFilter } from '../john-ehlers/autotune-filter/autotune-filter.j
 import { OneEuroFilter } from '../john-ehlers/one-euro-filter/one-euro-filter.js';
 import { SuperPassbandFilter } from '../john-ehlers/super-passband-filter/super-passband-filter.js';
 import { TruncatedBandpassFilter } from '../john-ehlers/truncated-bandpass-filter/truncated-bandpass-filter.js';
+import { JackAndJill } from '../john-ehlers/jack-and-jill/jack-and-jill.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -754,6 +755,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.TruncatedBandpassFilter:
             if (isEmpty(p)) return TruncatedBandpassFilter.default();
             return TruncatedBandpassFilter.fromParams(p as any);
+
+        case IndicatorIdentifier.JackAndJill:
+            if (isEmpty(p)) return JackAndJill.default();
+            return JackAndJill.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

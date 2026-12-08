@@ -346,6 +346,12 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(0, S.Scalar, R.Oscillator, P.Own),
     out(1, S.Scalar, R.Oscillator, P.Own),
   ])],
+  [IndicatorIdentifier.JackAndJill, desc(IndicatorIdentifier.JackAndJill, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Smoother, P.Price),
+    out(1, S.Scalar, R.Smoother, P.Price),
+    out(2, S.Scalar, R.Oscillator, P.Own),
+    out(3, S.Band, R.Envelope, P.Price),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

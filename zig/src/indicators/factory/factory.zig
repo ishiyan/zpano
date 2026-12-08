@@ -121,6 +121,7 @@ const autf_mod = @import("../john_ehlers/autotune_filter/autotune_filter.zig");
 const oef_mod = @import("../john_ehlers/one_euro_filter/one_euro_filter.zig");
 const spbf_mod = @import("../john_ehlers/super_passband_filter/super_passband_filter.zig");
 const tbpf_mod = @import("../john_ehlers/truncated_bandpass_filter/truncated_bandpass_filter.zig");
+const jnj_mod = @import("../john_ehlers/jack_and_jill/jack_and_jill.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -3188,6 +3189,57 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(tbpf_mod.TruncatedBandpassFilter) };
         },
 
+        .jack_and_jill => blk: {
+            var options = jnj_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period0")) {
+                    options.period0 = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "rmsLength")) {
+                    options.rms_length = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = jnj_mod.JackAndJill.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(jnj_mod.JackAndJill, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(jnj_mod.JackAndJill) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -6182,5 +6234,50 @@ test "create truncated bandpass filter strict" {
     try std.testing.expectError(
         FactoryError.IndicatorInitFailed,
         create(allocator, .truncated_bandpass_filter, "{\"bandwidth\": 0}"),
+    );
+}
+
+
+test "create jack and jill strict" {
+    const allocator = std.testing.allocator;
+    const jnj_default = try create(allocator, .jack_and_jill, "{}");
+    defer jnj_default.deinit(allocator);
+    var jnj_meta: metadata_mod.Metadata = undefined;
+    jnj_default.indicator.metadata(&jnj_meta);
+    try std.testing.expectEqualStrings("jnj(20, 81)", jnj_meta.mnemonic);
+    try std.testing.expectEqualStrings("Jack and Jill jnj(20, 81)", jnj_meta.description);
+
+    const jnj_custom = try create(
+        allocator,
+        .jack_and_jill,
+        "{\"period0\": 12.5, \"rmsLength\": 20, \"barComponent\": 5}",
+    );
+    defer jnj_custom.deinit(allocator);
+    jnj_custom.indicator.metadata(&jnj_meta);
+    try std.testing.expectEqualStrings("jnj(12.5, 20, hl/2)", jnj_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .jack_and_jill, "{\"unknown\": 1}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .jack_and_jill, "{\"period0\": null}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .jack_and_jill, "{\"rmsLength\": 1.5}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .jack_and_jill, "{\"rms_length\": 81}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .jack_and_jill, "{\"period0\": 1.9}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .jack_and_jill, "{\"rmsLength\": 0}"),
     );
 }

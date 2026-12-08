@@ -662,6 +662,16 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 2 /* Bandpass */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
 		},
 	},
+	JackAndJill: {
+		Identifier: JackAndJill, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Jack */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 2 /* Jill */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 3 /* Osc */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 4 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Price},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

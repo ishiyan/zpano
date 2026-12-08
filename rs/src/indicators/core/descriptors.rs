@@ -1661,6 +1661,39 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             },
         ],
     },
+    Descriptor {
+        identifier: JackAndJill,
+        family: "John Ehlers",
+        adaptivity: Adaptive,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor {
+                kind: 1,
+                shape: Scalar,
+                role: Smoother,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 2,
+                shape: Scalar,
+                role: Smoother,
+                pane: Price,
+            },
+            OutputDescriptor {
+                kind: 3,
+                shape: Scalar,
+                role: Oscillator,
+                pane: Own,
+            },
+            OutputDescriptor {
+                kind: 4,
+                shape: Band,
+                role: Envelope,
+                pane: Price,
+            },
+        ],
+    },
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

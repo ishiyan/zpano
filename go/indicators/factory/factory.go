@@ -86,6 +86,7 @@ import (
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
+	"zpano/indicators/johnehlers/jackandjill"
 	"zpano/indicators/johnehlers/laguerrefilter"
 	"zpano/indicators/johnehlers/laguerreoscillator"
 	"zpano/indicators/johnehlers/medianaverageadaptivefilter"
@@ -1537,6 +1538,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return truncatedbandpassfilter.NewTruncatedBandpassFilterParams(parameters)
+
+	case core.JackAndJill:
+		if isEmptyObject(b) {
+			return jackandjill.NewJackAndJillDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"period0":        {},
+			"rmsLength":      {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := jackandjill.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return jackandjill.NewJackAndJillParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

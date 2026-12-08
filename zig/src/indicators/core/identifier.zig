@@ -204,6 +204,8 @@ pub const Identifier = enum(u8) {
     super_passband_filter = 176,
     /// Identifies Ehlers' Truncated Bandpass Filter (TBPF) indicator.
     truncated_bandpass_filter = 177,
+    /// Identifies Ehlers' Jack and Jill (JNJ) indicator.
+    jack_and_jill = 178,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -538,6 +540,7 @@ pub const Identifier = enum(u8) {
             .one_euro_filter => "oneEuroFilter",
             .super_passband_filter => "superPassbandFilter",
             .truncated_bandpass_filter => "truncatedBandpassFilter",
+            .jack_and_jill => "jackAndJill",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -769,6 +772,7 @@ pub const Identifier = enum(u8) {
             .{ "oneEuroFilter", Identifier.one_euro_filter },
             .{ "superPassbandFilter", Identifier.super_passband_filter },
             .{ "truncatedBandpassFilter", Identifier.truncated_bandpass_filter },
+            .{ "jackAndJill", Identifier.jack_and_jill },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

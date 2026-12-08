@@ -1964,3 +1964,43 @@ func TestFactoryTruncatedBandpassFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryJackAndJillStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.JackAndJill, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "jnj(20, 81)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "jnj(20, 81)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Jack and Jill jnj(20, 81)" {
+		t.Fatalf("default description = %q, want %q", got, "Jack and Jill jnj(20, 81)")
+	}
+
+	customIndicator, err := factory.New(
+		core.JackAndJill,
+		`{"period0": 12.5, "rmsLength": 20, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "jnj(12.5, 20, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "jnj(12.5, 20, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"period0": null}`,
+		`{"period0": 1.9}`,
+		`{"rmsLength": 0}`,
+		`{"rmsLength": 1.5}`,
+		`{"rms_length": 81}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.JackAndJill, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

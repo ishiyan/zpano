@@ -285,6 +285,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Truncated Bandpass Filter__ (TBPF) indicator. */
     TruncatedBandpassFilter = 177,
 
+    /** Identifies Ehlers' __Jack and Jill__ (JNJ) indicator. */
+    JackAndJill = 178,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */
