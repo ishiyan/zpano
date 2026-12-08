@@ -169,6 +169,8 @@ pub const recursive_median_filter = @import("john_ehlers/recursive_median_filter
 pub const median_average_adaptive_filter = @import("john_ehlers/median_average_adaptive_filter/median_average_adaptive_filter.zig");
 pub const autotune_filter = @import("john_ehlers/autotune_filter/autotune_filter.zig");
 pub const one_euro_filter = @import("john_ehlers/one_euro_filter/one_euro_filter.zig");
+pub const super_passband_filter = @import("john_ehlers/super_passband_filter/super_passband_filter.zig");
+pub const truncated_bandpass_filter = @import("john_ehlers/truncated_bandpass_filter/truncated_bandpass_filter.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -351,6 +353,8 @@ comptime {
     _ = median_average_adaptive_filter;
     _ = autotune_filter;
     _ = one_euro_filter;
+    _ = super_passband_filter;
+    _ = truncated_bandpass_filter;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

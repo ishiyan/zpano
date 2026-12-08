@@ -342,6 +342,10 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(2, S.Scalar, R.Envelope, P.Own),
     out(3, S.Band, R.Envelope, P.Own),
   ])],
+  [IndicatorIdentifier.TruncatedBandpassFilter, desc(IndicatorIdentifier.TruncatedBandpassFilter, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Oscillator, P.Own),
+    out(1, S.Scalar, R.Oscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

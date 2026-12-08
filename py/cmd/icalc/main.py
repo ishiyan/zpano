@@ -142,6 +142,8 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'medianAverageAdaptiveFilter': Identifier.MEDIAN_AVERAGE_ADAPTIVE_FILTER,
     'autoTuneFilter': Identifier.AUTO_TUNE_FILTER,
     'oneEuroFilter': Identifier.ONE_EURO_FILTER,
+    'superPassbandFilter': Identifier.SUPER_PASSBAND_FILTER,
+    'truncatedBandpassFilter': Identifier.TRUNCATED_BANDPASS_FILTER,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

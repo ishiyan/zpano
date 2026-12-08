@@ -105,6 +105,7 @@ import (
 	"zpano/indicators/johnehlers/transformeddiscretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/trendcyclemode"
 	"zpano/indicators/johnehlers/trendflex"
+	"zpano/indicators/johnehlers/truncatedbandpassfilter"
 	"zpano/indicators/johnehlers/ultimatebands"
 	"zpano/indicators/johnehlers/ultimatechannel"
 	ehlersultimateoscillator "zpano/indicators/johnehlers/ultimateoscillator"
@@ -1516,6 +1517,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return superpassbandfilter.NewSuperPassbandFilterParams(parameters)
+
+	case core.TruncatedBandpassFilter:
+		if isEmptyObject(b) {
+			return truncatedbandpassfilter.NewTruncatedBandpassFilterDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"period":         {},
+			"bandwidth":      {},
+			"length":         {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := truncatedbandpassfilter.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return truncatedbandpassfilter.NewTruncatedBandpassFilterParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

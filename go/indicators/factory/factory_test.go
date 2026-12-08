@@ -1921,3 +1921,46 @@ func TestFactorySuperPassbandFilterStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryTruncatedBandpassFilterStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.TruncatedBandpassFilter, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "tbpf(20, 0.1, 10)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "tbpf(20, 0.1, 10)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Truncated bandpass filter tbpf(20, 0.1, 10)" {
+		t.Fatalf("default description = %q, want %q", got, "Truncated bandpass filter tbpf(20, 0.1, 10)")
+	}
+
+	customIndicator, err := factory.New(
+		core.TruncatedBandpassFilter,
+		`{"period": 14, "bandwidth": 0.25, "length": 7, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "tbpf(14, 0.25, 7, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "tbpf(14, 0.25, 7, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"period": null}`,
+		`{"period": 2}`,
+		`{"period": 20.5}`,
+		`{"length": 0}`,
+		`{"length": 98}`,
+		`{"length": 1.5}`,
+		`{"bandwidth": 0.0}`,
+		`{"bandwidth": 5.0}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.TruncatedBandpassFilter, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

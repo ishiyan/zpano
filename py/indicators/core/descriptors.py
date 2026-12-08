@@ -384,6 +384,10 @@ _descriptors: dict[Id, Descriptor] = {
          _o(1, S.SCALAR, R.ENVELOPE, P.OWN),
          _o(2, S.SCALAR, R.ENVELOPE, P.OWN),
          _o(3, S.BAND, R.ENVELOPE, P.OWN)]),
+    Id.TRUNCATED_BANDPASS_FILTER: _d(
+        Id.TRUNCATED_BANDPASS_FILTER, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
     # ── joseph granville ───────────────────────────────────────────────────
 

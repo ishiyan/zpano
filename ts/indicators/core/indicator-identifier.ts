@@ -282,6 +282,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Super Passband Filter__ (SPBF) indicator. */
     SuperPassbandFilter = 176,
 
+    /** Identifies Ehlers' __Truncated Bandpass Filter__ (TBPF) indicator. */
+    TruncatedBandpassFilter = 177,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

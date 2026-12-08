@@ -119,6 +119,8 @@ const rmf_mod = @import("../john_ehlers/recursive_median_filter/recursive_median
 const maaf_mod = @import("../john_ehlers/median_average_adaptive_filter/median_average_adaptive_filter.zig");
 const autf_mod = @import("../john_ehlers/autotune_filter/autotune_filter.zig");
 const oef_mod = @import("../john_ehlers/one_euro_filter/one_euro_filter.zig");
+const spbf_mod = @import("../john_ehlers/super_passband_filter/super_passband_filter.zig");
+const tbpf_mod = @import("../john_ehlers/truncated_bandpass_filter/truncated_bandpass_filter.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -3077,6 +3079,115 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(oef_mod.OneEuroFilter) };
         },
 
+        .super_passband_filter => blk: {
+            var options = spbf_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period1")) {
+                    options.period1 = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "period2")) {
+                    options.period2 = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "rmsWindow")) {
+                    options.rms_window = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = spbf_mod.SuperPassbandFilter.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(spbf_mod.SuperPassbandFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(spbf_mod.SuperPassbandFilter) };
+        },
+
+        .truncated_bandpass_filter => blk: {
+            var options = tbpf_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "bandwidth")) {
+                    options.bandwidth = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = tbpf_mod.TruncatedBandpassFilter.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(tbpf_mod.TruncatedBandpassFilter, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(tbpf_mod.TruncatedBandpassFilter) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5974,5 +6085,102 @@ test "create one euro filter strict" {
         create(allocator, .one_euro_filter,
             \\{"periodMin": -5}
         ),
+    );
+}
+
+
+test "create super passband filter strict" {
+    const allocator = std.testing.allocator;
+    const spbf_default = try create(allocator, .super_passband_filter, "{}");
+    defer spbf_default.deinit(allocator);
+    var spbf_meta: metadata_mod.Metadata = undefined;
+    spbf_default.indicator.metadata(&spbf_meta);
+    try std.testing.expectEqualStrings("spbf(40, 60, 50)", spbf_meta.mnemonic);
+    try std.testing.expectEqualStrings("Super Passband Filter spbf(40, 60, 50)", spbf_meta.description);
+
+    const spbf_custom = try create(
+        allocator,
+        .super_passband_filter,
+        "{\"period1\": 20.5, \"period2\": 40.5, \"rmsWindow\": 30, \"barComponent\": 5}",
+    );
+    defer spbf_custom.deinit(allocator);
+    spbf_custom.indicator.metadata(&spbf_meta);
+    try std.testing.expectEqualStrings("spbf(20.5, 40.5, 30, hl/2)", spbf_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .super_passband_filter, "{\"unknown\": 1}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .super_passband_filter, "{\"period1\": null}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .super_passband_filter, "{\"rmsWindow\": 1.5}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .super_passband_filter, "{\"rms_window\": 50}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .super_passband_filter, "{\"period1\": 2.5}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .super_passband_filter, "{\"rmsWindow\": 0}"),
+    );
+}
+
+test "create truncated bandpass filter strict" {
+    const allocator = std.testing.allocator;
+    const tbpf_default = try create(allocator, .truncated_bandpass_filter, "{}");
+    defer tbpf_default.deinit(allocator);
+    var tbpf_meta: metadata_mod.Metadata = undefined;
+    tbpf_default.indicator.metadata(&tbpf_meta);
+    try std.testing.expectEqualStrings("tbpf(20, 0.1, 10)", tbpf_meta.mnemonic);
+    try std.testing.expectEqualStrings("Truncated bandpass filter tbpf(20, 0.1, 10)", tbpf_meta.description);
+
+    const tbpf_custom = try create(
+        allocator,
+        .truncated_bandpass_filter,
+        "{\"period\": 30, \"bandwidth\": 0.25, \"length\": 15, \"barComponent\": 5}",
+    );
+    defer tbpf_custom.deinit(allocator);
+    tbpf_custom.indicator.metadata(&tbpf_meta);
+    try std.testing.expectEqualStrings("tbpf(30, 0.25, 15, hl/2)", tbpf_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .truncated_bandpass_filter, "{\"unknown\": 1}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .truncated_bandpass_filter, "{\"period\": null}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .truncated_bandpass_filter, "{\"period\": 20.5}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .truncated_bandpass_filter, "{\"length\": 10.5}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .truncated_bandpass_filter, "{\"bar_component\": 1}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .truncated_bandpass_filter, "{\"period\": 2}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .truncated_bandpass_filter, "{\"length\": 98}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .truncated_bandpass_filter, "{\"bandwidth\": 0}"),
     );
 }

@@ -191,6 +191,8 @@ import { RecursiveMedianFilter } from '../john-ehlers/recursive-median-filter/re
 import { MedianAverageAdaptiveFilter } from '../john-ehlers/median-average-adaptive-filter/median-average-adaptive-filter.js';
 import { AutoTuneFilter } from '../john-ehlers/autotune-filter/autotune-filter.js';
 import { OneEuroFilter } from '../john-ehlers/one-euro-filter/one-euro-filter.js';
+import { SuperPassbandFilter } from '../john-ehlers/super-passband-filter/super-passband-filter.js';
+import { TruncatedBandpassFilter } from '../john-ehlers/truncated-bandpass-filter/truncated-bandpass-filter.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -744,6 +746,14 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.OneEuroFilter:
             if (isEmpty(p)) return OneEuroFilter.default();
             return OneEuroFilter.fromParams(p as any);
+
+        case IndicatorIdentifier.SuperPassbandFilter:
+            if (isEmpty(p)) return SuperPassbandFilter.default();
+            return SuperPassbandFilter.fromParams(p as any);
+
+        case IndicatorIdentifier.TruncatedBandpassFilter:
+            if (isEmpty(p)) return TruncatedBandpassFilter.default();
+            return TruncatedBandpassFilter.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

@@ -226,6 +226,12 @@ use crate::indicators::john_ehlers::autotune_filter::{
 use crate::indicators::john_ehlers::one_euro_filter::{
     OneEuroFilter, OneEuroFilterParams,
 };
+use crate::indicators::john_ehlers::super_passband_filter::{
+    SuperPassbandFilter, SuperPassbandFilterParams,
+};
+use crate::indicators::john_ehlers::truncated_bandpass_filter::{
+    TruncatedBandpassFilter, TruncatedBandpassFilterParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -3829,6 +3835,135 @@ pub fn create_indicator(
             Ok(Box::new(OneEuroFilter::new(&options)?))
         }
 
+        Identifier::SuperPassbandFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(SuperPassbandFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = SuperPassbandFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period1" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.period1 = *number;
+                        }
+                        _ => return Err("period1 must be a finite number".to_string()),
+                    },
+                    "period2" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.period2 = *number;
+                        }
+                        _ => return Err("period2 must be a finite number".to_string()),
+                    },
+                    "rmsWindow" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.rms_window = *number as i32;
+                        }
+                        _ => return Err("rmsWindow must be an integer >= 1".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(SuperPassbandFilter::new(&options)?))
+        }
+
+        Identifier::TruncatedBandpassFilter => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(TruncatedBandpassFilter::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = TruncatedBandpassFilterParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "period" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.period = *number as i32;
+                        }
+                        _ => return Err("period must be an integer >= 3".to_string()),
+                    },
+                    "bandwidth" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.bandwidth = *number;
+                        }
+                        _ => return Err("bandwidth must be a finite number".to_string()),
+                    },
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= i32::MIN as f64
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be an integer in [1, 97]".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(TruncatedBandpassFilter::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6453,6 +6588,73 @@ mod tests {
             assert!(
                 create_indicator(Identifier::OneEuroFilter, bad_oef_json).is_err(),
                 "expected error for {bad_oef_json}"
+            );
+        }
+
+        let spbf_default = create_indicator(Identifier::SuperPassbandFilter, "{}").unwrap();
+        assert_eq!(spbf_default.metadata().mnemonic, "spbf(40, 60, 50)");
+        assert_eq!(
+            spbf_default.metadata().description,
+            "Super Passband Filter spbf(40, 60, 50)"
+        );
+        assert_eq!(spbf_default.metadata().outputs.len(), 4);
+
+        let spbf_custom = create_indicator(
+            Identifier::SuperPassbandFilter,
+            r#"{"period1": 20.5, "period2": 40.5, "rmsWindow": 30, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(spbf_custom.metadata().mnemonic, "spbf(20.5, 40.5, 30, hl/2)");
+
+        for bad_spbf_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"period1": null}"#,
+            r#"{"rmsWindow": null}"#,
+            r#"{"period1": 2.5}"#,
+            r#"{"period2": 2.5}"#,
+            r#"{"rmsWindow": 0}"#,
+            r#"{"rmsWindow": 1.5}"#,
+            r#"{"rmsWindow": true}"#,
+            r#"{"rmsWindow": "50"}"#,
+            r#"{"rms_window": 50}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"period1": 40, "period1": 50}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::SuperPassbandFilter, bad_spbf_json).is_err(),
+                "expected error for {bad_spbf_json}"
+            );
+        }
+
+        let tbpf_default = create_indicator(Identifier::TruncatedBandpassFilter, "{}").unwrap();
+        assert_eq!(tbpf_default.metadata().mnemonic, "tbpf(20, 0.1, 10)");
+        assert_eq!(
+            tbpf_default.metadata().description,
+            "Truncated bandpass filter tbpf(20, 0.1, 10)"
+        );
+        assert_eq!(tbpf_default.metadata().outputs.len(), 2);
+
+        let tbpf_custom = create_indicator(
+            Identifier::TruncatedBandpassFilter,
+            r#"{"period": 30, "bandwidth": 0.25, "length": 15, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(tbpf_custom.metadata().mnemonic, "tbpf(30, 0.25, 15, hl/2)");
+
+        for bad_tbpf_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"period": null}"#,
+            r#"{"period": 20.5}"#,
+            r#"{"length": 10.5}"#,
+            r#"{"period": 2}"#,
+            r#"{"length": 98}"#,
+            r#"{"bandwidth": 0}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"period": 20, "period": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::TruncatedBandpassFilter, bad_tbpf_json).is_err(),
+                "expected error for {bad_tbpf_json}"
             );
         }
     }

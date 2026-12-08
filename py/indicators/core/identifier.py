@@ -315,6 +315,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Super Passband Filter (SPBF) indicator.
     SUPER_PASSBAND_FILTER = 176
 
+    # Identifies Ehlers' Truncated Bandpass Filter (TBPF) indicator.
+    TRUNCATED_BANDPASS_FILTER = 177
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

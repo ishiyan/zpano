@@ -654,6 +654,14 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 4 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Own},
 		},
 	},
+	TruncatedBandpassFilter: {
+		Identifier: TruncatedBandpassFilter, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* TruncatedBandpass */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* Bandpass */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+		},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

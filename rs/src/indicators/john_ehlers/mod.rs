@@ -59,3 +59,5 @@ pub mod recursive_median_filter;
 pub mod median_average_adaptive_filter;
 pub mod autotune_filter;
 pub mod one_euro_filter;
+pub mod super_passband_filter;
+pub mod truncated_bandpass_filter;
