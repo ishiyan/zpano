@@ -2004,3 +2004,52 @@ func TestFactoryJackAndJillStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestFactoryQuotientTransformStrict(t *testing.T) {
+	t.Parallel()
+
+	defaultIndicator, err := factory.New(core.QuotientTransform, `{}`)
+	if err != nil {
+		t.Fatalf("default factory construction failed: %v", err)
+	}
+	if got := defaultIndicator.Metadata().Mnemonic; got != "quotr(30, 0.85)" {
+		t.Fatalf("default mnemonic = %q, want %q", got, "quotr(30, 0.85)")
+	}
+	if got := defaultIndicator.Metadata().Description; got != "Quotient Transform quotr(30, 0.85)" {
+		t.Fatalf("default description = %q, want %q", got, "Quotient Transform quotr(30, 0.85)")
+	}
+
+	zeroKIndicator, err := factory.New(core.QuotientTransform, `{"k": 0}`)
+	if err != nil {
+		t.Fatalf("zero-k factory construction failed: %v", err)
+	}
+	if got := zeroKIndicator.Metadata().Mnemonic; got != "quotr(30, 0)" {
+		t.Fatalf("zero-k mnemonic = %q, want %q", got, "quotr(30, 0)")
+	}
+
+	customIndicator, err := factory.New(
+		core.QuotientTransform,
+		`{"lowpassPeriod": 30.5, "k": -0.4, "barComponent": "median"}`,
+	)
+	if err != nil {
+		t.Fatalf("custom factory construction failed: %v", err)
+	}
+	if got := customIndicator.Metadata().Mnemonic; got != "quotr(30.5, -0.4, hl/2)" {
+		t.Fatalf("custom mnemonic = %q, want %q", got, "quotr(30.5, -0.4, hl/2)")
+	}
+
+	for _, badJSON := range []string{
+		`{"unknown": 1}`,
+		`{"lowpassPeriod": null}`,
+		`{"k": null}`,
+		`{"lowpassPeriod": 1.9}`,
+		`{"lowpass_period": 30}`,
+		`{"k": -1.0}`,
+		`{"k": 1.0}`,
+		`{"bar_component": 5}`,
+	} {
+		if _, err := factory.New(core.QuotientTransform, badJSON); err == nil {
+			t.Errorf("expected error for %s", badJSON)
+		}
+	}
+}

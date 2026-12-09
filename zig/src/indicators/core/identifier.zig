@@ -206,6 +206,8 @@ pub const Identifier = enum(u8) {
     truncated_bandpass_filter = 177,
     /// Identifies Ehlers' Jack and Jill (JNJ) indicator.
     jack_and_jill = 178,
+    /// Identifies Ehlers' Quotient Transform (QUOTR) indicator.
+    quotient_transform = 179,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -541,6 +543,7 @@ pub const Identifier = enum(u8) {
             .super_passband_filter => "superPassbandFilter",
             .truncated_bandpass_filter => "truncatedBandpassFilter",
             .jack_and_jill => "jackAndJill",
+            .quotient_transform => "quotientTransform",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -773,6 +776,7 @@ pub const Identifier = enum(u8) {
             .{ "superPassbandFilter", Identifier.super_passband_filter },
             .{ "truncatedBandpassFilter", Identifier.truncated_bandpass_filter },
             .{ "jackAndJill", Identifier.jack_and_jill },
+            .{ "quotientTransform", Identifier.quotient_transform },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

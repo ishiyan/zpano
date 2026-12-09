@@ -235,6 +235,9 @@ use crate::indicators::john_ehlers::truncated_bandpass_filter::{
 use crate::indicators::john_ehlers::jack_and_jill::{
     JackAndJill, JackAndJillParams,
 };
+use crate::indicators::john_ehlers::quotient_transform::{
+    QuotientTransform, QuotientTransformParams,
+};
 
 // ── joseph granville ─────────────────────────────────────────────────────────
 use crate::indicators::joseph_granville::on_balance_volume::{
@@ -4023,6 +4026,57 @@ pub fn create_indicator(
             Ok(Box::new(JackAndJill::new(&options)?))
         }
 
+        Identifier::QuotientTransform => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(QuotientTransform::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = QuotientTransformParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "lowpassPeriod" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.lowpass_period = *number;
+                        }
+                        _ => return Err("lowpassPeriod must be a finite number".to_string()),
+                    },
+                    "k" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.k = *number;
+                        }
+                        _ => return Err("k must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(QuotientTransform::new(&options)?))
+        }
+
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6748,6 +6802,43 @@ mod tests {
             assert!(
                 create_indicator(Identifier::JackAndJill, bad_jnj_json).is_err(),
                 "expected error for {bad_jnj_json}"
+            );
+        }
+
+        let quotr_default = create_indicator(Identifier::QuotientTransform, "{}").unwrap();
+        assert_eq!(quotr_default.metadata().mnemonic, "quotr(30, 0.85)");
+        assert_eq!(
+            quotr_default.metadata().description,
+            "Quotient Transform quotr(30, 0.85)"
+        );
+        assert_eq!(quotr_default.metadata().outputs.len(), 1);
+
+        let quotr_zero_k = create_indicator(Identifier::QuotientTransform, r#"{"k": 0}"#).unwrap();
+        assert_eq!(quotr_zero_k.metadata().mnemonic, "quotr(30, 0)");
+
+        let quotr_custom = create_indicator(
+            Identifier::QuotientTransform,
+            r#"{"lowpassPeriod": 30.5, "k": -0.4, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(quotr_custom.metadata().mnemonic, "quotr(30.5, -0.4, hl/2)");
+
+        for bad_quotr_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"lowpassPeriod": null}"#,
+            r#"{"k": null}"#,
+            r#"{"lowpassPeriod": 1.9}"#,
+            r#"{"k": -1.0}"#,
+            r#"{"k": 1.0}"#,
+            r#"{"k": true}"#,
+            r#"{"k": "0.85"}"#,
+            r#"{"lowpass_period": 30}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"lowpassPeriod": 20, "lowpassPeriod": 30}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::QuotientTransform, bad_quotr_json).is_err(),
+                "expected error for {bad_quotr_json}"
             );
         }
     }

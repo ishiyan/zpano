@@ -122,6 +122,7 @@ const oef_mod = @import("../john_ehlers/one_euro_filter/one_euro_filter.zig");
 const spbf_mod = @import("../john_ehlers/super_passband_filter/super_passband_filter.zig");
 const tbpf_mod = @import("../john_ehlers/truncated_bandpass_filter/truncated_bandpass_filter.zig");
 const jnj_mod = @import("../john_ehlers/jack_and_jill/jack_and_jill.zig");
+const quotr_mod = @import("../john_ehlers/quotient_transform/quotient_transform.zig");
 
 // joseph_granville
 const obv_mod = @import("../joseph_granville/on_balance_volume/on_balance_volume.zig");
@@ -3240,6 +3241,54 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(jnj_mod.JackAndJill) };
         },
 
+        .quotient_transform => blk: {
+            var options = quotr_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "lowpassPeriod")) {
+                    options.lowpass_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "k")) {
+                    options.k = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = quotr_mod.QuotientTransform.init(options) catch return FactoryError.IndicatorInitFailed;
+            const ptr = heapAlloc(quotr_mod.QuotientTransform, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(quotr_mod.QuotientTransform) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -6279,5 +6328,54 @@ test "create jack and jill strict" {
     try std.testing.expectError(
         FactoryError.IndicatorInitFailed,
         create(allocator, .jack_and_jill, "{\"rmsLength\": 0}"),
+    );
+}
+
+test "create quotient transform strict" {
+    const allocator = std.testing.allocator;
+    const quotr_default = try create(allocator, .quotient_transform, "{}");
+    defer quotr_default.deinit(allocator);
+    var quotr_meta: metadata_mod.Metadata = undefined;
+    quotr_default.indicator.metadata(&quotr_meta);
+    try std.testing.expectEqualStrings("quotr(30, 0.85)", quotr_meta.mnemonic);
+    try std.testing.expectEqualStrings("Quotient Transform quotr(30, 0.85)", quotr_meta.description);
+
+    const quotr_zero_k = try create(allocator, .quotient_transform, "{\"k\": 0}");
+    defer quotr_zero_k.deinit(allocator);
+    quotr_zero_k.indicator.metadata(&quotr_meta);
+    try std.testing.expectEqualStrings("quotr(30, 0)", quotr_meta.mnemonic);
+
+    const quotr_custom = try create(
+        allocator,
+        .quotient_transform,
+        "{\"lowpassPeriod\": 30.5, \"k\": -0.4, \"barComponent\": 5}",
+    );
+    defer quotr_custom.deinit(allocator);
+    quotr_custom.indicator.metadata(&quotr_meta);
+    try std.testing.expectEqualStrings("quotr(30.5, -0.4, hl/2)", quotr_meta.mnemonic);
+
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .quotient_transform, "{\"unknown\": 1}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .quotient_transform, "{\"lowpassPeriod\": null}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .quotient_transform, "{\"k\": null}"),
+    );
+    try std.testing.expectError(
+        FactoryError.InvalidParams,
+        create(allocator, .quotient_transform, "{\"lowpass_period\": 30}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .quotient_transform, "{\"lowpassPeriod\": 1.9}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .quotient_transform, "{\"k\": 1.0}"),
     );
 }

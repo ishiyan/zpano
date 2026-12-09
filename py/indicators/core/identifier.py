@@ -321,6 +321,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Jack and Jill (JNJ) indicator.
     JACK_AND_JILL = 178
 
+    # Identifies Ehlers' Quotient Transform (QUOTR) indicator.
+    QUOTIENT_TRANSFORM = 179
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

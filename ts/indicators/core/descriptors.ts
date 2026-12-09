@@ -352,6 +352,9 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(2, S.Scalar, R.Oscillator, P.Own),
     out(3, S.Band, R.Envelope, P.Price),
   ])],
+  [IndicatorIdentifier.QuotientTransform, desc(IndicatorIdentifier.QuotientTransform, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.BoundedOscillator, P.Own),
+  ])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

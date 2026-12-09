@@ -95,6 +95,7 @@ import (
 	"zpano/indicators/johnehlers/movingaveragedifferencehann"
 	"zpano/indicators/johnehlers/oneeurofilter"
 	"zpano/indicators/johnehlers/projectedmovingaverage"
+	"zpano/indicators/johnehlers/quotienttransform"
 	"zpano/indicators/johnehlers/recursivemedianfilter"
 	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
@@ -1557,6 +1558,25 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return jackandjill.NewJackAndJillParams(parameters)
+
+	case core.QuotientTransform:
+		if isEmptyObject(b) {
+			return quotienttransform.NewQuotientTransformDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"lowpassPeriod":  {},
+			"k":              {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := quotienttransform.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return quotienttransform.NewQuotientTransformParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

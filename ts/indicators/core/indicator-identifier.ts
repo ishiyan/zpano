@@ -288,6 +288,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Jack and Jill__ (JNJ) indicator. */
     JackAndJill = 178,
 
+    /** Identifies Ehlers' __Quotient Transform__ (QUOTR) indicator. */
+    QuotientTransform = 179,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

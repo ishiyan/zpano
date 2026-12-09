@@ -107,6 +107,7 @@ func TestIdentifierString(t *testing.T) {
 		{SuperPassbandFilter, superPassbandFilter},
 		{TruncatedBandpassFilter, truncatedBandpassFilter},
 		{JackAndJill, jackAndJill},
+		{QuotientTransform, quotientTransform},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -326,6 +327,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{SuperPassbandFilter, true},
 		{TruncatedBandpassFilter, true},
 		{JackAndJill, true},
+		{QuotientTransform, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -549,6 +551,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{SuperPassbandFilter, dqs + superPassbandFilter + dqs, true},
 		{TruncatedBandpassFilter, dqs + truncatedBandpassFilter + dqs, true},
 		{JackAndJill, dqs + jackAndJill + dqs, true},
+		{QuotientTransform, dqs + quotientTransform + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -785,6 +788,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{SuperPassbandFilter, dqs + superPassbandFilter + dqs, true},
 		{TruncatedBandpassFilter, dqs + truncatedBandpassFilter + dqs, true},
 		{JackAndJill, dqs + jackAndJill + dqs, true},
+		{QuotientTransform, dqs + quotientTransform + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

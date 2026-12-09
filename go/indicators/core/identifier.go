@@ -299,10 +299,13 @@ const (
 	// JackAndJill identifies Ehlers' Jack and Jill (JNJ) indicator.
 	JackAndJill Identifier = 179
 
+	// QuotientTransform identifies Ehlers' Quotient Transform (QUOTR) indicator.
+	QuotientTransform Identifier = 180
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 40
+	OnBalanceVolume Identifier = iota - 41
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -353,7 +356,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 58
+	NewMovingAverage Identifier = iota - 59
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -604,7 +607,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 180
+	last Identifier = 181
 )
 
 const (
@@ -714,6 +717,7 @@ const (
 	superPassbandFilter                            = "superPassbandFilter"
 	truncatedBandpassFilter                        = "truncatedBandpassFilter"
 	jackAndJill                                    = "jackAndJill"
+	quotientTransform                              = "quotientTransform"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1025,6 +1029,8 @@ func (i Identifier) String() string {
 		return truncatedBandpassFilter
 	case JackAndJill:
 		return jackAndJill
+	case QuotientTransform:
+		return quotientTransform
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1450,6 +1456,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = TruncatedBandpassFilter
 	case jackAndJill:
 		*i = JackAndJill
+	case quotientTransform:
+		*i = QuotientTransform
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

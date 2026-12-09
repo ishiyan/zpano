@@ -194,6 +194,7 @@ import { OneEuroFilter } from '../john-ehlers/one-euro-filter/one-euro-filter.js
 import { SuperPassbandFilter } from '../john-ehlers/super-passband-filter/super-passband-filter.js';
 import { TruncatedBandpassFilter } from '../john-ehlers/truncated-bandpass-filter/truncated-bandpass-filter.js';
 import { JackAndJill } from '../john-ehlers/jack-and-jill/jack-and-jill.js';
+import { QuotientTransform } from '../john-ehlers/quotient-transform/quotient-transform.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -759,6 +760,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.JackAndJill:
             if (isEmpty(p)) return JackAndJill.default();
             return JackAndJill.fromParams(p as any);
+
+        case IndicatorIdentifier.QuotientTransform:
+            if (isEmpty(p)) return QuotientTransform.default();
+            return QuotientTransform.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 
