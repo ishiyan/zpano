@@ -70,22 +70,23 @@ type dataConfig struct {
 }
 
 type layoutOptions struct {
-	Width                any    `json:"width"`
-	WidthMin             *int   `json:"widthMin"`
-	WidthMax             *int   `json:"widthMax"`
-	AxisLeft             *bool  `json:"axisLeft"`
-	AxisRight            *bool  `json:"axisRight"`
-	Crosshair            *bool  `json:"crosshair"`
-	VolumeInPricePane    *bool  `json:"volumeInPricePane"`
-	LinearView           string `json:"linearView"`
-	Nav                  *bool  `json:"nav"`
-	TimeTicksFormat      string `json:"timeTicksFormat"`
-	TimeAnnotationFormat string `json:"timeAnnotationFormat"`
-	TimeTicks            *int   `json:"timeTicks"`
-	PricePaneHeight      any    `json:"pricePaneHeight"`
-	IndicatorPaneHeight  any    `json:"indicatorPaneHeight"`
-	HeatmapPaneHeight    any    `json:"heatmapPaneHeight"`
-	Interpolation        string `json:"interpolation"`
+	viewerOptions        map[string]any `json:"-"`
+	Width                any            `json:"width"`
+	WidthMin             *int           `json:"widthMin"`
+	WidthMax             *int           `json:"widthMax"`
+	AxisLeft             *bool          `json:"axisLeft"`
+	AxisRight            *bool          `json:"axisRight"`
+	Crosshair            *bool          `json:"crosshair"`
+	VolumeInPricePane    *bool          `json:"volumeInPricePane"`
+	LinearView           string         `json:"linearView"`
+	Nav                  *bool          `json:"nav"`
+	TimeTicksFormat      string         `json:"timeTicksFormat"`
+	TimeAnnotationFormat string         `json:"timeAnnotationFormat"`
+	TimeTicks            *int           `json:"timeTicks"`
+	PricePaneHeight      any            `json:"pricePaneHeight"`
+	IndicatorPaneHeight  any            `json:"indicatorPaneHeight"`
+	HeatmapPaneHeight    any            `json:"heatmapPaneHeight"`
+	Interpolation        string         `json:"interpolation"`
 }
 
 type indicatorConfig struct {
@@ -222,6 +223,7 @@ type lineAnnotationPoint struct {
 }
 
 type studyLayoutFile struct {
+	viewerOptions        map[string]any  `json:"-"`
 	Description          string          `json:"description,omitempty"`
 	Width                any             `json:"width"`
 	WidthMin             *int            `json:"widthMin,omitempty"`
@@ -1401,6 +1403,7 @@ func buildStudyLayout(
 	}
 
 	return &studyLayoutFile{
+		viewerOptions:        opts.viewerOptions,
 		Description:          cfg.Description,
 		Width:                width,
 		WidthMin:             widthMin,

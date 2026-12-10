@@ -1,4 +1,5 @@
 mod csv;
+mod layout;
 mod study;
 mod timezone;
 
@@ -381,5 +382,129 @@ mod timezone_tests {
                 .format_utc(),
             "2026-11-01T05:30:00Z"
         );
+    }
+}
+
+#[cfg(test)]
+mod layout_tests {
+    use super::*;
+    use crate::csv::parse_csv;
+    use crate::study::StrictJson;
+
+    fn expect_json(actual: &StrictJson, expected: &StrictJson, subset: bool) {
+        match expected {
+            StrictJson::Object(fields) => {
+                let StrictJson::Object(got) = actual else {
+                    panic!("expected object")
+                };
+                if !subset {
+                    assert_eq!(got.len(), fields.len(), "{actual:?}");
+                }
+                for (key, value) in fields {
+                    expect_json(
+                        actual.get(key).unwrap_or_else(|| panic!("missing {key}")),
+                        value,
+                        subset,
+                    );
+                }
+            }
+            StrictJson::Array(items) => {
+                let StrictJson::Array(got) = actual else {
+                    panic!("expected array")
+                };
+                assert_eq!(got.len(), items.len());
+                for (a, b) in got.iter().zip(items) {
+                    expect_json(a, b, subset);
+                }
+            }
+            _ => assert_eq!(actual, expected),
+        }
+    }
+    fn at_path<'a>(mut value: &'a StrictJson, path: &StrictJson) -> &'a StrictJson {
+        let StrictJson::Array(parts) = path else {
+            panic!("expected path")
+        };
+        for part in parts {
+            value = match part {
+                StrictJson::Str(key) => value.get(key).unwrap(),
+                StrictJson::Int(index) => {
+                    let StrictJson::Array(items) = value else {
+                        panic!("expected array")
+                    };
+                    &items[*index as usize]
+                }
+                _ => panic!("invalid path"),
+            };
+        }
+        value
+    }
+    #[test]
+    fn test_shared_layout_fixtures() {
+        let fixtures =
+            StrictJson::parse(include_str!("../../../../testdata/istudy/layouts.json")).unwrap();
+        let StrictJson::Array(cases) = fixtures.get("cases").unwrap() else {
+            panic!("expected cases")
+        };
+        for case in cases {
+            let cfg = parse_study_config(&case.get("settings").unwrap().to_compact_json()).unwrap();
+            let StrictJson::Str(content) = case.get("csv").unwrap() else {
+                panic!("expected CSV")
+            };
+            let records = parse_csv(
+                content,
+                parse_data_kind(&cfg.data.data_type).unwrap(),
+                ';',
+                false,
+            )
+            .unwrap();
+            let mut previous = None;
+            for _ in 0..2 {
+                let (_, layout) = build_study(&cfg, &records).unwrap();
+                if let Some(before) = &previous {
+                    expect_json(&layout, before, false);
+                }
+                previous = Some(layout.clone());
+                if let Some(expected) = case.get("expected") {
+                    expect_json(&layout, expected, false);
+                }
+                if let Some(expected) = case.get("expectedSubset") {
+                    expect_json(&layout, expected, true);
+                }
+                if let Some(StrictJson::Array(checks)) = case.get("expectedCounts") {
+                    for check in checks {
+                        let StrictJson::Array(items) = at_path(&layout, check.get("path").unwrap())
+                        else {
+                            panic!("expected array")
+                        };
+                        assert_eq!(
+                            StrictJson::Int(items.len() as i64),
+                            *check.get("value").unwrap()
+                        );
+                    }
+                }
+                if let Some(StrictJson::Array(checks)) = case.get("arraySuffixes") {
+                    for check in checks {
+                        let StrictJson::Array(items) = at_path(&layout, check.get("path").unwrap())
+                        else {
+                            panic!("expected array")
+                        };
+                        let StrictJson::Array(suffix) = check.get("value").unwrap() else {
+                            panic!("expected suffix")
+                        };
+                        expect_json(
+                            &StrictJson::Array(items[items.len() - suffix.len()..].to_vec()),
+                            &StrictJson::Array(suffix.clone()),
+                            false,
+                        );
+                    }
+                }
+            }
+        }
+        let StrictJson::Array(invalid) = fixtures.get("invalidSettings").unwrap() else {
+            panic!("expected invalid cases")
+        };
+        for cfg in invalid {
+            assert!(parse_study_config(&cfg.to_compact_json()).is_err());
+        }
     }
 }

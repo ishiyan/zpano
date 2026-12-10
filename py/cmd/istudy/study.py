@@ -23,6 +23,7 @@ from py.indicators.core.pane import Pane
 from py.indicators.core.role import Role
 from py.indicators.factory.factory import create_indicator
 
+from .layout import merge_layout, viewer_options
 from .timezone import DataTimeZone
 from .csv_parser import (
     resolve_filter,
@@ -73,24 +74,6 @@ _DATA_KEYS = {
     "to",
     "last",
     "warmup",
-}
-_LAYOUT_KEYS = {
-    "width",
-    "widthMin",
-    "widthMax",
-    "axisLeft",
-    "axisRight",
-    "crosshair",
-    "volumeInPricePane",
-    "linearView",
-    "nav",
-    "timeTicksFormat",
-    "timeAnnotationFormat",
-    "timeTicks",
-    "pricePaneHeight",
-    "indicatorPaneHeight",
-    "heatmapPaneHeight",
-    "interpolation",
 }
 _INDICATOR_KEYS = {
     "identifier",
@@ -179,6 +162,7 @@ class DataConfig:
 
 @dataclass
 class LayoutOptions:
+    viewer_options: dict[str, Any] = field(default_factory=dict)
     width: Any = None
     width_min: Optional[int] = None
     width_max: Optional[int] = None
@@ -409,9 +393,9 @@ def parse_study_config(raw_json: str | bytes) -> StudyConfig:
         layout_obj = raw_layout
     else:
         raise ValueError("decode config: layout must be an object")
-    _check_allowed_keys(layout_obj, _LAYOUT_KEYS, "layout")
 
     layout_opts = LayoutOptions(
+        viewer_options=viewer_options(layout_obj),
         width=layout_obj.get("width"),
         width_min=_expect_opt_int(layout_obj, "widthMin"),
         width_max=_expect_opt_int(layout_obj, "widthMax"),
@@ -1393,7 +1377,7 @@ def _build_study_layout(
             "hasTimeAxis": True,
         }
 
-    return layout_doc
+    return merge_layout(layout_doc, opts.viewer_options)
 
 
 def build_study(

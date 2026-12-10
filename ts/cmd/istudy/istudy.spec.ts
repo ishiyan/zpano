@@ -144,3 +144,22 @@ describe('istudy dataTimeZone', () => {
         }
     });
 });
+
+describe('istudy layout viewer settings', () => {
+    it('preserves annotations and merges the shared layout fixtures without mutating settings', () => {
+        const fixtures = JSON.parse(readFileSync(resolve('../testdata/istudy/layouts.json'), 'utf8'));
+        const atPath = (value: any, path: Array<string | number>): any => path.reduce((node, key) => node[key], value);
+        for (const test of fixtures.cases) {
+            const cfg = parseStudyConfig(JSON.stringify(test.settings));
+            const kind = cfg.data.type === 'trade' ? DataKind.TRADE : DataKind.SCALAR;
+            const records = parseCsv(test.csv, kind, ';', false);
+            const first = buildStudy(cfg, records).layoutFile;
+            expect(buildStudy(cfg, records).layoutFile).withContext(test.name).toEqual(first);
+            if (test.expected) expect(first).withContext(test.name).toEqual(test.expected);
+            if (test.expectedSubset) expect(first).withContext(test.name).toEqual(jasmine.objectContaining({ pricePane: jasmine.objectContaining(test.expectedSubset.pricePane) }));
+            for (const check of test.expectedCounts ?? []) expect(atPath(first, check.path).length).toBe(check.value);
+            for (const check of test.arraySuffixes ?? []) expect(atPath(first, check.path).slice(-check.value.length)).toEqual(check.value);
+        }
+        for (const invalid of fixtures.invalidSettings) expect(() => parseStudyConfig(JSON.stringify(invalid))).toThrow();
+    });
+});

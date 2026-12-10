@@ -1,3 +1,4 @@
+import { mergeLayout, viewerOptions } from './layout.js';
 import { DataTimeZone } from './timezone.js';
 import { basename, extname } from 'node:path';
 import { Bar } from '../../entities/bar.js';
@@ -66,24 +67,6 @@ const DATA_KEYS = new Set([
     'to',
     'last',
     'warmup',
-]);
-const LAYOUT_KEYS = new Set([
-    'width',
-    'widthMin',
-    'widthMax',
-    'axisLeft',
-    'axisRight',
-    'crosshair',
-    'volumeInPricePane',
-    'linearView',
-    'nav',
-    'timeTicksFormat',
-    'timeAnnotationFormat',
-    'timeTicks',
-    'pricePaneHeight',
-    'indicatorPaneHeight',
-    'heatmapPaneHeight',
-    'interpolation',
 ]);
 const INDICATOR_KEYS = new Set([
     'identifier',
@@ -166,6 +149,7 @@ export interface DataConfig {
 }
 
 export interface LayoutOptions {
+    viewerOptions?: Record<string, unknown>;
     width: unknown;
     widthMin: number | null;
     widthMax: number | null;
@@ -457,9 +441,9 @@ export function parseStudyConfig(rawJson: string): StudyConfig {
         }
         layoutObj = root.layout;
     }
-    checkAllowedKeys(layoutObj, LAYOUT_KEYS, 'layout');
 
     const layoutOpts: LayoutOptions = {
+        viewerOptions: viewerOptions(layoutObj),
         width: layoutObj.width,
         widthMin: expectOptInt(layoutObj, 'widthMin'),
         widthMax: expectOptInt(layoutObj, 'widthMax'),
@@ -1575,7 +1559,7 @@ function buildStudyLayout(
         };
     }
 
-    return layoutDoc;
+    return mergeLayout(layoutDoc, opts.viewerOptions ?? {}) as StudyLayoutFile;
 }
 
 export function buildStudy(

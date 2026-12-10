@@ -1,5 +1,6 @@
 const std = @import("std");
 const timezone = @import("timezone.zig");
+const layout_merge = @import("layout.zig");
 const indicators = @import("indicators");
 const entities = @import("entities");
 const csv = @import("csv.zig");
@@ -58,24 +59,6 @@ const data_keys = [_][]const u8{
     "to",
     "last",
     "warmup",
-};
-const layout_keys = [_][]const u8{
-    "width",
-    "widthMin",
-    "widthMax",
-    "axisLeft",
-    "axisRight",
-    "crosshair",
-    "volumeInPricePane",
-    "linearView",
-    "nav",
-    "timeTicksFormat",
-    "timeAnnotationFormat",
-    "timeTicks",
-    "pricePaneHeight",
-    "indicatorPaneHeight",
-    "heatmapPaneHeight",
-    "interpolation",
 };
 const indicator_keys = [_][]const u8{
     "identifier",
@@ -174,6 +157,7 @@ pub const DataConfig = struct {
 };
 
 pub const LayoutOptions = struct {
+    viewer_options: std.json.Value = .null,
     width: ?std.json.Value = null,
     width_min: ?i64 = null,
     width_max: ?i64 = null,
@@ -472,9 +456,9 @@ pub fn parseStudyConfig(arena: std.mem.Allocator, raw_json: []const u8) !StudyCo
         .object => |map| map,
         else => return error.InvalidConfigType,
     } else empty_obj;
-    try checkAllowedKeys(layout_obj, &layout_keys);
 
     const layout_opts = LayoutOptions{
+        .viewer_options = try layout_merge.viewerOptions(try cloneJsonValue(arena, .{ .object = layout_obj })),
         .width = try expectOptClonedValue(arena, layout_obj, "width"),
         .width_min = try expectOptInt(layout_obj, "widthMin"),
         .width_max = try expectOptInt(layout_obj, "widthMax"),
@@ -1845,7 +1829,11 @@ pub fn buildStudyJsonAlloc(
     try data_doc.put("series", try series_obj.finish());
     const data_root = try data_doc.finish();
 
-    const layout_root = try buildStudyLayoutJVal(arena, cfg, primary_key, specs);
+    const generated_layout = try buildStudyLayoutJVal(arena, cfg, primary_key, specs);
+    const layout_root: JVal = if (cfg.layout.viewer_options == .object and cfg.layout.viewer_options.object.count() > 0)
+        .{ .raw_json_val = try layout_merge.mergeLayout(arena, try jvalToJson(arena, generated_layout), cfg.layout.viewer_options, .root) }
+    else
+        generated_layout;
 
     const data_bytes = try serializeJValAlloc(out_allocator, data_root);
     errdefer out_allocator.free(data_bytes);
@@ -1854,5 +1842,26 @@ pub fn buildStudyJsonAlloc(
     return .{
         .data_json = data_bytes,
         .layout_json = layout_bytes,
+    };
+}
+
+fn jvalToJson(arena: std.mem.Allocator, value: JVal) !std.json.Value {
+    return switch (value) {
+        .null_val => .null,
+        .bool_val => |flag| .{ .bool = flag },
+        .int_val => |number| .{ .integer = number },
+        .float_val => |number| .{ .float = number },
+        .str_val => |text| .{ .string = text },
+        .raw_json_val => |raw| raw,
+        .array_val => |items| blk: {
+            var array = std.json.Array.init(arena);
+            for (items) |item| try array.append(try jvalToJson(arena, item));
+            break :blk .{ .array = array };
+        },
+        .object_val => |fields| blk: {
+            var object: std.json.ObjectMap = .empty;
+            for (fields) |entry| try object.put(arena, entry.key, try jvalToJson(arena, entry.val));
+            break :blk .{ .object = object };
+        },
     };
 }

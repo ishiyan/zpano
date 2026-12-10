@@ -19,7 +19,7 @@ istudy <settings.json> [output-prefix-or-dir]
 - **Zig**: `cd zig && zig build istudy -- src/cmd/istudy/settings.json src/cmd/istudy/`
 - **Rust**: `cd rs && cargo run --release --bin istudy -- src/cmd/istudy/settings.json src/cmd/istudy/`
 
-> **Strict JSON parsing**: `settings.json` is validated against the known schema in all five implementations. Unknown property names or trailing JSON tokens fail fast with an error.
+> **JSON parsing**: Tool settings outside `layout` are validated against the known schema in all five implementations. Unknown tool properties and trailing JSON tokens fail fast. `layout` accepts additional viewer settings, including new annotation types, and copies them into the generated layout.
 
 ---
 
@@ -110,7 +110,7 @@ All five implementations read the installed IANA TZif database, including histor
 
 ## `layout` Object
 
-Optional chart-wide defaults written to `study-layout.json`.
+Chart settings and viewer options merged into `study-layout.json` after generating the automatic layout.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
@@ -122,7 +122,7 @@ Optional chart-wide defaults written to `study-layout.json`.
 | `crosshair` | `boolean \| null` | `true` | Enable interactive crosshair and axis readouts. |
 | `volumeInPricePane` | `boolean \| null` | `true` | Render volume bars in the price pane when volume data is present. |
 | `linearView` | `string` | omitted | Default view mode for non-bar or linear series: `"candlesticks"`, `"bars"`, `"line"`, `"area"`, or `"dots"`. |
-| `nav` | `boolean \| null` | `true` | Show the bottom navigation/brush zoom pane. Setting `false` emits `"nav": false` and omits `navigationPane`. |
+| `nav` | `boolean \| null` | `true` | Show the bottom navigation/brush zoom pane. Setting `false` suppresses its generated defaults; explicitly supplied `navigationPane` options are still copied. |
 | `timeTicksFormat` | `string` | `"%Y-%m-%d"` | D3 time format string for X-axis tick labels. |
 | `timeAnnotationFormat` | `string` | `"%Y-%m-%d"` | D3 time format string for crosshair time labels. |
 | `timeTicks` | `integer \| null` | omitted | Target X-axis tick count (auto-computed by viewer when omitted). |
@@ -130,6 +130,37 @@ Optional chart-wide defaults written to `study-layout.json`.
 | `indicatorPaneHeight` | `number \| string` | `80` | Default height of standard `indicatorPanes` entries. |
 | `heatmapPaneHeight` | `number \| string` | `120` | Default height of `indicatorPanes` entries containing a heatmap. |
 | `interpolation` | `string` | `"linear"` | Default curve interpolation for lines, bands, and lineAreas: `"linear"`, `"step"`, `"stepBefore"`, `"stepAfter"`, `"natural"`, `"basis"`, `"catmullRom"`, or `"cardinal"`. |
+| `pricePane` | `object \| null` | generated | Viewer options merged into the generated price pane, including `annotations`, `valueFormat`, `valueTicks`, and height constraints. |
+| `indicatorPanes` | `object[] \| null` | generated | Customize generated indicator panes by position. Additional entries append manual panes; `{}` leaves a generated pane unchanged. |
+| `navigationPane` | `object \| null` | generated | Viewer navigation options merged over its generated defaults. |
+| Additional viewer fields | any JSON value | omitted | Copied at the same location, for example `margin`, `selection`, and future viewer options. |
+
+### Viewer Settings and Annotations
+
+```json
+"layout": {
+  "pricePane": {
+    "annotations": [
+      {
+        "type": "zone-daily",
+        "timeZone": "local",
+        "zones": [{ "from": "09:30", "to": "16:00", "color": "rgba(33, 150, 243, 0.07)" }]
+      },
+      {
+        "type": "vline-daily",
+        "timeZone": "local",
+        "width": 3,
+        "times": [{ "time": "20:00", "color": "#607D8B" }]
+      }
+    ]
+  }
+}
+```
+
+Explicit viewer values override generated defaults, including explicit `null` values. Objects merge recursively. Pane `annotations`, `lines`, `bands`, `lineAreas`, and `horizontals` append after generated overlays; `series` combines references without duplicates. `indicatorPanes` merges by index, preserving panes that have no corresponding override. Other arrays, such as `selection`, copy as supplied.
+
+Annotation objects and their nested fields are passed through without interpreting their times or timezone settings. The tool consumes `pricePaneHeight`, `indicatorPaneHeight`, `heatmapPaneHeight`, and `interpolation` to configure generation; these four keys are omitted from the output root. An explicit `pricePane.height` or `indicatorPanes[i].height` takes precedence over a generated height.
+
 
 ---
 
@@ -278,3 +309,13 @@ python3 testdata/istudy/verify_timezones.py --go /tmp/istudy_go \
 ```
 
 `--go`, `--rust`, and `--zig` accept the paths to the built executables. The check compares generated timestamps, output shapes, windowing, DST bounds, and numerical values across UTC and Amsterdam host zones. It also exercises `TZDIR`, malformed data, and TZif historical/future rules.
+
+
+### Layout Regression Checks
+
+`testdata/istudy/layouts.json` contains the daily-session annotation example and cases combining viewer options with generated indicator overlays. All five native suites exercise these fixtures. After building the CLIs and TypeScript, compare their complete JSON output with:
+
+```bash
+python3 testdata/istudy/verify_layouts.py --go /tmp/istudy_layout_go \
+  --rust rs/target/debug/istudy --zig zig/zig-out/bin/istudy
+```

@@ -251,5 +251,46 @@ class TestDataTimeZone(unittest.TestCase):
         self.assertEqual(resolve_filter("2026-11-01T01:30:00-04:00", zone).format_utc(), "2026-11-01T05:30:00Z")
 
 
+class TestLayoutViewerSettings(unittest.TestCase):
+    def test_shared_layout_fixtures(self) -> None:
+        from pathlib import Path
+        from .csv_parser import parse_data_kind
+        fixtures = json.loads((Path(__file__).resolve().parents[3] / "testdata/istudy/layouts.json").read_text())
+
+        def at_path(value, path):
+            for part in path:
+                value = value[part]
+            return value
+
+        def subset(actual, expected):
+            if isinstance(expected, dict):
+                for key, value in expected.items():
+                    subset(actual[key], value)
+            else:
+                self.assertEqual(actual, expected)
+
+        for case in fixtures["cases"]:
+            with self.subTest(case=case["name"]):
+                cfg = parse_study_config(json.dumps(case["settings"]))
+                records = parse_csv(case["csv"], parse_data_kind(cfg.data.type), ";", False)
+                previous = None
+                for _ in range(2):
+                    layout = build_study(cfg, records)[1]
+                    if previous is not None:
+                        self.assertEqual(layout, previous)
+                    previous = layout
+                    if "expected" in case:
+                        self.assertEqual(layout, case["expected"])
+                    if "expectedSubset" in case:
+                        subset(layout, case["expectedSubset"])
+                    for check in case.get("expectedCounts", []):
+                        self.assertEqual(len(at_path(layout, check["path"])), check["value"])
+                    for check in case.get("arraySuffixes", []):
+                        self.assertEqual(at_path(layout, check["path"])[-len(check["value"]):], check["value"])
+        for invalid in fixtures["invalidSettings"]:
+            with self.assertRaises(ValueError):
+                parse_study_config(json.dumps(invalid))
+
+
 if __name__ == "__main__":
     unittest.main()

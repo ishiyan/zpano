@@ -18,6 +18,7 @@ use zpano::indicators::factory::create_indicator;
 use crate::csv::{
     CsvRecord, DataKind, data_kind_series_type, parse_data_kind, resolve_filter, resolve_records,
 };
+use crate::layout::{merge_layout, viewer_options};
 use crate::timezone::DataTimeZone;
 
 const DEFAULT_LINE_PALETTE: &[&str] = &[
@@ -53,24 +54,6 @@ const DATA_KEYS: &[&str] = &[
     "to",
     "last",
     "warmup",
-];
-const LAYOUT_KEYS: &[&str] = &[
-    "width",
-    "widthMin",
-    "widthMax",
-    "axisLeft",
-    "axisRight",
-    "crosshair",
-    "volumeInPricePane",
-    "linearView",
-    "nav",
-    "timeTicksFormat",
-    "timeAnnotationFormat",
-    "timeTicks",
-    "pricePaneHeight",
-    "indicatorPaneHeight",
-    "heatmapPaneHeight",
-    "interpolation",
 ];
 const INDICATOR_KEYS: &[&str] = &[
     "identifier",
@@ -618,6 +601,7 @@ pub struct DataConfig {
 
 #[derive(Debug, Clone)]
 pub struct LayoutOptions {
+    pub viewer_options: StrictJson,
     pub width: Option<StrictJson>,
     pub width_min: Option<i64>,
     pub width_max: Option<i64>,
@@ -892,9 +876,9 @@ pub fn parse_study_config(raw_json: &str) -> Result<StudyConfig, String> {
         Some(StrictJson::Object(entries)) => entries,
         Some(_) => return Err("decode config: layout must be an object".to_string()),
     };
-    check_allowed_keys(layout_obj, LAYOUT_KEYS, "layout")?;
 
     let layout_opts = LayoutOptions {
+        viewer_options: viewer_options(layout_obj)?,
         width: clone_non_null(layout_obj, "width"),
         width_min: expect_opt_int(layout_obj, "widthMin")?,
         width_max: expect_opt_int(layout_obj, "widthMax")?,
@@ -2265,7 +2249,11 @@ fn build_study_layout(
         ));
     }
 
-    StrictJson::Object(layout_entries)
+    merge_layout(
+        StrictJson::Object(layout_entries),
+        &opts.viewer_options,
+        "root",
+    )
 }
 
 pub fn build_study(

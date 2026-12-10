@@ -381,3 +381,94 @@ test "istudy DST filter bounds" {
     const formatted = try explicit.formatUtcAlloc(arena);
     try testing.expectEqualStrings("2026-11-01T05:30:00Z", formatted);
 }
+
+fn expectLayoutJson(actual: std.json.Value, expected: std.json.Value, subset: bool) !void {
+    switch (expected) {
+        .object => |fields| {
+            try testing.expect(actual == .object);
+            if (!subset) try testing.expectEqual(fields.count(), actual.object.count());
+            var iter = fields.iterator();
+            while (iter.next()) |entry| {
+                const got = actual.object.get(entry.key_ptr.*) orelse return error.MissingLayoutField;
+                try expectLayoutJson(got, entry.value_ptr.*, subset);
+            }
+        },
+        .array => |items| {
+            try testing.expect(actual == .array);
+            try testing.expectEqual(items.items.len, actual.array.items.len);
+            for (actual.array.items, items.items) |a, b| try expectLayoutJson(a, b, subset);
+        },
+        .string => |text| {
+            try testing.expect(actual == .string);
+            try testing.expectEqualStrings(text, actual.string);
+        },
+        .integer, .float => {
+            const want: f64 = if (expected == .integer) @floatFromInt(expected.integer) else expected.float;
+            const got: f64 = switch (actual) {
+                .integer => |n| @floatFromInt(n),
+                .float => |n| n,
+                else => return error.InvalidLayoutNumber,
+            };
+            try testing.expectApproxEqAbs(want, got, 1e-13);
+        },
+        .bool => |flag| {
+            try testing.expect(actual == .bool);
+            try testing.expectEqual(flag, actual.bool);
+        },
+        .null => try testing.expect(actual == .null),
+        .number_string => unreachable,
+    }
+}
+fn layoutAtPath(input: std.json.Value, path: std.json.Value) std.json.Value {
+    var value = input;
+    for (path.array.items) |part| {
+        value = if (part == .string) value.object.get(part.string).? else value.array.items[@intCast(part.integer)];
+    }
+    return value;
+}
+
+test "istudy layout viewer settings and annotations" {
+    var arena_state = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const raw = try Io.Dir.cwd().readFileAlloc(testing.io, "../testdata/istudy/layouts.json", arena, .unlimited);
+    const fixtures = try std.json.parseFromSlice(std.json.Value, arena, raw, .{});
+    for (fixtures.value.object.get("cases").?.array.items) |case| {
+        var cfg_writer = Io.Writer.Allocating.init(arena);
+        try std.json.Stringify.value(case.object.get("settings").?, .{}, &cfg_writer.writer);
+        const cfg = try study.parseStudyConfig(arena, cfg_writer.written());
+        const kind = try csv.parseDataKind(cfg.data.data_type);
+        const records = try csv.parseCsv(arena, case.object.get("csv").?.string, kind, ';', false);
+        var previous: ?std.json.Value = null;
+        for (0..2) |_| {
+            const built = try study.buildStudyJsonAlloc(arena, testing.io, cfg, records, "/usr/share/zoneinfo");
+            const parsed = try std.json.parseFromSlice(std.json.Value, arena, built.layout_json, .{});
+            const layout = parsed.value;
+            if (previous) |before| try expectLayoutJson(layout, before, false);
+            previous = layout;
+            if (case.object.get("expected")) |expected| try expectLayoutJson(layout, expected, false);
+            if (case.object.get("expectedSubset")) |expected| try expectLayoutJson(layout, expected, true);
+            if (case.object.get("expectedCounts")) |checks| {
+                for (checks.array.items) |check| {
+                    const items = layoutAtPath(layout, check.object.get("path").?).array.items;
+                    try testing.expectEqual(@as(usize, @intCast(check.object.get("value").?.integer)), items.len);
+                }
+            }
+            if (case.object.get("arraySuffixes")) |checks| {
+                for (checks.array.items) |check| {
+                    const items = layoutAtPath(layout, check.object.get("path").?).array.items;
+                    const suffix = check.object.get("value").?;
+                    const got = std.json.Value{ .array = std.json.Array.init(arena) };
+                    var sliced = got;
+                    try sliced.array.appendSlice(items[items.len - suffix.array.items.len ..]);
+                    try expectLayoutJson(sliced, suffix, false);
+                }
+            }
+        }
+    }
+    for (fixtures.value.object.get("invalidSettings").?.array.items) |cfg| {
+        var writer = Io.Writer.Allocating.init(arena);
+        try std.json.Stringify.value(cfg, .{}, &writer.writer);
+        if (study.parseStudyConfig(arena, writer.written())) |_| return error.ExpectedInvalidLayoutSettings else |_| {}
+    }
+}
