@@ -50,14 +50,15 @@ Configures the primary market data series read from CSV.
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `file` | `string` | **Yes** | — | Path to the CSV file. Relative paths resolve relative to the directory containing `settings.json` first, falling back to the current working directory. |
+| `dataTimeZone` | `string \| null` | No | `"local"` | CSV clock-time zone: `"local"`, `"UTC"`/`"Z"`, a fixed offset, or an IANA name such as `"America/New_York"`. Replaces any CSV zone while keeping its clock time. |
 | `type` | `string` | **Yes** | — | Case-insensitive entity kind: `"ohlcv"` (alias `"bar"`), `"trade"`, `"quote"`, or `"scalar"`. |
 | `delimiter` | `string` | No | `";"` | Single UTF-8 character used to split CSV columns (e.g. `";"`, `","`, `"\t"`). |
 | `hasHeader` | `boolean` | No | `false` | When `true`, skips the first non-empty, non-comment row. |
 | `key` | `string` | No | CSV filename stem | Identifier used as the primary series key in `study-data.json` and `pricePane.series` (fallback `"price"`). |
 | `mnemonic` | `string` | No | `data.key` | Display label shown in chart legends (e.g. `"RDSA@XAMS, GB00B03MLX29, 1D"`). |
 | `description` | `string` | No | `""` | Series description shown in the viewer's Series Info panel. |
-| `from` | `string \| null` | No | `null` | Inclusive start timestamp filter using the CSV timestamp syntax below. |
-| `to` | `string \| null` | No | `null` | Inclusive end timestamp filter. If date-only (no `' '` or `'T'`), includes the entire day through `23:59:59.999999999Z`. |
+| `from` | `string \| null` | No | `null` | Inclusive start timestamp filter using the CSV timestamp syntax below. Timezone-free bounds use `dataTimeZone`; explicit offsets retain their own instant. |
+| `to` | `string \| null` | No | `null` | Inclusive end timestamp filter. Timezone-free bounds use `dataTimeZone`; explicit offsets retain their own instant. Date-only bounds include the entire day through local `23:59:59.999999999`, including DST changes. |
 | `last` | `integer \| null` | No | `null` | Positive integer (`> 0`). Keeps only the final `last` records after applying `from`/`to`. |
 | `warmup` | `boolean \| null` | No | `true` | When `true`, CSV rows before the emitted `[from, to]` / `last` window still feed indicators so outputs are primed at the left edge of the chart. When `false`, indicators are fed only the emitted window. |
 
@@ -85,7 +86,25 @@ YYYY{/|-|}MM{/|-|}DD[{ |T}hh{:|}mm[{:|}ss[.d..ddddddd]][Z|±hh|±hh:mm|±hhmm]]
 - **Date/time separator**: single space `' '` or `'T'` when a time component is present.
 - **Time**: `hh:mm` or `hhmm`, optionally followed by `:ss` or `ss` (colon usage must be consistent between minutes and seconds).
 - **Fractional seconds**: optional `.` followed by `1` to `7` digits after seconds (e.g. `.5`, `.125`, `.0000000`). Fractional minutes such as `04:30.5` are rejected.
-- **Timezone**: optional `Z`, `±hh`, `±hh:mm`, or `±hhmm`. Timestamps without an explicit timezone are interpreted as `UTC`. All output timestamps are normalized to UTC ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.fffffffZ`).
+- **Timezone**: optional `Z`, `±hh`, `±hh:mm`, or `±hhmm`. With the default `"local"` setting, timezone-free CSV timestamps produce JSON without a suffix; explicit `Z` or numeric offsets are retained. Numeric offsets are formatted as `±HH:MM`, and fractional seconds retain their precision with trailing zeros removed.
+
+### Data Time Zone
+
+```json
+"data": {
+  "file": "prices.csv",
+  "type": "ohlcv",
+  "dataTimeZone": "America/New_York"
+}
+```
+
+`dataTimeZone` defaults to `"local"` when omitted, null, or blank. `"local"` means the output carries the CSV's clock time and optional offset; it does not look up the generator machine's timezone. Browsers interpret timestamps without a suffix in the viewer's local timezone.
+
+An override replaces the CSV timezone without converting its clock time. For example, `2026-01-15T09:00:00+04:00` with `"America/New_York"` becomes `2026-01-15T09:00:00-05:00`. Summer timestamps receive `-04:00`. `"UTC"` or `"Z"` emits a `Z` suffix, and fixed offsets accept the same numeric syntax as CSV timestamps.
+
+Timezone-free `from`/`to` bounds use the configured data zone. Bounds with explicit offsets retain their own instant, allowing a repeated DST time to be selected explicitly. Named-zone CSV timestamps and timezone-free bounds must identify exactly one instant: repeated or nonexistent clock times fail with line or field context.
+
+All five implementations read the installed IANA TZif database, including historical transitions and POSIX future rules. Set `TZDIR` to its root directory; otherwise `/usr/share/zoneinfo` is used. Local, UTC, and fixed-offset modes require no database. Unknown zones, unavailable or malformed files, and offsets that cannot be represented as browser-compatible `±HH:MM` fail explicitly. No external time-zone packages are required.
 
 ---
 
@@ -248,3 +267,14 @@ When no overrides are supplied, `istudy` uses `core.DescriptorOf(identifier)` to
   ]
 }
 ```
+
+### Time-Zone Regression Checks
+
+The shared cases in `testdata/istudy/timezones.json` run in all five native test suites. After building the CLIs and TypeScript, run the end-to-end comparison from the repository root:
+
+```bash
+python3 testdata/istudy/verify_timezones.py --go /tmp/istudy_go \
+  --rust rs/target/debug/istudy --zig zig/zig-out/bin/istudy
+```
+
+`--go`, `--rust`, and `--zig` accept the paths to the built executables. The check compares generated timestamps, output shapes, windowing, DST bounds, and numerical values across UTC and Amsterdam host zones. It also exercises `TZDIR`, malformed data, and TZif historical/future rules.

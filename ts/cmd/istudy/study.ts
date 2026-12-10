@@ -1,3 +1,4 @@
+import { DataTimeZone } from './timezone.js';
 import { basename, extname } from 'node:path';
 import { Bar } from '../../entities/bar.js';
 import { Quote } from '../../entities/quote.js';
@@ -16,13 +17,13 @@ import { Pane } from '../../indicators/core/pane.js';
 import { Role } from '../../indicators/core/role.js';
 import { createIndicator } from '../../indicators/factory/factory.js';
 import {
+    resolveFilter,
+    resolveRecords,
     type CsvRecord,
     DataKind,
     type UtcTimestamp,
     dataKindSeriesType,
     parseDataKind,
-    parseTimestamp,
-    parseUpperBoundTimestamp,
 } from './csv.js';
 
 const DEFAULT_LINE_PALETTE = [
@@ -53,6 +54,7 @@ const DEFAULT_AREA_PALETTE = [
 
 const TOP_KEYS = new Set(['description', 'data', 'layout', 'indicators']);
 const DATA_KEYS = new Set([
+    'dataTimeZone',
     'file',
     'type',
     'delimiter',
@@ -149,6 +151,7 @@ export interface IndicatorConfig {
 }
 
 export interface DataConfig {
+    dataTimeZone: string;
     file: string;
     type: string;
     delimiter: string;
@@ -423,6 +426,7 @@ export function parseStudyConfig(rawJson: string): StudyConfig {
     checkAllowedKeys(dataObj, DATA_KEYS, 'data');
 
     const dataCfg: DataConfig = {
+        dataTimeZone: expectStr(dataObj, 'dataTimeZone', 'local'),
         file: expectStr(dataObj, 'file', ''),
         type: expectStr(dataObj, 'type', ''),
         delimiter: expectStr(dataObj, 'delimiter', ''),
@@ -574,11 +578,12 @@ function parsePaneDestination(raw: string, fallback: Pane): PaneDestination {
 function selectWindowIndices(
     records: CsvRecord[],
     cfg: DataConfig,
+    zone: DataTimeZone,
 ): { windowIndices: number[]; feedIndices: number[] } {
     let fromTime: UtcTimestamp | null = null;
     if (cfg.from !== null && cfg.from.trim() !== '') {
         try {
-            fromTime = parseTimestamp(cfg.from);
+            fromTime = resolveFilter(cfg.from, zone);
         } catch (err) {
             const msg = err instanceof Error ? err.message : String(err);
             throw new Error(`invalid data.from "${cfg.from}": ${msg}`);
@@ -588,7 +593,7 @@ function selectWindowIndices(
     let toTime: UtcTimestamp | null = null;
     if (cfg.to !== null && cfg.to.trim() !== '') {
         try {
-            toTime = parseUpperBoundTimestamp(cfg.to);
+            toTime = resolveFilter(cfg.to, zone, true);
         } catch (err) {
             const msg = err instanceof Error ? err.message : String(err);
             throw new Error(`invalid data.to "${cfg.to}": ${msg}`);
@@ -1578,7 +1583,9 @@ export function buildStudy(
     records: CsvRecord[],
 ): { dataFile: StudyDataFile; layoutFile: StudyLayoutFile } {
     const kind = parseDataKind(cfg.data.type);
-    const { windowIndices, feedIndices } = selectWindowIndices(records, cfg.data);
+    const zone = new DataTimeZone(cfg.data.dataTimeZone);
+    records = resolveRecords(records, zone);
+    const { windowIndices, feedIndices } = selectWindowIndices(records, cfg.data, zone);
 
     const indicators: Indicator[] = cfg.indicators.map((entry, indIdx) => {
         try {
@@ -1616,7 +1623,7 @@ export function buildStudy(
         }
     }
 
-    const windowTimes = windowIndices.map((recIdx) => records[recIdx].timestamp.formatUtc());
+    const windowTimes = windowIndices.map((recIdx) => records[recIdx].timeText!);
 
     const seriesEntries: Array<[string, SeriesEntry]> = [
         [

@@ -55,17 +55,18 @@ type studyConfig struct {
 }
 
 type dataConfig struct {
-	File        string  `json:"file"`
-	Type        string  `json:"type"`
-	Delimiter   string  `json:"delimiter"`
-	HasHeader   bool    `json:"hasHeader"`
-	Key         string  `json:"key"`
-	Mnemonic    string  `json:"mnemonic"`
-	Description string  `json:"description"`
-	From        *string `json:"from"`
-	To          *string `json:"to"`
-	Last        *int    `json:"last"`
-	Warmup      *bool   `json:"warmup"`
+	File         string  `json:"file"`
+	DataTimeZone string  `json:"dataTimeZone"`
+	Type         string  `json:"type"`
+	Delimiter    string  `json:"delimiter"`
+	HasHeader    bool    `json:"hasHeader"`
+	Key          string  `json:"key"`
+	Mnemonic     string  `json:"mnemonic"`
+	Description  string  `json:"description"`
+	From         *string `json:"from"`
+	To           *string `json:"to"`
+	Last         *int    `json:"last"`
+	Warmup       *bool   `json:"warmup"`
 }
 
 type layoutOptions struct {
@@ -325,6 +326,9 @@ func parseStudyConfig(rawJSON []byte) (*studyConfig, error) {
 	if strings.TrimSpace(cfg.Data.Type) == "" {
 		return nil, errors.New("data.type is required")
 	}
+	if strings.TrimSpace(cfg.Data.DataTimeZone) == "" {
+		cfg.Data.DataTimeZone = "local"
+	}
 	if cfg.Data.Last != nil && *cfg.Data.Last <= 0 {
 		return nil, errors.New("data.last must be greater than 0")
 	}
@@ -392,7 +396,23 @@ func buildStudy(cfg *studyConfig, records []csvRecord) (*studyDataFile, *studyLa
 		return nil, nil, err
 	}
 
-	windowIndices, feedIndices, err := selectWindowIndices(records, cfg.Data)
+	zone, err := loadDataTimeZone(cfg.Data.DataTimeZone)
+	if err != nil {
+		return nil, nil, err
+	}
+	records = append([]csvRecord(nil), records...)
+	for idx := range records {
+		rec := &records[idx]
+		rec.timestamp, rec.timeText, err = zone.resolve(rec.clock, false)
+		if err != nil {
+			return nil, nil, fmt.Errorf("line %d: %w", rec.lineNumber, err)
+		}
+		rec.bar.Time = rec.timestamp
+		rec.quote.Time = rec.timestamp
+		rec.trade.Time = rec.timestamp
+		rec.scalar.Time = rec.timestamp
+	}
+	windowIndices, feedIndices, err := selectWindowIndicesWithZone(records, cfg.Data, zone)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -443,7 +463,7 @@ func buildStudy(cfg *studyConfig, records []csvRecord) (*studyDataFile, *studyLa
 
 	allFormattedTimes := make([]string, len(records))
 	for idx := range records {
-		allFormattedTimes[idx] = formatTimestamp(records[idx].timestamp)
+		allFormattedTimes[idx] = records[idx].timeText
 	}
 
 	windowTimes := make([]string, len(windowIndices))
@@ -483,10 +503,18 @@ func buildStudy(cfg *studyConfig, records []csvRecord) (*studyDataFile, *studyLa
 }
 
 func selectWindowIndices(records []csvRecord, cfg dataConfig) ([]int, []int, error) {
+	zone, err := loadDataTimeZone(cfg.DataTimeZone)
+	if err != nil {
+		return nil, nil, err
+	}
+	return selectWindowIndicesWithZone(records, cfg, zone)
+}
+
+func selectWindowIndicesWithZone(records []csvRecord, cfg dataConfig, zone *dataTimeZone) ([]int, []int, error) {
 	var hasFrom bool
 	var fromTime time.Time
 	if cfg.From != nil && strings.TrimSpace(*cfg.From) != "" {
-		parsedFrom, err := parseTimestamp(*cfg.From)
+		parsedFrom, err := zone.filter(*cfg.From, false)
 		if err != nil {
 			return nil, nil, fmt.Errorf("invalid data.from %q: %w", *cfg.From, err)
 		}
@@ -497,7 +525,7 @@ func selectWindowIndices(records []csvRecord, cfg dataConfig) ([]int, []int, err
 	var hasTo bool
 	var toTime time.Time
 	if cfg.To != nil && strings.TrimSpace(*cfg.To) != "" {
-		parsedTo, err := parseUpperBoundTimestamp(*cfg.To)
+		parsedTo, err := zone.filter(*cfg.To, true)
 		if err != nil {
 			return nil, nil, fmt.Errorf("invalid data.to %q: %w", *cfg.To, err)
 		}

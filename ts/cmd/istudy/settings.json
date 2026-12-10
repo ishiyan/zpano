@@ -1,6 +1,7 @@
 {
   "description": "Royal Dutch Shell (RDSA) daily indicator study",
   "data": {
+    "dataTimeZone": "local",
     "file": "../../../to-convert/indicator-study/input/xams_rdsa_gb00b03mlx29.csv",
     "type": "ohlcv",
     "delimiter": ";",

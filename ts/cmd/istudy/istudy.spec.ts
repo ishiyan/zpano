@@ -126,3 +126,21 @@ describe('istudy CLI utility', () => {
         }
     });
 });
+
+// These cases are shared with every other implementation and the CLI parity check.
+describe('istudy dataTimeZone', () => {
+    it('matches the shared timezone fixtures', () => {
+        const fixtures = JSON.parse(readFileSync(resolve('../testdata/istudy/timezones.json'), 'utf8'));
+        for (const test of [...fixtures.valid, ...fixtures.invalid]) {
+            const evaluate = (): string => {
+                const cfg = parseStudyConfig(JSON.stringify({
+                    data: { file: 'input.csv', type: 'scalar', dataTimeZone: test.zone }, indicators: [],
+                }));
+                const records = parseCsv(`${test.input};1`, DataKind.SCALAR, ';', false);
+                return JSON.parse(serializeStudyData(buildStudy(cfg, records).dataFile)).series.input.data[0].time;
+            };
+            if (test.expected) expect(evaluate()).withContext(`${test.zone}: ${test.input}`).toBe(test.expected);
+            else expect(evaluate).withContext(`${test.zone}: ${test.input}`).toThrow();
+        }
+    });
+});

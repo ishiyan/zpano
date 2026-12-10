@@ -1,5 +1,6 @@
 mod csv;
 mod study;
+mod timezone;
 
 use std::env;
 use std::fs;
@@ -301,5 +302,84 @@ mod tests {
         let (data_doc, layout_doc) = build_study(&cfg, &records).unwrap();
         assert!(data_doc.to_indented_json().len() > 1_000_000);
         assert!(layout_doc.to_indented_json().len() > 500);
+    }
+}
+
+#[cfg(test)]
+mod timezone_tests {
+    use super::*;
+    use crate::csv::{parse_csv, resolve_filter};
+    use crate::study::StrictJson;
+    use crate::timezone::DataTimeZone;
+
+    fn string(value: &StrictJson) -> &str {
+        match value {
+            StrictJson::Str(text) => text,
+            _ => panic!("expected string"),
+        }
+    }
+
+    #[test]
+    fn test_shared_timezone_fixtures() {
+        let fixtures =
+            StrictJson::parse(include_str!("../../../../testdata/istudy/timezones.json")).unwrap();
+        for key in ["valid", "invalid"] {
+            let StrictJson::Array(cases) = fixtures.get(key).unwrap() else {
+                panic!("expected cases")
+            };
+            for case in cases {
+                let zone = case.get("zone").unwrap();
+                let raw = string(case.get("input").unwrap());
+                let cfg_json = format!(
+                    r#"{{"data":{{"file":"input.csv","type":"scalar","dataTimeZone":{}}},"indicators":[]}}"#,
+                    zone.to_compact_json()
+                );
+                let cfg = parse_study_config(&cfg_json).unwrap();
+                let result = parse_csv(
+                    &format!("{raw};1"),
+                    crate::csv::DataKind::Scalar,
+                    ';',
+                    false,
+                )
+                .and_then(|records| build_study(&cfg, &records));
+                if let Some(expected) = case.get("expected") {
+                    let (data, _) = result.unwrap_or_else(|e| panic!("{raw}: {e}"));
+                    let StrictJson::Array(points) = data
+                        .get("series")
+                        .unwrap()
+                        .get("input")
+                        .unwrap()
+                        .get("data")
+                        .unwrap()
+                    else {
+                        panic!("expected data")
+                    };
+                    assert_eq!(
+                        string(points[0].get("time").unwrap()),
+                        string(expected),
+                        "{raw}"
+                    );
+                } else {
+                    assert!(result.is_err(), "{raw}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn test_dst_filter_bounds() {
+        let zone = DataTimeZone::load("America/New_York").unwrap();
+        for date in ["2026-03-08", "2026-11-01"] {
+            let upper = resolve_filter(date, &zone, true).unwrap();
+            let end = resolve_filter(&format!("{date}T23:59:59.9999999"), &zone, false).unwrap();
+            assert_eq!(upper.epoch_seconds, end.epoch_seconds);
+            assert_eq!(upper.nanosecond - end.nanosecond, 99);
+        }
+        assert_eq!(
+            resolve_filter("2026-11-01T01:30:00-04:00", &zone, false)
+                .unwrap()
+                .format_utc(),
+            "2026-11-01T05:30:00Z"
+        );
     }
 }

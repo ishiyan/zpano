@@ -1,3 +1,4 @@
+import { DataTimeZone, parseOffset } from './timezone.js';
 import { readFileSync } from 'node:fs';
 import { Bar } from '../../entities/bar.js';
 import { Quote } from '../../entities/quote.js';
@@ -155,6 +156,10 @@ export class UtcTimestamp {
 
 export interface CsvRecord {
     timestamp: UtcTimestamp;
+    clock: UtcTimestamp;
+    suffix: string;
+    timeText?: string;
+    lineNumber?: number;
     bar?: Bar;
     hasBarVolume: boolean;
     trade?: Trade;
@@ -399,6 +404,7 @@ function parseCsvRecord(fields: string[], kind: DataKind): CsvRecord {
         const msg = err instanceof Error ? err.message : String(err);
         throw new Error(`invalid timestamp "${fields[0]}": ${msg}`);
     }
+    const { clock, suffix } = parseClock(fields[0]);
     const dateObj = timestamp.toDate();
 
     switch (kind) {
@@ -418,6 +424,8 @@ function parseCsvRecord(fields: string[], kind: DataKind): CsvRecord {
             }
             return {
                 timestamp,
+                clock,
+                suffix,
                 bar: new Bar({
                     time: dateObj,
                     open: openPrice,
@@ -445,6 +453,8 @@ function parseCsvRecord(fields: string[], kind: DataKind): CsvRecord {
             }
             return {
                 timestamp,
+                clock,
+                suffix,
                 trade: new Trade({
                     time: dateObj,
                     price,
@@ -475,6 +485,8 @@ function parseCsvRecord(fields: string[], kind: DataKind): CsvRecord {
             }
             return {
                 timestamp,
+                clock,
+                suffix,
                 quote: new Quote({
                     time: dateObj,
                     bidPrice,
@@ -495,6 +507,8 @@ function parseCsvRecord(fields: string[], kind: DataKind): CsvRecord {
             const value = parseFiniteFloat(fields[1], 'value');
             return {
                 timestamp,
+                clock,
+                suffix,
                 scalar: new Scalar({
                     time: dateObj,
                     value,
@@ -534,7 +548,7 @@ export function parseCsv(
 
         const fields = trimmed.split(delimiter).map((part) => part.trim());
         try {
-            records.push(parseCsvRecord(fields, kind));
+            records.push({ ...parseCsvRecord(fields, kind), lineNumber });
         } catch (err) {
             const msg = err instanceof Error ? err.message : String(err);
             throw new Error(`line ${lineNumber}: ${msg}`);
@@ -563,4 +577,38 @@ export function loadCsvFile(
         const msg = err instanceof Error ? err.message : String(err);
         throw new Error(`${path}: ${msg}`);
     }
+}
+
+
+export function parseClock(raw: string): { clock: UtcTimestamp; suffix: string } {
+    const instant = parseTimestamp(raw);
+    const text = raw.trim();
+    const start = text.search(/[ T]/);
+    const match = start >= 0 ? /[Z+-].*$/.exec(text.slice(start + 1)) : null;
+    const suffix = match?.[0] ?? '';
+    return { clock: new UtcTimestamp(instant.epochSeconds + BigInt(suffix ? parseOffset(suffix) : 0), instant.nanosecond), suffix };
+}
+
+export function resolveFilter(raw: string, zone: DataTimeZone, upper = false): UtcTimestamp {
+    let { clock, suffix } = parseClock(raw);
+    if (upper && !/[ T]/.test(raw.trim())) clock = new UtcTimestamp(clock.epochSeconds + 86399n, 999_999_999);
+    const [seconds] = zone.resolve(clock.epochSeconds, suffix, true);
+    return new UtcTimestamp(seconds, clock.nanosecond);
+}
+
+export function resolveRecords(records: CsvRecord[], zone: DataTimeZone): CsvRecord[] {
+    return records.map(rec => {
+        try {
+            const [seconds, suffix] = zone.resolve(rec.clock.epochSeconds, rec.suffix);
+            const timestamp = new UtcTimestamp(seconds, rec.clock.nanosecond);
+            const time = timestamp.toDate();
+            return {
+                ...rec, timestamp, timeText: rec.clock.formatUtc().slice(0, -1) + suffix,
+                bar: rec.bar && new Bar({ ...rec.bar, time }),
+                trade: rec.trade && new Trade({ ...rec.trade, time }),
+                quote: rec.quote && new Quote({ ...rec.quote, time }),
+                scalar: rec.scalar && new Scalar({ ...rec.scalar, time }),
+            };
+        } catch (err) { throw new Error(`line ${rec.lineNumber}: ${err instanceof Error ? err.message : err}`); }
+    });
 }

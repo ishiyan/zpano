@@ -106,6 +106,7 @@ pub fn runWithArgs(
     io: Io,
     args: []const []const u8,
     stdout_opt: ?*Io.Writer,
+    zone_root: []const u8,
 ) !void {
     if (args.len < 1 or args.len > 2) {
         return error.InvalidCliUsage;
@@ -128,7 +129,7 @@ pub fn runWithArgs(
     const records = try csv.loadCsvFile(allocator, io, csv_path, kind, delimiter, cfg.data.has_header);
     defer allocator.free(records);
 
-    const built = try study.buildStudyJsonAlloc(allocator, cfg, records);
+    const built = try study.buildStudyJsonAlloc(allocator, io, cfg, records, zone_root);
     defer allocator.free(built.data_json);
     defer allocator.free(built.layout_json);
 
@@ -167,7 +168,7 @@ pub fn main(init: std.process.Init) !void {
     var stdout_buf: [4096]u8 = undefined;
     var stdout_writer = Io.File.Writer.init(Io.File.stdout(), io, &stdout_buf);
 
-    runWithArgs(allocator, io, args_list.items, &stdout_writer.interface) catch |err| {
+    runWithArgs(allocator, io, args_list.items, &stdout_writer.interface, init.environ_map.get("TZDIR") orelse "/usr/share/zoneinfo") catch |err| {
         if (err == error.InvalidCliUsage) {
             std.debug.print("istudy: usage: istudy <settings.json> [output-prefix-or-dir]\n", .{});
         } else {
@@ -289,7 +290,7 @@ test "istudy csv entities, config validation, and study builder" {
         \\}
     ;
     const cfg = try study.parseStudyConfig(arena, config_json);
-    const built = try study.buildStudyJsonAlloc(testing.allocator, cfg, records);
+    const built = try study.buildStudyJsonAlloc(testing.allocator, testing.io, cfg, records, "/usr/share/zoneinfo");
     defer testing.allocator.free(built.data_json);
     defer testing.allocator.free(built.layout_json);
 
@@ -327,9 +328,56 @@ test "istudy conditional rdsa study integration" {
     defer testing.allocator.free(all_records);
     try testing.expectEqual(@as(usize, 5550), all_records.len);
 
-    const built = try study.buildStudyJsonAlloc(testing.allocator, cfg, all_records);
+    const built = try study.buildStudyJsonAlloc(testing.allocator, testing.io, cfg, all_records, "/usr/share/zoneinfo");
     defer testing.allocator.free(built.data_json);
     defer testing.allocator.free(built.layout_json);
     try testing.expect(built.data_json.len > 1_000_000);
     try testing.expect(built.layout_json.len > 500);
+}
+
+test "istudy shared timezone fixtures" {
+    var arena_state = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const raw = try Io.Dir.cwd().readFileAlloc(testing.io, "../testdata/istudy/timezones.json", arena, .unlimited);
+    const fixtures = try std.json.parseFromSlice(std.json.Value, arena, raw, .{});
+    for ([_][]const u8{ "valid", "invalid" }) |key| {
+        for (fixtures.value.object.get(key).?.array.items) |case| {
+            const zone = case.object.get("zone").?.string;
+            const input = case.object.get("input").?.string;
+            const expected = case.object.get("expected");
+            const cfg_json = try std.fmt.allocPrint(arena, "{{\"data\":{{\"file\":\"input.csv\",\"type\":\"scalar\",\"dataTimeZone\":\"{s}\"}},\"indicators\":[]}}", .{zone});
+            const cfg = try study.parseStudyConfig(arena, cfg_json);
+            const content = try std.fmt.allocPrint(arena, "{s};1", .{input});
+            const records = csv.parseCsv(arena, content, .scalar, ';', false) catch |err| {
+                if (expected != null) return err;
+                continue;
+            };
+            if (study.buildStudyJsonAlloc(arena, testing.io, cfg, records, "/usr/share/zoneinfo")) |built| {
+                try testing.expect(expected != null);
+                const parsed = try std.json.parseFromSlice(std.json.Value, arena, built.data_json, .{});
+                const point = parsed.value.object.get("series").?.object.get("input").?.object.get("data").?.array.items[0];
+                try testing.expectEqualStrings(expected.?.string, point.object.get("time").?.string);
+            } else |err| {
+                if (expected != null) return err;
+            }
+        }
+    }
+}
+
+test "istudy DST filter bounds" {
+    var arena_state = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    const zone = try @import("timezone.zig").DataTimeZone.load(arena, testing.io, "America/New_York", "/usr/share/zoneinfo");
+    for ([_][]const u8{ "2026-03-08", "2026-11-01" }) |date| {
+        const upper = try csv.resolveFilter(date, zone, true);
+        const raw = try std.fmt.allocPrint(arena, "{s}T23:59:59.9999999", .{date});
+        const end = try csv.resolveFilter(raw, zone, false);
+        try testing.expectEqual(upper.epoch_seconds, end.epoch_seconds);
+        try testing.expectEqual(@as(u32, 99), upper.nanosecond - end.nanosecond);
+    }
+    const explicit = try csv.resolveFilter("2026-11-01T01:30:00-04:00", zone, false);
+    const formatted = try explicit.formatUtcAlloc(arena);
+    try testing.expectEqualStrings("2026-11-01T05:30:00Z", formatted);
 }

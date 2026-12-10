@@ -280,8 +280,8 @@ func TestBuildStudyWindowFilteringAndWarmup(t *testing.T) {
 	if smaWarmPoints[0].Value == nil {
 		t.Fatalf("expected first windowed SMA value to be primed when warmup=true")
 	}
-	if smaWarmPoints[len(smaWarmPoints)-1].Time != "2021-01-30T00:00:00Z" {
-		t.Fatalf("expected last window timestamp 2021-01-30T00:00:00Z, got %s", smaWarmPoints[len(smaWarmPoints)-1].Time)
+	if smaWarmPoints[len(smaWarmPoints)-1].Time != "2021-01-30T00:00:00" {
+		t.Fatalf("expected last window timestamp 2021-01-30T00:00:00, got %s", smaWarmPoints[len(smaWarmPoints)-1].Time)
 	}
 
 	coldConfig := strings.Replace(warmConfig, `"warmup": true`, `"warmup": false`, 1)

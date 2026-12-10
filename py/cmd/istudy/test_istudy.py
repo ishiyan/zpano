@@ -207,5 +207,49 @@ class TestIStudyPython(unittest.TestCase):
         self.assertEqual(pane["lineAreas"][0]["value"], 0.5)
 
 
+class TestDataTimeZone(unittest.TestCase):
+    def test_posix_day_number_boundaries(self) -> None:
+        from .timezone import _Future
+        cases = [
+            ("STD0DST,60/2,300/2", "2027-03-01T12:00:00Z", 0),
+            ("STD0DST,60/2,300/2", "2027-03-02T12:00:00Z", 3600),
+            ("STD0DST,60/2,300/2", "2028-03-01T12:00:00Z", 3600),
+            ("STD0DST,J59/2,J300/2", "2028-02-28T12:00:00Z", 3600),
+            ("STD0DST,J60/2,J300/2", "2028-02-29T12:00:00Z", 0),
+        ]
+        for footer, raw, expected in cases:
+            with self.subTest(footer=footer, timestamp=raw):
+                self.assertEqual(_Future(footer).offset_at(parse_timestamp(raw).epoch_seconds), expected)
+
+    def test_shared_timezone_fixtures(self) -> None:
+        from pathlib import Path
+        fixtures = json.loads((Path(__file__).resolve().parents[3] / "testdata/istudy/timezones.json").read_text())
+        for case in fixtures["valid"] + fixtures["invalid"]:
+            with self.subTest(zone=case["zone"], timestamp=case["input"]):
+                def evaluate():
+                    cfg = parse_study_config(json.dumps({
+                        "data": {"file": "input.csv", "type": "scalar", "dataTimeZone": case["zone"]},
+                        "indicators": [],
+                    }))
+                    records = parse_csv(case["input"] + ";1", DataKind.SCALAR, ";", False)
+                    return build_study(cfg, records)[0]["series"]["input"]["data"][0]["time"]
+                if "expected" in case:
+                    self.assertEqual(evaluate(), case["expected"])
+                else:
+                    with self.assertRaises(ValueError):
+                        evaluate()
+
+    def test_dst_filter_bounds(self) -> None:
+        from .timezone import DataTimeZone
+        from .csv_parser import resolve_filter
+        zone = DataTimeZone("America/New_York")
+        for date in ("2026-03-08", "2026-11-01"):
+            upper = resolve_filter(date, zone, True)
+            end = resolve_filter(date + "T23:59:59.9999999", zone)
+            self.assertEqual(upper.epoch_seconds, end.epoch_seconds)
+            self.assertEqual(upper.nanosecond - end.nanosecond, 99)
+        self.assertEqual(resolve_filter("2026-11-01T01:30:00-04:00", zone).format_utc(), "2026-11-01T05:30:00Z")
+
+
 if __name__ == "__main__":
     unittest.main()

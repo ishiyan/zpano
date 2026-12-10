@@ -1,4 +1,5 @@
 const std = @import("std");
+const timezone = @import("timezone.zig");
 const indicators = @import("indicators");
 const entities = @import("entities");
 const csv = @import("csv.zig");
@@ -45,6 +46,7 @@ const default_area_palette = [_][]const u8{
 
 const top_keys = [_][]const u8{ "description", "data", "layout", "indicators" };
 const data_keys = [_][]const u8{
+    "dataTimeZone",
     "file",
     "type",
     "delimiter",
@@ -157,6 +159,7 @@ pub const IndicatorConfig = struct {
 };
 
 pub const DataConfig = struct {
+    data_time_zone: []const u8 = "local",
     file: []const u8 = "",
     data_type: []const u8 = "",
     delimiter: []const u8 = "",
@@ -444,6 +447,7 @@ pub fn parseStudyConfig(arena: std.mem.Allocator, raw_json: []const u8) !StudyCo
     try checkAllowedKeys(data_obj, &data_keys);
 
     const data_cfg = DataConfig{
+        .data_time_zone = try expectStrDup(arena, data_obj, "dataTimeZone", "local"),
         .file = try expectStrDup(arena, data_obj, "file", ""),
         .data_type = try expectStrDup(arena, data_obj, "type", ""),
         .delimiter = try expectStrDup(arena, data_obj, "delimiter", ""),
@@ -574,12 +578,16 @@ fn selectWindowIndices(
     arena: std.mem.Allocator,
     records: []const CsvRecord,
     cfg: DataConfig,
+    zone: timezone.DataTimeZone,
 ) !WindowSelection {
     var from_time: ?UtcTimestamp = null;
     if (cfg.from) |raw_from| {
         const trimmed = std.mem.trim(u8, raw_from, " \t\r\n");
         if (trimmed.len > 0) {
-            from_time = try csv.parseTimestamp(trimmed);
+            from_time = csv.resolveFilter(trimmed, zone, false) catch |err| {
+                std.debug.print("istudy: data.from: {s}\n", .{@errorName(err)});
+                return err;
+            };
         }
     }
 
@@ -587,7 +595,10 @@ fn selectWindowIndices(
     if (cfg.to) |raw_to| {
         const trimmed = std.mem.trim(u8, raw_to, " \t\r\n");
         if (trimmed.len > 0) {
-            to_time = try csv.parseUpperBoundTimestamp(trimmed);
+            to_time = csv.resolveFilter(trimmed, zone, true) catch |err| {
+                std.debug.print("istudy: data.to: {s}\n", .{@errorName(err)});
+                return err;
+            };
         }
     }
 
@@ -1619,15 +1630,22 @@ fn buildStudyLayoutJVal(
 
 pub fn buildStudyJsonAlloc(
     out_allocator: std.mem.Allocator,
+    io: Io,
     cfg: StudyConfig,
-    records: []const CsvRecord,
+    input_records: []const CsvRecord,
+    zone_root: []const u8,
 ) !StudyOutputBytes {
     var arena_state = std.heap.ArenaAllocator.init(out_allocator);
     defer arena_state.deinit();
     const arena = arena_state.allocator();
 
     const kind = try csv.parseDataKind(cfg.data.data_type);
-    const selection = try selectWindowIndices(arena, records, cfg.data);
+    const zone = timezone.DataTimeZone.load(arena, io, cfg.data.data_time_zone, zone_root) catch |err| {
+        std.debug.print("istudy: data.dataTimeZone {s}: {s}\n", .{ cfg.data.data_time_zone, @errorName(err) });
+        return err;
+    };
+    const records = try csv.resolveRecords(arena, input_records, zone);
+    const selection = try selectWindowIndices(arena, records, cfg.data, zone);
 
     var factory_results = std.ArrayList(FactoryResult).empty;
     defer {
@@ -1789,7 +1807,7 @@ pub fn buildStudyJsonAlloc(
 
     var window_times = try arena.alloc([]const u8, selection.window_indices.len);
     for (selection.window_indices, 0..) |rec_idx, win_pos| {
-        window_times[win_pos] = try records[rec_idx].timestamp.formatUtcAlloc(arena);
+        window_times[win_pos] = records[rec_idx].time_text;
     }
 
     var series_obj = ObjBuilder{ .arena = arena };

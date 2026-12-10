@@ -23,13 +23,14 @@ from py.indicators.core.pane import Pane
 from py.indicators.core.role import Role
 from py.indicators.factory.factory import create_indicator
 
+from .timezone import DataTimeZone
 from .csv_parser import (
+    resolve_filter,
+    resolve_records,
     CsvRecord,
     DataKind,
     data_kind_series_type,
     parse_data_kind,
-    parse_timestamp,
-    parse_upper_bound_timestamp,
 )
 
 _DEFAULT_LINE_PALETTE = [
@@ -60,6 +61,7 @@ _DEFAULT_AREA_PALETTE = [
 
 _TOP_KEYS = {"description", "data", "layout", "indicators"}
 _DATA_KEYS = {
+    "dataTimeZone",
     "file",
     "type",
     "delimiter",
@@ -161,6 +163,7 @@ class IndicatorConfig:
 
 @dataclass
 class DataConfig:
+    data_time_zone: str = "local"
     file: str = ""
     type: str = ""
     delimiter: str = ""
@@ -378,6 +381,7 @@ def parse_study_config(raw_json: str | bytes) -> StudyConfig:
     _check_allowed_keys(data_obj, _DATA_KEYS, "data")
 
     data_cfg = DataConfig(
+        data_time_zone=_expect_str(data_obj, "dataTimeZone", "local"),
         file=_expect_str(data_obj, "file", ""),
         type=_expect_str(data_obj, "type", ""),
         delimiter=_expect_str(data_obj, "delimiter", ""),
@@ -500,19 +504,20 @@ def _parse_pane_destination(raw: str, fallback: Pane) -> PaneDestination:
 
 
 def _select_window_indices(
-    records: list[CsvRecord], cfg: DataConfig
+    records: list[CsvRecord], cfg: DataConfig, zone: Optional[DataTimeZone] = None
 ) -> tuple[list[int], list[int]]:
+    zone = zone or DataTimeZone(cfg.data_time_zone)
     from_time = None
     if cfg.from_ts is not None and cfg.from_ts.strip() != "":
         try:
-            from_time = parse_timestamp(cfg.from_ts)
+            from_time = resolve_filter(cfg.from_ts, zone)
         except ValueError as err:
             raise ValueError(f'invalid data.from "{cfg.from_ts}": {err}') from err
 
     to_time = None
     if cfg.to_ts is not None and cfg.to_ts.strip() != "":
         try:
-            to_time = parse_upper_bound_timestamp(cfg.to_ts)
+            to_time = resolve_filter(cfg.to_ts, zone, True)
         except ValueError as err:
             raise ValueError(f'invalid data.to "{cfg.to_ts}": {err}') from err
 
@@ -1395,7 +1400,9 @@ def build_study(
     cfg: StudyConfig, records: list[CsvRecord]
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     kind = parse_data_kind(cfg.data.type)
-    window_indices, feed_indices = _select_window_indices(records, cfg.data)
+    zone = DataTimeZone(cfg.data.data_time_zone)
+    records = resolve_records(records, zone)
+    window_indices, feed_indices = _select_window_indices(records, cfg.data, zone)
 
     indicators: list[Indicator] = []
     for ind_idx, entry in enumerate(cfg.indicators):
@@ -1434,7 +1441,7 @@ def build_study(
             if win_pos is not None:
                 emitted_outputs[win_pos][ind_idx] = out
 
-    window_times = [records[rec_idx].timestamp.format_utc() for rec_idx in window_indices]
+    window_times = [records[rec_idx].time_text for rec_idx in window_indices]
 
     series_dict: dict[str, Any] = {
         primary_key: _build_series_entry_dict(

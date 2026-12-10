@@ -1,3 +1,4 @@
+use crate::timezone::DataTimeZone;
 use std::fs;
 use zpano::entities::bar::Bar;
 use zpano::entities::quote::Quote;
@@ -66,6 +67,10 @@ impl UtcTimestamp {
 #[derive(Debug, Clone)]
 pub struct CsvRecord {
     pub timestamp: UtcTimestamp,
+    pub clock: UtcTimestamp,
+    pub suffix: String,
+    pub time_text: String,
+    pub line_number: usize,
     pub bar: Option<Bar>,
     pub has_bar_volume: bool,
     pub trade: Option<Trade>,
@@ -94,7 +99,7 @@ fn days_in_month(year: i32, month: u32) -> u32 {
     }
 }
 
-fn days_from_civil(year: i32, month: u32, day: u32) -> i64 {
+pub(crate) fn days_from_civil(year: i32, month: u32, day: u32) -> i64 {
     let adj_year = i64::from(year) - if month <= 2 { 1 } else { 0 };
     let era = adj_year.div_euclid(400);
     let year_of_era = adj_year - era * 400;
@@ -104,7 +109,7 @@ fn days_from_civil(year: i32, month: u32, day: u32) -> i64 {
     era * 146097 + day_of_era - 719468
 }
 
-fn civil_from_days(days: i64) -> (i32, u32, u32) {
+pub(crate) fn civil_from_days(days: i64) -> (i32, u32, u32) {
     let shifted = days + 719468;
     let era = shifted.div_euclid(146097);
     let day_of_era = shifted - era * 146097;
@@ -134,7 +139,7 @@ fn parse_fixed_digits(segment: &[u8]) -> Result<u32, String> {
     Ok(total)
 }
 
-fn parse_timezone(raw: &[u8]) -> Result<i64, String> {
+pub(crate) fn parse_timezone(raw: &[u8]) -> Result<i64, String> {
     if raw == b"Z" {
         return Ok(0);
     }
@@ -357,6 +362,7 @@ fn parse_csv_record(fields: &[&str], kind: DataKind) -> Result<CsvRecord, String
 
     let timestamp = parse_timestamp(fields[0])
         .map_err(|err| format!("invalid timestamp \"{}\": {}", fields[0], err))?;
+    let (clock, suffix) = parse_clock(fields[0])?;
     let epoch_sec = timestamp.epoch_seconds;
 
     match kind {
@@ -379,6 +385,10 @@ fn parse_csv_record(fields: &[&str], kind: DataKind) -> Result<CsvRecord, String
             }
             Ok(CsvRecord {
                 timestamp,
+                clock,
+                suffix,
+                time_text: String::new(),
+                line_number: 0,
                 bar: Some(Bar::new(
                     epoch_sec,
                     open_price,
@@ -411,6 +421,10 @@ fn parse_csv_record(fields: &[&str], kind: DataKind) -> Result<CsvRecord, String
             }
             Ok(CsvRecord {
                 timestamp,
+                clock,
+                suffix,
+                time_text: String::new(),
+                line_number: 0,
                 bar: None,
                 has_bar_volume: false,
                 trade: Some(Trade::new(epoch_sec, price, volume)),
@@ -445,6 +459,10 @@ fn parse_csv_record(fields: &[&str], kind: DataKind) -> Result<CsvRecord, String
             }
             Ok(CsvRecord {
                 timestamp,
+                clock,
+                suffix,
+                time_text: String::new(),
+                line_number: 0,
                 bar: None,
                 has_bar_volume: false,
                 trade: None,
@@ -463,6 +481,10 @@ fn parse_csv_record(fields: &[&str], kind: DataKind) -> Result<CsvRecord, String
             let value = parse_finite_float(fields[1], "value")?;
             Ok(CsvRecord {
                 timestamp,
+                clock,
+                suffix,
+                time_text: String::new(),
+                line_number: 0,
                 bar: None,
                 has_bar_volume: false,
                 trade: None,
@@ -503,8 +525,9 @@ pub fn parse_csv(
         }
 
         let fields: Vec<&str> = trimmed.split(delimiter).map(str::trim).collect();
-        let record = parse_csv_record(&fields, kind)
+        let mut record = parse_csv_record(&fields, kind)
             .map_err(|err| format!("line {}: {}", line_number, err))?;
+        record.line_number = line_number;
         records.push(record);
     }
 
@@ -520,4 +543,75 @@ pub fn load_csv_file(
     let content =
         fs::read_to_string(path).map_err(|err| format!("open csv \"{}\": {}", path, err))?;
     parse_csv(&content, kind, delimiter, has_header).map_err(|err| format!("{}: {}", path, err))
+}
+
+pub fn parse_clock(raw: &str) -> Result<(UtcTimestamp, String), String> {
+    let timestamp = parse_timestamp(raw)?;
+    let text = raw.trim();
+    let suffix = text
+        .find([' ', 'T'])
+        .and_then(|i| {
+            text[i + 1..]
+                .find(['Z', '+', '-'])
+                .map(|j| &text[i + 1 + j..])
+        })
+        .unwrap_or("");
+    let offset = if suffix.is_empty() {
+        0
+    } else {
+        parse_timezone(suffix.as_bytes())?
+    };
+    Ok((
+        UtcTimestamp {
+            epoch_seconds: timestamp.epoch_seconds + offset,
+            nanosecond: timestamp.nanosecond,
+        },
+        suffix.into(),
+    ))
+}
+
+pub fn resolve_filter(raw: &str, zone: &DataTimeZone, upper: bool) -> Result<UtcTimestamp, String> {
+    let (mut clock, suffix) = parse_clock(raw)?;
+    if upper && !raw.trim().contains([' ', 'T']) {
+        clock.epoch_seconds += 86399;
+        clock.nanosecond = 999_999_999;
+    }
+    let (seconds, _) = zone.resolve(clock.epoch_seconds, &suffix, true)?;
+    Ok(UtcTimestamp {
+        epoch_seconds: seconds,
+        nanosecond: clock.nanosecond,
+    })
+}
+
+pub fn resolve_records(
+    records: &[CsvRecord],
+    zone: &DataTimeZone,
+) -> Result<Vec<CsvRecord>, String> {
+    records
+        .iter()
+        .map(|original| {
+            let mut rec = original.clone();
+            let (seconds, suffix) = zone
+                .resolve(rec.clock.epoch_seconds, &rec.suffix, false)
+                .map_err(|err| format!("line {}: {}", rec.line_number, err))?;
+            rec.timestamp = UtcTimestamp {
+                epoch_seconds: seconds,
+                nanosecond: rec.clock.nanosecond,
+            };
+            rec.time_text = rec.clock.format_utc().trim_end_matches('Z').to_string() + &suffix;
+            if let Some(entity) = &mut rec.bar {
+                entity.time = seconds;
+            }
+            if let Some(entity) = &mut rec.quote {
+                entity.time = seconds;
+            }
+            if let Some(entity) = &mut rec.trade {
+                entity.time = seconds;
+            }
+            if let Some(entity) = &mut rec.scalar {
+                entity.time = seconds;
+            }
+            Ok(rec)
+        })
+        .collect()
 }

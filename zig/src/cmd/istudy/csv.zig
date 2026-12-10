@@ -1,5 +1,6 @@
 const std = @import("std");
 const entities = @import("entities");
+const timezone = @import("timezone.zig");
 
 const Bar = entities.Bar;
 const Quote = entities.Quote;
@@ -86,6 +87,9 @@ pub const UtcTimestamp = struct {
 
 pub const CsvRecord = struct {
     timestamp: UtcTimestamp,
+    clock: Clock,
+    time_text: []const u8 = "",
+    line_number: usize = 0,
     bar: Bar = .{ .time = 0, .open = 0, .high = 0, .low = 0, .close = 0, .volume = 0 },
     has_bar_volume: bool = false,
     trade: Trade = .{ .time = 0, .price = 0, .volume = 0 },
@@ -114,7 +118,7 @@ fn daysInMonth(year: i32, month: u32) u32 {
     };
 }
 
-fn daysFromCivil(year: i32, month: u32, day: u32) i64 {
+pub fn daysFromCivil(year: i32, month: u32, day: u32) i64 {
     const adj_year: i64 = @as(i64, year) - (if (month <= 2) @as(i64, 1) else @as(i64, 0));
     const era = @divFloor(adj_year, 400);
     const year_of_era = adj_year - era * 400;
@@ -125,7 +129,7 @@ fn daysFromCivil(year: i32, month: u32, day: u32) i64 {
     return era * 146097 + day_of_era - 719468;
 }
 
-fn civilFromDays(days: i64) CivilDate {
+pub fn civilFromDays(days: i64) CivilDate {
     const shifted = days + 719468;
     const era = @divFloor(shifted, 146097);
     const day_of_era = shifted - era * 146097;
@@ -155,7 +159,7 @@ fn parseFixedDigits(segment: []const u8) !u32 {
     return total;
 }
 
-fn parseTimezone(raw: []const u8) !i64 {
+pub fn parseTimezone(raw: []const u8) !i64 {
     if (std.mem.eql(u8, raw, "Z")) return 0;
     if (raw.len < 3 or (raw[0] != '+' and raw[0] != '-')) return error.InvalidTimestamp;
 
@@ -318,6 +322,7 @@ fn parseFiniteFloat(raw: []const u8) !f64 {
 fn parseCsvRecord(fields: []const []const u8, kind: DataKind) !CsvRecord {
     if (fields.len < 2) return error.InvalidCsvRow;
     const timestamp = try parseTimestamp(fields[0]);
+    const clock = try parseClock(fields[0]);
     const entity_time = timestamp.epoch_seconds;
 
     switch (kind) {
@@ -335,6 +340,7 @@ fn parseCsvRecord(fields: []const []const u8, kind: DataKind) !CsvRecord {
             }
             return .{
                 .timestamp = timestamp,
+                .clock = clock,
                 .bar = .{
                     .time = entity_time,
                     .open = open_price,
@@ -357,6 +363,7 @@ fn parseCsvRecord(fields: []const []const u8, kind: DataKind) !CsvRecord {
             }
             return .{
                 .timestamp = timestamp,
+                .clock = clock,
                 .trade = .{
                     .time = entity_time,
                     .price = price,
@@ -380,6 +387,7 @@ fn parseCsvRecord(fields: []const []const u8, kind: DataKind) !CsvRecord {
             }
             return .{
                 .timestamp = timestamp,
+                .clock = clock,
                 .quote = .{
                     .time = entity_time,
                     .bid_price = bid_price,
@@ -395,6 +403,7 @@ fn parseCsvRecord(fields: []const []const u8, kind: DataKind) !CsvRecord {
             const value = try parseFiniteFloat(fields[1]);
             return .{
                 .timestamp = timestamp,
+                .clock = clock,
                 .scalar = .{
                     .time = entity_time,
                     .value = value,
@@ -443,7 +452,8 @@ pub fn parseCsv(
             field_count += 1;
         }
 
-        const rec = try parseCsvRecord(fields_buf[0..field_count], kind);
+        var rec = try parseCsvRecord(fields_buf[0..field_count], kind);
+        rec.line_number = line_idx;
         try records.append(allocator, rec);
     }
 
@@ -461,4 +471,63 @@ pub fn loadCsvFile(
     const content = try Io.Dir.cwd().readFileAlloc(io, path, allocator, .unlimited);
     defer allocator.free(content);
     return parseCsv(allocator, content, kind, delimiter, has_header);
+}
+
+pub const Clock = struct {
+    wall: UtcTimestamp,
+    offset: ?i64 = null,
+    utc: bool = false,
+    negative_zero: bool = false,
+};
+
+pub fn parseClock(raw: []const u8) !Clock {
+    const timestamp = try parseTimestamp(raw);
+    const text = std.mem.trim(u8, raw, " \t\r\n");
+    var suffix: []const u8 = "";
+    if (std.mem.indexOfAny(u8, text, " T")) |start| {
+        if (std.mem.indexOfAny(u8, text[start + 1 ..], "Z+-")) |i| suffix = text[start + 1 + i ..];
+    }
+    const offset = if (suffix.len > 0) try parseTimezone(suffix) else 0;
+    return .{
+        .wall = .{ .epoch_seconds = timestamp.epoch_seconds + offset, .nanosecond = timestamp.nanosecond },
+        .offset = if (suffix.len > 0) offset else null,
+        .utc = std.mem.eql(u8, suffix, "Z"),
+        .negative_zero = offset == 0 and suffix.len > 0 and suffix[0] == '-',
+    };
+}
+
+pub fn resolveFilter(raw: []const u8, zone: timezone.DataTimeZone, upper: bool) !UtcTimestamp {
+    var clock = try parseClock(raw);
+    if (upper and std.mem.indexOfAny(u8, std.mem.trim(u8, raw, " \t\r\n"), " T") == null) {
+        clock.wall.epoch_seconds += 86399;
+        clock.wall.nanosecond = 999_999_999;
+    }
+    const result = try zone.resolve(clock.wall.epoch_seconds, clock.offset, clock.utc, clock.negative_zero, true);
+    return .{ .epoch_seconds = result.seconds, .nanosecond = clock.wall.nanosecond };
+}
+
+pub fn resolveRecords(arena: std.mem.Allocator, records: []const CsvRecord, zone: timezone.DataTimeZone) ![]CsvRecord {
+    const resolved = try arena.dupe(CsvRecord, records);
+    for (resolved) |*rec| {
+        const clock = rec.clock;
+        const result = zone.resolve(clock.wall.epoch_seconds, clock.offset, clock.utc, clock.negative_zero, false) catch |err| {
+            std.debug.print("istudy: CSV line {d}: {s}\n", .{ rec.line_number, @errorName(err) });
+            return err;
+        };
+        rec.timestamp = .{ .epoch_seconds = result.seconds, .nanosecond = clock.wall.nanosecond };
+        const utc_text = try clock.wall.formatUtcAlloc(arena);
+        const base = utc_text[0 .. utc_text.len - 1];
+        if (result.utc) {
+            rec.time_text = try std.fmt.allocPrint(arena, "{s}Z", .{base});
+        } else if (result.offset) |offset| {
+            const abs: u64 = @intCast(if (offset < 0) -offset else offset);
+            const sign: u8 = if (offset < 0 or result.negative_zero) '-' else '+';
+            rec.time_text = try std.fmt.allocPrint(arena, "{s}{c}{d:0>2}:{d:0>2}", .{ base, sign, abs / 3600, abs % 3600 / 60 });
+        } else rec.time_text = base;
+        rec.bar.time = result.seconds;
+        rec.trade.time = result.seconds;
+        rec.quote.time = result.seconds;
+        rec.scalar.time = result.seconds;
+    }
+    return resolved;
 }

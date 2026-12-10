@@ -55,6 +55,9 @@ func (kind dataKind) seriesType() string {
 
 type csvRecord struct {
 	timestamp      time.Time
+	clock          csvClock
+	timeText       string
+	lineNumber     int
 	bar            entities.Bar
 	hasBarVolume   bool
 	trade          entities.Trade
@@ -114,6 +117,7 @@ func parseCSV(reader io.Reader, kind dataKind, delimiter rune, hasHeader bool) (
 		if err != nil {
 			return nil, fmt.Errorf("line %d: %w", lineNumber, err)
 		}
+		record.lineNumber = lineNumber
 		records = append(records, record)
 	}
 
@@ -134,6 +138,10 @@ func parseCSVRecord(fields []string, kind dataKind) (csvRecord, error) {
 		return csvRecord{}, fmt.Errorf("invalid timestamp %q: %w", fields[0], err)
 	}
 
+	clock, err := parseClock(fields[0])
+	if err != nil {
+		return csvRecord{}, err
+	}
 	switch kind {
 	case kindOHLCV:
 		if len(fields) != 5 && len(fields) != 6 {
@@ -166,6 +174,7 @@ func parseCSVRecord(fields []string, kind dataKind) (csvRecord, error) {
 		}
 		return csvRecord{
 			timestamp: timestamp,
+			clock:     clock,
 			bar: entities.Bar{
 				Time:   timestamp,
 				Open:   openPrice,
@@ -196,6 +205,7 @@ func parseCSVRecord(fields []string, kind dataKind) (csvRecord, error) {
 		}
 		return csvRecord{
 			timestamp: timestamp,
+			clock:     clock,
 			trade: entities.Trade{
 				Time:   timestamp,
 				Price:  price,
@@ -235,6 +245,7 @@ func parseCSVRecord(fields []string, kind dataKind) (csvRecord, error) {
 		}
 		return csvRecord{
 			timestamp: timestamp,
+			clock:     clock,
 			quote: entities.Quote{
 				Time:    timestamp,
 				Bid:     bidPrice,
@@ -255,6 +266,7 @@ func parseCSVRecord(fields []string, kind dataKind) (csvRecord, error) {
 		}
 		return csvRecord{
 			timestamp: timestamp,
+			clock:     clock,
 			scalar: entities.Scalar{
 				Time:  timestamp,
 				Value: value,

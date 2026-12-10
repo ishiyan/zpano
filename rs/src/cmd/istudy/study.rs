@@ -16,9 +16,9 @@ use zpano::indicators::core::role::Role;
 use zpano::indicators::factory::create_indicator;
 
 use crate::csv::{
-    CsvRecord, DataKind, data_kind_series_type, parse_data_kind, parse_timestamp,
-    parse_upper_bound_timestamp,
+    CsvRecord, DataKind, data_kind_series_type, parse_data_kind, resolve_filter, resolve_records,
 };
+use crate::timezone::DataTimeZone;
 
 const DEFAULT_LINE_PALETTE: &[&str] = &[
     "#2196F3", "#FF9800", "#4CAF50", "#ef5350", "#9C27B0", "#00BCD4", "#795548", "#607D8B",
@@ -41,6 +41,7 @@ const DEFAULT_AREA_PALETTE: &[&str] = &[
 
 const TOP_KEYS: &[&str] = &["description", "data", "layout", "indicators"];
 const DATA_KEYS: &[&str] = &[
+    "dataTimeZone",
     "file",
     "type",
     "delimiter",
@@ -601,6 +602,7 @@ impl IndicatorConfig {
 
 #[derive(Debug, Clone)]
 pub struct DataConfig {
+    pub data_time_zone: String,
     pub file: String,
     pub data_type: String,
     pub delimiter: String,
@@ -859,6 +861,7 @@ pub fn parse_study_config(raw_json: &str) -> Result<StudyConfig, String> {
     check_allowed_keys(data_obj, DATA_KEYS, "data")?;
 
     let data_cfg = DataConfig {
+        data_time_zone: expect_str(data_obj, "dataTimeZone", "local")?,
         file: expect_str(data_obj, "file", "")?,
         data_type: expect_str(data_obj, "type", "")?,
         delimiter: expect_str(data_obj, "delimiter", "")?,
@@ -1016,10 +1019,11 @@ fn parse_pane_destination(raw: &str, fallback: Pane) -> Result<PaneDestination, 
 fn select_window_indices(
     records: &[CsvRecord],
     cfg: &DataConfig,
+    zone: &DataTimeZone,
 ) -> Result<(Vec<usize>, Vec<usize>), String> {
     let from_time = match &cfg.from_ts {
         Some(raw_from) if !raw_from.trim().is_empty() => Some(
-            parse_timestamp(raw_from)
+            resolve_filter(raw_from, zone, false)
                 .map_err(|err| format!("invalid data.from \"{}\": {}", raw_from, err))?,
         ),
         _ => None,
@@ -1027,7 +1031,7 @@ fn select_window_indices(
 
     let to_time = match &cfg.to_ts {
         Some(raw_to) if !raw_to.trim().is_empty() => Some(
-            parse_upper_bound_timestamp(raw_to)
+            resolve_filter(raw_to, zone, true)
                 .map_err(|err| format!("invalid data.to \"{}\": {}", raw_to, err))?,
         ),
         _ => None,
@@ -2269,7 +2273,10 @@ pub fn build_study(
     records: &[CsvRecord],
 ) -> Result<(StrictJson, StrictJson), String> {
     let kind = parse_data_kind(&cfg.data.data_type)?;
-    let (window_indices, feed_indices) = select_window_indices(records, &cfg.data)?;
+    let zone = DataTimeZone::load(&cfg.data.data_time_zone)?;
+    let resolved = resolve_records(records, &zone)?;
+    let records = resolved.as_slice();
+    let (window_indices, feed_indices) = select_window_indices(records, &cfg.data, &zone)?;
 
     let mut indicators: Vec<Box<dyn Indicator>> = Vec::with_capacity(cfg.indicators.len());
     for (ind_idx, entry) in cfg.indicators.iter().enumerate() {
@@ -2319,7 +2326,7 @@ pub fn build_study(
 
     let window_times: Vec<String> = window_indices
         .iter()
-        .map(|&rec_idx| records[rec_idx].timestamp.format_utc())
+        .map(|&rec_idx| records[rec_idx].time_text.clone())
         .collect();
 
     let mut series_entries: Vec<(String, StrictJson)> = Vec::with_capacity(specs.len() + 1);

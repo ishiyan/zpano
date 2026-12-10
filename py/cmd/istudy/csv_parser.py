@@ -6,6 +6,9 @@ from enum import IntEnum
 import math
 from typing import Optional
 
+from .timezone import DataTimeZone, parse_offset
+from copy import copy
+
 from py.entities.bar import Bar
 from py.entities.quote import Quote
 from py.entities.scalar import Scalar
@@ -72,6 +75,10 @@ class UtcTimestamp:
 @dataclass
 class CsvRecord:
     timestamp: UtcTimestamp
+    clock: Optional[UtcTimestamp] = None
+    suffix: str = ""
+    time_text: str = ""
+    line_number: int = 0
     bar: Optional[Bar] = None
     has_bar_volume: bool = False
     trade: Optional[Trade] = None
@@ -311,6 +318,7 @@ def _parse_csv_record(fields: list[str], kind: DataKind) -> CsvRecord:
     except ValueError as err:
         raise ValueError(f'invalid timestamp "{fields[0]}": {err}') from err
 
+    clock, suffix = parse_clock(fields[0])
     dt_val = timestamp.to_datetime()
 
     if kind == DataKind.OHLCV:
@@ -327,6 +335,8 @@ def _parse_csv_record(fields: list[str], kind: DataKind) -> CsvRecord:
             has_volume = True
         return CsvRecord(
             timestamp=timestamp,
+            clock=clock,
+            suffix=suffix,
             bar=Bar(dt_val, open_price, high_price, low_price, close_price, volume),
             has_bar_volume=has_volume,
         )
@@ -342,6 +352,8 @@ def _parse_csv_record(fields: list[str], kind: DataKind) -> CsvRecord:
             has_volume = True
         return CsvRecord(
             timestamp=timestamp,
+            clock=clock,
+            suffix=suffix,
             trade=Trade(dt_val, price, volume),
             has_trade_volume=has_volume,
         )
@@ -362,6 +374,8 @@ def _parse_csv_record(fields: list[str], kind: DataKind) -> CsvRecord:
             has_sizes = True
         return CsvRecord(
             timestamp=timestamp,
+            clock=clock,
+            suffix=suffix,
             quote=Quote(dt_val, bid_price, ask_price, bid_size, ask_size),
             has_quote_sizes=has_sizes,
         )
@@ -372,6 +386,8 @@ def _parse_csv_record(fields: list[str], kind: DataKind) -> CsvRecord:
         value = _parse_finite_float(fields[1], "value")
         return CsvRecord(
             timestamp=timestamp,
+            clock=clock,
+            suffix=suffix,
             scalar=Scalar(dt_val, value),
         )
 
@@ -406,6 +422,7 @@ def parse_csv(
             record = _parse_csv_record(fields, kind)
         except ValueError as err:
             raise ValueError(f"line {line_number}: {err}") from err
+        record.line_number = line_number
         records.append(record)
 
     return records
@@ -427,3 +444,46 @@ def load_csv_file(
         return parse_csv(content, kind, delimiter, has_header)
     except ValueError as err:
         raise ValueError(f"{path}: {err}") from err
+
+
+def parse_clock(raw: str) -> tuple[UtcTimestamp, str]:
+    timestamp = parse_timestamp(raw)
+    raw = raw.strip()
+    start = next((i for i, ch in enumerate(raw) if ch in " T"), -1)
+    suffix = ""
+    if start >= 0:
+        for i in range(start + 1, len(raw)):
+            if raw[i] in "Z+-":
+                suffix = raw[i:]
+                break
+    offset = parse_offset(suffix) if suffix else 0
+    return UtcTimestamp(timestamp.epoch_seconds + offset, timestamp.nanosecond), suffix
+
+
+def resolve_filter(raw: str, zone: DataTimeZone, upper: bool = False) -> UtcTimestamp:
+    clock, suffix = parse_clock(raw)
+    if upper and not any(ch in raw.strip() for ch in " T"):
+        clock = UtcTimestamp(clock.epoch_seconds + 86399, 999_999_999)
+    seconds, _ = zone.resolve(clock.epoch_seconds, suffix, True)
+    return UtcTimestamp(seconds, clock.nanosecond)
+
+
+def resolve_records(records: list[CsvRecord], zone: DataTimeZone) -> list[CsvRecord]:
+    resolved = []
+    for original in records:
+        record = copy(original)
+        clock = record.clock or record.timestamp
+        try:
+            seconds, suffix = zone.resolve(clock.epoch_seconds, record.suffix)
+        except ValueError as err:
+            raise ValueError(f"line {record.line_number}: {err}") from err
+        record.timestamp = UtcTimestamp(seconds, clock.nanosecond)
+        record.time_text = clock.format_utc()[:-1] + suffix
+        for field in ("bar", "trade", "quote", "scalar"):
+            entity = getattr(record, field)
+            if entity is not None:
+                entity = copy(entity)
+                entity.time = record.timestamp.to_datetime()
+                setattr(record, field, entity)
+        resolved.append(record)
+    return resolved
