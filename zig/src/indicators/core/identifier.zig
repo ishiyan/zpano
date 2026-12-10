@@ -208,6 +208,8 @@ pub const Identifier = enum(u8) {
     jack_and_jill = 178,
     /// Identifies Ehlers' Quotient Transform (QUOTR) indicator.
     quotient_transform = 179,
+    /// Ehlers' Fourier Series Analysis (FSA).
+    fourier_series_analysis = 180,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -544,6 +546,7 @@ pub const Identifier = enum(u8) {
             .truncated_bandpass_filter => "truncatedBandpassFilter",
             .jack_and_jill => "jackAndJill",
             .quotient_transform => "quotientTransform",
+            .fourier_series_analysis => "fourierSeriesAnalysis",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -777,6 +780,7 @@ pub const Identifier = enum(u8) {
             .{ "truncatedBandpassFilter", Identifier.truncated_bandpass_filter },
             .{ "jackAndJill", Identifier.jack_and_jill },
             .{ "quotientTransform", Identifier.quotient_transform },
+            .{ "fourierSeriesAnalysis", Identifier.fourier_series_analysis },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

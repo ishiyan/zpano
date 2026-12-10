@@ -234,6 +234,8 @@ pub enum Identifier {
     JackAndJill = 178,
     /// Identifies Ehlers' Quotient Transform (QUOTR) indicator.
     QuotientTransform = 179,
+    /// Ehlers' Fourier Series Analysis (FSA).
+    FourierSeriesAnalysis = 180,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -558,6 +560,7 @@ impl Identifier {
             Self::TruncatedBandpassFilter => "truncatedBandpassFilter",
             Self::JackAndJill => "jackAndJill",
             Self::QuotientTransform => "quotientTransform",
+            Self::FourierSeriesAnalysis => "fourierSeriesAnalysis",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -755,6 +758,7 @@ impl Identifier {
             "truncatedBandpassFilter" => Some(Self::TruncatedBandpassFilter),
             "jackAndJill" => Some(Self::JackAndJill),
             "quotientTransform" => Some(Self::QuotientTransform),
+            "fourierSeriesAnalysis" => Some(Self::FourierSeriesAnalysis),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

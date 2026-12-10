@@ -146,6 +146,9 @@ use crate::indicators::john_ehlers::griffiths_dominant_cycle::{
 use crate::indicators::john_ehlers::griffiths_predictor::{
     GriffithsPredictor, GriffithsPredictorMode, GriffithsPredictorParams,
 };
+use crate::indicators::john_ehlers::fourier_series_analysis::{
+    FourierSeriesAnalysis, FourierSeriesAnalysisParams,
+};
 use crate::indicators::john_ehlers::band_pass_indicator::{
     BandPassIndicator, BandPassIndicatorParams,
 };
@@ -4077,6 +4080,55 @@ pub fn create_indicator(
             Ok(Box::new(QuotientTransform::new(&options)?))
         }
 
+        Identifier::FourierSeriesAnalysis => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(FourierSeriesAnalysis::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = FourierSeriesAnalysisParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "fundamental" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= 7.0
+                                && *number < usize::MAX as f64 =>
+                        {
+                            options.fundamental = *number as usize;
+                        }
+                        _ => return Err("fundamental must be an integer of at least 7".into()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(FourierSeriesAnalysis::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();

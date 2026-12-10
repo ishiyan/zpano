@@ -160,6 +160,7 @@ import { FilterBankSpectrum } from '../john-ehlers/filter-bank-spectrum/filter-b
 import { GriffithsSpectrum } from '../john-ehlers/griffiths-spectrum/griffiths-spectrum.js';
 import { GriffithsDominantCycle } from '../john-ehlers/griffiths-dominant-cycle/griffiths-dominant-cycle.js';
 import { GriffithsPredictor } from '../john-ehlers/griffiths-predictor/griffiths-predictor.js';
+import { FourierSeriesAnalysis } from '../john-ehlers/fourier-series-analysis/fourier-series-analysis.js';
 import { BandPassIndicator } from '../john-ehlers/band-pass-indicator/band-pass-indicator.js';
 import { Decycler } from '../john-ehlers/decycler/decycler.js';
 import { DecyclerOscillator } from '../john-ehlers/decycler-oscillator/decycler-oscillator.js';
@@ -764,6 +765,10 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
         case IndicatorIdentifier.QuotientTransform:
             if (isEmpty(p)) return QuotientTransform.default();
             return QuotientTransform.fromParams(p as any);
+
+        case IndicatorIdentifier.FourierSeriesAnalysis:
+            if (isEmpty(p)) return FourierSeriesAnalysis.default();
+            return FourierSeriesAnalysis.fromParams(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

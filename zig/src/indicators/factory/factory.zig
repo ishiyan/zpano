@@ -88,6 +88,7 @@ const fbs_mod = @import("../john_ehlers/filter_bank_spectrum/filter_bank_spectru
 const gs_mod = @import("../john_ehlers/griffiths_spectrum/griffiths_spectrum.zig");
 const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_dominant_cycle.zig");
 const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.zig");
+const fsa_mod = @import("../john_ehlers/fourier_series_analysis/fourier_series_analysis.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -376,7 +377,10 @@ fn DeinitFn(comptime T: type) *const fn (*anyopaque, std.mem.Allocator) void {
 /// Creates an indicator from its identifier and a JSON-encoded parameter string.
 /// The caller must call `result.deinit_fn(allocator)` when done to free the indicator.
 pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const u8) FactoryError!FactoryResult {
-    const parsed = parseParams(allocator, params_json) catch return FactoryError.InvalidParams;
+    const parsed = parseParams(allocator, params_json) catch |err| switch (err) {
+        error.OutOfMemory => return FactoryError.OutOfMemory,
+        else => return FactoryError.InvalidParams,
+    };
     defer parsed.deinit();
 
     const obj = getObject(parsed) orelse return FactoryError.InvalidParams;
@@ -3287,6 +3291,51 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const instance = quotr_mod.QuotientTransform.init(options) catch return FactoryError.IndicatorInitFailed;
             const ptr = heapAlloc(quotr_mod.QuotientTransform, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(quotr_mod.QuotientTransform) };
+        },
+
+        .fourier_series_analysis => blk: {
+            var options = fsa_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "fundamental")) {
+                    options.fundamental = switch (raw) {
+                        .integer => |number| std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = fsa_mod.FourierSeriesAnalysis.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(fsa_mod.FourierSeriesAnalysis, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(fsa_mod.FourierSeriesAnalysis) };
         },
 
         // ── joseph granville ─────────────────────────────────────────────
@@ -6378,4 +6427,27 @@ test "create quotient transform strict" {
         FactoryError.IndicatorInitFailed,
         create(allocator, .quotient_transform, "{\"k\": 1.0}"),
     );
+}
+
+fn fsaAllocationScenario(allocator: std.mem.Allocator) !void {
+    const subject = try create(allocator, .fourier_series_analysis, "{}");
+    defer subject.deinit(allocator);
+}
+test "FSA factory defaults overrides invalid params and allocation cleanup" {
+    const allocator = std.testing.allocator;
+    for ([_][]const u8{ "{}", "{\"fundamental\":7}", "{\"barComponent\":1}" }) |params_json| {
+        const subject = try create(allocator, .fourier_series_analysis, params_json);
+        defer subject.deinit(allocator);
+        var meta: @import("../core/metadata.zig").Metadata = undefined;
+        subject.indicator.metadata(&meta);
+        try std.testing.expectEqual(@as(usize, 2), meta.outputs_len);
+        try std.testing.expect(std.mem.startsWith(u8, meta.mnemonic, "fsa("));
+    }
+    for ([_][]const u8{ "{\"fundamental\":0}", "{\"fundamental\":6}", "{\"fundamental\":7.5}", "{\"fundamental\":true}", "{\"fundamental\":null}", "{\"bandwidth\":0.2}" }) |params_json| {
+        if (create(allocator, .fourier_series_analysis, params_json)) |subject| {
+            subject.deinit(allocator);
+            return error.TestUnexpectedResult;
+        } else |_| {}
+    }
+    try std.testing.checkAllAllocationFailures(allocator, fsaAllocationScenario, .{});
 }

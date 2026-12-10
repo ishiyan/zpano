@@ -79,6 +79,7 @@ import (
 	"zpano/indicators/johnehlers/elegantoscillator"
 	"zpano/indicators/johnehlers/empiricalmodedecomposition"
 	"zpano/indicators/johnehlers/filterbankspectrum"
+	"zpano/indicators/johnehlers/fourierseriesanalysis"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
 	"zpano/indicators/johnehlers/griffithsdominantcycle"
 	"zpano/indicators/johnehlers/griffithspredictor"
@@ -1577,6 +1578,24 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return quotienttransform.NewQuotientTransformParams(parameters)
+
+	case core.FourierSeriesAnalysis:
+		if isEmptyObject(b) {
+			return fourierseriesanalysis.NewFourierSeriesAnalysisDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"fundamental":    {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := fourierseriesanalysis.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return fourierseriesanalysis.NewFourierSeriesAnalysisParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

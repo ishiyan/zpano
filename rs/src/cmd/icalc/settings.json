@@ -182,5 +182,6 @@
   { "identifier": "metonicSentimentIndex", "params": {} },
   { "identifier": "metonicWilliamsPercentR", "params": {} },
   { "identifier": "phasingOscillator", "params": {} },
-  { "identifier": "larsVonThienenZeroLagExponentialMovingAverage", "params": {} }
+  { "identifier": "larsVonThienenZeroLagExponentialMovingAverage", "params": {} },
+  { "identifier": "fourierSeriesAnalysis", "params": { "fundamental": 20 } }
 ]

@@ -302,10 +302,13 @@ const (
 	// QuotientTransform identifies Ehlers' Quotient Transform (QUOTR) indicator.
 	QuotientTransform Identifier = 180
 
+	// FourierSeriesAnalysis identifies Ehlers' Fourier Series Analysis (FSA) indicator.
+	FourierSeriesAnalysis Identifier = 181
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 41
+	OnBalanceVolume Identifier = iota - 42
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -356,7 +359,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 59
+	NewMovingAverage Identifier = iota - 60
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -607,7 +610,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 181
+	last Identifier = 182
 )
 
 const (
@@ -718,6 +721,7 @@ const (
 	truncatedBandpassFilter                        = "truncatedBandpassFilter"
 	jackAndJill                                    = "jackAndJill"
 	quotientTransform                              = "quotientTransform"
+	fourierSeriesAnalysis                          = "fourierSeriesAnalysis"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1031,6 +1035,8 @@ func (i Identifier) String() string {
 		return jackAndJill
 	case QuotientTransform:
 		return quotientTransform
+	case FourierSeriesAnalysis:
+		return fourierSeriesAnalysis
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1458,6 +1464,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = JackAndJill
 	case quotientTransform:
 		*i = QuotientTransform
+	case fourierSeriesAnalysis:
+		*i = FourierSeriesAnalysis
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

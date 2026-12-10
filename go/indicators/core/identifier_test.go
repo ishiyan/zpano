@@ -108,6 +108,7 @@ func TestIdentifierString(t *testing.T) {
 		{TruncatedBandpassFilter, truncatedBandpassFilter},
 		{JackAndJill, jackAndJill},
 		{QuotientTransform, quotientTransform},
+		{FourierSeriesAnalysis, fourierSeriesAnalysis},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -328,6 +329,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{TruncatedBandpassFilter, true},
 		{JackAndJill, true},
 		{QuotientTransform, true},
+		{FourierSeriesAnalysis, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -552,6 +554,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{TruncatedBandpassFilter, dqs + truncatedBandpassFilter + dqs, true},
 		{JackAndJill, dqs + jackAndJill + dqs, true},
 		{QuotientTransform, dqs + quotientTransform + dqs, true},
+		{FourierSeriesAnalysis, dqs + fourierSeriesAnalysis + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -789,6 +792,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{TruncatedBandpassFilter, dqs + truncatedBandpassFilter + dqs, true},
 		{JackAndJill, dqs + jackAndJill + dqs, true},
 		{QuotientTransform, dqs + quotientTransform + dqs, true},
+		{FourierSeriesAnalysis, dqs + fourierSeriesAnalysis + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

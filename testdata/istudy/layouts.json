@@ -1,0 +1,877 @@
+{
+  "cases": [
+    {
+      "name": "documented daily-session annotations are preserved verbatim",
+      "settings": {
+        "data": {
+          "file": "input.csv",
+          "type": "scalar",
+          "dataTimeZone": "UTC"
+        },
+        "indicators": [],
+        "layout": {
+          "pricePane": {
+            "annotations": [
+              {
+                "type": "zone-daily",
+                "timeZone": "local",
+                "zones": [
+                  {
+                    "from": "09:30",
+                    "to": "16:00",
+                    "color": "rgba(33, 150, 243, 0.07)"
+                  }
+                ]
+              },
+              {
+                "type": "vline-daily",
+                "timeZone": "local",
+                "width": 3,
+                "times": [
+                  {
+                    "time": "20:00",
+                    "color": "#607D8B"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "csv": "2026-01-05;10\n2026-01-06;11\n2026-01-07;12\n2026-01-08;13\n",
+      "expected": {
+        "width": "100%",
+        "widthMin": 600,
+        "margin": {
+          "left": 0,
+          "top": 5,
+          "right": 0,
+          "bottom": 5
+        },
+        "axisLeft": true,
+        "axisRight": false,
+        "crosshair": true,
+        "volumeInPricePane": true,
+        "timeAnnotationFormat": "%Y-%m-%d",
+        "timeTicksFormat": "%Y-%m-%d",
+        "pricePane": {
+          "series": [
+            "input"
+          ],
+          "height": 300,
+          "valueFormat": ",.2f",
+          "valueMarginPercentageFactor": 0.05,
+          "annotations": [
+            {
+              "type": "zone-daily",
+              "timeZone": "local",
+              "zones": [
+                {
+                  "from": "09:30",
+                  "to": "16:00",
+                  "color": "rgba(33, 150, 243, 0.07)"
+                }
+              ]
+            },
+            {
+              "type": "vline-daily",
+              "timeZone": "local",
+              "width": 3,
+              "times": [
+                {
+                  "time": "20:00",
+                  "color": "#607D8B"
+                }
+              ]
+            }
+          ]
+        },
+        "indicatorPanes": [],
+        "navigationPane": {
+          "height": 30,
+          "hasLine": false,
+          "hasArea": true,
+          "hasTimeAxis": true
+        }
+      }
+    },
+    {
+      "name": "viewer overrides preserve nulls and nested fields and omit generation options",
+      "settings": {
+        "data": {
+          "file": "input.csv",
+          "type": "scalar",
+          "dataTimeZone": "UTC"
+        },
+        "indicators": [],
+        "layout": {
+          "width": 1080,
+          "widthMin": null,
+          "widthMax": 1200,
+          "axisLeft": false,
+          "axisRight": true,
+          "crosshair": null,
+          "margin": {
+            "left": 12
+          },
+          "nav": false,
+          "pricePaneHeight": 320,
+          "indicatorPaneHeight": 90,
+          "heatmapPaneHeight": 140,
+          "interpolation": "step",
+          "pricePane": {
+            "height": "35%",
+            "valueFormat": null,
+            "valueTicks": 4
+          },
+          "navigationPane": {
+            "hasTimeAxis": false
+          },
+          "selection": [
+            {
+              "from": "2026-01-05",
+              "to": "2026-01-06"
+            }
+          ],
+          "futureViewerOption": {
+            "enabled": true,
+            "labels": [
+              "open",
+              null,
+              "close"
+            ]
+          }
+        }
+      },
+      "csv": "2026-01-05;10\n2026-01-06;11\n2026-01-07;12\n2026-01-08;13\n",
+      "expected": {
+        "width": 1080,
+        "widthMin": null,
+        "margin": {
+          "left": 12,
+          "top": 5,
+          "right": 0,
+          "bottom": 5
+        },
+        "axisLeft": false,
+        "axisRight": true,
+        "crosshair": null,
+        "volumeInPricePane": true,
+        "timeAnnotationFormat": "%Y-%m-%d",
+        "timeTicksFormat": "%Y-%m-%d",
+        "pricePane": {
+          "series": [
+            "input"
+          ],
+          "height": "35%",
+          "valueFormat": null,
+          "valueMarginPercentageFactor": 0.05,
+          "valueTicks": 4
+        },
+        "indicatorPanes": [],
+        "navigationPane": {
+          "hasTimeAxis": false
+        },
+        "widthMax": 1200,
+        "nav": false,
+        "selection": [
+          {
+            "from": "2026-01-05",
+            "to": "2026-01-06"
+          }
+        ],
+        "futureViewerOption": {
+          "enabled": true,
+          "labels": [
+            "open",
+            null,
+            "close"
+          ]
+        }
+      }
+    },
+    {
+      "name": "manual overlays append and a partial pane override preserves other generated panes",
+      "settings": {
+        "data": {
+          "file": "input.csv",
+          "type": "scalar",
+          "dataTimeZone": "UTC"
+        },
+        "indicators": [
+          {
+            "identifier": "simpleMovingAverage",
+            "params": {
+              "length": 2
+            },
+            "key": "sma"
+          },
+          {
+            "identifier": "momentum",
+            "params": {
+              "length": 1
+            },
+            "key": "mom",
+            "horizontals": [
+              {
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identifier": "relativeStrengthIndex",
+            "params": {
+              "length": 2
+            },
+            "key": "rsi"
+          }
+        ],
+        "layout": {
+          "pricePane": {
+            "series": [
+              "input",
+              "input",
+              "sma",
+              "manual-price-line"
+            ],
+            "lines": [
+              {
+                "series": "manual-price-line",
+                "color": "#123456",
+                "width": 2
+              }
+            ],
+            "bands": [
+              {
+                "series": "manual-price-band",
+                "color": "#abcdef"
+              }
+            ],
+            "lineAreas": [
+              {
+                "series": "manual-price-area",
+                "baseline": 5,
+                "color": "#654321"
+              }
+            ],
+            "horizontals": [
+              {
+                "value": 15,
+                "color": "#999999"
+              }
+            ],
+            "annotations": [
+              {
+                "type": "zone-daily",
+                "timeZone": "local",
+                "zones": [
+                  {
+                    "from": "09:30",
+                    "to": "16:00",
+                    "color": "rgba(33, 150, 243, 0.07)"
+                  }
+                ]
+              },
+              {
+                "type": "vline-daily",
+                "timeZone": "local",
+                "width": 3,
+                "times": [
+                  {
+                    "time": "20:00",
+                    "color": "#607D8B"
+                  }
+                ]
+              }
+            ]
+          },
+          "indicatorPanes": [
+            {
+              "height": 123,
+              "lines": [
+                {
+                  "series": "manual-momentum-line",
+                  "color": "#778899"
+                }
+              ],
+              "horizontals": [
+                {
+                  "value": 1,
+                  "color": "#445566"
+                }
+              ],
+              "annotations": [
+                {
+                  "type": "vline-daily",
+                  "times": [
+                    {
+                      "time": "12:00"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "csv": "2026-01-05;10\n2026-01-06;11\n2026-01-07;12\n2026-01-08;13\n",
+      "expectedSubset": {
+        "pricePane": {
+          "series": [
+            "input",
+            "sma",
+            "manual-price-line"
+          ],
+          "annotations": [
+            {
+              "type": "zone-daily",
+              "timeZone": "local",
+              "zones": [
+                {
+                  "from": "09:30",
+                  "to": "16:00",
+                  "color": "rgba(33, 150, 243, 0.07)"
+                }
+              ]
+            },
+            {
+              "type": "vline-daily",
+              "timeZone": "local",
+              "width": 3,
+              "times": [
+                {
+                  "time": "20:00",
+                  "color": "#607D8B"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expectedCounts": [
+        {
+          "path": [
+            "pricePane",
+            "series"
+          ],
+          "value": 3
+        },
+        {
+          "path": [
+            "pricePane",
+            "lines"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "pricePane",
+            "bands"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "pricePane",
+            "lineAreas"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "pricePane",
+            "horizontals"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "indicatorPanes"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            0,
+            "lines"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            0,
+            "horizontals"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            0,
+            "annotations"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            1,
+            "lines"
+          ],
+          "value": 1
+        }
+      ],
+      "arraySuffixes": [
+        {
+          "path": [
+            "pricePane",
+            "lines"
+          ],
+          "value": [
+            {
+              "series": "manual-price-line",
+              "color": "#123456",
+              "width": 2
+            }
+          ]
+        },
+        {
+          "path": [
+            "pricePane",
+            "bands"
+          ],
+          "value": [
+            {
+              "series": "manual-price-band",
+              "color": "#abcdef"
+            }
+          ]
+        },
+        {
+          "path": [
+            "pricePane",
+            "lineAreas"
+          ],
+          "value": [
+            {
+              "series": "manual-price-area",
+              "baseline": 5,
+              "color": "#654321"
+            }
+          ]
+        },
+        {
+          "path": [
+            "pricePane",
+            "horizontals"
+          ],
+          "value": [
+            {
+              "value": 15,
+              "color": "#999999"
+            }
+          ]
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            0,
+            "lines"
+          ],
+          "value": [
+            {
+              "series": "manual-momentum-line",
+              "color": "#778899"
+            }
+          ]
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            0,
+            "horizontals"
+          ],
+          "value": [
+            {
+              "value": 1,
+              "color": "#445566"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "trade Bollinger overlays survive indexed overrides and an additional manual pane",
+      "settings": {
+        "data": {
+          "file": "input.csv",
+          "type": "trade",
+          "dataTimeZone": "UTC"
+        },
+        "indicators": [
+          {
+            "identifier": "bollingerBands",
+            "params": {
+              "length": 2,
+              "upperMultiplier": 2,
+              "lowerMultiplier": 2
+            },
+            "key": "bb"
+          }
+        ],
+        "layout": {
+          "pricePane": {
+            "lines": [
+              {
+                "series": "manual-price-line",
+                "color": "#123456",
+                "width": 2
+              }
+            ],
+            "bands": [
+              {
+                "series": "manual-price-band",
+                "color": "#abcdef"
+              }
+            ]
+          },
+          "indicatorPanes": [
+            {},
+            {
+              "lines": [
+                {
+                  "series": "manual-momentum-line",
+                  "color": "#778899"
+                }
+              ]
+            },
+            {
+              "series": [
+                "manual-price-line"
+              ],
+              "height": "20%",
+              "annotations": [
+                {
+                  "type": "zone-daily",
+                  "timeZone": "local",
+                  "zones": [
+                    {
+                      "from": "09:30",
+                      "to": "16:00",
+                      "color": "rgba(33, 150, 243, 0.07)"
+                    }
+                  ]
+                },
+                {
+                  "type": "vline-daily",
+                  "timeZone": "local",
+                  "width": 3,
+                  "times": [
+                    {
+                      "time": "20:00",
+                      "color": "#607D8B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "csv": "2026-01-05;10;100\n2026-01-06;11;200\n2026-01-07;12;300\n2026-01-08;13;400\n",
+      "expectedCounts": [
+        {
+          "path": [
+            "pricePane",
+            "lines"
+          ],
+          "value": 4
+        },
+        {
+          "path": [
+            "pricePane",
+            "bands"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "indicatorPanes"
+          ],
+          "value": 3
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            0,
+            "lines"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            1,
+            "lines"
+          ],
+          "value": 2
+        }
+      ],
+      "arraySuffixes": [
+        {
+          "path": [
+            "pricePane",
+            "lines"
+          ],
+          "value": [
+            {
+              "series": "manual-price-line",
+              "color": "#123456",
+              "width": 2
+            }
+          ]
+        },
+        {
+          "path": [
+            "pricePane",
+            "bands"
+          ],
+          "value": [
+            {
+              "series": "manual-price-band",
+              "color": "#abcdef"
+            }
+          ]
+        },
+        {
+          "path": [
+            "indicatorPanes",
+            1,
+            "lines"
+          ],
+          "value": [
+            {
+              "series": "manual-momentum-line",
+              "color": "#778899"
+            }
+          ]
+        },
+        {
+          "path": [
+            "indicatorPanes"
+          ],
+          "value": [
+            {
+              "series": [
+                "manual-price-line"
+              ],
+              "height": "20%",
+              "annotations": [
+                {
+                  "type": "zone-daily",
+                  "timeZone": "local",
+                  "zones": [
+                    {
+                      "from": "09:30",
+                      "to": "16:00",
+                      "color": "rgba(33, 150, 243, 0.07)"
+                    }
+                  ]
+                },
+                {
+                  "type": "vline-daily",
+                  "timeZone": "local",
+                  "width": 3,
+                  "times": [
+                    {
+                      "time": "20:00",
+                      "color": "#607D8B"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "explicit null pane overrides replace generated panes",
+      "settings": {
+        "data": {
+          "file": "input.csv",
+          "type": "scalar",
+          "dataTimeZone": "UTC"
+        },
+        "indicators": [],
+        "layout": {
+          "pricePane": null,
+          "indicatorPanes": null,
+          "navigationPane": null
+        }
+      },
+      "csv": "2026-01-05;10\n2026-01-06;11\n2026-01-07;12\n2026-01-08;13\n",
+      "expected": {
+        "width": "100%",
+        "widthMin": 600,
+        "margin": {
+          "left": 0,
+          "top": 5,
+          "right": 0,
+          "bottom": 5
+        },
+        "axisLeft": true,
+        "axisRight": false,
+        "crosshair": true,
+        "volumeInPricePane": true,
+        "timeAnnotationFormat": "%Y-%m-%d",
+        "timeTicksFormat": "%Y-%m-%d",
+        "pricePane": null,
+        "indicatorPanes": null,
+        "navigationPane": null
+      }
+    }
+  ],
+  "invalidSettings": [
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "pricePane": []
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "pricePane": "invalid"
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "pricePane": 1
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "pricePane": false
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "navigationPane": []
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "navigationPane": "invalid"
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "navigationPane": 1
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "indicatorPanes": {}
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "indicatorPanes": "invalid"
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "indicatorPanes": [
+          null
+        ]
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "indicatorPanes": [
+          1
+        ]
+      }
+    },
+    {
+      "data": {
+        "file": "input.csv",
+        "type": "scalar",
+        "dataTimeZone": "UTC"
+      },
+      "indicators": [],
+      "layout": {
+        "indicatorPanes": [
+          []
+        ]
+      }
+    }
+  ]
+}

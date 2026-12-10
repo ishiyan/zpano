@@ -324,6 +324,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Quotient Transform (QUOTR) indicator.
     QUOTIENT_TRANSFORM = 179
 
+    # Identifies Ehlers' Fourier Series Analysis (FSA) indicator.
+    FOURIER_SERIES_ANALYSIS = 180
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

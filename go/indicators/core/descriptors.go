@@ -680,6 +680,15 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	FourierSeriesAnalysis: {
+		Identifier: FourierSeriesAnalysis, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Wave */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 2 /* ROC */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

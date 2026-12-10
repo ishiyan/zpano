@@ -291,6 +291,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __Quotient Transform__ (QUOTR) indicator. */
     QuotientTransform = 179,
 
+    /** Identifies Ehlers' Fourier Series Analysis (FSA) indicator. */
+    FourierSeriesAnalysis = 180,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

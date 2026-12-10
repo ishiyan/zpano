@@ -63,3 +63,5 @@ pub mod super_passband_filter;
 pub mod truncated_bandpass_filter;
 pub mod jack_and_jill;
 pub mod quotient_transform;
+
+pub mod fourier_series_analysis;
