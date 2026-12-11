@@ -361,6 +361,10 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(1, S.Scalar, R.Signal, P.Own),
   ])],
 
+  [IndicatorIdentifier.AmDetector, desc(IndicatorIdentifier.AmDetector, 'John Ehlers', A.Static, I.BarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Volatility, P.Own),
+  ])],
+
   // ── joseph granville ───────────────────────────────────────────────────
 
   [IndicatorIdentifier.OnBalanceVolume, desc(IndicatorIdentifier.OnBalanceVolume, 'Joseph Granville', A.Static, I.BarInput, V.AggregateBarVolume, [out(0, S.Scalar, R.VolumeFlow, P.Own)])],

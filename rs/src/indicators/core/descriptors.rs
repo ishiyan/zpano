@@ -1716,6 +1716,12 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         ],
     },
 
+    Descriptor {
+        identifier: AmDetector, family: "John Ehlers",
+        adaptivity: Static, input_requirement: BarInput, volume_usage: NoVolume,
+        outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: Volatility, pane: Own }],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

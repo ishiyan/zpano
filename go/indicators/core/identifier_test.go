@@ -109,6 +109,7 @@ func TestIdentifierString(t *testing.T) {
 		{JackAndJill, jackAndJill},
 		{QuotientTransform, quotientTransform},
 		{FourierSeriesAnalysis, fourierSeriesAnalysis},
+		{AmDetector, amDetector},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -330,6 +331,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{JackAndJill, true},
 		{QuotientTransform, true},
 		{FourierSeriesAnalysis, true},
+		{AmDetector, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -555,6 +557,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{JackAndJill, dqs + jackAndJill + dqs, true},
 		{QuotientTransform, dqs + quotientTransform + dqs, true},
 		{FourierSeriesAnalysis, dqs + fourierSeriesAnalysis + dqs, true},
+		{AmDetector, dqs + amDetector + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -793,6 +796,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{JackAndJill, dqs + jackAndJill + dqs, true},
 		{QuotientTransform, dqs + quotientTransform + dqs, true},
 		{FourierSeriesAnalysis, dqs + fourierSeriesAnalysis + dqs, true},
+		{AmDetector, dqs + amDetector + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

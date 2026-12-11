@@ -146,6 +146,7 @@ use crate::indicators::john_ehlers::griffiths_dominant_cycle::{
 use crate::indicators::john_ehlers::griffiths_predictor::{
     GriffithsPredictor, GriffithsPredictorMode, GriffithsPredictorParams,
 };
+use crate::indicators::john_ehlers::am_detector::{AmDetector, AmDetectorParams};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4128,6 +4129,26 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(FourierSeriesAnalysis::new(&options)?))
+        }
+        Identifier::AmDetector => {
+            let mut options = AmDetectorParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, raw) in params.as_object().ok_or("params must be a JSON object")? {
+                    match key.as_str() {
+                        "envelopeLength" | "averageLength" => {
+                            let number = raw.as_f64().ok_or("AMD window lengths must be numbers")?;
+                            if !number.is_finite() || number.fract() != 0.0 || number < 1.0 || number >= usize::MAX as f64 {
+                                return Err("AMD window lengths must be positive integers".into());
+                            }
+                            if key == "envelopeLength" { options.envelope_length = number as usize; }
+                            else { options.average_length = number as usize; }
+                        }
+                        "inputMode" => options.input_mode = raw.as_str_val().ok_or("inputMode must be a string")?.into(),
+                        _ => return Err(format!("unknown AMD parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(AmDetector::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

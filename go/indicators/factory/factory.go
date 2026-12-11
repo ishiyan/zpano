@@ -54,6 +54,7 @@ import (
 	"zpano/indicators/jeanphilippepoton/rescaledfractaladaptivesimplemovingaverage"
 	"zpano/indicators/johnbollinger/bollingerbands"
 	"zpano/indicators/johnbollinger/bollingerbandstrend"
+	"zpano/indicators/johnehlers/amdetector"
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
 	"zpano/indicators/johnehlers/autocorrelationindicator"
 	"zpano/indicators/johnehlers/autocorrelationperiodogram"
@@ -1596,6 +1597,14 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return fourierseriesanalysis.NewFourierSeriesAnalysisParams(parameters)
+
+	case core.AmDetector:
+		parameters := amdetector.DefaultParams()
+		allowedKeys := map[string]struct{}{"envelopeLength": {}, "averageLength": {}, "inputMode": {}}
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+		return amdetector.NewAmDetector(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

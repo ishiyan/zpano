@@ -327,6 +327,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Fourier Series Analysis (FSA) indicator.
     FOURIER_SERIES_ANALYSIS = 180
 
+    # Identifies Ehlers' AM Detector (AMD) indicator.
+    AM_DETECTOR = 181
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

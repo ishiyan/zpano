@@ -65,3 +65,5 @@ pub mod jack_and_jill;
 pub mod quotient_transform;
 
 pub mod fourier_series_analysis;
+
+pub mod am_detector;

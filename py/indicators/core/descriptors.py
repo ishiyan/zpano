@@ -403,6 +403,10 @@ _descriptors: dict[Id, Descriptor] = {
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN),
          _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
 
+    Id.AM_DETECTOR: _d(
+        Id.AM_DETECTOR, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.VOLATILITY, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

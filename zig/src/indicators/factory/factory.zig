@@ -89,6 +89,7 @@ const gs_mod = @import("../john_ehlers/griffiths_spectrum/griffiths_spectrum.zig
 const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_dominant_cycle.zig");
 const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.zig");
 const fsa_mod = @import("../john_ehlers/fourier_series_analysis/fourier_series_analysis.zig");
+const amd_mod = @import("../john_ehlers/am_detector/am_detector.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3338,6 +3339,25 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(fsa_mod.FourierSeriesAnalysis) };
         },
 
+        .am_detector => blk: {
+            var options = amd_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "envelopeLength") or std.mem.eql(u8, key, "averageLength")) {
+                    const length: usize = switch (raw) {
+                        .integer => |number| if (number > 0) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and number >= 1.0 and @trunc(number) == number and number < @as(f64, @floatFromInt(std.math.maxInt(usize)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    if (std.mem.eql(u8, key, "envelopeLength")) options.envelope_length = length else options.average_length = length;
+                } else if (std.mem.eql(u8, key, "inputMode")) {
+                    options.input_mode = switch (raw) { .string => |value| value, else => return FactoryError.InvalidParams };
+                } else return FactoryError.InvalidParams;
+            }
+            break :blk try createWithAllocParams(amd_mod.AmDetector, amd_mod.AmDetectorParams, allocator, obj, options);
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4129,6 +4149,30 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "create am detector with default and alternate modes" {
+    for ([_][]const u8{ "{}", "{\"envelopeLength\":1,\"averageLength\":1}", "{\"envelopeLength\":1,\"averageLength\":1,\"inputMode\":\"close_difference\"}" }, 0..) |params_json, i| {
+        const result = try create(std.testing.allocator, .am_detector, params_json);
+        defer result.deinit(std.testing.allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try std.testing.expectEqual(Identifier.am_detector, metadata.identifier);
+        const bar = entities.Bar{ .time = 1, .open = 10, .high = 12, .low = 10, .close = 12, .volume = 1 };
+        const first = result.indicator.updateBar(&bar).values[0].scalar.value;
+        const second = result.indicator.updateBar(&bar).values[0].scalar.value;
+        if (i == 1) { try std.testing.expectEqual(@as(f64, 2), first); try std.testing.expectEqual(@as(f64, 2), second); }
+        if (i == 2) { try std.testing.expect(std.math.isNan(first)); try std.testing.expectEqual(@as(f64, 0), second); }
+    }
+}
+
+test "create am detector rejects invalid parameters" {
+    for ([_][]const u8{ "{\"envelopeLength\":0}", "{\"averageLength\":1.5}", "{\"inputMode\":\"bad\"}", "{\"envelopeLength\":true}" }) |params_json| {
+        if (create(std.testing.allocator, .am_detector, params_json)) |result| {
+            result.deinit(std.testing.allocator);
+            return error.TestExpectedError;
+        } else |_| {}
+    }
+}
 
 test "create simple moving average with default params" {
     const allocator = std.testing.allocator;

@@ -294,6 +294,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Fourier Series Analysis (FSA) indicator. */
     FourierSeriesAnalysis = 180,
 
+    /** Identifies Ehlers' AM Detector (AMD) indicator. */
+    AmDetector = 181,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

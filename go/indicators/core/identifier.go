@@ -305,10 +305,13 @@ const (
 	// FourierSeriesAnalysis identifies Ehlers' Fourier Series Analysis (FSA) indicator.
 	FourierSeriesAnalysis Identifier = 181
 
+	// AmDetector identifies Ehlers' AM Detector (AMD) indicator.
+	AmDetector Identifier = 182
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 42
+	OnBalanceVolume Identifier = iota - 43
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -359,7 +362,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 60
+	NewMovingAverage Identifier = iota - 61
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -610,7 +613,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 182
+	last Identifier = 183
 )
 
 const (
@@ -722,6 +725,7 @@ const (
 	jackAndJill                                    = "jackAndJill"
 	quotientTransform                              = "quotientTransform"
 	fourierSeriesAnalysis                          = "fourierSeriesAnalysis"
+	amDetector                                     = "amDetector"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1037,6 +1041,8 @@ func (i Identifier) String() string {
 		return quotientTransform
 	case FourierSeriesAnalysis:
 		return fourierSeriesAnalysis
+	case AmDetector:
+		return amDetector
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1466,6 +1472,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = QuotientTransform
 	case fourierSeriesAnalysis:
 		*i = FourierSeriesAnalysis
+	case amDetector:
+		*i = AmDetector
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

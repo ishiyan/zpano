@@ -210,6 +210,8 @@ pub const Identifier = enum(u8) {
     quotient_transform = 179,
     /// Ehlers' Fourier Series Analysis (FSA).
     fourier_series_analysis = 180,
+    /// Ehlers' AM Detector (AMD).
+    am_detector = 181,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -547,6 +549,7 @@ pub const Identifier = enum(u8) {
             .jack_and_jill => "jackAndJill",
             .quotient_transform => "quotientTransform",
             .fourier_series_analysis => "fourierSeriesAnalysis",
+            .am_detector => "amDetector",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -781,6 +784,7 @@ pub const Identifier = enum(u8) {
             .{ "jackAndJill", Identifier.jack_and_jill },
             .{ "quotientTransform", Identifier.quotient_transform },
             .{ "fourierSeriesAnalysis", Identifier.fourier_series_analysis },
+            .{ "amDetector", Identifier.am_detector },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

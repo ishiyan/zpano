@@ -689,6 +689,12 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	AmDetector: {
+		Identifier: AmDetector, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Volatility, Pane: Own}},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

@@ -2559,6 +2559,15 @@ def create_indicator(
             normalized[mapped] = item
         return FourierSeriesAnalysis.create(_apply(default_params(), normalized))
 
+    if identifier == Identifier.AM_DETECTOR:
+        from ..john_ehlers.am_detector import AmDetector, default_params
+        aliases = {"envelopeLength": "envelope_length", "averageLength": "average_length", "inputMode": "input_mode"}
+        normalized = {aliases.get(key, key): value for key, value in (params or {}).items()}
+        allowed = {"envelope_length", "average_length", "input_mode"}
+        if any(key not in allowed for key in normalized):
+            raise ValueError("unsupported AM Detector parameter")
+        return AmDetector(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:
