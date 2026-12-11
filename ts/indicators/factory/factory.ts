@@ -162,6 +162,7 @@ import { GriffithsDominantCycle } from '../john-ehlers/griffiths-dominant-cycle/
 import { GriffithsPredictor } from '../john-ehlers/griffiths-predictor/griffiths-predictor.js';
 import { FourierSeriesAnalysis } from '../john-ehlers/fourier-series-analysis/fourier-series-analysis.js';
 import { AmDetector } from '../john-ehlers/am-detector/am-detector.js';
+import { FmDemodulator } from '../john-ehlers/fm-demodulator/fm-demodulator.js';
 import { BandPassIndicator } from '../john-ehlers/band-pass-indicator/band-pass-indicator.js';
 import { Decycler } from '../john-ehlers/decycler/decycler.js';
 import { DecyclerOscillator } from '../john-ehlers/decycler-oscillator/decycler-oscillator.js';
@@ -773,6 +774,8 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
 
         case IndicatorIdentifier.AmDetector:
             return new AmDetector(p);
+        case IndicatorIdentifier.FmDemodulator:
+            return new FmDemodulator(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

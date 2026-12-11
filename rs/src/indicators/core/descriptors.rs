@@ -1722,6 +1722,12 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: Volatility, pane: Own }],
     },
 
+    Descriptor {
+        identifier: FmDemodulator, family: "John Ehlers",
+        adaptivity: Static, input_requirement: BarInput, volume_usage: NoVolume,
+        outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: Oscillator, pane: Own }],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

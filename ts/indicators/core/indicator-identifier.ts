@@ -297,6 +297,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' AM Detector (AMD) indicator. */
     AmDetector = 181,
 
+    /** Identifies Ehlers' FM Demodulator (FMD) indicator. */
+    FmDemodulator = 182,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

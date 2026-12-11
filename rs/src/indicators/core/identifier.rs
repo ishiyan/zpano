@@ -238,6 +238,8 @@ pub enum Identifier {
     FourierSeriesAnalysis = 180,
     /// Ehlers' AM Detector (AMD).
     AmDetector = 181,
+    /// Ehlers' FM Demodulator (FMD).
+    FmDemodulator = 182,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -564,6 +566,7 @@ impl Identifier {
             Self::QuotientTransform => "quotientTransform",
             Self::FourierSeriesAnalysis => "fourierSeriesAnalysis",
             Self::AmDetector => "amDetector",
+            Self::FmDemodulator => "fmDemodulator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -763,6 +766,7 @@ impl Identifier {
             "quotientTransform" => Some(Self::QuotientTransform),
             "fourierSeriesAnalysis" => Some(Self::FourierSeriesAnalysis),
             "amDetector" => Some(Self::AmDetector),
+            "fmDemodulator" => Some(Self::FmDemodulator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

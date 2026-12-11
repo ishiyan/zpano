@@ -80,6 +80,7 @@ import (
 	"zpano/indicators/johnehlers/elegantoscillator"
 	"zpano/indicators/johnehlers/empiricalmodedecomposition"
 	"zpano/indicators/johnehlers/filterbankspectrum"
+	"zpano/indicators/johnehlers/fmdemodulator"
 	"zpano/indicators/johnehlers/fourierseriesanalysis"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
 	"zpano/indicators/johnehlers/griffithsdominantcycle"
@@ -1605,6 +1606,14 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return amdetector.NewAmDetector(parameters)
+
+	case core.FmDemodulator:
+		parameters := fmdemodulator.DefaultParams()
+		allowedKeys := map[string]struct{}{"period": {}, "inputMode": {}}
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+		return fmdemodulator.NewFmDemodulator(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

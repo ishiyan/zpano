@@ -67,3 +67,4 @@ pub mod quotient_transform;
 pub mod fourier_series_analysis;
 
 pub mod am_detector;
+pub mod fm_demodulator;

@@ -148,6 +148,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'quotientTransform': Identifier.QUOTIENT_TRANSFORM,
     'fourierSeriesAnalysis': Identifier.FOURIER_SERIES_ANALYSIS,
     'amDetector': Identifier.AM_DETECTOR,
+    'fmDemodulator': Identifier.FM_DEMODULATOR,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

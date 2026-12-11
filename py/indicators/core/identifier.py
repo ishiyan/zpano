@@ -330,6 +330,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' AM Detector (AMD) indicator.
     AM_DETECTOR = 181
 
+    # Identifies Ehlers' FM Demodulator (FMD) indicator.
+    FM_DEMODULATOR = 182
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

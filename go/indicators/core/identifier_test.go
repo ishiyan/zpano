@@ -110,6 +110,7 @@ func TestIdentifierString(t *testing.T) {
 		{QuotientTransform, quotientTransform},
 		{FourierSeriesAnalysis, fourierSeriesAnalysis},
 		{AmDetector, amDetector},
+		{FmDemodulator, fmDemodulator},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -332,6 +333,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{QuotientTransform, true},
 		{FourierSeriesAnalysis, true},
 		{AmDetector, true},
+		{FmDemodulator, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -558,6 +560,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{QuotientTransform, dqs + quotientTransform + dqs, true},
 		{FourierSeriesAnalysis, dqs + fourierSeriesAnalysis + dqs, true},
 		{AmDetector, dqs + amDetector + dqs, true},
+		{FmDemodulator, dqs + fmDemodulator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -797,6 +800,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{QuotientTransform, dqs + quotientTransform + dqs, true},
 		{FourierSeriesAnalysis, dqs + fourierSeriesAnalysis + dqs, true},
 		{AmDetector, dqs + amDetector + dqs, true},
+		{FmDemodulator, dqs + fmDemodulator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

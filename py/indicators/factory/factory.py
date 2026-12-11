@@ -2568,6 +2568,14 @@ def create_indicator(
             raise ValueError("unsupported AM Detector parameter")
         return AmDetector(_apply(default_params(), normalized))
 
+    if identifier == Identifier.FM_DEMODULATOR:
+        from ..john_ehlers.fm_demodulator import FmDemodulator, default_params
+        aliases = {"inputMode": "input_mode"}
+        normalized = {aliases.get(key, key): value for key, value in (params or {}).items()}
+        if any(key not in {"period", "input_mode"} for key in normalized):
+            raise ValueError("unsupported FM Demodulator parameter")
+        return FmDemodulator(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

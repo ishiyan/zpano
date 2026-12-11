@@ -90,6 +90,7 @@ const gdc_mod = @import("../john_ehlers/griffiths_dominant_cycle/griffiths_domin
 const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.zig");
 const fsa_mod = @import("../john_ehlers/fourier_series_analysis/fourier_series_analysis.zig");
 const amd_mod = @import("../john_ehlers/am_detector/am_detector.zig");
+const fmd_mod = @import("../john_ehlers/fm_demodulator/fm_demodulator.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3357,6 +3358,24 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
                 } else return FactoryError.InvalidParams;
             }
             break :blk try createWithAllocParams(amd_mod.AmDetector, amd_mod.AmDetectorParams, allocator, obj, options);
+        },
+        .fm_demodulator => blk: {
+            var options = fmd_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "period")) {
+                    options.period = switch (raw) {
+                        .integer => |number| if (number > 0) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and number >= 1.0 and @trunc(number) == number and number < @as(f64, @floatFromInt(std.math.maxInt(usize)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "inputMode")) {
+                    options.input_mode = switch (raw) { .string => |value| value, else => return FactoryError.InvalidParams };
+                } else return FactoryError.InvalidParams;
+            }
+            break :blk try createWithParams(fmd_mod.FmDemodulator, allocator, fmd_mod.FmDemodulator.init(options));
         },
         // ── joseph granville ─────────────────────────────────────────────
 
