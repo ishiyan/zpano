@@ -185,5 +185,6 @@
   { "identifier": "larsVonThienenZeroLagExponentialMovingAverage", "params": {} },
   { "identifier": "fourierSeriesAnalysis", "params": { "fundamental": 20 } },
   { "identifier": "amDetector", "params": { "envelopeLength": 4, "averageLength": 8, "inputMode": "close_open" } },
-  { "identifier": "fmDemodulator", "params": { "period": 30, "inputMode": "close_open" } }
+  { "identifier": "fmDemodulator", "params": { "period": 30, "inputMode": "close_open" } },
+  { "identifier": "reversionIndex", "params": { "length": 20, "smoothPeriod": 8, "triggerPeriod": 4 } }
 ]

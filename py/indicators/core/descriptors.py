@@ -411,6 +411,13 @@ _descriptors: dict[Id, Descriptor] = {
         Id.FM_DEMODULATOR, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
+    Id.REVERSION_INDEX: _d(
+        Id.REVERSION_INDEX, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(2, S.SCALAR, R.SIGNAL, P.OWN),
+         _o(3, S.BAND, R.ENVELOPE, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

@@ -333,6 +333,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' FM Demodulator (FMD) indicator.
     FM_DEMODULATOR = 182
 
+    # Identifies Ehlers' Reversion Index (REVI) indicator.
+    REVERSION_INDEX = 183
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

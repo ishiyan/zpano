@@ -311,10 +311,13 @@ const (
 	// FmDemodulator identifies Ehlers' FM Demodulator (FMD) indicator.
 	FmDemodulator Identifier = 183
 
+	// ReversionIndex identifies Ehlers' Reversion Index (REVI) indicator.
+	ReversionIndex Identifier = 184
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 44
+	OnBalanceVolume Identifier = iota - 45
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -365,7 +368,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 62
+	NewMovingAverage Identifier = iota - 63
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -616,7 +619,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 184
+	last Identifier = 185
 )
 
 const (
@@ -730,6 +733,7 @@ const (
 	fourierSeriesAnalysis                          = "fourierSeriesAnalysis"
 	amDetector                                     = "amDetector"
 	fmDemodulator                                  = "fmDemodulator"
+	reversionIndex                                 = "reversionIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1049,6 +1053,8 @@ func (i Identifier) String() string {
 		return amDetector
 	case FmDemodulator:
 		return fmDemodulator
+	case ReversionIndex:
+		return reversionIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1482,6 +1488,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = AmDetector
 	case fmDemodulator:
 		*i = FmDemodulator
+	case reversionIndex:
+		*i = ReversionIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

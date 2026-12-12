@@ -176,6 +176,7 @@ pub const quotient_transform = @import("john_ehlers/quotient_transform/quotient_
 pub const fourier_series_analysis = @import("john_ehlers/fourier_series_analysis/fourier_series_analysis.zig");
 pub const am_detector = @import("john_ehlers/am_detector/am_detector.zig");
 pub const fm_demodulator = @import("john_ehlers/fm_demodulator/fm_demodulator.zig");
+pub const reversion_index = @import("john_ehlers/reversion_index/reversion_index.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -365,6 +366,7 @@ comptime {
     _ = fourier_series_analysis;
     _ = am_detector;
     _ = fm_demodulator;
+    _ = reversion_index;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

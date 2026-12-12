@@ -91,6 +91,7 @@ const gp_mod = @import("../john_ehlers/griffiths_predictor/griffiths_predictor.z
 const fsa_mod = @import("../john_ehlers/fourier_series_analysis/fourier_series_analysis.zig");
 const amd_mod = @import("../john_ehlers/am_detector/am_detector.zig");
 const fmd_mod = @import("../john_ehlers/fm_demodulator/fm_demodulator.zig");
+const revi_mod = @import("../john_ehlers/reversion_index/reversion_index.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3377,6 +3378,63 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             }
             break :blk try createWithParams(fmd_mod.FmDemodulator, allocator, fmd_mod.FmDemodulator.init(options));
         },
+        .reversion_index => blk: {
+            var options = revi_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| if (number >= 1 and number <= std.math.maxInt(i32)) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 1.0 and number <= @as(f64, @floatFromInt(std.math.maxInt(i32)))) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "smoothPeriod")) {
+                    options.smooth_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "triggerPeriod")) {
+                    options.trigger_period = switch (raw) {
+                        .float => |number| if (std.math.isFinite(number)) number else return FactoryError.InvalidParams,
+                        .integer => |number| @floatFromInt(number),
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 8) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 8) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.bar_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 7) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 7) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.quote_component = @enumFromInt(comp_code);
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    const comp_code: u8 = switch (raw) {
+                        .integer => |number| if (number >= 0 and number <= 1) @intCast(number) else return FactoryError.InvalidParams,
+                        .float => |number| if (std.math.isFinite(number) and @trunc(number) == number and number >= 0 and number <= 1) @intFromFloat(number) else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    options.trade_component = @enumFromInt(comp_code);
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            var instance = revi_mod.ReversionIndex.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(revi_mod.ReversionIndex, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(revi_mod.ReversionIndex) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -6513,4 +6571,50 @@ test "FSA factory defaults overrides invalid params and allocation cleanup" {
         } else |_| {}
     }
     try std.testing.checkAllAllocationFailures(allocator, fsaAllocationScenario, .{});
+}
+
+fn reviAllocationScenario(allocator: std.mem.Allocator) !void {
+    const subject = try create(allocator, .reversion_index, "{}");
+    defer subject.deinit(allocator);
+}
+
+test "create reversion index strict" {
+    const allocator = std.testing.allocator;
+    const revi_default = try create(allocator, .reversion_index, "{}");
+    defer revi_default.deinit(allocator);
+    var revi_meta: metadata_mod.Metadata = undefined;
+    revi_default.indicator.metadata(&revi_meta);
+    try std.testing.expectEqualStrings("revi(20, 8, 4)", revi_meta.mnemonic);
+    try std.testing.expectEqualStrings("Reversion Index revi(20, 8, 4)", revi_meta.description);
+    try std.testing.expectEqual(@as(usize, 4), revi_meta.outputs_len);
+
+    const revi_custom = try create(
+        allocator,
+        .reversion_index,
+        "{\"length\": 10, \"smoothPeriod\": 8.5, \"triggerPeriod\": 4.5, \"barComponent\": 5}",
+    );
+    defer revi_custom.deinit(allocator);
+    revi_custom.indicator.metadata(&revi_meta);
+    try std.testing.expectEqualStrings("revi(10, 8.5, 4.5, hl/2)", revi_meta.mnemonic);
+
+    for ([_][]const u8{
+        "{\"unknown\": 1}",
+        "{\"smooth_period\": 8}",
+        "{\"trigger_period\": 4}",
+        "{\"bar_component\": 5}",
+        "{\"length\": 0}",
+        "{\"length\": 1.5}",
+        "{\"length\": null}",
+    }) |bad_json| {
+        try std.testing.expectError(FactoryError.InvalidParams, create(allocator, .reversion_index, bad_json));
+    }
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .reversion_index, "{\"smoothPeriod\": 0}"),
+    );
+    try std.testing.expectError(
+        FactoryError.IndicatorInitFailed,
+        create(allocator, .reversion_index, "{\"triggerPeriod\": -1}"),
+    );
+    try std.testing.checkAllAllocationFailures(allocator, reviAllocationScenario, .{});
 }

@@ -701,6 +701,17 @@ var descriptors = map[Identifier]Descriptor{
 		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own}},
 	},
 
+	ReversionIndex: {
+		Identifier: ReversionIndex, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Ratio */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
+			{Kind: 2 /* Smooth */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 3 /* Trigger */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+			{Kind: 4 /* Band */, Shape: shape.Band, Role: Envelope, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

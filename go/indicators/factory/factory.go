@@ -101,6 +101,7 @@ import (
 	"zpano/indicators/johnehlers/quotienttransform"
 	"zpano/indicators/johnehlers/recursivemedianfilter"
 	"zpano/indicators/johnehlers/reflex"
+	"zpano/indicators/johnehlers/reversionindex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
 	"zpano/indicators/johnehlers/sinewave"
@@ -1614,6 +1615,26 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return fmdemodulator.NewFmDemodulator(parameters)
+
+	case core.ReversionIndex:
+		if isEmptyObject(b) {
+			return reversionindex.NewReversionIndexDefault()
+		}
+
+		allowedKeys := map[string]struct{}{
+			"length":         {},
+			"smoothPeriod":   {},
+			"triggerPeriod":  {},
+			"barComponent":   {},
+			"quoteComponent": {},
+			"tradeComponent": {},
+		}
+		parameters := reversionindex.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+
+		return reversionindex.NewReversionIndexParams(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

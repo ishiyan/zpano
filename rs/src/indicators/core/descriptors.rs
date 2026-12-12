@@ -1728,6 +1728,20 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: Oscillator, pane: Own }],
     },
 
+    Descriptor {
+        identifier: ReversionIndex,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own },
+            OutputDescriptor { kind: 2, shape: Scalar, role: Oscillator, pane: Own },
+            OutputDescriptor { kind: 3, shape: Scalar, role: Signal, pane: Own },
+            OutputDescriptor { kind: 4, shape: Band, role: Envelope, pane: Own },
+        ],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

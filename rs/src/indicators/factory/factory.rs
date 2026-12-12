@@ -148,6 +148,7 @@ use crate::indicators::john_ehlers::griffiths_predictor::{
 };
 use crate::indicators::john_ehlers::am_detector::{AmDetector, AmDetectorParams};
 use crate::indicators::john_ehlers::fm_demodulator::{FmDemodulator, FmDemodulatorParams};
+use crate::indicators::john_ehlers::reversion_index::{ReversionIndex, ReversionIndexParams};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4170,6 +4171,67 @@ pub fn create_indicator(
             }
             Ok(Box::new(FmDemodulator::new(&options)?))
         }
+        Identifier::ReversionIndex => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(ReversionIndex::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = ReversionIndexParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                match key.as_str() {
+                    "length" => match raw {
+                        JsonValue::Number(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && *number >= 1.0
+                                && *number <= i32::MAX as f64 =>
+                        {
+                            options.length = *number as i32;
+                        }
+                        _ => return Err("length must be an integer >= 1".to_string()),
+                    },
+                    "smoothPeriod" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.smooth_period = *number;
+                        }
+                        _ => return Err("smoothPeriod must be a finite number".to_string()),
+                    },
+                    "triggerPeriod" => match raw {
+                        JsonValue::Number(number) if number.is_finite() => {
+                            options.trigger_period = *number;
+                        }
+                        _ => return Err("triggerPeriod must be a finite number".to_string()),
+                    },
+                    "barComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.bar_component = Some(lvt_bar_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "quoteComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.quote_component = Some(lvt_quote_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    "tradeComponent" => match raw {
+                        JsonValue::Number(number) => {
+                            options.trade_component = Some(lvt_trade_component(*number)?);
+                        }
+                        _ => return Err("invalid component number".to_string()),
+                    },
+                    _ => return Err(format!("unknown parameter key: {key}")),
+                }
+            }
+            Ok(Box::new(ReversionIndex::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -6900,6 +6962,39 @@ mod tests {
 
         let quotr_default = create_indicator(Identifier::QuotientTransform, "{}").unwrap();
         assert_eq!(quotr_default.metadata().mnemonic, "quotr(30, 0.85)");
+
+        let revi_default = create_indicator(Identifier::ReversionIndex, "{}").unwrap();
+        assert_eq!(revi_default.metadata().mnemonic, "revi(20, 8, 4)");
+        assert_eq!(
+            revi_default.metadata().description,
+            "Reversion Index revi(20, 8, 4)"
+        );
+        assert_eq!(revi_default.metadata().outputs.len(), 4);
+
+        let revi_custom = create_indicator(
+            Identifier::ReversionIndex,
+            r#"{"length": 10, "smoothPeriod": 8.5, "triggerPeriod": 4.5, "barComponent": 5}"#,
+        )
+        .unwrap();
+        assert_eq!(revi_custom.metadata().mnemonic, "revi(10, 8.5, 4.5, hl/2)");
+
+        for bad_revi_json in [
+            r#"{"unknown": 1}"#,
+            r#"{"smooth_period": 8}"#,
+            r#"{"trigger_period": 4}"#,
+            r#"{"bar_component": 5}"#,
+            r#"{"length": 0}"#,
+            r#"{"length": 1.5}"#,
+            r#"{"length": null}"#,
+            r#"{"smoothPeriod": 0}"#,
+            r#"{"triggerPeriod": -1}"#,
+            r#"{"length": 10, "length": 20}"#,
+        ] {
+            assert!(
+                create_indicator(Identifier::ReversionIndex, bad_revi_json).is_err(),
+                "expected error for {bad_revi_json}"
+            );
+        }
         assert_eq!(
             quotr_default.metadata().description,
             "Quotient Transform quotr(30, 0.85)"

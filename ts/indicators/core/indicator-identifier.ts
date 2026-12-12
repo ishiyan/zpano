@@ -300,6 +300,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' FM Demodulator (FMD) indicator. */
     FmDemodulator = 182,
 
+    /** Identifies Ehlers' Reversion Index (REVI) indicator. */
+    ReversionIndex = 183,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

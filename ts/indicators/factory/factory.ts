@@ -198,6 +198,7 @@ import { SuperPassbandFilter } from '../john-ehlers/super-passband-filter/super-
 import { TruncatedBandpassFilter } from '../john-ehlers/truncated-bandpass-filter/truncated-bandpass-filter.js';
 import { JackAndJill } from '../john-ehlers/jack-and-jill/jack-and-jill.js';
 import { QuotientTransform } from '../john-ehlers/quotient-transform/quotient-transform.js';
+import { ReversionIndex } from '../john-ehlers/reversion-index/reversion-index.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -776,6 +777,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             return new AmDetector(p);
         case IndicatorIdentifier.FmDemodulator:
             return new FmDemodulator(p);
+        case IndicatorIdentifier.ReversionIndex:
+            if (isEmpty(p)) return ReversionIndex.default();
+            return ReversionIndex.fromParams(p as any);
 
         // ── joseph-granville ────────────────────────────────────────────
 

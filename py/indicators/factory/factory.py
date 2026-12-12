@@ -2576,6 +2576,56 @@ def create_indicator(
             raise ValueError("unsupported FM Demodulator parameter")
         return FmDemodulator(_apply(default_params(), normalized))
 
+    if identifier == Identifier.REVERSION_INDEX:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.reversion_index.params import default_params
+        from ..john_ehlers.reversion_index.reversion_index import ReversionIndex
+
+        if _is_empty(params):
+            return ReversionIndex.create_default()
+        assert params is not None
+        alias_map = {
+            "length": "length",
+            "smoothPeriod": "smooth_period",
+            "triggerPeriod": "trigger_period",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        allowed_keys = {
+            "length",
+            "smooth_period",
+            "trigger_period",
+            "bar_component",
+            "quote_component",
+            "trade_component",
+        }
+        normalized: dict[str, Any] = {}
+        for key, item in params.items():
+            mapped = alias_map.get(key, key)
+            if mapped not in allowed_keys:
+                raise ValueError(
+                    f"invalid reversion index parameters: unsupported key {key!r}"
+                )
+            if mapped in normalized:
+                raise ValueError(
+                    f"invalid reversion index parameters: duplicate key {key!r}"
+                )
+            if item is None:
+                raise ValueError(
+                    f"invalid reversion index parameters: {key!r} cannot be None"
+                )
+            if mapped == "bar_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = BarComponent(item)
+            elif mapped == "quote_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = QuoteComponent(item)
+            elif mapped == "trade_component" and isinstance(item, int) and not isinstance(item, bool):
+                item = TradeComponent(item)
+            normalized[mapped] = item
+        return ReversionIndex.create(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:
