@@ -102,9 +102,19 @@ pub const GoertzelCycleSpectrum = struct {
     }
     fn wrap(self: *const GoertzelCycleSpectrum, time: i64, result: Snapshot) indicators.OutputArray {
         var output = indicators.OutputArray{};
-        output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0 / @as(f64, @floatFromInt(self.p.step)), nan, nan, result.amplitude) });
-        output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0 / @as(f64, @floatFromInt(self.p.step)), nan, nan, result.phases) });
-        output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0 / @as(f64, @floatFromInt(self.p.step)), nan, nan, result.trough_offsets) });
+        for ([_][]const f64{ result.amplitude, result.phases, result.trough_offsets }) |values| {
+            var minimum = nan;
+            var maximum = nan;
+            if (values.len > 0) {
+                minimum = values[0];
+                maximum = values[0];
+                for (values[1..]) |value| {
+                    minimum = @min(minimum, value);
+                    maximum = @max(maximum, value);
+                }
+            }
+            output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0 / @as(f64, @floatFromInt(self.p.step)), minimum, maximum, values) });
+        }
         output.append(.{ .scalar = .{ .time = time, .value = result.dominant_period } });
         output.append(.{ .scalar = .{ .time = time, .value = result.dominant_amplitude } });
         output.append(.{ .scalar = .{ .time = time, .value = result.dominant_phase } });

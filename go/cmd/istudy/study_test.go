@@ -197,6 +197,93 @@ func TestBuildStudyHeatmapOverlayAndMultiHeatmapSplit(t *testing.T) {
 	}
 }
 
+func TestBuildStudyLarsVonThienenHeatmapData(t *testing.T) {
+	t.Parallel()
+
+	for _, test := range []struct {
+		identifier   string
+		params       string
+		heatmapCount int
+	}{
+		{"goertzelCycleSpectrum", `{"window":128,"minPeriod":5,"maxPeriod":48,"step":1,"smoothing":1600.0}`, 3},
+		{"completeCycleScanner", `{"window":128,"minPeriod":5,"maxPeriod":48,"smoothing":1600.0}`, 2},
+	} {
+		t.Run(test.identifier, func(t *testing.T) {
+			t.Parallel()
+
+			configJSON := fmt.Sprintf(`{
+			  "data": {"file":"synthetic.csv","type":"ohlcv"},
+			  "indicators": [{"identifier":%q,"params":%s}]
+			}`, test.identifier, test.params)
+			cfg, err := parseStudyConfig([]byte(configJSON))
+			if err != nil {
+				t.Fatal(err)
+			}
+			dataFile, _, err := buildStudy(cfg, syntheticOHLCVRecords(140))
+			if err != nil {
+				t.Fatal(err)
+			}
+			rawData, err := marshalIndentedJSON(dataFile)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var decoded struct {
+				Series map[string]struct {
+					Type string         `json:"type"`
+					Data []heatmapPoint `json:"data"`
+				} `json:"series"`
+			}
+			if err := json.Unmarshal(rawData, &decoded); err != nil {
+				t.Fatal(err)
+			}
+
+			heatmapCount := 0
+			for key, series := range decoded.Series {
+				if series.Type != "heatmap" {
+					continue
+				}
+				heatmapCount++
+				if len(series.Data) != 140 {
+					t.Fatalf("%s: expected 140 heatmap columns, got %d", key, len(series.Data))
+				}
+				for i, point := range series.Data {
+					if point.ParameterFirst != 5 || point.ParameterLast != 48 || point.ParameterResolution != 1 {
+						t.Fatalf("%s column %d: incorrect parameter axis: %+v", key, i, point)
+					}
+					if i < 127 {
+						if point.ValueMin != nil || point.ValueMax != nil {
+							t.Fatalf("%s column %d: expected null warmup min/max: %+v", key, i, point)
+						}
+						for j, value := range point.Values {
+							if value != nil {
+								t.Fatalf("%s column %d: warmup value %d is not null", key, i, j)
+							}
+						}
+						continue
+					}
+					if point.ValueMin == nil || point.ValueMax == nil || len(point.Values) != 44 {
+						t.Fatalf("%s column %d: expected primed heatmap with 44 values: %+v", key, i, point)
+					}
+					minimum, maximum := math.Inf(1), math.Inf(-1)
+					for j, value := range point.Values {
+						if value == nil {
+							t.Fatalf("%s column %d: value %d is null", key, i, j)
+						}
+						minimum = min(minimum, *value)
+						maximum = max(maximum, *value)
+					}
+					if *point.ValueMin != minimum || *point.ValueMax != maximum {
+						t.Fatalf("%s column %d: min/max do not match heatmap values", key, i)
+					}
+				}
+			}
+			if heatmapCount != test.heatmapCount {
+				t.Fatalf("expected %d heatmap series, got %d", test.heatmapCount, heatmapCount)
+			}
+		})
+	}
+}
+
 func TestBuildStudyLevelsAndPolylineAnnotations(t *testing.T) {
 	t.Parallel()
 

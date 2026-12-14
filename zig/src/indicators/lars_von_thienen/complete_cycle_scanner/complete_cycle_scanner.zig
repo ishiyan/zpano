@@ -107,8 +107,19 @@ pub const CompleteCycleScanner = struct {
     }
     fn wrap(self: *const CompleteCycleScanner, time: i64, result: Snapshot) indicators.OutputArray {
         var output = indicators.OutputArray{};
-        output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0, std.math.nan(f64), std.math.nan(f64), result.spectrum) });
-        output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0, std.math.nan(f64), std.math.nan(f64), result.genuine_percent) });
+        for ([_][]const f64{ result.spectrum, result.genuine_percent }) |values| {
+            var minimum = std.math.nan(f64);
+            var maximum = std.math.nan(f64);
+            if (values.len > 0) {
+                minimum = values[0];
+                maximum = values[0];
+                for (values[1..]) |value| {
+                    minimum = @min(minimum, value);
+                    maximum = @max(maximum, value);
+                }
+            }
+            output.append(.{ .heatmap = indicators.Heatmap.new(time, @floatFromInt(self.p.min_period), @floatFromInt(self.p.max_period), 1.0, minimum, maximum, values) });
+        }
         output.append(.{ .scalar = .{ .time = time, .value = result.dominant_period } });
         output.append(.{ .scalar = .{ .time = time, .value = result.accepted_count } });
         return output;

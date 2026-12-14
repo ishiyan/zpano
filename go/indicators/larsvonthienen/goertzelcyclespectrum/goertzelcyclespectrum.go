@@ -127,7 +127,7 @@ func (s *GoertzelCycleSpectrum) wrap(day time.Time, result Snapshot) core.Output
 				maximum = max(maximum, value)
 			}
 		}
-		output = append(output, outputs.Heatmap{Time: day, ParameterFirst: float64(s.engine.p.MinPeriod), ParameterLast: float64(s.engine.p.MaxPeriod), ParameterResolution: 1 / float64(s.engine.p.Step), ValueMin: minimum, ValueMax: maximum, Values: result.Amplitude})
+		output = append(output, &outputs.Heatmap{Time: day, ParameterFirst: float64(s.engine.p.MinPeriod), ParameterLast: float64(s.engine.p.MaxPeriod), ParameterResolution: 1 / float64(s.engine.p.Step), ValueMin: minimum, ValueMax: maximum, Values: result.Amplitude})
 	}
 	{
 		minimum, maximum := math.NaN(), math.NaN()
@@ -138,7 +138,7 @@ func (s *GoertzelCycleSpectrum) wrap(day time.Time, result Snapshot) core.Output
 				maximum = max(maximum, value)
 			}
 		}
-		output = append(output, outputs.Heatmap{Time: day, ParameterFirst: float64(s.engine.p.MinPeriod), ParameterLast: float64(s.engine.p.MaxPeriod), ParameterResolution: 1 / float64(s.engine.p.Step), ValueMin: minimum, ValueMax: maximum, Values: result.Phases})
+		output = append(output, &outputs.Heatmap{Time: day, ParameterFirst: float64(s.engine.p.MinPeriod), ParameterLast: float64(s.engine.p.MaxPeriod), ParameterResolution: 1 / float64(s.engine.p.Step), ValueMin: minimum, ValueMax: maximum, Values: result.Phases})
 	}
 	{
 		minimum, maximum := math.NaN(), math.NaN()
@@ -149,7 +149,7 @@ func (s *GoertzelCycleSpectrum) wrap(day time.Time, result Snapshot) core.Output
 				maximum = max(maximum, value)
 			}
 		}
-		output = append(output, outputs.Heatmap{Time: day, ParameterFirst: float64(s.engine.p.MinPeriod), ParameterLast: float64(s.engine.p.MaxPeriod), ParameterResolution: 1 / float64(s.engine.p.Step), ValueMin: minimum, ValueMax: maximum, Values: result.TroughOffsets})
+		output = append(output, &outputs.Heatmap{Time: day, ParameterFirst: float64(s.engine.p.MinPeriod), ParameterLast: float64(s.engine.p.MaxPeriod), ParameterResolution: 1 / float64(s.engine.p.Step), ValueMin: minimum, ValueMax: maximum, Values: result.TroughOffsets})
 	}
 	output = append(output, entities.Scalar{Time: day, Value: result.DominantPeriod})
 	output = append(output, entities.Scalar{Time: day, Value: result.DominantAmplitude})

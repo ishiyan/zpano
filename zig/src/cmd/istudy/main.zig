@@ -305,6 +305,72 @@ test "istudy csv entities, config validation, and study builder" {
     try testing.expectEqualStrings("out/my-study-layout.json", out_paths.layout_path);
 }
 
+fn jsonNumber(value: std.json.Value) !f64 {
+    return switch (value) {
+        .integer => |number| @floatFromInt(number),
+        .float => |number| number,
+        else => error.ExpectedJsonNumber,
+    };
+}
+
+test "istudy lars von Thienen heatmap data" {
+    var arena_state = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+    var text: std.ArrayList(u8) = .empty;
+    for (0..140) |i| {
+        const price = 100.0 + @as(f64, @floatFromInt(i)) * 0.15 +
+            10.0 * @sin(2.0 * std.math.pi * @as(f64, @floatFromInt(i)) / 18.0);
+        const line = try std.fmt.allocPrint(arena, "2024-01-01T{d:0>2}:{d:0>2}:00Z;{d:.4};1000\n", .{ i / 60, i % 60, price });
+        try text.appendSlice(arena, line);
+    }
+    const records = try csv.parseCsv(arena, text.items, .trade, ';', false);
+    const cases = [_]struct { config: []const u8, count: usize }{
+        .{ .config = "{\"data\":{\"file\":\"synthetic.csv\",\"type\":\"trade\",\"dataTimeZone\":\"UTC\"},\"indicators\":[{\"identifier\":\"goertzelCycleSpectrum\",\"params\":{\"window\":128,\"minPeriod\":5,\"maxPeriod\":48,\"step\":1,\"smoothing\":1600}}]}", .count = 3 },
+        .{ .config = "{\"data\":{\"file\":\"synthetic.csv\",\"type\":\"trade\",\"dataTimeZone\":\"UTC\"},\"indicators\":[{\"identifier\":\"completeCycleScanner\",\"params\":{\"window\":128,\"minPeriod\":5,\"maxPeriod\":48,\"smoothing\":1600}}]}", .count = 2 },
+    };
+    for (cases) |case| {
+        const cfg = try study.parseStudyConfig(arena, case.config);
+        const built = try study.buildStudyJsonAlloc(testing.allocator, testing.io, cfg, records, "/usr/share/zoneinfo");
+        defer testing.allocator.free(built.data_json);
+        defer testing.allocator.free(built.layout_json);
+        const parsed = try std.json.parseFromSlice(std.json.Value, arena, built.data_json, .{});
+        defer parsed.deinit();
+        var series = parsed.value.object.get("series").?.object.iterator();
+        var count: usize = 0;
+        while (series.next()) |entry| {
+            if (!std.mem.eql(u8, entry.value_ptr.object.get("type").?.string, "heatmap")) continue;
+            count += 1;
+            const points = entry.value_ptr.object.get("data").?.array.items;
+            try testing.expectEqual(@as(usize, 140), points.len);
+            for (points, 0..) |point, i| {
+                try testing.expectEqual(@as(f64, 5), try jsonNumber(point.object.get("parameterFirst").?));
+                try testing.expectEqual(@as(f64, 48), try jsonNumber(point.object.get("parameterLast").?));
+                try testing.expectEqual(@as(f64, 1), try jsonNumber(point.object.get("parameterResolution").?));
+                const values = point.object.get("values").?.array.items;
+                if (i < 127) {
+                    try testing.expect(point.object.get("valueMin").? == .null);
+                    try testing.expect(point.object.get("valueMax").? == .null);
+                    for (values) |value| try testing.expect(value == .null);
+                    continue;
+                }
+                try testing.expectEqual(@as(usize, 44), values.len);
+                var minimum = std.math.inf(f64);
+                var maximum = -std.math.inf(f64);
+                for (values) |value| {
+                    const number = try jsonNumber(value);
+                    try testing.expect(std.math.isFinite(number));
+                    minimum = @min(minimum, number);
+                    maximum = @max(maximum, number);
+                }
+                try testing.expectEqual(minimum, try jsonNumber(point.object.get("valueMin").?));
+                try testing.expectEqual(maximum, try jsonNumber(point.object.get("valueMax").?));
+            }
+        }
+        try testing.expectEqual(case.count, count);
+    }
+}
+
 test "istudy conditional rdsa study integration" {
     const settings_path = "src/cmd/istudy/settings.json";
     const rdsa_path = "../to-convert/indicator-study/input/xams_rdsa_gb00b03mlx29.csv";

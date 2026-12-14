@@ -78,7 +78,7 @@ class CompleteCycleScanner(Indicator):
         return [Heatmap(time, heat.parameter_first, heat.parameter_last,
             heat.parameter_resolution, heat.value_min, heat.value_max, list(heat.values)),
             Heatmap(time, heat.parameter_first, heat.parameter_last, heat.parameter_resolution,
-                math.nan, math.nan, list(evidence)),
+                min(evidence, default=math.nan), max(evidence, default=math.nan), list(evidence)),
             Scalar(time, result.cycles[0].period), Scalar(time, result.accepted_count)]
 
     def update_bar(self, sample: Bar) -> Output:

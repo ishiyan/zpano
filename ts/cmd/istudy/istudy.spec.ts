@@ -6,6 +6,55 @@ import { resolveOutputPaths, run } from './main.js';
 import { buildStudy, parseStudyConfig, serializeStudyData } from './study.js';
 
 describe('istudy CLI utility', () => {
+    for (const [identifier, heatmapCount] of [['goertzelCycleSpectrum', 3], ['completeCycleScanner', 2]] as const) {
+        it(`serializes populated ${identifier} heatmaps after warmup`, () => {
+            const lines: string[] = [];
+            for (let i = 0; i < 140; i++) {
+                const hour = String(Math.floor(i / 60)).padStart(2, '0');
+                const minute = String(i % 60).padStart(2, '0');
+                const price = 100 + i * 0.15 + 10 * Math.sin(2 * Math.PI * i / 18);
+                lines.push(`2024-01-01T${hour}:${minute}:00Z;${price.toFixed(4)};1000`);
+            }
+            const records = parseCsv(lines.join('\n'), DataKind.TRADE, ';', false);
+            const cfg = parseStudyConfig(JSON.stringify({
+                data: { file: 'synthetic.csv', type: 'trade', dataTimeZone: 'UTC' },
+                indicators: [{ identifier, params: {
+                    window: 128, minPeriod: 5, maxPeriod: 48, smoothing: 1600,
+                    ...(identifier === 'goertzelCycleSpectrum' ? { step: 1 } : {}),
+                } }],
+            }));
+            const built = buildStudy(cfg, records);
+            const data = JSON.parse(serializeStudyData(built.dataFile));
+            const series = Object.values(data.series) as Array<{ type: string; data: Array<{
+                parameterFirst: number; parameterLast: number; parameterResolution: number;
+                valueMin: number | null; valueMax: number | null; values: Array<number | null>;
+            }> }>;
+            const heatmaps = series.filter(item => item.type === 'heatmap');
+            expect(heatmaps.length).toBe(heatmapCount);
+            const panes = built.layoutFile.indicatorPanes as Array<{ heatmap?: unknown }>;
+            expect(panes.filter(pane => pane.heatmap).length).toBe(heatmapCount);
+            for (const heatmap of heatmaps) {
+                expect(heatmap.data.length).toBe(140);
+                for (const [i, point] of heatmap.data.entries()) {
+                    expect(point.parameterFirst).toBe(5);
+                    expect(point.parameterLast).toBe(48);
+                    expect(point.parameterResolution).toBe(1);
+                    if (i < 127) {
+                        expect(point.valueMin).toBeNull();
+                        expect(point.valueMax).toBeNull();
+                        expect(point.values.every(value => value === null)).toBeTrue();
+                        continue;
+                    }
+                    expect(point.values.length).toBe(44);
+                    expect(point.values.every(value => value !== null && Number.isFinite(value))).toBeTrue();
+                    const values = point.values as number[];
+                    expect(point.valueMin).toBeCloseTo(Math.min(...values), 13);
+                    expect(point.valueMax).toBeCloseTo(Math.max(...values), 13);
+                }
+            }
+        });
+    }
+
     it('parses valid ISO and extended timestamps with sub-millisecond precision', () => {
         const cases: Array<[string, string]> = [
             ['1999/01/04', '1999-01-04T00:00:00Z'],

@@ -239,6 +239,98 @@ mod tests {
     }
 
     #[test]
+    fn test_lars_von_thienen_heatmap_data() {
+        let mut text = String::new();
+        for i in 0..140 {
+            let price = 100.0
+                + i as f64 * 0.15
+                + 10.0 * (2.0 * std::f64::consts::PI * i as f64 / 18.0).sin();
+            text.push_str(&format!(
+                "2024-01-01T{:02}:{:02}:00Z;{:.4};1000\n",
+                i / 60,
+                i % 60,
+                price
+            ));
+        }
+        let records = parse_csv(&text, DataKind::Trade, ';', false).unwrap();
+        let number = |value: &StrictJson| match value {
+            StrictJson::Int(value) => *value as f64,
+            StrictJson::Float(value) => *value,
+            _ => panic!("expected a JSON number, got {value:?}"),
+        };
+        for (identifier, expected_count, step) in [
+            ("goertzelCycleSpectrum", 3, ",\"step\":1"),
+            ("completeCycleScanner", 2, ""),
+        ] {
+            let cfg = parse_study_config(&format!(
+                r#"{{
+                "data":{{"file":"synthetic.csv","type":"trade","dataTimeZone":"UTC"}},
+                "indicators":[{{"identifier":"{identifier}","params":{{
+                    "window":128,"minPeriod":5,"maxPeriod":48,"smoothing":1600{step}
+                }}}}]
+            }}"#
+            ))
+            .unwrap();
+            let (data, _) = build_study(&cfg, &records).unwrap();
+            let data = StrictJson::parse(&data.to_indented_json()).unwrap();
+            let StrictJson::Object(series) = data.get("series").unwrap() else {
+                panic!("expected series object")
+            };
+            let mut count = 0;
+            for (key, entry) in series {
+                if entry.get("type") != Some(&StrictJson::Str("heatmap".to_string())) {
+                    continue;
+                }
+                count += 1;
+                let StrictJson::Array(points) = entry.get("data").unwrap() else {
+                    panic!("expected heatmap array")
+                };
+                assert_eq!(points.len(), 140, "{key}");
+                for (i, point) in points.iter().enumerate() {
+                    assert_eq!(number(point.get("parameterFirst").unwrap()), 5.0, "{key}");
+                    assert_eq!(number(point.get("parameterLast").unwrap()), 48.0, "{key}");
+                    assert_eq!(
+                        number(point.get("parameterResolution").unwrap()),
+                        1.0,
+                        "{key}"
+                    );
+                    let StrictJson::Array(values) = point.get("values").unwrap() else {
+                        panic!("expected values array")
+                    };
+                    if i < 127 {
+                        assert_eq!(point.get("valueMin"), Some(&StrictJson::Null), "{key}");
+                        assert_eq!(point.get("valueMax"), Some(&StrictJson::Null), "{key}");
+                        assert!(
+                            values.iter().all(|value| *value == StrictJson::Null),
+                            "{key}"
+                        );
+                        continue;
+                    }
+                    assert_eq!(values.len(), 44, "{key} column {i}");
+                    let values: Vec<f64> = values.iter().map(&number).collect();
+                    assert!(
+                        values.iter().all(|value| value.is_finite()),
+                        "{key} column {i}"
+                    );
+                    let minimum = values.iter().copied().fold(f64::INFINITY, f64::min);
+                    let maximum = values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+                    assert_eq!(
+                        number(point.get("valueMin").unwrap()),
+                        minimum,
+                        "{key} column {i}"
+                    );
+                    assert_eq!(
+                        number(point.get("valueMax").unwrap()),
+                        maximum,
+                        "{key} column {i}"
+                    );
+                }
+            }
+            assert_eq!(count, expected_count, "{identifier}");
+        }
+    }
+
+    #[test]
     fn test_quote_study_overrides_and_output_paths() {
         let quote_csv = concat!(
             "2024-01-01T10:00:00Z;101.0;100.0;200;300\n",

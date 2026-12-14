@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import math
 import os
 import tempfile
 import unittest
@@ -18,6 +19,44 @@ from py.cmd.istudy.study import build_study, parse_study_config
 
 
 class TestIStudyPython(unittest.TestCase):
+    def test_lars_von_thienen_heatmap_data(self) -> None:
+        lines = []
+        for i in range(140):
+            price = 100.0 + i * 0.15 + 10.0 * math.sin(2.0 * math.pi * i / 18.0)
+            lines.append(f"2024-01-01T{i // 60:02d}:{i % 60:02d}:00Z;{price:.4f};1000")
+        records = parse_csv("\n".join(lines), DataKind.TRADE, ";", False)
+
+        for identifier, heatmap_count in (("goertzelCycleSpectrum", 3), ("completeCycleScanner", 2)):
+            with self.subTest(identifier=identifier):
+                params = {"window": 128, "minPeriod": 5, "maxPeriod": 48, "smoothing": 1600.0}
+                if identifier == "goertzelCycleSpectrum":
+                    params["step"] = 1
+                cfg = parse_study_config(json.dumps({
+                    "data": {"file": "synthetic.csv", "type": "trade", "dataTimeZone": "UTC"},
+                    "indicators": [{"identifier": identifier, "params": params}],
+                }))
+                data_doc, layout_doc = build_study(cfg, records)
+                data = json.loads(json.dumps(data_doc, allow_nan=False))
+                heatmaps = [series for series in data["series"].values() if series["type"] == "heatmap"]
+                self.assertEqual(len(heatmaps), heatmap_count)
+                self.assertEqual(sum("heatmap" in pane for pane in layout_doc["indicatorPanes"]), heatmap_count)
+                for series in heatmaps:
+                    self.assertEqual(len(series["data"]), 140)
+                    for i, point in enumerate(series["data"]):
+                        with self.subTest(series=series["mnemonic"], column=i):
+                            self.assertEqual(point["parameterFirst"], 5)
+                            self.assertEqual(point["parameterLast"], 48)
+                            self.assertEqual(point["parameterResolution"], 1)
+                            if i < 127:
+                                self.assertIsNone(point["valueMin"])
+                                self.assertIsNone(point["valueMax"])
+                                self.assertTrue(all(value is None for value in point["values"]))
+                                continue
+                            self.assertEqual(len(point["values"]), 44)
+                            self.assertTrue(all(value is not None for value in point["values"]))
+                            self.assertAlmostEqual(point["valueMin"], min(point["values"]), places=13)
+                            self.assertAlmostEqual(point["valueMax"], max(point["values"]), places=13)
+
     def test_parse_timestamp_valid(self) -> None:
         cases = [
             ("1999/01/04", "1999-01-04T00:00:00Z"),
