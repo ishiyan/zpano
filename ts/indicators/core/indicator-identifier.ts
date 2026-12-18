@@ -303,6 +303,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Reversion Index (REVI) indicator. */
     ReversionIndex = 183,
 
+    /** Identifies Ehlers' Relative Vigor Index (RVI) indicator. */
+    RelativeVigorIndex = 184,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

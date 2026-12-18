@@ -92,6 +92,7 @@ const fsa_mod = @import("../john_ehlers/fourier_series_analysis/fourier_series_a
 const amd_mod = @import("../john_ehlers/am_detector/am_detector.zig");
 const fmd_mod = @import("../john_ehlers/fm_demodulator/fm_demodulator.zig");
 const revi_mod = @import("../john_ehlers/reversion_index/reversion_index.zig");
+const rvi_mod = @import("../john_ehlers/relative_vigor_index/relative_vigor_index.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3435,6 +3436,32 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(revi_mod.ReversionIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(revi_mod.ReversionIndex) };
         },
+        .relative_vigor_index => blk: {
+            var options = rvi_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = switch (raw) {
+                        .integer => |number| if (number > 0) std.math.cast(usize, number) orelse return FactoryError.InvalidParams else return FactoryError.InvalidParams,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else if (std.mem.eql(u8, key, "triggerMode")) {
+                    options.trigger_mode = switch (raw) {
+                        .string => |value| value,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else return FactoryError.InvalidParams;
+            }
+            var instance = rvi_mod.RelativeVigorIndex.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(rvi_mod.RelativeVigorIndex, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(rvi_mod.RelativeVigorIndex) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4248,6 +4275,38 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "create relative vigor index and validate its parameters" {
+    const allocator = std.testing.allocator;
+    const cases = [_]struct { parameters: []const u8, mnemonic: []const u8, signal_mnemonic: []const u8 }{
+        .{ .parameters = "{}", .mnemonic = "rvi(10, fir)", .signal_mnemonic = "rvi-signal(10, fir)" },
+        .{ .parameters = "{\"length\":3}", .mnemonic = "rvi(3, fir)", .signal_mnemonic = "rvi-signal(3, fir)" },
+        .{ .parameters = "{\"length\":8,\"triggerMode\":\"lag\"}", .mnemonic = "rvi(8, lag)", .signal_mnemonic = "rvi-signal(8, lag)" },
+    };
+    for (cases) |case| {
+        const result = try create(allocator, .relative_vigor_index, case.parameters);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try std.testing.expectEqual(Identifier.relative_vigor_index, metadata.identifier);
+        try std.testing.expectEqualStrings(case.mnemonic, metadata.mnemonic);
+        try std.testing.expectEqualStrings("Relative Vigor Index (RVI)", metadata.description);
+        try std.testing.expectEqual(@as(usize, 2), metadata.outputs_len);
+        try std.testing.expectEqualStrings(case.mnemonic, metadata.outputs_buf[0].mnemonic);
+        try std.testing.expectEqualStrings(case.signal_mnemonic, metadata.outputs_buf[1].mnemonic);
+        try std.testing.expectEqual(@intFromEnum(rvi_mod.RelativeVigorIndexOutput.value), metadata.outputs_buf[0].kind);
+        try std.testing.expectEqual(@intFromEnum(rvi_mod.RelativeVigorIndexOutput.signal), metadata.outputs_buf[1].kind);
+        try std.testing.expect(metadata.outputs_buf[0].shape == .scalar and metadata.outputs_buf[1].shape == .scalar);
+    }
+    const descriptor = @import("../core/descriptor.zig").descriptorOf(.relative_vigor_index).?;
+    try std.testing.expect(descriptor.input_requirement == .bar_input);
+    for ([_][]const u8{
+        "{\"length\":0}", "{\"length\":1.5}", "{\"length\":true}", "{\"length\":null}",
+        "{\"triggerMode\":\"EMA\"}", "{\"triggerMode\":null}", "{\"barComponent\":1}",
+    }) |parameters| {
+        try std.testing.expectError(FactoryError.InvalidParams, create(allocator, .relative_vigor_index, parameters));
+    }
+}
 
 test "create am detector with default and alternate modes" {
     for ([_][]const u8{ "{}", "{\"envelopeLength\":1,\"averageLength\":1}", "{\"envelopeLength\":1,\"averageLength\":1,\"inputMode\":\"close_difference\"}" }, 0..) |params_json, i| {

@@ -712,6 +712,15 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	RelativeVigorIndex: {
+		Identifier: RelativeVigorIndex, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
+			{Kind: 2 /* Signal */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

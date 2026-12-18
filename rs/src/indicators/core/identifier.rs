@@ -242,6 +242,8 @@ pub enum Identifier {
     FmDemodulator = 182,
     /// Ehlers' Reversion Index (REVI).
     ReversionIndex = 183,
+    /// Ehlers' Relative Vigor Index (RVI).
+    RelativeVigorIndex = 184,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -570,6 +572,7 @@ impl Identifier {
             Self::AmDetector => "amDetector",
             Self::FmDemodulator => "fmDemodulator",
             Self::ReversionIndex => "reversionIndex",
+            Self::RelativeVigorIndex => "relativeVigorIndex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -771,6 +774,7 @@ impl Identifier {
             "amDetector" => Some(Self::AmDetector),
             "fmDemodulator" => Some(Self::FmDemodulator),
             "reversionIndex" => Some(Self::ReversionIndex),
+            "relativeVigorIndex" => Some(Self::RelativeVigorIndex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

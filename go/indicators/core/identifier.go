@@ -314,10 +314,13 @@ const (
 	// ReversionIndex identifies Ehlers' Reversion Index (REVI) indicator.
 	ReversionIndex Identifier = 184
 
+	// RelativeVigorIndex identifies Ehlers' Relative Vigor Index (RVI) indicator.
+	RelativeVigorIndex Identifier = 185
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 45
+	OnBalanceVolume Identifier = iota - 46
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -368,7 +371,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 63
+	NewMovingAverage Identifier = iota - 64
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -619,7 +622,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 185
+	last Identifier = 186
 )
 
 const (
@@ -734,6 +737,7 @@ const (
 	amDetector                                     = "amDetector"
 	fmDemodulator                                  = "fmDemodulator"
 	reversionIndex                                 = "reversionIndex"
+	relativeVigorIndex                             = "relativeVigorIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1055,6 +1059,8 @@ func (i Identifier) String() string {
 		return fmDemodulator
 	case ReversionIndex:
 		return reversionIndex
+	case RelativeVigorIndex:
+		return relativeVigorIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1490,6 +1496,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = FmDemodulator
 	case reversionIndex:
 		*i = ReversionIndex
+	case relativeVigorIndex:
+		*i = RelativeVigorIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

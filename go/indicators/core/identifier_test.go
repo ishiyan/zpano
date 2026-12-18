@@ -112,6 +112,7 @@ func TestIdentifierString(t *testing.T) {
 		{AmDetector, amDetector},
 		{FmDemodulator, fmDemodulator},
 		{ReversionIndex, reversionIndex},
+		{RelativeVigorIndex, relativeVigorIndex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -336,6 +337,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AmDetector, true},
 		{FmDemodulator, true},
 		{ReversionIndex, true},
+		{RelativeVigorIndex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -564,6 +566,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AmDetector, dqs + amDetector + dqs, true},
 		{FmDemodulator, dqs + fmDemodulator + dqs, true},
 		{ReversionIndex, dqs + reversionIndex + dqs, true},
+		{RelativeVigorIndex, dqs + relativeVigorIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -805,6 +808,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AmDetector, dqs + amDetector + dqs, true},
 		{FmDemodulator, dqs + fmDemodulator + dqs, true},
 		{ReversionIndex, dqs + reversionIndex + dqs, true},
+		{RelativeVigorIndex, dqs + relativeVigorIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

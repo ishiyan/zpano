@@ -150,6 +150,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'amDetector': Identifier.AM_DETECTOR,
     'fmDemodulator': Identifier.FM_DEMODULATOR,
     'reversionIndex': Identifier.REVERSION_INDEX,
+    'relativeVigorIndex': Identifier.RELATIVE_VIGOR_INDEX,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

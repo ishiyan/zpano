@@ -418,6 +418,11 @@ _descriptors: dict[Id, Descriptor] = {
          _o(2, S.SCALAR, R.SIGNAL, P.OWN),
          _o(3, S.BAND, R.ENVELOPE, P.OWN)]),
 
+    Id.RELATIVE_VIGOR_INDEX: _d(
+        Id.RELATIVE_VIGOR_INDEX, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

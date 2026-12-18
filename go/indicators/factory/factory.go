@@ -101,6 +101,7 @@ import (
 	"zpano/indicators/johnehlers/quotienttransform"
 	"zpano/indicators/johnehlers/recursivemedianfilter"
 	"zpano/indicators/johnehlers/reflex"
+	"zpano/indicators/johnehlers/relativevigorindex"
 	"zpano/indicators/johnehlers/reversionindex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
@@ -1635,6 +1636,14 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return reversionindex.NewReversionIndexParams(parameters)
+
+	case core.RelativeVigorIndex:
+		parameters := relativevigorindex.DefaultParams()
+		allowedKeys := map[string]struct{}{"length": {}, "triggerMode": {}}
+		if err := unmarshalStrictAllowed(b, parameters, allowedKeys); err != nil {
+			return nil, err
+		}
+		return relativevigorindex.NewRelativeVigorIndex(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

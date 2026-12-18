@@ -149,6 +149,9 @@ use crate::indicators::john_ehlers::griffiths_predictor::{
 use crate::indicators::john_ehlers::am_detector::{AmDetector, AmDetectorParams};
 use crate::indicators::john_ehlers::fm_demodulator::{FmDemodulator, FmDemodulatorParams};
 use crate::indicators::john_ehlers::reversion_index::{ReversionIndex, ReversionIndexParams};
+use crate::indicators::john_ehlers::relative_vigor_index::{
+    RelativeVigorIndex, RelativeVigorIndexParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4231,6 +4234,32 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(ReversionIndex::new(&options)?))
+        }
+        Identifier::RelativeVigorIndex => {
+            let mut options = RelativeVigorIndexParams::default();
+            if !matches!(params, JsonValue::Null) {
+                let pairs = params.as_object().ok_or("params must be a JSON object")?;
+                for (key, raw) in pairs {
+                    match key.as_str() {
+                        "length" => match raw {
+                            JsonValue::Number(number)
+                                if number.fract() == 0.0
+                                    && *number >= 1.0
+                                    && *number < usize::MAX as f64 =>
+                            {
+                                options.length = *number as usize;
+                            }
+                            _ => return Err("length must be an integer of at least 1".into()),
+                        },
+                        "triggerMode" => {
+                            options.trigger_mode =
+                                raw.as_str_val().ok_or("triggerMode must be a string")?.into();
+                        }
+                        _ => return Err(format!("unknown Relative Vigor Index parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(RelativeVigorIndex::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

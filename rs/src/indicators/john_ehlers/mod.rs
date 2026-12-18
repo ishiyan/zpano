@@ -69,3 +69,4 @@ pub mod fourier_series_analysis;
 pub mod am_detector;
 pub mod fm_demodulator;
 pub mod reversion_index;
+pub mod relative_vigor_index;

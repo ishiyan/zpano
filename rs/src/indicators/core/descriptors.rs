@@ -1742,6 +1742,18 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         ],
     },
 
+    Descriptor {
+        identifier: RelativeVigorIndex,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: BarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own },
+            OutputDescriptor { kind: 2, shape: Scalar, role: Signal, pane: Own },
+        ],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

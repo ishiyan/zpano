@@ -216,6 +216,8 @@ pub const Identifier = enum(u8) {
     fm_demodulator = 182,
     /// Ehlers' Reversion Index (REVI).
     reversion_index = 183,
+    /// Ehlers' Relative Vigor Index (RVI).
+    relative_vigor_index = 184,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -556,6 +558,7 @@ pub const Identifier = enum(u8) {
             .am_detector => "amDetector",
             .fm_demodulator => "fmDemodulator",
             .reversion_index => "reversionIndex",
+            .relative_vigor_index => "relativeVigorIndex",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -793,6 +796,7 @@ pub const Identifier = enum(u8) {
             .{ "amDetector", Identifier.am_detector },
             .{ "fmDemodulator", Identifier.fm_demodulator },
             .{ "reversionIndex", Identifier.reversion_index },
+            .{ "relativeVigorIndex", Identifier.relative_vigor_index },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

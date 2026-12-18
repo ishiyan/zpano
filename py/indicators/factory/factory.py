@@ -2626,6 +2626,17 @@ def create_indicator(
             normalized[mapped] = item
         return ReversionIndex.create(_apply(default_params(), normalized))
 
+    if identifier == Identifier.RELATIVE_VIGOR_INDEX:
+        from ..john_ehlers.relative_vigor_index import RelativeVigorIndex, default_params
+
+        normalized = {}
+        for key, item in (params or {}).items():
+            name = 'trigger_mode' if key == 'triggerMode' else key
+            if name not in {'length', 'trigger_mode'} or name in normalized:
+                raise ValueError(f'invalid Relative Vigor Index parameter: {key!r}')
+            normalized[name] = item
+        return RelativeVigorIndex(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

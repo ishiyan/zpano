@@ -336,6 +336,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Reversion Index (REVI) indicator.
     REVERSION_INDEX = 183
 
+    # Identifies Ehlers' Relative Vigor Index (RVI) indicator.
+    RELATIVE_VIGOR_INDEX = 184
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
