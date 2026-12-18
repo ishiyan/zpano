@@ -339,6 +339,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Relative Vigor Index (RVI) indicator.
     RELATIVE_VIGOR_INDEX = 184
 
+    # Identifies Ehlers' Continuation Index (CONI) indicator.
+    CONTINUATION_INDEX = 185
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

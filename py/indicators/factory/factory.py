@@ -2637,6 +2637,33 @@ def create_indicator(
             normalized[name] = item
         return RelativeVigorIndex(_apply(default_params(), normalized))
 
+    if identifier == Identifier.CONTINUATION_INDEX:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.continuation_index import ContinuationIndex, default_params
+
+        aliases = {
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        components = {
+            "bar_component": BarComponent,
+            "quote_component": QuoteComponent,
+            "trade_component": TradeComponent,
+        }
+        normalized = {}
+        for key, item in (params or {}).items():
+            name = aliases.get(key, key)
+            if (name not in {"gamma", "order", "length"} and name not in components
+                    or name in normalized or item is None):
+                raise ValueError(f"invalid Continuation Index parameter: {key!r}")
+            if name in components and isinstance(item, int) and not isinstance(item, bool):
+                item = components[name](item)
+            normalized[name] = item
+        return ContinuationIndex(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

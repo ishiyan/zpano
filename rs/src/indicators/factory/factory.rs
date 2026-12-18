@@ -152,6 +152,7 @@ use crate::indicators::john_ehlers::reversion_index::{ReversionIndex, ReversionI
 use crate::indicators::john_ehlers::relative_vigor_index::{
     RelativeVigorIndex, RelativeVigorIndexParams,
 };
+use crate::indicators::john_ehlers::continuation_index::{ContinuationIndex, ContinuationIndexParams};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4260,6 +4261,34 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(RelativeVigorIndex::new(&options)?))
+        }
+        Identifier::ContinuationIndex => {
+            let mut options = ContinuationIndexParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, raw) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = raw
+                        .as_f64()
+                        .ok_or_else(|| format!("Continuation Index parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "gamma" => options.gamma = number,
+                        "order" | "length" => {
+                            if number.fract() != 0.0 || number < 1.0 || number >= usize::MAX as f64 {
+                                return Err(format!("{key} must be a positive integer"));
+                            }
+                            if key == "order" {
+                                options.order = number as usize;
+                            } else {
+                                options.length = number as usize;
+                            }
+                        }
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number)?),
+                        _ => return Err(format!("unknown Continuation Index parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(ContinuationIndex::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

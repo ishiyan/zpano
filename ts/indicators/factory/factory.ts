@@ -200,6 +200,7 @@ import { JackAndJill } from '../john-ehlers/jack-and-jill/jack-and-jill.js';
 import { QuotientTransform } from '../john-ehlers/quotient-transform/quotient-transform.js';
 import { ReversionIndex } from '../john-ehlers/reversion-index/reversion-index.js';
 import { RelativeVigorIndex } from '../john-ehlers/relative-vigor-index/relative-vigor-index.js';
+import { ContinuationIndex } from '../john-ehlers/continuation_index/continuation-index.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -783,6 +784,8 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             return ReversionIndex.fromParams(p as any);
         case IndicatorIdentifier.RelativeVigorIndex:
             return new RelativeVigorIndex(p);
+        case IndicatorIdentifier.ContinuationIndex:
+            return new ContinuationIndex(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

@@ -381,6 +381,8 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     out(1, S.Scalar, R.Signal, P.Own),
   ])],
 
+  [IndicatorIdentifier.ContinuationIndex, desc(IndicatorIdentifier.ContinuationIndex, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume, [out(0, S.Scalar, R.BoundedOscillator, P.Own)])],
+
   // ── joseph granville ───────────────────────────────────────────────────
 
   [IndicatorIdentifier.OnBalanceVolume, desc(IndicatorIdentifier.OnBalanceVolume, 'Joseph Granville', A.Static, I.BarInput, V.AggregateBarVolume, [out(0, S.Scalar, R.VolumeFlow, P.Own)])],

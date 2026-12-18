@@ -63,6 +63,7 @@ import (
 	"zpano/indicators/johnehlers/bandpassindicator"
 	"zpano/indicators/johnehlers/centerofgravityoscillator"
 	"zpano/indicators/johnehlers/combbandpassspectrum"
+	"zpano/indicators/johnehlers/continuationindex"
 	"zpano/indicators/johnehlers/coronasignaltonoiseratio"
 	"zpano/indicators/johnehlers/coronaspectrum"
 	"zpano/indicators/johnehlers/coronaswingposition"
@@ -1644,6 +1645,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return relativevigorindex.NewRelativeVigorIndex(parameters)
+
+	case core.ContinuationIndex:
+		parameters := continuationindex.DefaultParams()
+		allowed := map[string]struct{}{
+			"gamma": {}, "order": {}, "length": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return continuationindex.NewContinuationIndex(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

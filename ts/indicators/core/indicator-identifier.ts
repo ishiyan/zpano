@@ -306,6 +306,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Relative Vigor Index (RVI) indicator. */
     RelativeVigorIndex = 184,
 
+    /** Identifies Ehlers' Continuation Index (CONI) indicator. */
+    ContinuationIndex = 185,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

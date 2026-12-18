@@ -93,6 +93,7 @@ const amd_mod = @import("../john_ehlers/am_detector/am_detector.zig");
 const fmd_mod = @import("../john_ehlers/fm_demodulator/fm_demodulator.zig");
 const revi_mod = @import("../john_ehlers/reversion_index/reversion_index.zig");
 const rvi_mod = @import("../john_ehlers/relative_vigor_index/relative_vigor_index.zig");
+const coni_mod = @import("../john_ehlers/continuation_index/continuation_index.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3462,6 +3463,45 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(rvi_mod.RelativeVigorIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(rvi_mod.RelativeVigorIndex) };
         },
+        .continuation_index => blk: {
+            var options = coni_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const raw = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "gamma")) {
+                    options.gamma = switch (raw) {
+                        .integer => |number| @floatFromInt(number),
+                        .float => |number| number,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    continue;
+                }
+
+                const number = switch (raw) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                if (std.mem.eql(u8, key, "order")) {
+                    options.order = std.math.cast(usize, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "length")) {
+                    options.length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams;
+                } else return FactoryError.InvalidParams;
+            }
+            var instance = coni_mod.ContinuationIndex.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(coni_mod.ContinuationIndex, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(coni_mod.ContinuationIndex) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4275,6 +4315,28 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "ContinuationIndex factory defaults, overrides, and invalid parameters" {
+    const allocator = std.testing.allocator;
+    for ([_][]const u8{ "{}", "{\"gamma\":0,\"length\":1,\"barComponent\":0}" },
+        [_][]const u8{ "coni(0.8, 8, 40)", "coni(0, 8, 1, o)" }) |params, expected|
+    {
+        const result = try create(allocator, .continuation_index, params);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try std.testing.expectEqual(Identifier.continuation_index, metadata.identifier);
+        try std.testing.expectEqualStrings(expected, metadata.mnemonic);
+        try std.testing.expectEqualStrings(expected, metadata.outputs_buf[0].mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"gamma\":-0.1}", "{\"gamma\":1}", "{\"gamma\":false}", "{\"gamma\":null}",
+        "{\"order\":0}", "{\"order\":11}", "{\"order\":1.5}", "{\"order\":true}",
+        "{\"length\":0}", "{\"length\":-1}", "{\"length\":1.5}", "{\"length\":true}", "{\"barComponent\":99}",
+    }) |params| {
+        try std.testing.expectError(FactoryError.InvalidParams, create(allocator, .continuation_index, params));
+    }
+}
 
 test "create relative vigor index and validate its parameters" {
     const allocator = std.testing.allocator;
