@@ -88,6 +88,7 @@ import (
 	"zpano/indicators/johnehlers/griffithsdominantcycle"
 	"zpano/indicators/johnehlers/griffithspredictor"
 	"zpano/indicators/johnehlers/griffithsspectrum"
+	"zpano/indicators/johnehlers/hilberttransformerindicator"
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
@@ -1668,6 +1669,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return evenbettersinewave.NewEvenBetterSinewave(parameters)
+
+	case core.HilbertTransformerIndicator:
+		parameters := hilberttransformerindicator.DefaultParams()
+		allowed := map[string]struct{}{
+			"highpassPeriod": {}, "smoothingPeriod": {}, "quadraturePeriod": {}, "smoothImaginary": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return hilberttransformerindicator.NewHilbertTransformerIndicator(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

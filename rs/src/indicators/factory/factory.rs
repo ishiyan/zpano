@@ -154,6 +154,9 @@ use crate::indicators::john_ehlers::relative_vigor_index::{
 };
 use crate::indicators::john_ehlers::continuation_index::{ContinuationIndex, ContinuationIndexParams};
 use crate::indicators::john_ehlers::even_better_sinewave::{EvenBetterSinewave, EvenBetterSinewaveParams};
+use crate::indicators::john_ehlers::hilbert_transformer_indicator::{
+    HilbertTransformerIndicator, HilbertTransformerIndicatorParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4309,6 +4312,30 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(EvenBetterSinewave::new(&options)?))
+        }
+        Identifier::HilbertTransformerIndicator => {
+            let mut options = HilbertTransformerIndicatorParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || {
+                        value.as_f64()
+                            .ok_or_else(|| format!("Hilbert Transformer Indicator parameter {key} must be numeric"))
+                    };
+                    match key.as_str() {
+                        "highpassPeriod" => options.highpass_period = number()?,
+                        "smoothingPeriod" => options.smoothing_period = number()?,
+                        "quadraturePeriod" => options.quadrature_period = number()?,
+                        "smoothImaginary" => {
+                            options.smooth_imaginary = value.as_bool().ok_or("smoothImaginary must be a boolean")?;
+                        }
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown Hilbert Transformer Indicator parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(HilbertTransformerIndicator::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

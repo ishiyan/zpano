@@ -72,3 +72,4 @@ pub mod reversion_index;
 pub mod relative_vigor_index;
 pub mod continuation_index;
 pub mod even_better_sinewave;
+pub mod hilbert_transformer_indicator;

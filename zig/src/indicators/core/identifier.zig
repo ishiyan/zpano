@@ -223,6 +223,9 @@ pub const Identifier = enum(u8) {
     /// Ehlers' Even Better Sinewave (EBS).
     even_better_sinewave = 186,
 
+    /// Identifies Ehlers' Hilbert Transformer Indicator (HTI).
+    hilbert_transformer_indicator = 187,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -565,6 +568,7 @@ pub const Identifier = enum(u8) {
             .relative_vigor_index => "relativeVigorIndex",
             .continuation_index => "continuationIndex",
             .even_better_sinewave => "evenBetterSinewave",
+            .hilbert_transformer_indicator => "hilbertTransformerIndicator",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -805,6 +809,7 @@ pub const Identifier = enum(u8) {
             .{ "relativeVigorIndex", Identifier.relative_vigor_index },
             .{ "continuationIndex", Identifier.continuation_index },
             .{ "evenBetterSinewave", Identifier.even_better_sinewave },
+            .{ "hilbertTransformerIndicator", Identifier.hilbert_transformer_indicator },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

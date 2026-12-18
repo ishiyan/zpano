@@ -2693,6 +2693,47 @@ def create_indicator(
             normalized[name] = item
         return EvenBetterSinewave(_apply(default_params(), normalized))
 
+    if identifier == Identifier.HILBERT_TRANSFORMER_INDICATOR:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.hilbert_transformer_indicator import (
+            HilbertTransformerIndicator, HilbertTransformerIndicatorParams,
+        )
+
+        aliases = {
+            "highpassPeriod": "highpass_period",
+            "smoothingPeriod": "smoothing_period",
+            "quadraturePeriod": "quadrature_period",
+            "smoothImaginary": "smooth_imaginary",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        components = {
+            "bar_component": BarComponent,
+            "quote_component": QuoteComponent,
+            "trade_component": TradeComponent,
+        }
+        normalized = {}
+        for key, value in (params or {}).items():
+            name = aliases.get(key, key)
+            message = f"invalid Hilbert Transformer Indicator parameter: {key!r}"
+            if name in normalized:
+                raise ValueError(message)
+            if name in components:
+                if not isinstance(value, int) or isinstance(value, bool):
+                    raise ValueError(message)
+                value = components[name](value)
+            elif name == "smooth_imaginary":
+                if not isinstance(value, bool):
+                    raise ValueError(message)
+            elif (name not in {"highpass_period", "smoothing_period", "quadrature_period"}
+                  or not isinstance(value, (int, float)) or isinstance(value, bool)):
+                raise ValueError(message)
+            normalized[name] = value
+        return HilbertTransformerIndicator(HilbertTransformerIndicatorParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

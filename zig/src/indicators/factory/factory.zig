@@ -95,6 +95,7 @@ const revi_mod = @import("../john_ehlers/reversion_index/reversion_index.zig");
 const rvi_mod = @import("../john_ehlers/relative_vigor_index/relative_vigor_index.zig");
 const coni_mod = @import("../john_ehlers/continuation_index/continuation_index.zig");
 const ebs_mod = @import("../john_ehlers/even_better_sinewave/even_better_sinewave.zig");
+const hti_mod = @import("../john_ehlers/hilbert_transformer_indicator/hilbert_transformer_indicator.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3532,6 +3533,40 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const instance = ebs_mod.EvenBetterSinewave.init(options) catch return FactoryError.InvalidParams;
             break :blk createWithParams(ebs_mod.EvenBetterSinewave, allocator, instance);
         },
+        .hilbert_transformer_indicator => blk: {
+            var options = hti_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const value = entry.value_ptr.*;
+                if (std.mem.eql(u8, key, "highpassPeriod")) {
+                    options.highpass_period = getF64(obj, key, std.math.nan(f64));
+                } else if (std.mem.eql(u8, key, "smoothingPeriod")) {
+                    options.smoothing_period = getF64(obj, key, std.math.nan(f64));
+                } else if (std.mem.eql(u8, key, "quadraturePeriod")) {
+                    options.quadrature_period = getF64(obj, key, std.math.nan(f64));
+                } else if (std.mem.eql(u8, key, "smoothImaginary")) {
+                    options.smooth_imaginary = switch (value) {
+                        .bool => |flag| flag,
+                        else => return FactoryError.InvalidParams,
+                    };
+                } else {
+                    const number = switch (value) {
+                        .integer => |number| number,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    if (std.mem.eql(u8, key, "barComponent")) {
+                        options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams;
+                    } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                        options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams;
+                    } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                        options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams;
+                    } else return FactoryError.InvalidParams;
+                }
+            }
+            const instance = hti_mod.HilbertTransformerIndicator.init(options) catch return FactoryError.InvalidParams;
+            break :blk createWithParams(hti_mod.HilbertTransformerIndicator, allocator, instance);
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4345,6 +4380,36 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "HilbertTransformerIndicator factory defaults, overrides, and invalid parameters" {
+    const allocator = std.testing.allocator;
+    const id = Identifier.hilbert_transformer_indicator;
+    try std.testing.expectEqualStrings("hilbertTransformerIndicator", id.asStr());
+    try std.testing.expectEqual(id, Identifier.fromStr("hilbertTransformerIndicator").?);
+    const cases = [_]struct { params: []const u8, mnemonic: []const u8, warmup: usize }{
+        .{ .params = "{}", .mnemonic = "hti(48, 20, 10, true)", .warmup = 4 },
+        .{ .params = "{\"smoothingPeriod\":20.5,\"smoothImaginary\":false,\"barComponent\":1}", .mnemonic = "hti(48, 20.5, 10, false, h)", .warmup = 3 },
+    };
+    for (cases) |case| {
+        const result = try create(allocator, id, case.params);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try std.testing.expectEqual(id, metadata.identifier);
+        try std.testing.expectEqualStrings(case.mnemonic, metadata.mnemonic);
+        try std.testing.expectEqual(@as(usize, 2), metadata.outputs_len);
+        for (0..case.warmup + 1) |i| {
+            const output = result.indicator.updateScalar(&.{ .time = @intCast(i), .value = 0 });
+            try std.testing.expectEqual(@as(usize, 2), output.len);
+            try std.testing.expectEqual(i >= case.warmup, result.indicator.isPrimed());
+        }
+    }
+    for ([_][]const u8{
+        "{\"smoothImaginary\":0}", "{\"smoothImaginary\":\"false\"}", "{\"highpassPeriod\":null}", "{\"extra\":5}",
+    }) |params| {
+        try std.testing.expectError(FactoryError.InvalidParams, create(allocator, id, params));
+    }
+}
 
 test "EvenBetterSinewave factory defaults, overrides, and invalid parameters" {
     const allocator = std.testing.allocator;

@@ -431,6 +431,11 @@ _descriptors: dict[Id, Descriptor] = {
         Id.EVEN_BETTER_SINEWAVE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
 
+    Id.HILBERT_TRANSFORMER_INDICATOR: _d(
+        Id.HILBERT_TRANSFORMER_INDICATOR, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

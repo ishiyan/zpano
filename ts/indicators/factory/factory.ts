@@ -202,6 +202,7 @@ import { ReversionIndex } from '../john-ehlers/reversion-index/reversion-index.j
 import { RelativeVigorIndex } from '../john-ehlers/relative-vigor-index/relative-vigor-index.js';
 import { ContinuationIndex } from '../john-ehlers/continuation_index/continuation-index.js';
 import { EvenBetterSinewave } from '../john-ehlers/even-better-sinewave/even-better-sinewave.js';
+import { HilbertTransformerIndicator } from '../john-ehlers/hilbert-transformer-indicator/hilbert-transformer-indicator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -790,6 +791,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
 
         case IndicatorIdentifier.EvenBetterSinewave:
             return new EvenBetterSinewave(p);
+
+        case IndicatorIdentifier.HilbertTransformerIndicator:
+            return new HilbertTransformerIndicator(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

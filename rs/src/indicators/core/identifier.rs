@@ -249,6 +249,9 @@ pub enum Identifier {
     /// Ehlers' Even Better Sinewave (EBS).
     EvenBetterSinewave = 186,
 
+    /// Identifies Ehlers' Hilbert Transformer Indicator (HTI).
+    HilbertTransformerIndicator = 187,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -579,6 +582,7 @@ impl Identifier {
             Self::RelativeVigorIndex => "relativeVigorIndex",
             Self::ContinuationIndex => "continuationIndex",
             Self::EvenBetterSinewave => "evenBetterSinewave",
+            Self::HilbertTransformerIndicator => "hilbertTransformerIndicator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -783,6 +787,7 @@ impl Identifier {
             "relativeVigorIndex" => Some(Self::RelativeVigorIndex),
             "continuationIndex" => Some(Self::ContinuationIndex),
             "evenBetterSinewave" => Some(Self::EvenBetterSinewave),
+            "hilbertTransformerIndicator" => Some(Self::HilbertTransformerIndicator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

@@ -345,6 +345,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Even Better Sinewave (EBS) indicator.
     EVEN_BETTER_SINEWAVE = 186
 
+    # Identifies Ehlers' Hilbert Transformer Indicator (HTI).
+    HILBERT_TRANSFORMER_INDICATOR = 187
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

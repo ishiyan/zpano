@@ -115,6 +115,7 @@ func TestIdentifierString(t *testing.T) {
 		{RelativeVigorIndex, relativeVigorIndex},
 		{ContinuationIndex, continuationIndex},
 		{EvenBetterSinewave, evenBetterSinewave},
+		{HilbertTransformerIndicator, hilbertTransformerIndicator},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -342,6 +343,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{RelativeVigorIndex, true},
 		{ContinuationIndex, true},
 		{EvenBetterSinewave, true},
+		{HilbertTransformerIndicator, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -573,6 +575,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{RelativeVigorIndex, dqs + relativeVigorIndex + dqs, true},
 		{ContinuationIndex, dqs + continuationIndex + dqs, true},
 		{EvenBetterSinewave, dqs + evenBetterSinewave + dqs, true},
+		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -817,6 +820,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{RelativeVigorIndex, dqs + relativeVigorIndex + dqs, true},
 		{ContinuationIndex, dqs + continuationIndex + dqs, true},
 		{EvenBetterSinewave, dqs + evenBetterSinewave + dqs, true},
+		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

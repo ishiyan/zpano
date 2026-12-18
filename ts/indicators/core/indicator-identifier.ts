@@ -312,6 +312,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Even Better Sinewave (EBS) indicator. */
     EvenBetterSinewave = 186,
 
+    /** Identifies Ehlers' Hilbert Transformer Indicator (HTI). */
+    HilbertTransformerIndicator = 187,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */
