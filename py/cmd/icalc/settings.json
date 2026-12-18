@@ -188,5 +188,6 @@
   { "identifier": "fmDemodulator", "params": { "period": 30, "inputMode": "close_open" } },
   { "identifier": "reversionIndex", "params": { "length": 20, "smoothPeriod": 8, "triggerPeriod": 4 } },
   { "identifier": "relativeVigorIndex", "params": { "length": 10, "triggerMode": "fir" } },
-  { "identifier": "continuationIndex", "params": { "gamma": 0.8, "order": 8, "length": 40 } }
+  { "identifier": "continuationIndex", "params": { "gamma": 0.8, "order": 8, "length": 40 } },
+  { "identifier": "evenBetterSinewave", "params": { "duration": 40, "smoothingPeriod": 10 } }
 ]

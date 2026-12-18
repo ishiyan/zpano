@@ -309,6 +309,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Continuation Index (CONI) indicator. */
     ContinuationIndex = 185,
 
+    /** Identifies Ehlers' Even Better Sinewave (EBS) indicator. */
+    EvenBetterSinewave = 186,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

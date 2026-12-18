@@ -320,10 +320,13 @@ const (
 	// ContinuationIndex identifies Ehlers' Continuation Index (CONI) indicator.
 	ContinuationIndex Identifier = 186
 
+	// EvenBetterSinewave identifies Ehlers' Even Better Sinewave (EBS) indicator.
+	EvenBetterSinewave Identifier = 187
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 47
+	OnBalanceVolume Identifier = iota - 48
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -374,7 +377,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 65
+	NewMovingAverage Identifier = iota - 66
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -625,7 +628,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 187
+	last Identifier = 188
 )
 
 const (
@@ -742,6 +745,7 @@ const (
 	reversionIndex                                 = "reversionIndex"
 	relativeVigorIndex                             = "relativeVigorIndex"
 	continuationIndex                              = "continuationIndex"
+	evenBetterSinewave                             = "evenBetterSinewave"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1067,6 +1071,8 @@ func (i Identifier) String() string {
 		return relativeVigorIndex
 	case ContinuationIndex:
 		return continuationIndex
+	case EvenBetterSinewave:
+		return evenBetterSinewave
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1506,6 +1512,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = RelativeVigorIndex
 	case continuationIndex:
 		*i = ContinuationIndex
+	case evenBetterSinewave:
+		*i = EvenBetterSinewave
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

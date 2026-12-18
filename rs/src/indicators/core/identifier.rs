@@ -246,6 +246,8 @@ pub enum Identifier {
     RelativeVigorIndex = 184,
     /// Ehlers' Continuation Index (CONI).
     ContinuationIndex = 185,
+    /// Ehlers' Even Better Sinewave (EBS).
+    EvenBetterSinewave = 186,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -576,6 +578,7 @@ impl Identifier {
             Self::ReversionIndex => "reversionIndex",
             Self::RelativeVigorIndex => "relativeVigorIndex",
             Self::ContinuationIndex => "continuationIndex",
+            Self::EvenBetterSinewave => "evenBetterSinewave",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -779,6 +782,7 @@ impl Identifier {
             "reversionIndex" => Some(Self::ReversionIndex),
             "relativeVigorIndex" => Some(Self::RelativeVigorIndex),
             "continuationIndex" => Some(Self::ContinuationIndex),
+            "evenBetterSinewave" => Some(Self::EvenBetterSinewave),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

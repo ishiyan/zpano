@@ -94,6 +94,7 @@ const fmd_mod = @import("../john_ehlers/fm_demodulator/fm_demodulator.zig");
 const revi_mod = @import("../john_ehlers/reversion_index/reversion_index.zig");
 const rvi_mod = @import("../john_ehlers/relative_vigor_index/relative_vigor_index.zig");
 const coni_mod = @import("../john_ehlers/continuation_index/continuation_index.zig");
+const ebs_mod = @import("../john_ehlers/even_better_sinewave/even_better_sinewave.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3502,6 +3503,35 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(coni_mod.ContinuationIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(coni_mod.ContinuationIndex) };
         },
+        .even_better_sinewave => blk: {
+            var options = ebs_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                if (std.mem.eql(u8, key, "duration")) {
+                    options.duration = getF64(obj, key, std.math.nan(f64));
+                    continue;
+                }
+                if (std.mem.eql(u8, key, "smoothingPeriod")) {
+                    options.smoothing_period = getF64(obj, key, std.math.nan(f64));
+                    continue;
+                }
+
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                if (std.mem.eql(u8, key, "barComponent")) {
+                    options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams;
+                } else return FactoryError.InvalidParams;
+            }
+            const instance = ebs_mod.EvenBetterSinewave.init(options) catch return FactoryError.InvalidParams;
+            break :blk createWithParams(ebs_mod.EvenBetterSinewave, allocator, instance);
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4315,6 +4345,33 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "EvenBetterSinewave factory defaults, overrides, and invalid parameters" {
+    const allocator = std.testing.allocator;
+    const id = Identifier.even_better_sinewave;
+    try std.testing.expectEqualStrings("evenBetterSinewave", id.asStr());
+    try std.testing.expectEqual(id, Identifier.fromStr("evenBetterSinewave").?);
+    const cases = [_]struct { parameters: []const u8, expected: []const u8 }{
+        .{ .parameters = "{}", .expected = "ebs(40, 10)" },
+        .{ .parameters = "{\"duration\":40.5,\"smoothingPeriod\":10.5,\"barComponent\":0}", .expected = "ebs(40.5, 10.5, o)" },
+        .{ .parameters = "{\"smoothingPeriod\":10.5}", .expected = "ebs(40, 10.5)" },
+    };
+    for (cases) |case| {
+        const result = try create(allocator, id, case.parameters);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try std.testing.expectEqual(id, metadata.identifier);
+        try std.testing.expectEqualStrings(case.expected, metadata.mnemonic);
+        try std.testing.expectEqualStrings(case.expected, metadata.outputs_buf[0].mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"duration\":4}", "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":false}",
+        "{\"duration\":null}", "{\"duration\":1e300}", "{\"tradeComponent\":99}",
+    }) |params| {
+        try std.testing.expectError(FactoryError.InvalidParams, create(allocator, id, params));
+    }
+}
 
 test "ContinuationIndex factory defaults, overrides, and invalid parameters" {
     const allocator = std.testing.allocator;

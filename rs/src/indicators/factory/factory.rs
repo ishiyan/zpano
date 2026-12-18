@@ -153,6 +153,7 @@ use crate::indicators::john_ehlers::relative_vigor_index::{
     RelativeVigorIndex, RelativeVigorIndexParams,
 };
 use crate::indicators::john_ehlers::continuation_index::{ContinuationIndex, ContinuationIndexParams};
+use crate::indicators::john_ehlers::even_better_sinewave::{EvenBetterSinewave, EvenBetterSinewaveParams};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4289,6 +4290,25 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(ContinuationIndex::new(&options)?))
+        }
+        Identifier::EvenBetterSinewave => {
+            let mut options = EvenBetterSinewaveParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, raw) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = raw
+                        .as_f64()
+                        .ok_or_else(|| format!("Even Better Sinewave parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "duration" => options.duration = number,
+                        "smoothingPeriod" => options.smoothing_period = number,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number)?),
+                        _ => return Err(format!("unknown Even Better Sinewave parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(EvenBetterSinewave::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

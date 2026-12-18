@@ -220,6 +220,8 @@ pub const Identifier = enum(u8) {
     relative_vigor_index = 184,
     /// Ehlers' Continuation Index (CONI).
     continuation_index = 185,
+    /// Ehlers' Even Better Sinewave (EBS).
+    even_better_sinewave = 186,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -562,6 +564,7 @@ pub const Identifier = enum(u8) {
             .reversion_index => "reversionIndex",
             .relative_vigor_index => "relativeVigorIndex",
             .continuation_index => "continuationIndex",
+            .even_better_sinewave => "evenBetterSinewave",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -801,6 +804,7 @@ pub const Identifier = enum(u8) {
             .{ "reversionIndex", Identifier.reversion_index },
             .{ "relativeVigorIndex", Identifier.relative_vigor_index },
             .{ "continuationIndex", Identifier.continuation_index },
+            .{ "evenBetterSinewave", Identifier.even_better_sinewave },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

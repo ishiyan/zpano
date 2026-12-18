@@ -2664,6 +2664,35 @@ def create_indicator(
             normalized[name] = item
         return ContinuationIndex(_apply(default_params(), normalized))
 
+    if identifier == Identifier.EVEN_BETTER_SINEWAVE:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.even_better_sinewave import EvenBetterSinewave, default_params
+
+        aliases = {
+            "smoothingPeriod": "smoothing_period",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        components = {
+            "bar_component": BarComponent,
+            "quote_component": QuoteComponent,
+            "trade_component": TradeComponent,
+        }
+        normalized = {}
+        for key, item in (params or {}).items():
+            name = aliases.get(key, key)
+            if name in normalized or item is None or isinstance(item, bool):
+                raise ValueError(f"invalid Even Better Sinewave parameter: {key!r}")
+            if name in components:
+                item = components[name](item)
+            elif name not in {"duration", "smoothing_period"} or not isinstance(item, (int, float)):
+                raise ValueError(f"invalid Even Better Sinewave parameter: {key!r}")
+            normalized[name] = item
+        return EvenBetterSinewave(_apply(default_params(), normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

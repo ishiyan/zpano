@@ -152,6 +152,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'reversionIndex': Identifier.REVERSION_INDEX,
     'relativeVigorIndex': Identifier.RELATIVE_VIGOR_INDEX,
     'continuationIndex': Identifier.CONTINUATION_INDEX,
+    'evenBetterSinewave': Identifier.EVEN_BETTER_SINEWAVE,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

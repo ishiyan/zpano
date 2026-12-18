@@ -342,6 +342,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Continuation Index (CONI) indicator.
     CONTINUATION_INDEX = 185
 
+    # Identifies Ehlers' Even Better Sinewave (EBS) indicator.
+    EVEN_BETTER_SINEWAVE = 186
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

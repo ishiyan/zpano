@@ -80,6 +80,7 @@ import (
 	"zpano/indicators/johnehlers/dominantcycle"
 	"zpano/indicators/johnehlers/elegantoscillator"
 	"zpano/indicators/johnehlers/empiricalmodedecomposition"
+	"zpano/indicators/johnehlers/evenbettersinewave"
 	"zpano/indicators/johnehlers/filterbankspectrum"
 	"zpano/indicators/johnehlers/fmdemodulator"
 	"zpano/indicators/johnehlers/fourierseriesanalysis"
@@ -1656,6 +1657,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return continuationindex.NewContinuationIndex(parameters)
+
+	case core.EvenBetterSinewave:
+		parameters := evenbettersinewave.DefaultParams()
+		allowed := map[string]struct{}{
+			"duration": {}, "smoothingPeriod": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return evenbettersinewave.NewEvenBetterSinewave(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 
