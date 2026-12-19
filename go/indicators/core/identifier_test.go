@@ -116,6 +116,7 @@ func TestIdentifierString(t *testing.T) {
 		{ContinuationIndex, continuationIndex},
 		{EvenBetterSinewave, evenBetterSinewave},
 		{HilbertTransformerIndicator, hilbertTransformerIndicator},
+		{MesaStochastic, mesaStochastic},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -344,6 +345,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{ContinuationIndex, true},
 		{EvenBetterSinewave, true},
 		{HilbertTransformerIndicator, true},
+		{MesaStochastic, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -576,6 +578,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{ContinuationIndex, dqs + continuationIndex + dqs, true},
 		{EvenBetterSinewave, dqs + evenBetterSinewave + dqs, true},
 		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
+		{MesaStochastic, dqs + mesaStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -821,6 +824,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{ContinuationIndex, dqs + continuationIndex + dqs, true},
 		{EvenBetterSinewave, dqs + evenBetterSinewave + dqs, true},
 		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
+		{MesaStochastic, dqs + mesaStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

@@ -348,6 +348,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Hilbert Transformer Indicator (HTI).
     HILBERT_TRANSFORMER_INDICATOR = 187
 
+    # Identifies Ehlers' MESA Stochastic (MESTO) indicator.
+    MESA_STOCHASTIC = 188
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

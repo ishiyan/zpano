@@ -96,6 +96,7 @@ const rvi_mod = @import("../john_ehlers/relative_vigor_index/relative_vigor_inde
 const coni_mod = @import("../john_ehlers/continuation_index/continuation_index.zig");
 const ebs_mod = @import("../john_ehlers/even_better_sinewave/even_better_sinewave.zig");
 const hti_mod = @import("../john_ehlers/hilbert_transformer_indicator/hilbert_transformer_indicator.zig");
+const mesto_mod = @import("../john_ehlers/mesa_stochastic/mesa_stochastic.zig");
 const bpi_mod = @import("../john_ehlers/band_pass_indicator/band_pass_indicator.zig");
 const dccl_mod = @import("../john_ehlers/decycler/decycler.zig");
 const dcclosc_mod = @import("../john_ehlers/decycler_oscillator/decycler_oscillator.zig");
@@ -3568,6 +3569,42 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const instance = hti_mod.HilbertTransformerIndicator.init(options) catch return FactoryError.InvalidParams;
             break :blk createWithParams(hti_mod.HilbertTransformerIndicator, allocator, instance);
         },
+        .mesa_stochastic => blk: {
+            var options = mesto_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                if (std.mem.eql(u8, key, "shortestCyclePeriod")) {
+                    options.shortest_cycle_period = getF64(obj, key, std.math.nan(f64));
+                    continue;
+                }
+                if (std.mem.eql(u8, key, "longestCyclePeriod")) {
+                    options.longest_cycle_period = getF64(obj, key, std.math.nan(f64));
+                    continue;
+                }
+
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                if (std.mem.eql(u8, key, "length")) {
+                    options.length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "barComponent")) {
+                    options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "quoteComponent")) {
+                    options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams;
+                } else if (std.mem.eql(u8, key, "tradeComponent")) {
+                    options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams;
+                } else return FactoryError.InvalidParams;
+            }
+            var instance = mesto_mod.MesaStochastic.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(mesto_mod.MesaStochastic, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(mesto_mod.MesaStochastic) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4381,6 +4418,40 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "MesaStochastic factory defaults, overrides, and invalid parameters" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.mesa_stochastic;
+    try testing.expectEqualStrings("mesaStochastic", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("mesaStochastic").?);
+    for ([_]struct { params: []const u8, mnemonic: []const u8, warmup: usize }{
+        .{ .params = "{}", .mnemonic = "mesto(20, 10, 48)", .warmup = 25 },
+        .{
+            .params = "{\"length\":5,\"shortestCyclePeriod\":10.5,\"longestCyclePeriod\":60,\"barComponent\":0}",
+            .mnemonic = "mesto(5, 10.5, 60, o)",
+            .warmup = 10,
+        },
+    }) |case| {
+        const result = try create(allocator, id, case.params);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try testing.expectEqual(id, metadata.identifier);
+        try testing.expectEqualStrings(case.mnemonic, metadata.mnemonic);
+        try testing.expectEqual(@as(usize, 1), metadata.outputs_len);
+        for (0..case.warmup + 1) |index| {
+            const output = result.indicator.updateScalar(&.{ .time = @intCast(index), .value = 0 });
+            try testing.expectEqual(@as(usize, 1), output.len);
+            try testing.expectEqual(index >= case.warmup, result.indicator.isPrimed());
+        }
+    }
+    for ([_][]const u8{
+        "{\"length\":2.5}", "{\"length\":true}", "{\"shortestCyclePeriod\":null}", "{\"extra\":5}",
+    }) |params| {
+        try testing.expectError(FactoryError.InvalidParams, create(allocator, id, params));
+    }
+}
 
 test "HilbertTransformerIndicator factory defaults, overrides, and invalid parameters" {
     const allocator = std.testing.allocator;

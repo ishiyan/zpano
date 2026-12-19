@@ -2734,6 +2734,38 @@ def create_indicator(
             normalized[name] = value
         return HilbertTransformerIndicator(HilbertTransformerIndicatorParams(**normalized))
 
+    if identifier == Identifier.MESA_STOCHASTIC:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.mesa_stochastic import MesaStochastic, MesaStochasticParams
+
+        aliases = {
+            "shortestCyclePeriod": "shortest_cycle_period",
+            "longestCyclePeriod": "longest_cycle_period",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        components = {
+            "bar_component": BarComponent,
+            "quote_component": QuoteComponent,
+            "trade_component": TradeComponent,
+        }
+        normalized = {}
+        for key, value in (params or {}).items():
+            name = aliases.get(key, key)
+            if name in normalized:
+                raise ValueError(f"duplicate MESA Stochastic parameter: {key!r}")
+            if name in components:
+                if not isinstance(value, int) or isinstance(value, bool):
+                    raise ValueError(f"invalid MESA Stochastic component: {key!r}")
+                value = components[name](value)
+            elif name not in {"length", "shortest_cycle_period", "longest_cycle_period"}:
+                raise ValueError(f"unknown MESA Stochastic parameter: {key!r}")
+            normalized[name] = value
+        return MesaStochastic(MesaStochasticParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

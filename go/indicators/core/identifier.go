@@ -326,10 +326,13 @@ const (
 	// HilbertTransformerIndicator identifies Ehlers' Hilbert Transformer Indicator (HTI).
 	HilbertTransformerIndicator Identifier = 188
 
+	// MesaStochastic identifies Ehlers' MESA Stochastic (MESTO) indicator.
+	MesaStochastic Identifier = 189
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 49
+	OnBalanceVolume Identifier = iota - 50
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -380,7 +383,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 67
+	NewMovingAverage Identifier = iota - 68
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -631,7 +634,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 189
+	last Identifier = 190
 )
 
 const (
@@ -750,6 +753,7 @@ const (
 	continuationIndex                              = "continuationIndex"
 	evenBetterSinewave                             = "evenBetterSinewave"
 	hilbertTransformerIndicator                    = "hilbertTransformerIndicator"
+	mesaStochastic                                 = "mesaStochastic"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1079,6 +1083,8 @@ func (i Identifier) String() string {
 		return evenBetterSinewave
 	case HilbertTransformerIndicator:
 		return hilbertTransformerIndicator
+	case MesaStochastic:
+		return mesaStochastic
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1522,6 +1528,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = EvenBetterSinewave
 	case hilbertTransformerIndicator:
 		*i = HilbertTransformerIndicator
+	case mesaStochastic:
+		*i = MesaStochastic
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

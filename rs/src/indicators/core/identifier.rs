@@ -252,6 +252,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Hilbert Transformer Indicator (HTI).
     HilbertTransformerIndicator = 187,
 
+    /// Identifies Ehlers' MESA Stochastic (MESTO) indicator.
+    MesaStochastic = 188,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -583,6 +586,7 @@ impl Identifier {
             Self::ContinuationIndex => "continuationIndex",
             Self::EvenBetterSinewave => "evenBetterSinewave",
             Self::HilbertTransformerIndicator => "hilbertTransformerIndicator",
+            Self::MesaStochastic => "mesaStochastic",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -788,6 +792,7 @@ impl Identifier {
             "continuationIndex" => Some(Self::ContinuationIndex),
             "evenBetterSinewave" => Some(Self::EvenBetterSinewave),
             "hilbertTransformerIndicator" => Some(Self::HilbertTransformerIndicator),
+            "mesaStochastic" => Some(Self::MesaStochastic),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

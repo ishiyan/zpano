@@ -226,6 +226,9 @@ pub const Identifier = enum(u8) {
     /// Identifies Ehlers' Hilbert Transformer Indicator (HTI).
     hilbert_transformer_indicator = 187,
 
+    /// Identifies Ehlers' MESA Stochastic (MESTO) indicator.
+    mesa_stochastic = 188,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -569,6 +572,7 @@ pub const Identifier = enum(u8) {
             .continuation_index => "continuationIndex",
             .even_better_sinewave => "evenBetterSinewave",
             .hilbert_transformer_indicator => "hilbertTransformerIndicator",
+            .mesa_stochastic => "mesaStochastic",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -810,6 +814,7 @@ pub const Identifier = enum(u8) {
             .{ "continuationIndex", Identifier.continuation_index },
             .{ "evenBetterSinewave", Identifier.even_better_sinewave },
             .{ "hilbertTransformerIndicator", Identifier.hilbert_transformer_indicator },
+            .{ "mesaStochastic", Identifier.mesa_stochastic },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

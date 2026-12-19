@@ -315,6 +315,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Hilbert Transformer Indicator (HTI). */
     HilbertTransformerIndicator = 187,
 
+    /** Identifies Ehlers' __MESA Stochastic__ (MESTO) indicator. */
+    MesaStochastic = 188,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

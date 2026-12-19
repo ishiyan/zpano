@@ -76,13 +76,15 @@ pub fn mnemonic(buffer: []u8, params: RoofingFilterParams) Error![]const u8 {
         params.trade_component orelse trade_component.default_trade_component,
     );
     const zm_tag: []const u8 = if (params.zero_mean) "zm" else "";
-    return std.fmt.bufPrint(buffer, "roof{d}hp{s}({d}, {d}{s})", .{
+    const arguments = .{
         params.highpass_poles,
         zm_tag,
         normalizeZero(params.shortest_cycle_period),
         normalizeZero(params.longest_cycle_period),
         suffix,
-    }) catch return error.MnemonicTooLong;
+    };
+    return std.fmt.bufPrint(buffer, "roof{d}hp{s}({d}, {d}{s})", arguments) catch
+        std.fmt.bufPrint(buffer, "roof{d}hp{s}({e}, {e}{s})", arguments) catch error.MnemonicTooLong;
 }
 
 pub const formatMnemonic = mnemonic;
