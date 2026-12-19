@@ -390,6 +390,8 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     [out(0, S.Scalar, R.Oscillator, P.Own)])],
   [IndicatorIdentifier.SwissArmyKnife, desc(IndicatorIdentifier.SwissArmyKnife, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume,
     [out(0, S.Scalar, R.Oscillator, P.Own)])],
+  [IndicatorIdentifier.FisherAdaptiveRelativeStrengthIndex, desc(IndicatorIdentifier.FisherAdaptiveRelativeStrengthIndex, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume,
+    [out(0, S.Scalar, R.BoundedOscillator, P.Own), out(1, S.Scalar, R.CyclePeriod, P.Own), out(2, S.Scalar, R.CyclePeriod, P.Own)])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

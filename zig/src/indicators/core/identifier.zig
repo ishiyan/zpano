@@ -229,6 +229,8 @@ pub const Identifier = enum(u8) {
     /// Identifies Ehlers' MESA Stochastic (MESTO) indicator.
     mesa_stochastic = 188,
     swiss_army_knife = 189,
+    /// Ehlers' Fisher Adaptive Relative Strength Index (FARSI).
+    fisher_adaptive_relative_strength_index = 190,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -575,6 +577,7 @@ pub const Identifier = enum(u8) {
             .hilbert_transformer_indicator => "hilbertTransformerIndicator",
             .mesa_stochastic => "mesaStochastic",
             .swiss_army_knife => "swissArmyKnife",
+            .fisher_adaptive_relative_strength_index => "fisherAdaptiveRelativeStrengthIndex",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -818,6 +821,7 @@ pub const Identifier = enum(u8) {
             .{ "hilbertTransformerIndicator", Identifier.hilbert_transformer_indicator },
             .{ "mesaStochastic", Identifier.mesa_stochastic },
             .{ "swissArmyKnife", Identifier.swiss_army_knife },
+            .{ "fisherAdaptiveRelativeStrengthIndex", Identifier.fisher_adaptive_relative_strength_index },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

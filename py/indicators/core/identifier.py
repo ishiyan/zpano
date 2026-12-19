@@ -354,6 +354,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Swiss Army Knife (SAKN).
     SWISS_ARMY_KNIFE = 189
 
+    # Identifies Ehlers' Fisher Adaptive Relative Strength Index (FARSI).
+    FISHER_ADAPTIVE_RELATIVE_STRENGTH_INDEX = 190
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

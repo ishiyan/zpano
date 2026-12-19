@@ -306,6 +306,11 @@ pub const descriptors = [_]Descriptor{
     } },
     .{ .identifier = .mesa_stochastic, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .oscillator, .pane = .own }} },
     .{ .identifier = .swiss_army_knife, .family = "John Ehlers", .adaptivity = .static_, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .oscillator, .pane = .own }} },
+    .{ .identifier = .fisher_adaptive_relative_strength_index, .family = "John Ehlers", .adaptivity = .adaptive, .input_requirement = .scalar_input, .volume_usage = .no_volume, .outputs = &[_]OD{
+        .{ .kind = 1, .shape = .scalar, .role = .bounded_oscillator, .pane = .own },
+        .{ .kind = 2, .shape = .scalar, .role = .cycle_period, .pane = .own },
+        .{ .kind = 3, .shape = .scalar, .role = .cycle_period, .pane = .own },
+    } },
 
     // ── joseph granville ──────────────────────────────────────────────────────────
     .{ .identifier = .on_balance_volume, .family = "Joseph Granville", .adaptivity = .static_, .input_requirement = .bar_input, .volume_usage = .aggregate_bar_volume, .outputs = &[_]OD{.{ .kind = 1, .shape = .scalar, .role = .volume_flow, .pane = .own }} },

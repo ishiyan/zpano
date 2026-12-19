@@ -156,6 +156,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'hilbertTransformerIndicator': Identifier.HILBERT_TRANSFORMER_INDICATOR,
     'mesaStochastic': Identifier.MESA_STOCHASTIC,
     'swissArmyKnife': Identifier.SWISS_ARMY_KNIFE,
+    'fisherAdaptiveRelativeStrengthIndex': Identifier.FISHER_ADAPTIVE_RELATIVE_STRENGTH_INDEX,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

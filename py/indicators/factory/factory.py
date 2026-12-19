@@ -2797,6 +2797,28 @@ def create_indicator(
             normalized[name] = value
         return SwissArmyKnife(SwissArmyKnifeParams(**normalized))
 
+    if identifier == Identifier.FISHER_ADAPTIVE_RELATIVE_STRENGTH_INDEX:
+        from ..john_ehlers.fisher_adaptive_relative_strength_index import (
+            FisherAdaptiveRelativeStrengthIndex, FisherAdaptiveRelativeStrengthIndexParams,
+        )
+
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "averagingLength": "averaging_length", "highpassPeriod": "highpass_period",
+            "smoothingPeriod": "smoothing_period", "barComponent": "bar_component",
+            "quoteComponent": "quote_component", "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(FisherAdaptiveRelativeStrengthIndexParams)}
+        normalized = {}
+        for key, value in (params or {}).items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate FARSI parameter: {key!r}")
+            if name.endswith("_component") and (not isinstance(value, int) or isinstance(value, bool)):
+                raise ValueError(f"invalid FARSI component: {key!r}")
+            normalized[name] = value
+        return FisherAdaptiveRelativeStrengthIndex(FisherAdaptiveRelativeStrengthIndexParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

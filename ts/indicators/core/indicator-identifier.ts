@@ -321,6 +321,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Swiss Army Knife (SAKN). */
     SwissArmyKnife = 189,
 
+    /** Identifies Ehlers' Fisher Adaptive Relative Strength Index (FARSI). */
+    FisherAdaptiveRelativeStrengthIndex = 190,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

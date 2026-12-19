@@ -118,6 +118,7 @@ func TestIdentifierString(t *testing.T) {
 		{HilbertTransformerIndicator, hilbertTransformerIndicator},
 		{MesaStochastic, mesaStochastic},
 		{SwissArmyKnife, swissArmyKnife},
+		{FisherAdaptiveRelativeStrengthIndex, fisherAdaptiveRelativeStrengthIndex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -348,6 +349,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{HilbertTransformerIndicator, true},
 		{MesaStochastic, true},
 		{SwissArmyKnife, true},
+		{FisherAdaptiveRelativeStrengthIndex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -582,6 +584,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
 		{MesaStochastic, dqs + mesaStochastic + dqs, true},
 		{SwissArmyKnife, dqs + swissArmyKnife + dqs, true},
+		{FisherAdaptiveRelativeStrengthIndex, dqs + fisherAdaptiveRelativeStrengthIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -829,6 +832,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
 		{MesaStochastic, dqs + mesaStochastic + dqs, true},
 		{SwissArmyKnife, dqs + swissArmyKnife + dqs, true},
+		{FisherAdaptiveRelativeStrengthIndex, dqs + fisherAdaptiveRelativeStrengthIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

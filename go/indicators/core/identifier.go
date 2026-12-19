@@ -332,10 +332,13 @@ const (
 	// SwissArmyKnife identifies Ehlers' Swiss Army Knife (SAKN) indicator.
 	SwissArmyKnife Identifier = 190
 
+	// FisherAdaptiveRelativeStrengthIndex identifies Ehlers' FARSI indicator.
+	FisherAdaptiveRelativeStrengthIndex Identifier = 191
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 51
+	OnBalanceVolume Identifier = iota - 52
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -386,7 +389,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 69
+	NewMovingAverage Identifier = iota - 70
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -637,7 +640,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 191
+	last Identifier = 192
 )
 
 const (
@@ -758,6 +761,7 @@ const (
 	hilbertTransformerIndicator                    = "hilbertTransformerIndicator"
 	mesaStochastic                                 = "mesaStochastic"
 	swissArmyKnife                                 = "swissArmyKnife"
+	fisherAdaptiveRelativeStrengthIndex            = "fisherAdaptiveRelativeStrengthIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1091,6 +1095,8 @@ func (i Identifier) String() string {
 		return mesaStochastic
 	case SwissArmyKnife:
 		return swissArmyKnife
+	case FisherAdaptiveRelativeStrengthIndex:
+		return fisherAdaptiveRelativeStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1538,6 +1544,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = MesaStochastic
 	case swissArmyKnife:
 		*i = SwissArmyKnife
+	case fisherAdaptiveRelativeStrengthIndex:
+		*i = FisherAdaptiveRelativeStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -754,6 +754,16 @@ var descriptors = map[Identifier]Descriptor{
 		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own}},
 	},
 
+	FisherAdaptiveRelativeStrengthIndex: {
+		Identifier: FisherAdaptiveRelativeStrengthIndex, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
+			{Kind: 2 /* DominantCycle */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+			{Kind: 3 /* LookbackLength */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

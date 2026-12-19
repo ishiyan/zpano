@@ -82,6 +82,7 @@ import (
 	"zpano/indicators/johnehlers/empiricalmodedecomposition"
 	"zpano/indicators/johnehlers/evenbettersinewave"
 	"zpano/indicators/johnehlers/filterbankspectrum"
+	"zpano/indicators/johnehlers/fisheradaptiverelativestrengthindex"
 	"zpano/indicators/johnehlers/fmdemodulator"
 	"zpano/indicators/johnehlers/fourierseriesanalysis"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
@@ -1704,6 +1705,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return swissarmyknife.NewSwissArmyKnife(parameters)
+
+	case core.FisherAdaptiveRelativeStrengthIndex:
+		parameters := fisheradaptiverelativestrengthindex.DefaultParams()
+		allowed := map[string]struct{}{
+			"minPeriod": {}, "maxPeriod": {}, "averagingLength": {}, "highpassPeriod": {}, "smoothingPeriod": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return fisheradaptiverelativestrengthindex.NewFisherAdaptiveRelativeStrengthIndex(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

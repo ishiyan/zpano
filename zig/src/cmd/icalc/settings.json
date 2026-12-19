@@ -192,5 +192,6 @@
   { "identifier": "evenBetterSinewave", "params": { "duration": 40, "smoothingPeriod": 10 } },
   { "identifier": "hilbertTransformerIndicator", "params": { "highpassPeriod": 48, "smoothingPeriod": 20, "quadraturePeriod": 10, "smoothImaginary": true } },
   { "identifier": "mesaStochastic", "params": { "length": 20, "shortestCyclePeriod": 10, "longestCyclePeriod": 48 } },
-  { "identifier": "swissArmyKnife", "params": { "filterType": "BP", "n": 0, "period": 20, "delta": 0.1 } }
+  { "identifier": "swissArmyKnife", "params": { "filterType": "BP", "n": 0, "period": 20, "delta": 0.1 } },
+  { "identifier": "fisherAdaptiveRelativeStrengthIndex", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } }
 ]

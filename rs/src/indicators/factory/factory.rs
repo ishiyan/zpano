@@ -161,6 +161,9 @@ use crate::indicators::john_ehlers::mesa_stochastic::{MesaStochastic, MesaStocha
 use crate::indicators::john_ehlers::swiss_army_knife::{
     SwissArmyKnife, SwissArmyKnifeFilterType, SwissArmyKnifeParams,
 };
+use crate::indicators::john_ehlers::fisher_adaptive_relative_strength_index::{
+    FisherAdaptiveRelativeStrengthIndex, FisherAdaptiveRelativeStrengthIndexParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4389,6 +4392,27 @@ pub fn create_indicator(
             }
             Ok(Box::new(SwissArmyKnife::new(&options)?))
         }
+        Identifier::FisherAdaptiveRelativeStrengthIndex => {
+            let mut options = FisherAdaptiveRelativeStrengthIndexParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("FARSI parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number()?)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number()?)?,
+                        "averagingLength" => options.averaging_length = lvt_usize(number()?)?,
+                        "highpassPeriod" => options.highpass_period = number()?,
+                        "smoothingPeriod" => options.smoothing_period = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown FARSI parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(FisherAdaptiveRelativeStrengthIndex::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5415,6 +5439,29 @@ Ok(Box::new(LarsVonThienenZeroLagExponentialMovingAverage::new(&p)?))},
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fisher_adaptive_relative_strength_index_factory_defaults_and_overrides() {
+        let id = Identifier::FisherAdaptiveRelativeStrengthIndex;
+        assert_eq!(id.as_str(), "fisherAdaptiveRelativeStrengthIndex");
+        assert_eq!(Identifier::from_str(id.as_str()), Some(id));
+        assert_eq!(
+            create_indicator(id, "{}").unwrap().metadata().mnemonic,
+            "farsi(10, 48, 3, 48, 10)",
+        );
+        let custom = create_indicator(id, r#"{"averagingLength":0,"smoothingPeriod":10.5}"#).unwrap();
+        let meta = custom.metadata();
+        assert_eq!(meta.mnemonic, "farsi(10, 48, 0, 48, 10.5)");
+        assert_eq!(meta.outputs.len(), 3);
+        for input in [
+            r#"{"minPeriod":5}"#, r#"{"maxPeriod":9}"#, r#"{"averagingLength":1}"#,
+            r#"{"averagingLength":true}"#, r#"{"highpassPeriod":4}"#, r#"{"highpassPeriod":1e308}"#,
+            r#"{"smoothingPeriod":1}"#, r#"{"smoothingPeriod":null}"#, r#"{"barComponent":99}"#,
+            r#"{"unknown":1}"#,
+        ] {
+            assert!(create_indicator(id, input).is_err(), "accepted {input}");
+        }
+    }
 
     #[test]
     fn test_create_sma_default() {
