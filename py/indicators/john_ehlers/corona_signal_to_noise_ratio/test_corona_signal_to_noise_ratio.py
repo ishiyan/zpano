@@ -167,7 +167,6 @@ class TestCoronaSignalToNoiseRatio(unittest.TestCase):
             self.assertEqual(inst.metadata().mnemonic, expected)
             self.assertEqual(corona_signal_to_noise_ratio_mnemonic(p), expected)
 
-        # Scalar, Quote, and Trade adapters pass zero range without raising.
         base_time = datetime.datetime(2020, 1, 1)
         bar_ind = CoronaSignalToNoiseRatio()
         scalar_ind = CoronaSignalToNoiseRatio()
@@ -186,12 +185,58 @@ class TestCoronaSignalToNoiseRatio(unittest.TestCase):
             self.assertEqual(len(out_scalar), 2)
             self.assertEqual(len(out_quote), 2)
             self.assertEqual(len(out_trade), 2)
+            _assert_close(self, out_trade[1].value, out_scalar[1].value, "default trade vs scalar")
         self.assertEqual(scalar_ind.update_scalar(Scalar(base_time, 100.0))[1].value, 11.0)
 
         from_factory = create_indicator(
             Identifier.CORONA_SIGNAL_TO_NOISE_RATIO, {"min_parameter_value": 0.0}
         )
         self.assertEqual(from_factory.metadata().mnemonic, "csnr(50, 20, 0, 11, 30)")
+
+    def test_entity_range_sources(self):
+        scalar_ind = create_indicator(
+            Identifier.CORONA_SIGNAL_TO_NOISE_RATIO, {"use_previous_value_for_range": True}
+        )
+        trade_ind = CoronaSignalToNoiseRatio(CoronaSignalToNoiseRatioParams(
+            trade_component=TradeComponent.VOLUME, use_previous_value_for_range=True,
+        ))
+        quote_ind = CoronaSignalToNoiseRatio(CoronaSignalToNoiseRatioParams(
+            quote_component=QuoteComponent.ASK, use_previous_value_for_range=True,
+        ))
+        change_ind = CoronaSignalToNoiseRatio()
+        spread_ind = CoronaSignalToNoiseRatio()
+        self.assertEqual(scalar_ind.metadata().mnemonic, "csnr(50, 20, 1, 11, 30, range=previous_difference)")
+        self.assertEqual(scalar_ind.metadata().outputs[1].mnemonic, "csnr-snr(30, range=previous_difference)")
+
+        base_time = datetime.datetime(2020, 1, 1)
+        for _ in range(2):
+            previous = 0.0
+            for i in range(40):
+                time = base_time + datetime.timedelta(minutes=i)
+                price = 100.0 + 2.0 * math.sin(2.0 * math.pi * i / 20.0) + 4.0 * (i % 2)
+                if i == 18:
+                    price = math.nan
+                elif i == 19:
+                    price = previous
+                bar_range = abs(price - previous) if i > 0 else 0.0
+                if not math.isnan(price):
+                    previous = price
+
+                change = change_ind.update(price, time, bar_range=bar_range)
+                spread = spread_ind.update(price, time, bar_range=6.0)
+                for actual, expected in (
+                    (scalar_ind.update_scalar(Scalar(time, price)), change),
+                    (trade_ind.update_trade(Trade(time, 1.0, price)), change),
+                    (quote_ind.update_quote(Quote(time, price - 6.0, price, 1.0, 1.0)), spread),
+                ):
+                    _assert_close(self, actual[1].value, expected.signal_to_noise_ratio, "mapped SNR")
+                    self.assertEqual(actual[0].values, expected.heatmap.values)
+
+            for indicator in (scalar_ind, trade_ind, quote_ind, change_ind, spread_ind):
+                indicator.reset()
+
+        with self.assertRaises(ValueError):
+            quote_ind.update_quote(Quote(base_time, 101.0, 100.0, 1.0, 1.0))
 
     def test_validation(self):
         invalid_cases = (

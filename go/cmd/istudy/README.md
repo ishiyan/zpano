@@ -299,6 +299,28 @@ When no overrides are supplied, `istudy` uses `core.DescriptorOf(identifier)` to
 }
 ```
 
+### 3. Corona Heatmaps from Minute Closes
+
+For CSV rows formatted as `time;price;volume`, use `trade` input. Each
+indicator publishes a heatmap at output index `0`. With minute closes,
+`usePreviousValueForRange` gives Corona SNR a noise input based on the
+absolute price change since the previous accepted close.
+
+```json
+{
+  "data": { "file": "minute-closes.csv", "type": "trade" },
+  "indicators": [
+    { "identifier": "coronaSpectrum" },
+    {
+      "identifier": "coronaSignalToNoiseRatio",
+      "params": { "usePreviousValueForRange": true }
+    },
+    { "identifier": "coronaSwingPosition" },
+    { "identifier": "coronaTrendVigor" }
+  ]
+}
+```
+
 ### Time-Zone Regression Checks
 
 The shared cases in `testdata/istudy/timezones.json` run in all five native test suites. After building the CLIs and TypeScript, run the end-to-end comparison from the repository root:

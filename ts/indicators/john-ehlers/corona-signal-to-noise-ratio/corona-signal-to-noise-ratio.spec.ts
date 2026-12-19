@@ -208,19 +208,65 @@ describe('CoronaSignalToNoiseRatio', () => {
             const s = new Scalar();
             s.time = barTime;
             s.value = price;
-            const outScalar = scalarInd.updateScalar(s) as unknown[];
+            const outScalar = scalarInd.updateScalar(s) as [Heatmap, Scalar];
             const outQuote = quoteInd.updateQuote(new Quote({ time: barTime, bidPrice: price - 0.5, askPrice: price + 0.5, bidSize: 10, askSize: 10 })) as unknown[];
-            const outTrade = tradeInd.updateTrade(new Trade({ time: barTime, price, volume: 10 })) as unknown[];
+            const outTrade = tradeInd.updateTrade(new Trade({ time: barTime, price, volume: 10 })) as [Heatmap, Scalar];
             expect(outBar.length).toBe(2);
             expect(outBar[0] instanceof Heatmap).toBe(true);
             expect(outScalar.length).toBe(2);
             expect(outQuote.length).toBe(2);
             expect(outTrade.length).toBe(2);
+            assertClose(outTrade[1].value, outScalar[1].value, 'default trade vs scalar');
         }
         const finalScalar = new Scalar();
         finalScalar.time = baseTime;
         finalScalar.value = 100.0;
         const finalOut = scalarInd.updateScalar(finalScalar) as [Heatmap, Scalar];
         expect(finalOut[1].value).toBe(11.0);
+    });
+
+    it('uses successive values for opted-in trades and scalars and the spread for quotes', () => {
+        const params = { usePreviousValueForRange: true };
+        const scalarInd = CoronaSignalToNoiseRatio.fromParams(params);
+        const tradeInd = CoronaSignalToNoiseRatio.fromParams({ ...params, tradeComponent: TradeComponent.Volume });
+        const quoteInd = CoronaSignalToNoiseRatio.fromParams({ ...params, quoteComponent: QuoteComponent.Ask });
+        const changeInd = CoronaSignalToNoiseRatio.default();
+        const spreadInd = CoronaSignalToNoiseRatio.default();
+        expect(scalarInd.metadata().mnemonic).toBe('csnr(50, 20, 1, 11, 30, range=previous_difference)');
+        expect(scalarInd.metadata().outputs[1].mnemonic).toBe('csnr-snr(30, range=previous_difference)');
+        expect(coronaSignalToNoiseRatioMnemonic(params)).toBe(scalarInd.metadata().mnemonic);
+
+        for (let run = 0; run < 2; run++) {
+            let previous = 0.0;
+            for (let i = 0; i < 40; i++) {
+                const time = new Date(baseTime.getTime() + i * 60_000);
+                let price = 100.0 + 2.0 * Math.sin(2.0 * Math.PI * i / 20.0) + 4.0 * (i % 2);
+                if (i === 18) price = Number.NaN;
+                else if (i === 19) price = previous;
+                const barRange = i > 0 ? Math.abs(price - previous) : 0.0;
+                if (!Number.isNaN(price)) previous = price;
+
+                const scalar = new Scalar();
+                scalar.time = time;
+                scalar.value = price;
+                const change = changeInd.updateRange(price, barRange, time);
+                const spread = spreadInd.updateRange(price, 6.0, time);
+                const comparisons = [
+                    [scalarInd.updateScalar(scalar), change],
+                    [tradeInd.updateTrade(new Trade({ time, price: 1.0, volume: price })), change],
+                    [quoteInd.updateQuote(new Quote({ time, bidPrice: price - 6.0, askPrice: price })), spread],
+                ] as const;
+                for (const [actual, expected] of comparisons) {
+                    const [heatmap, ratio] = actual as [Heatmap, Scalar];
+                    assertClose(ratio.value, expected.signalToNoiseRatio, 'mapped SNR');
+                    expect(heatmap.values).toEqual(expected.heatmap.values);
+                }
+            }
+            for (const indicator of [scalarInd, tradeInd, quoteInd, changeInd, spreadInd]) {
+                indicator.reset();
+            }
+        }
+
+        expect(() => quoteInd.updateQuote(new Quote({ time: baseTime, bidPrice: 101, askPrice: 100 }))).toThrow();
     });
 });

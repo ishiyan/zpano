@@ -71,10 +71,15 @@ are needed.
 
 A NaN price or range skips the complete standalone bar with empty heatmap and
 NaN outputs. Reversed, negative, or infinite ranges raise before its engine
-advances. In shared mode an accepted snapshot cannot have a missing range:
-validate complete bar data before updating the shared estimator. Default
-scalar, quote, and trade adapters that silently set High=Low are intentionally
-not supplied, since they would invent a zero-noise assumption.
+advances. In shared mode, validate the range before updating the shared
+estimator because an accepted snapshot requires a finite range.
+
+The runtime bar adapter uses High minus Low. The quote adapter uses Ask minus
+Bid and rejects crossed quotes. The trade and scalar adapters use zero range by
+default. Set `usePreviousValueForRange` in JSON parameters to use the absolute
+change from the last accepted signal value for trade and scalar updates. The
+first accepted value contributes zero range. This proxy includes movement across
+gaps in close-only series.
 
 | Parameter | Default | Range and meaning |
 | --- | --- | --- |
@@ -507,13 +512,11 @@ prices: leaf recurrences assume representable finite intermediates. If a leaf
 calculation raises after its engine accepted an extreme finite value, recreate
 that leaf before continuing; wrapper updates are not general transactions.
 
-For SNR, a valid price additionally requires either both finite High/Low with
-High≥Low or one finite nonnegative `bar_range`. A NaN in the range input skips
-the complete standalone bar before estimator mutation. Do not silently assign
-zero range for scalar prices. In shared mode validate all required bar data
-before advancing the engine: an already accepted snapshot with missing range
-raises instead of desynchronizing SNR history. Close need not lie within supplied
-High/Low; only the bar-height convention is used by this algorithm.
+Explicit SNR updates require finite High/Low with High≥Low or a finite
+nonnegative `bar_range`. A NaN range skips the sample before the standalone
+estimator advances. In shared mode, validate the range before advancing the
+estimator because an accepted snapshot requires a finite range. The signal
+price and bar height are supplied independently.
 
 Flags/counts are floats in leaf outputs so fixtures use a single portable
 NaN-capable numeric representation:0/1 flags, integral float selected count

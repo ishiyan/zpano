@@ -15,6 +15,8 @@ export interface CoronaSignalToNoiseRatioParams {
     barComponent?: BarComponent;
     quoteComponent?: QuoteComponent;
     tradeComponent?: TradeComponent;
+    /** Use absolute changes for trade and scalar ranges. Defaults to zero range. */
+    usePreviousValueForRange?: boolean;
 }
 
 export function defaultParams(): CoronaSignalToNoiseRatioParams {
@@ -26,6 +28,7 @@ export function defaultParams(): CoronaSignalToNoiseRatioParams {
         highPassFilterCutoff: 30,
         minimalPeriod: 6,
         maximalPeriod: 30,
+        usePreviousValueForRange: false,
     };
 }
 
@@ -35,6 +38,7 @@ export function snrFlags(params?: CoronaSignalToNoiseRatioParams): string {
     const parts: string[] = [];
     if (minPeriod !== 6) parts.push(`, pmin=${minPeriod}`);
     if (maxPeriod !== 30) parts.push(`, pmax=${maxPeriod}`);
+    if (params?.usePreviousValueForRange === true) parts.push(', range=previous_difference');
     return parts.join('');
 }
 

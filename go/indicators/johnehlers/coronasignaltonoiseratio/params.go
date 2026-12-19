@@ -46,6 +46,10 @@ type Params struct {
 	// TradeComponent indicates the component of a trade to use when updating with a trade sample.
 	// If zero, DefaultTradeComponent (Price) is used and omitted from the mnemonic.
 	TradeComponent entities.TradeComponent
+
+	// UsePreviousValueForRange uses the absolute change between accepted values
+	// as the noise input for trade and scalar updates. Default: false (zero range).
+	UsePreviousValueForRange bool
 }
 
 // DefaultParams returns a [Params] value populated with Ehlers defaults.
@@ -68,6 +72,9 @@ func snrFlags(p Params) string {
 	}
 	if p.MaximalPeriod != 30 {
 		fmt.Fprintf(&builder, ", pmax=%d", p.MaximalPeriod)
+	}
+	if p.UsePreviousValueForRange {
+		builder.WriteString(", range=previous_difference")
 	}
 	return builder.String()
 }

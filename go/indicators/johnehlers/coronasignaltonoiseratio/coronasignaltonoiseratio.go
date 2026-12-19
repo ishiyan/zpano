@@ -65,6 +65,7 @@ type CoronaSignalToNoiseRatio struct {
 	engineParams   corona.Params
 	raster         *corona.Raster
 	sampleCount    int
+	previousValue  float64
 	ranges         [5]float64
 	average        float64
 	signal         float64
@@ -72,6 +73,8 @@ type CoronaSignalToNoiseRatio struct {
 	barFunc        entities.BarFunc
 	quoteFunc      entities.QuoteFunc
 	tradeFunc      entities.TradeFunc
+
+	usePreviousValueForRange bool
 }
 
 // NewCoronaSignalToNoiseRatioDefault returns an instance created with default parameters.
@@ -156,6 +159,8 @@ func NewCoronaSignalToNoiseRatioParams(p *Params) (*CoronaSignalToNoiseRatio, er
 		barFunc:        barFunc,
 		quoteFunc:      quoteFunc,
 		tradeFunc:      tradeFunc,
+
+		usePreviousValueForRange: source.UsePreviousValueForRange,
 	}
 	instance.resetLocked()
 	return instance, nil
@@ -164,6 +169,7 @@ func NewCoronaSignalToNoiseRatioParams(p *Params) (*CoronaSignalToNoiseRatio, er
 func (s *CoronaSignalToNoiseRatio) resetLocked() {
 	s.engine.Reset()
 	s.sampleCount = 0
+	s.previousValue = 0
 	s.raster.Reset()
 	s.ranges = [5]float64{}
 	s.average = 0
@@ -235,6 +241,7 @@ func (s *CoronaSignalToNoiseRatio) updateFromSnapshotRangeLocked(snapshot corona
 		return Snapshot{}, err
 	}
 	s.sampleCount = snapshot.SampleCount
+	s.previousValue = snapshot.Price
 
 	copy(s.ranges[:4], s.ranges[1:])
 	s.ranges[4] = rangeValue
@@ -343,7 +350,10 @@ func (s *CoronaSignalToNoiseRatio) Update(sample, low, high float64, t time.Time
 func (s *CoronaSignalToNoiseRatio) TryUpdateRange(sample, barRange float64, t time.Time) (Snapshot, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	return s.tryUpdateRangeLocked(sample, barRange, t)
+}
 
+func (s *CoronaSignalToNoiseRatio) tryUpdateRangeLocked(sample, barRange float64, t time.Time) (Snapshot, error) {
 	ok, err := corona.ValidPrice(sample)
 	if err != nil {
 		return Snapshot{}, err
@@ -420,10 +430,24 @@ func (s *CoronaSignalToNoiseRatio) wrapEntity(t time.Time, result Snapshot) core
 	}
 }
 
-// UpdateScalar updates the indicator given a scalar sample (zero bar range).
+func (s *CoronaSignalToNoiseRatio) updateSingleValue(value float64, t time.Time) Snapshot {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	barRange := 0.0
+	if s.usePreviousValueForRange && s.sampleCount > 0 {
+		barRange = math.Abs(value - s.previousValue)
+	}
+	result, err := s.tryUpdateRangeLocked(value, barRange, t)
+	if err != nil {
+		panic(err)
+	}
+	return result
+}
+
+// UpdateScalar updates the indicator given a scalar sample and the configured range proxy.
 func (s *CoronaSignalToNoiseRatio) UpdateScalar(sample *entities.Scalar) core.Output {
-	value := sample.Value
-	return s.wrapEntity(sample.Time, s.Update(value, value, value, sample.Time))
+	return s.wrapEntity(sample.Time, s.updateSingleValue(sample.Value, sample.Time))
 }
 
 // UpdateBar updates the indicator given the next bar sample.
@@ -431,14 +455,13 @@ func (s *CoronaSignalToNoiseRatio) UpdateBar(sample *entities.Bar) core.Output {
 	return s.wrapEntity(sample.Time, s.Update(s.barFunc(sample), sample.Low, sample.High, sample.Time))
 }
 
-// UpdateQuote updates the indicator given a quote sample (zero bar range).
+// UpdateQuote updates the indicator given a quote sample using the bid–ask spread as the range.
 func (s *CoronaSignalToNoiseRatio) UpdateQuote(sample *entities.Quote) core.Output {
 	value := s.quoteFunc(sample)
-	return s.wrapEntity(sample.Time, s.Update(value, value, value, sample.Time))
+	return s.wrapEntity(sample.Time, s.Update(value, sample.Bid, sample.Ask, sample.Time))
 }
 
-// UpdateTrade updates the indicator given a trade sample (zero bar range).
+// UpdateTrade updates the indicator given a trade sample and the configured range proxy.
 func (s *CoronaSignalToNoiseRatio) UpdateTrade(sample *entities.Trade) core.Output {
-	value := s.tradeFunc(sample)
-	return s.wrapEntity(sample.Time, s.Update(value, value, value, sample.Time))
+	return s.wrapEntity(sample.Time, s.updateSingleValue(s.tradeFunc(sample), sample.Time))
 }

@@ -4,11 +4,13 @@ package coronasignaltonoiseratio
 import (
 	"fmt"
 	"math"
+	"slices"
 	"testing"
 	"time"
 
 	"zpano/entities"
 	"zpano/indicators/core"
+	"zpano/indicators/core/outputs"
 	"zpano/indicators/core/outputs/shape"
 )
 
@@ -516,6 +518,7 @@ func TestMetadataMnemonicsEntitiesAndValidation(t *testing.T) {
 	baseTime := time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
 	barInd, _ := NewCoronaSignalToNoiseRatioDefault()
 	directInd, _ := NewCoronaSignalToNoiseRatioDefault()
+	zeroRangeInd, _ := NewCoronaSignalToNoiseRatioDefault()
 	scalarInd, _ := NewCoronaSignalToNoiseRatioDefault()
 	quoteInd, _ := NewCoronaSignalToNoiseRatioDefault()
 	tradeInd, _ := NewCoronaSignalToNoiseRatioDefault()
@@ -527,10 +530,12 @@ func TestMetadataMnemonicsEntitiesAndValidation(t *testing.T) {
 		assertClose(t, outBar[1].(entities.Scalar).Value, directSnap.SignalToNoiseRatio, "bar vs direct")
 
 		outScalar := scalarInd.UpdateScalar(&entities.Scalar{Time: barTime, Value: price})
-		outQuote := quoteInd.UpdateQuote(&entities.Quote{Time: barTime, Bid: price - 0.5, Ask: price + 0.5, BidSize: 10, AskSize: 10})
+		outQuote := quoteInd.UpdateQuote(&entities.Quote{Time: barTime, Bid: price, Ask: price, BidSize: 10, AskSize: 10})
 		outTrade := tradeInd.UpdateTrade(&entities.Trade{Time: barTime, Price: price, Volume: 10})
-		assertClose(t, outScalar[1].(entities.Scalar).Value, outQuote[1].(entities.Scalar).Value, "scalar vs quote")
-		assertClose(t, outScalar[1].(entities.Scalar).Value, outTrade[1].(entities.Scalar).Value, "scalar vs trade")
+		zeroRange := zeroRangeInd.UpdateRange(price, 0.0, barTime)
+		assertClose(t, outScalar[1].(entities.Scalar).Value, zeroRange.SignalToNoiseRatio, "scalar vs zero range")
+		assertClose(t, outQuote[1].(entities.Scalar).Value, zeroRange.SignalToNoiseRatio, "locked quote vs zero range")
+		assertClose(t, outTrade[1].(entities.Scalar).Value, zeroRange.SignalToNoiseRatio, "trade vs zero range")
 	}
 
 	invalid := []func(*Params){
@@ -547,6 +552,61 @@ func TestMetadataMnemonicsEntitiesAndValidation(t *testing.T) {
 		mutate(bad)
 		if _, err := NewCoronaSignalToNoiseRatioParams(bad); err == nil {
 			t.Fatalf("invalid[%d]: expected error, got nil", i)
+		}
+	}
+}
+
+func TestEntityRangeSources(t *testing.T) {
+	t.Parallel()
+
+	params := DefaultParams()
+	params.UsePreviousValueForRange = true
+	scalarInd, _ := NewCoronaSignalToNoiseRatioParams(params)
+	params.TradeComponent = entities.TradeVolume
+	tradeInd, _ := NewCoronaSignalToNoiseRatioParams(params)
+	params.QuoteComponent = entities.QuoteAskPrice
+	quoteInd, _ := NewCoronaSignalToNoiseRatioParams(params)
+	changeInd, _ := NewCoronaSignalToNoiseRatioDefault()
+	spreadInd, _ := NewCoronaSignalToNoiseRatioDefault()
+	meta := scalarInd.Metadata()
+	if meta.Mnemonic != "csnr(50, 20, 1, 11, 30, range=previous_difference)" ||
+		meta.Outputs[1].Mnemonic != "csnr-snr(30, range=previous_difference)" {
+		t.Fatalf("unexpected proxy mnemonics: %q, %q", meta.Mnemonic, meta.Outputs[1].Mnemonic)
+	}
+
+	assertOutput := func(out core.Output, want Snapshot, label string) {
+		t.Helper()
+		assertClose(t, out[1].(entities.Scalar).Value, want.SignalToNoiseRatio, label)
+		if !slices.Equal(out[0].(*outputs.Heatmap).Values, want.Heatmap.Values) {
+			t.Fatalf("%s: heatmap differs from explicit range", label)
+		}
+	}
+
+	for range 2 {
+		var previous float64
+		for i := range 40 {
+			tickTime := time.Unix(int64(i)*60, 0)
+			price := 100 + 2*math.Sin(2*math.Pi*float64(i)/20) + 4*float64(i%2)
+			if i == 18 {
+				price = math.NaN()
+			} else if i == 19 {
+				price = previous
+			}
+			barRange := 0.0
+			if i > 0 {
+				barRange = math.Abs(price - previous)
+			}
+			if !math.IsNaN(price) {
+				previous = price
+			}
+			change := changeInd.UpdateRange(price, barRange, tickTime)
+			spread := spreadInd.UpdateRange(price, 6.0, tickTime)
+			assertOutput(scalarInd.UpdateScalar(&entities.Scalar{Time: tickTime, Value: price}), change, "scalar")
+			assertOutput(tradeInd.UpdateTrade(&entities.Trade{Time: tickTime, Price: 1, Volume: price}), change, "trade volume")
+			assertOutput(quoteInd.UpdateQuote(&entities.Quote{Time: tickTime, Bid: price - 6.0, Ask: price}), spread, "quote")
+		}
+		for _, ind := range []*CoronaSignalToNoiseRatio{scalarInd, tradeInd, quoteInd, changeInd, spreadInd} {
+			ind.Reset()
 		}
 	}
 }

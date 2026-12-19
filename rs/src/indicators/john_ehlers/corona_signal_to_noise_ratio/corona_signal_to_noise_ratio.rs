@@ -36,6 +36,8 @@ pub struct CoronaSignalToNoiseRatioParams {
     pub bar_component: Option<BarComponent>,
     pub quote_component: Option<QuoteComponent>,
     pub trade_component: Option<TradeComponent>,
+    /// Use absolute changes for trade and scalar ranges. Defaults to zero range.
+    pub use_previous_value_for_range: bool,
 }
 
 pub type Params = CoronaSignalToNoiseRatioParams;
@@ -53,6 +55,7 @@ impl Default for CoronaSignalToNoiseRatioParams {
             bar_component: None,
             quote_component: None,
             trade_component: None,
+            use_previous_value_for_range: false,
         }
     }
 }
@@ -68,6 +71,9 @@ fn snr_flags(params: &CoronaSignalToNoiseRatioParams) -> String {
     }
     if params.maximal_period != 30 {
         flags.push_str(&format!(", pmax={}", params.maximal_period));
+    }
+    if params.use_previous_value_for_range {
+        flags.push_str(", range=previous_difference");
     }
     flags
 }
@@ -148,7 +154,9 @@ pub struct CoronaSignalToNoiseRatio {
     engine: Corona,
     engine_params: CoronaParams,
     raster: Raster,
+    use_previous_value_for_range: bool,
     sample_count: usize,
+    previous_value: f64,
     ranges: [f64; 5],
     average_price: f64,
     signal: f64,
@@ -206,7 +214,9 @@ impl CoronaSignalToNoiseRatio {
             engine,
             engine_params,
             raster,
+            use_previous_value_for_range: params.use_previous_value_for_range,
             sample_count: 0,
+            previous_value: 0.0,
             ranges: [0.0; 5],
             average_price: 0.0,
             signal: 0.0,
@@ -225,6 +235,7 @@ impl CoronaSignalToNoiseRatio {
         self.engine.reset();
         self.raster.reset();
         self.sample_count = 0;
+        self.previous_value = 0.0;
         self.ranges = [0.0; 5];
         self.average_price = 0.0;
         self.signal = 0.0;
@@ -263,6 +274,7 @@ impl CoronaSignalToNoiseRatio {
             return Err("accepted shared snapshot requires a finite bar range".to_string());
         }
         self.sample_count = snapshot.sample_count;
+        self.previous_value = snapshot.price;
 
         self.ranges.copy_within(1..5, 0);
         self.ranges[4] = range_value;
@@ -418,6 +430,15 @@ impl CoronaSignalToNoiseRatio {
             .unwrap_or_else(|err| panic!("CoronaSignalToNoiseRatio::update failed: {err}"))
     }
 
+    fn update_single_value(&mut self, value: f64, time: i64) -> CoronaSignalToNoiseRatioSnapshot {
+        let bar_range = if self.use_previous_value_for_range && self.sample_count > 0 {
+            (value - self.previous_value).abs()
+        } else {
+            0.0
+        };
+        self.update_range(value, bar_range, time)
+    }
+
     fn wrap_output(time: i64, snapshot: CoronaSignalToNoiseRatioSnapshot) -> Output {
         vec![
             Box::new(snapshot.heatmap) as Box<dyn Any>,
@@ -452,7 +473,7 @@ impl Indicator for CoronaSignalToNoiseRatio {
     fn update_scalar(&mut self, sample: &Scalar) -> Output {
         Self::wrap_output(
             sample.time,
-            self.update(sample.value, sample.value, sample.value, sample.time),
+            self.update_single_value(sample.value, sample.time),
         )
     }
 
@@ -463,12 +484,15 @@ impl Indicator for CoronaSignalToNoiseRatio {
 
     fn update_quote(&mut self, quote: &Quote) -> Output {
         let sample = (self.quote_func)(quote);
-        Self::wrap_output(quote.time, self.update(sample, sample, sample, quote.time))
+        Self::wrap_output(
+            quote.time,
+            self.update(sample, quote.bid_price, quote.ask_price, quote.time),
+        )
     }
 
     fn update_trade(&mut self, trade: &Trade) -> Output {
         let sample = (self.trade_func)(trade);
-        Self::wrap_output(trade.time, self.update(sample, sample, sample, trade.time))
+        Self::wrap_output(trade.time, self.update_single_value(sample, trade.time))
     }
 }
 
@@ -637,5 +661,70 @@ mod tests {
 
         indicator.reset();
         assert!(!indicator.is_primed());
+    }
+
+    #[test]
+    fn test_entity_range_sources() {
+        let params = CoronaSignalToNoiseRatioParams {
+            use_previous_value_for_range: true,
+            ..Default::default()
+        };
+        let mut scalar_ind = CoronaSignalToNoiseRatio::new(&params).unwrap();
+        let mut trade_ind = CoronaSignalToNoiseRatio::new(&CoronaSignalToNoiseRatioParams {
+            trade_component: Some(TradeComponent::Volume),
+            ..params
+        })
+        .unwrap();
+        let mut quote_ind = CoronaSignalToNoiseRatio::new(&CoronaSignalToNoiseRatioParams {
+            quote_component: Some(QuoteComponent::Ask),
+            ..params
+        })
+        .unwrap();
+        let mut change_ind = CoronaSignalToNoiseRatio::new_default().unwrap();
+        let mut spread_ind = CoronaSignalToNoiseRatio::new_default().unwrap();
+        let mut default_trade_ind = CoronaSignalToNoiseRatio::new_default().unwrap();
+        let mut zero_ind = CoronaSignalToNoiseRatio::new_default().unwrap();
+        let metadata = scalar_ind.metadata();
+        assert_eq!(metadata.mnemonic, "csnr(50, 20, 1, 11, 30, range=previous_difference)");
+        assert_eq!(metadata.outputs[1].mnemonic, "csnr-snr(30, range=previous_difference)");
+        assert_eq!(metadata.mnemonic, mnemonic(&params));
+
+        for _ in 0..2 {
+            let mut previous = 0.0;
+            for i in 0..40 {
+                let time = i * 60;
+                let mut price = 100.0 + 2.0 * (TWO_PI * i as f64 / 20.0).sin() + 4.0 * (i % 2) as f64;
+                if i == 18 {
+                    price = f64::NAN;
+                } else if i == 19 {
+                    price = previous;
+                }
+                let bar_range = if i > 0 { (price - previous).abs() } else { 0.0 };
+                if !price.is_nan() {
+                    previous = price;
+                }
+
+                let change = change_ind.update_range(price, bar_range, time);
+                let spread = spread_ind.update_range(price, 6.0, time);
+                let zero = zero_ind.update_range(price, 0.0, time);
+                for (actual, expected) in [
+                    (scalar_ind.update_scalar(&Scalar::new(time, price)), &change),
+                    (trade_ind.update_trade(&Trade::new(time, 1.0, price)), &change),
+                    (quote_ind.update_quote(&Quote::new(time, price - 6.0, price, 1.0, 1.0)), &spread),
+                    (default_trade_ind.update_trade(&Trade::new(time, price, 1.0)), &zero),
+                ] {
+                    let ratio = actual[1].downcast_ref::<Scalar>().unwrap();
+                    let heatmap = actual[0].downcast_ref::<Heatmap>().unwrap();
+                    assert_close(ratio.value, expected.signal_to_noise_ratio, "mapped SNR");
+                    assert_eq!(heatmap.values, expected.heatmap.values);
+                }
+            }
+            for indicator in [
+                &mut scalar_ind, &mut trade_ind, &mut quote_ind, &mut change_ind,
+                &mut spread_ind, &mut default_trade_ind, &mut zero_ind,
+            ] {
+                indicator.reset();
+            }
+        }
     }
 }

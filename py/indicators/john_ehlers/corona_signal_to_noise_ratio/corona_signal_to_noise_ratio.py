@@ -119,6 +119,7 @@ class CoronaSignalToNoiseRatio(Indicator):
         self._bar_func = bar_component_value(bc)
         self._quote_func = quote_component_value(qc)
         self._trade_func = trade_component_value(tc)
+        self._use_previous_value_for_range = source.use_previous_value_for_range is True
 
         comp = component_triple_mnemonic(bc, qc, tc)
         flags = snr_flags(source)
@@ -139,6 +140,7 @@ class CoronaSignalToNoiseRatio(Indicator):
         """Reset streaming state while preserving configuration."""
         self._corona.reset()
         self._sample_count: int = 0
+        self._previous_value: float = 0.0
         self._raster.reset()
         self._ranges: list[float] = [0.0] * 5
         self._average: float = 0.0
@@ -213,6 +215,7 @@ class CoronaSignalToNoiseRatio(Indicator):
             raise ValueError("accepted shared snapshot requires a finite bar range")
         accept_snapshot(snapshot, self._corona_parameters, self._sample_count + 1)
         self._sample_count = snapshot.sample_count
+        self._previous_value = snapshot.price
 
         self._ranges = self._ranges[1:] + [range_value]
         median_range = sorted(self._ranges)[2]
@@ -264,11 +267,18 @@ class CoronaSignalToNoiseRatio(Indicator):
     ) -> Output:
         return [result.heatmap, Scalar(time, result.signal_to_noise_ratio)]
 
+    def _update_single_value(
+        self, value: float, time: datetime.datetime
+    ) -> CoronaSignalToNoiseRatioSnapshot:
+        range_value = 0.0
+        if self._use_previous_value_for_range and self._sample_count > 0:
+            if not valid_price(value):
+                return self._empty(time)
+            range_value = abs(value - self._previous_value)
+        return self.update(value, time, bar_range=range_value)
+
     def update_scalar(self, sample: Scalar) -> Output:
-        value = sample.value
-        return self._wrap(
-            sample.time, self.update(value, sample.time, low=value, high=value)
-        )
+        return self._wrap(sample.time, self._update_single_value(sample.value, sample.time))
 
     def update_bar(self, sample: Bar) -> Output:
         return self._wrap(
@@ -282,13 +292,16 @@ class CoronaSignalToNoiseRatio(Indicator):
         )
 
     def update_quote(self, sample: Quote) -> Output:
-        value = self._quote_func(sample)
         return self._wrap(
-            sample.time, self.update(value, sample.time, low=value, high=value)
+            sample.time,
+            self.update(
+                self._quote_func(sample),
+                sample.time,
+                low=sample.bid_price,
+                high=sample.ask_price,
+            ),
         )
 
     def update_trade(self, sample: Trade) -> Output:
         value = self._trade_func(sample)
-        return self._wrap(
-            sample.time, self.update(value, sample.time, low=value, high=value)
-        )
+        return self._wrap(sample.time, self._update_single_value(value, sample.time))

@@ -1266,6 +1266,9 @@ pub fn create_indicator(
                     options.trade_component = Some(lvt_trade_component(value)?);
                 }
             }
+            if let Some(value) = get_bool(&params, "usePreviousValueForRange") {
+                options.use_previous_value_for_range = value;
+            }
             Ok(Box::new(CoronaSignalToNoiseRatio::new(&options)?))
         }
 

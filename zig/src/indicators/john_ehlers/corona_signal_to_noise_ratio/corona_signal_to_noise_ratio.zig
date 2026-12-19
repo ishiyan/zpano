@@ -42,6 +42,8 @@ pub const Params = struct {
     bar_component: ?bar_component.BarComponent = null,
     quote_component: ?quote_component.QuoteComponent = null,
     trade_component: ?trade_component.TradeComponent = null,
+    /// Use absolute changes for trade and scalar ranges. Defaults to zero range.
+    use_previous_value_for_range: bool = false,
 };
 
 pub fn defaultParams() Params {
@@ -90,6 +92,10 @@ fn formatSnrFlags(buffer: []u8, params: Params) Error![]const u8 {
         const chunk = std.fmt.bufPrint(buffer[pos..], ", pmax={d}", .{params.maximal_period}) catch return error.MnemonicTooLong;
         pos += chunk.len;
     }
+    if (params.use_previous_value_for_range) {
+        const chunk = std.fmt.bufPrint(buffer[pos..], ", range=previous_difference", .{}) catch return error.MnemonicTooLong;
+        pos += chunk.len;
+    }
     return buffer[0..pos];
 }
 
@@ -118,7 +124,9 @@ pub const CoronaSignalToNoiseRatio = struct {
     engine: Corona,
     engine_params: corona_mod.Params,
     raster: Raster,
+    use_previous_value_for_range: bool,
     sample_count: usize,
+    previous_value: f64,
     average_price: f64,
     signal: f64,
     noise: f64,
@@ -197,7 +205,9 @@ pub const CoronaSignalToNoiseRatio = struct {
             .engine = engine,
             .engine_params = engine.parameters,
             .raster = raster,
+            .use_previous_value_for_range = params.use_previous_value_for_range,
             .sample_count = 0,
+            .previous_value = 0.0,
             .average_price = 0.0,
             .signal = 0.0,
             .noise = 0.0,
@@ -225,6 +235,7 @@ pub const CoronaSignalToNoiseRatio = struct {
         self.engine.reset();
         self.raster.reset();
         self.sample_count = 0;
+        self.previous_value = 0.0;
         self.average_price = 0.0;
         self.signal = 0.0;
         self.noise = 0.0;
@@ -284,6 +295,7 @@ pub const CoronaSignalToNoiseRatio = struct {
             return error.InvalidBarRange;
         }
         self.sample_count = snapshot.sample_count;
+        self.previous_value = snapshot.price;
 
         std.mem.copyForwards(f64, self.ranges[0..4], self.ranges[1..5]);
         self.ranges[4] = range_value;
@@ -439,8 +451,16 @@ pub const CoronaSignalToNoiseRatio = struct {
         return out;
     }
 
+    fn updateSingleValue(self: *CoronaSignalToNoiseRatio, value: f64, time: i64) CoronaSignalToNoiseRatioSnapshot {
+        const bar_range = if (self.use_previous_value_for_range and self.sample_count > 0)
+            @abs(value - self.previous_value)
+        else
+            0.0;
+        return self.updateRange(value, bar_range, time);
+    }
+
     pub fn updateScalar(self: *CoronaSignalToNoiseRatio, sample: *const Scalar) OutputArray {
-        return wrapEntity(sample.time, self.update(sample.value, sample.value, sample.value, sample.time));
+        return wrapEntity(sample.time, self.updateSingleValue(sample.value, sample.time));
     }
 
     pub fn updateBar(self: *CoronaSignalToNoiseRatio, sample: *const Bar) OutputArray {
@@ -449,12 +469,12 @@ pub const CoronaSignalToNoiseRatio = struct {
 
     pub fn updateQuote(self: *CoronaSignalToNoiseRatio, sample: *const Quote) OutputArray {
         const value = self.quote_func(sample.*);
-        return wrapEntity(sample.time, self.update(value, value, value, sample.time));
+        return wrapEntity(sample.time, self.update(value, sample.bid_price, sample.ask_price, sample.time));
     }
 
     pub fn updateTrade(self: *CoronaSignalToNoiseRatio, sample: *const Trade) OutputArray {
         const value = self.trade_func(sample.*);
-        return wrapEntity(sample.time, self.update(value, value, value, sample.time));
+        return wrapEntity(sample.time, self.updateSingleValue(value, sample.time));
     }
 
     pub fn isPrimed(self: *const CoronaSignalToNoiseRatio) bool {
@@ -653,11 +673,79 @@ test "CoronaSignalToNoiseRatio metadata, mnemonics, negative min, validation, an
         const quote = Quote{ .time = @intCast(index), .bid_price = prices[index] - 0.5, .ask_price = prices[index] + 0.5, .bid_size = 10.0, .ask_size = 10.0 };
         const trade = Trade{ .time = @intCast(index), .price = prices[index], .volume = 10.0 };
         try testing.expectEqual(@as(usize, 2), bar_ind.updateBar(&bar).len);
-        try testing.expectEqual(@as(usize, 2), scalar_ind.updateScalar(&scalar).len);
+        const scalar_out = scalar_ind.updateScalar(&scalar);
+        try testing.expectEqual(@as(usize, 2), scalar_out.len);
         try testing.expectEqual(@as(usize, 2), quote_ind.updateQuote(&quote).len);
-        try testing.expectEqual(@as(usize, 2), trade_ind.updateTrade(&trade).len);
+        const trade_out = trade_ind.updateTrade(&trade);
+        try testing.expectEqual(@as(usize, 2), trade_out.len);
+        try expectClose(trade_out.slice()[1].scalar.value, scalar_out.slice()[1].scalar.value);
     }
     const final_scalar = Scalar{ .time = 15, .value = 100.0 };
     const final_out = scalar_ind.updateScalar(&final_scalar);
     try testing.expectEqual(@as(f64, 11.0), final_out.slice()[1].scalar.value);
+}
+
+fn expectEntityOutput(actual: *const OutputArray, expected: *const Snapshot) !void {
+    try expectClose(actual.slice()[1].scalar.value, expected.signal_to_noise_ratio);
+    const heatmap = &actual.slice()[0].heatmap;
+    try testing.expectEqualSlices(f64, expected.heatmap.valuesSlice(), heatmap.valuesSlice());
+}
+
+test "CoronaSignalToNoiseRatio uses previous values and quote spreads" {
+    const params = Params{ .use_previous_value_for_range = true };
+    var scalar_ind = try CoronaSignalToNoiseRatio.init(testing.allocator, params);
+    defer scalar_ind.deinit();
+    var trade_ind = try CoronaSignalToNoiseRatio.init(testing.allocator, .{
+        .use_previous_value_for_range = true,
+        .trade_component = .volume,
+    });
+    defer trade_ind.deinit();
+    var quote_ind = try CoronaSignalToNoiseRatio.init(testing.allocator, .{
+        .use_previous_value_for_range = true,
+        .quote_component = .ask,
+    });
+    defer quote_ind.deinit();
+    var change_ind = try CoronaSignalToNoiseRatio.init(testing.allocator, defaultParams());
+    defer change_ind.deinit();
+    var spread_ind = try CoronaSignalToNoiseRatio.init(testing.allocator, defaultParams());
+    defer spread_ind.deinit();
+
+    try testing.expectEqualStrings("csnr(50, 20, 1, 11, 30, range=previous_difference)", scalar_ind.mnemonic());
+    try testing.expectEqualStrings("csnr-snr(30, range=previous_difference)", scalar_ind.mnemonicSNR());
+    var mnemonic_buffer: [256]u8 = undefined;
+    try testing.expectEqualStrings(scalar_ind.mnemonic(), try formatMnemonic(&mnemonic_buffer, params));
+
+    for (0..2) |_| {
+        var previous: f64 = 0.0;
+        for (0..40) |i| {
+            const time: i64 = @intCast(i * 60);
+            var price = 100.0 + 2.0 * @sin(2.0 * math.pi * @as(f64, @floatFromInt(i)) / 20.0) + 4.0 * @as(f64, @floatFromInt(i % 2));
+            if (i == 18) {
+                price = math.nan(f64);
+            } else if (i == 19) {
+                price = previous;
+            }
+            const bar_range = if (i > 0) @abs(price - previous) else 0.0;
+            if (!math.isNan(price)) previous = price;
+
+            const change = change_ind.updateRange(price, bar_range, time);
+            const spread = spread_ind.updateRange(price, 6.0, time);
+            const scalar_out = scalar_ind.updateScalar(&.{ .time = time, .value = price });
+            const trade_out = trade_ind.updateTrade(&.{ .time = time, .price = 1.0, .volume = price });
+            const quote_out = quote_ind.updateQuote(&.{
+                .time = time,
+                .bid_price = price - 6.0,
+                .ask_price = price,
+                .bid_size = 1.0,
+                .ask_size = 1.0,
+            });
+            try expectEntityOutput(&scalar_out, &change);
+            try expectEntityOutput(&trade_out, &change);
+            try expectEntityOutput(&quote_out, &spread);
+        }
+
+        for ([_]*CoronaSignalToNoiseRatio{ &scalar_ind, &trade_ind, &quote_ind, &change_ind, &spread_ind }) |ind| {
+            ind.reset();
+        }
+    }
 }

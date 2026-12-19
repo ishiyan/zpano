@@ -920,6 +920,7 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
                 .bar_component = getBarComponent(obj),
                 .quote_component = getQuoteComponent(obj),
                 .trade_component = getTradeComponent(obj),
+                .use_previous_value_for_range = getBool(obj, "usePreviousValueForRange", defaults.use_previous_value_for_range),
             };
             const ind = csnr_mod.CoronaSignalToNoiseRatio.init(allocator, p) catch return FactoryError.IndicatorInitFailed;
             const ptr = heapAlloc(csnr_mod.CoronaSignalToNoiseRatio, allocator, ind) catch return FactoryError.OutOfMemory;

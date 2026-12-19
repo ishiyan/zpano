@@ -50,6 +50,9 @@ class CoronaSignalToNoiseRatioParams:
     trade_component: Optional[TradeComponent] = None
     """Trade component used by update_trade(); None defaults to Price."""
 
+    use_previous_value_for_range: bool = False
+    """Use absolute changes for trade and scalar ranges. Defaults to zero range."""
+
 
 Params = CoronaSignalToNoiseRatioParams
 
@@ -60,12 +63,14 @@ def default_params() -> CoronaSignalToNoiseRatioParams:
 
 
 def snr_flags(params: CoronaSignalToNoiseRatioParams) -> str:
-    """Build optional override flags when period parameters differ from defaults."""
+    """Build mnemonic flags for non-default settings."""
     parts: list[str] = []
     if params.minimal_period != 6:
         parts.append(f", pmin={params.minimal_period}")
     if params.maximal_period != 30:
         parts.append(f", pmax={params.maximal_period}")
+    if params.use_previous_value_for_range is True:
+        parts.append(", range=previous_difference")
     return "".join(parts)
 
 

@@ -82,7 +82,9 @@ export class CoronaSignalToNoiseRatio implements Indicator {
     private readonly engine: Corona;
     private readonly engineParams: Required<CoronaParams>;
     private readonly raster: Raster;
+    private readonly usePreviousValueForRange: boolean;
     private sampleCount = 0;
+    private previousValue = 0.0;
     private averagePrice = 0.0;
     private signal = 0.0;
     private noise = 0.0;
@@ -121,6 +123,7 @@ export class CoronaSignalToNoiseRatio implements Indicator {
             decibelsUpperThreshold: this.raster.ceiling,
         });
         this.engineParams = this.engine.parameters;
+        this.usePreviousValueForRange = params?.usePreviousValueForRange === true;
 
         const bc: BarComponent = params?.barComponent ?? DefaultBarComponent;
         const qc = params?.quoteComponent ?? DefaultQuoteComponent;
@@ -130,7 +133,7 @@ export class CoronaSignalToNoiseRatio implements Indicator {
         this.tradeComponentFunc = tradeComponentValue(tc);
 
         const comp = componentTripleMnemonic(bc, qc, tc);
-        const flags = snrFlags({ minimalPeriod: minPeriod, maximalPeriod: maxPeriod });
+        const flags = snrFlags(params);
         this.mnemonicValue = `csnr(${this.raster.length}, ${formatNumber(this.raster.ceiling)}, ${formatNumber(this.raster.lower)}, ${formatNumber(this.raster.upper)}, ${hpCutoff}${flags}${comp})`;
         this.mnemonicSNR = `csnr-snr(${hpCutoff}${flags}${comp})`;
         this.descriptionValue = 'Corona signal to noise ratio ' + this.mnemonicValue;
@@ -141,6 +144,7 @@ export class CoronaSignalToNoiseRatio implements Indicator {
         this.engine.reset();
         this.raster.reset();
         this.sampleCount = 0;
+        this.previousValue = 0.0;
         this.averagePrice = 0.0;
         this.signal = 0.0;
         this.noise = 0.0;
@@ -193,6 +197,7 @@ export class CoronaSignalToNoiseRatio implements Indicator {
             throw new Error('accepted shared snapshot requires a finite bar range');
         }
         this.sampleCount = snapshot.sampleCount;
+        this.previousValue = snapshot.price;
 
         this.ranges = [this.ranges[1], this.ranges[2], this.ranges[3], this.ranges[4], rangeValue];
         const sortedRanges = this.ranges.slice().sort((a, b) => a - b);
@@ -307,8 +312,19 @@ export class CoronaSignalToNoiseRatio implements Indicator {
         return [snapshot.heatmap, snrScalar];
     }
 
+    private updateSingleValue(value: number, time: Date): CoronaSignalToNoiseRatioSnapshot {
+        let barRange = 0.0;
+        if (this.usePreviousValueForRange && this.sampleCount > 0) {
+            if (!validPrice(value)) {
+                return this.emptySnapshot(time);
+            }
+            barRange = Math.abs(value - this.previousValue);
+        }
+        return this.updateRange(value, barRange, time);
+    }
+
     public updateScalar(sample: Scalar): IndicatorOutput {
-        return this.wrapEntity(sample.time, this.update(sample.value, sample.value, sample.value, sample.time));
+        return this.wrapEntity(sample.time, this.updateSingleValue(sample.value, sample.time));
     }
 
     public updateBar(sample: Bar): IndicatorOutput {
@@ -320,11 +336,11 @@ export class CoronaSignalToNoiseRatio implements Indicator {
 
     public updateQuote(sample: Quote): IndicatorOutput {
         const value = this.quoteComponentFunc(sample);
-        return this.wrapEntity(sample.time, this.update(value, value, value, sample.time));
+        return this.wrapEntity(sample.time, this.update(value, sample.bidPrice, sample.askPrice, sample.time));
     }
 
     public updateTrade(sample: Trade): IndicatorOutput {
         const value = this.tradeComponentFunc(sample);
-        return this.wrapEntity(sample.time, this.update(value, value, value, sample.time));
+        return this.wrapEntity(sample.time, this.updateSingleValue(value, sample.time));
     }
 }
