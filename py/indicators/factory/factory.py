@@ -2766,6 +2766,37 @@ def create_indicator(
             normalized[name] = value
         return MesaStochastic(MesaStochasticParams(**normalized))
 
+    if identifier == Identifier.SWISS_ARMY_KNIFE:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.swiss_army_knife import SwissArmyKnife, SwissArmyKnifeParams
+
+        aliases = {
+            "filterType": "filter_type",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        components = {
+            "bar_component": BarComponent,
+            "quote_component": QuoteComponent,
+            "trade_component": TradeComponent,
+        }
+        normalized = {}
+        for key, value in (params or {}).items():
+            name = aliases.get(key, key)
+            if name in normalized:
+                raise ValueError(f"duplicate Swiss Army Knife parameter: {key!r}")
+            if name in components:
+                if not isinstance(value, int) or isinstance(value, bool):
+                    raise ValueError(f"invalid Swiss Army Knife component: {key!r}")
+                value = components[name](value)
+            elif name not in {"filter_type", "n", "period", "delta"}:
+                raise ValueError(f"unknown Swiss Army Knife parameter: {key!r}")
+            normalized[name] = value
+        return SwissArmyKnife(SwissArmyKnifeParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

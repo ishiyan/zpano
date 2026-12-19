@@ -191,5 +191,6 @@
   { "identifier": "continuationIndex", "params": { "gamma": 0.8, "order": 8, "length": 40 } },
   { "identifier": "evenBetterSinewave", "params": { "duration": 40, "smoothingPeriod": 10 } },
   { "identifier": "hilbertTransformerIndicator", "params": { "highpassPeriod": 48, "smoothingPeriod": 20, "quadraturePeriod": 10, "smoothImaginary": true } },
-  { "identifier": "mesaStochastic", "params": { "length": 20, "shortestCyclePeriod": 10, "longestCyclePeriod": 48 } }
+  { "identifier": "mesaStochastic", "params": { "length": 20, "shortestCyclePeriod": 10, "longestCyclePeriod": 48 } },
+  { "identifier": "swissArmyKnife", "params": { "filterType": "BP", "n": 0, "period": 20, "delta": 0.1 } }
 ]

@@ -440,6 +440,10 @@ _descriptors: dict[Id, Descriptor] = {
         Id.MESA_STOCHASTIC, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
 
+    Id.SWISS_ARMY_KNIFE: _d(
+        Id.SWISS_ARMY_KNIFE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

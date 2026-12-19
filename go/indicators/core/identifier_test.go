@@ -117,6 +117,7 @@ func TestIdentifierString(t *testing.T) {
 		{EvenBetterSinewave, evenBetterSinewave},
 		{HilbertTransformerIndicator, hilbertTransformerIndicator},
 		{MesaStochastic, mesaStochastic},
+		{SwissArmyKnife, swissArmyKnife},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -346,6 +347,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{EvenBetterSinewave, true},
 		{HilbertTransformerIndicator, true},
 		{MesaStochastic, true},
+		{SwissArmyKnife, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -579,6 +581,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{EvenBetterSinewave, dqs + evenBetterSinewave + dqs, true},
 		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
 		{MesaStochastic, dqs + mesaStochastic + dqs, true},
+		{SwissArmyKnife, dqs + swissArmyKnife + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -825,6 +828,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{EvenBetterSinewave, dqs + evenBetterSinewave + dqs, true},
 		{HilbertTransformerIndicator, dqs + hilbertTransformerIndicator + dqs, true},
 		{MesaStochastic, dqs + mesaStochastic + dqs, true},
+		{SwissArmyKnife, dqs + swissArmyKnife + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

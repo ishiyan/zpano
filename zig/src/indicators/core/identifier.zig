@@ -228,6 +228,7 @@ pub const Identifier = enum(u8) {
 
     /// Identifies Ehlers' MESA Stochastic (MESTO) indicator.
     mesa_stochastic = 188,
+    swiss_army_knife = 189,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -573,6 +574,7 @@ pub const Identifier = enum(u8) {
             .even_better_sinewave => "evenBetterSinewave",
             .hilbert_transformer_indicator => "hilbertTransformerIndicator",
             .mesa_stochastic => "mesaStochastic",
+            .swiss_army_knife => "swissArmyKnife",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -815,6 +817,7 @@ pub const Identifier = enum(u8) {
             .{ "evenBetterSinewave", Identifier.even_better_sinewave },
             .{ "hilbertTransformerIndicator", Identifier.hilbert_transformer_indicator },
             .{ "mesaStochastic", Identifier.mesa_stochastic },
+            .{ "swissArmyKnife", Identifier.swiss_army_knife },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

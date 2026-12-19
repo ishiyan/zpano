@@ -329,10 +329,13 @@ const (
 	// MesaStochastic identifies Ehlers' MESA Stochastic (MESTO) indicator.
 	MesaStochastic Identifier = 189
 
+	// SwissArmyKnife identifies Ehlers' Swiss Army Knife (SAKN) indicator.
+	SwissArmyKnife Identifier = 190
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 50
+	OnBalanceVolume Identifier = iota - 51
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -383,7 +386,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 68
+	NewMovingAverage Identifier = iota - 69
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -634,7 +637,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 190
+	last Identifier = 191
 )
 
 const (
@@ -754,6 +757,7 @@ const (
 	evenBetterSinewave                             = "evenBetterSinewave"
 	hilbertTransformerIndicator                    = "hilbertTransformerIndicator"
 	mesaStochastic                                 = "mesaStochastic"
+	swissArmyKnife                                 = "swissArmyKnife"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1085,6 +1089,8 @@ func (i Identifier) String() string {
 		return hilbertTransformerIndicator
 	case MesaStochastic:
 		return mesaStochastic
+	case SwissArmyKnife:
+		return swissArmyKnife
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1530,6 +1536,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = HilbertTransformerIndicator
 	case mesaStochastic:
 		*i = MesaStochastic
+	case swissArmyKnife:
+		*i = SwissArmyKnife
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -90,6 +90,7 @@ import (
 	"zpano/indicators/johnehlers/griffithsspectrum"
 	"zpano/indicators/johnehlers/hilberttransformerindicator"
 	"zpano/indicators/johnehlers/mesastochastic"
+	"zpano/indicators/johnehlers/swissarmyknife"
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
@@ -1692,6 +1693,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return mesastochastic.NewMesaStochastic(parameters)
+
+	case core.SwissArmyKnife:
+		parameters := swissarmyknife.DefaultParams()
+		allowed := map[string]struct{}{
+			"filterType": {}, "n": {}, "period": {}, "delta": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return swissarmyknife.NewSwissArmyKnife(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

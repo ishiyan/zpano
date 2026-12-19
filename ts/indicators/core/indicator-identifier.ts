@@ -318,6 +318,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' __MESA Stochastic__ (MESTO) indicator. */
     MesaStochastic = 188,
 
+    /** Identifies Ehlers' Swiss Army Knife (SAKN). */
+    SwissArmyKnife = 189,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

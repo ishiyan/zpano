@@ -254,6 +254,7 @@ pub enum Identifier {
 
     /// Identifies Ehlers' MESA Stochastic (MESTO) indicator.
     MesaStochastic = 188,
+    SwissArmyKnife = 189,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -587,6 +588,7 @@ impl Identifier {
             Self::EvenBetterSinewave => "evenBetterSinewave",
             Self::HilbertTransformerIndicator => "hilbertTransformerIndicator",
             Self::MesaStochastic => "mesaStochastic",
+            Self::SwissArmyKnife => "swissArmyKnife",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -793,6 +795,7 @@ impl Identifier {
             "evenBetterSinewave" => Some(Self::EvenBetterSinewave),
             "hilbertTransformerIndicator" => Some(Self::HilbertTransformerIndicator),
             "mesaStochastic" => Some(Self::MesaStochastic),
+            "swissArmyKnife" => Some(Self::SwissArmyKnife),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

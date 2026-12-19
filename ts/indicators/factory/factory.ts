@@ -204,6 +204,7 @@ import { ContinuationIndex } from '../john-ehlers/continuation_index/continuatio
 import { EvenBetterSinewave } from '../john-ehlers/even-better-sinewave/even-better-sinewave.js';
 import { HilbertTransformerIndicator } from '../john-ehlers/hilbert-transformer-indicator/hilbert-transformer-indicator.js';
 import { MesaStochastic } from '../john-ehlers/mesa-stochastic/mesa-stochastic.js';
+import { SwissArmyKnife } from '../john-ehlers/swiss-army-knife/swiss-army-knife.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -798,6 +799,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
 
         case IndicatorIdentifier.MesaStochastic:
             return new MesaStochastic(p);
+
+        case IndicatorIdentifier.SwissArmyKnife:
+            return new SwissArmyKnife(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

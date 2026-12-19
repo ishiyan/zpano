@@ -182,6 +182,7 @@ pub const continuation_index = @import("john_ehlers/continuation_index/continuat
 pub const even_better_sinewave = @import("john_ehlers/even_better_sinewave/even_better_sinewave.zig");
 pub const hilbert_transformer_indicator = @import("john_ehlers/hilbert_transformer_indicator/hilbert_transformer_indicator.zig");
 pub const mesa_stochastic = @import("john_ehlers/mesa_stochastic/mesa_stochastic.zig");
+pub const swiss_army_knife = @import("john_ehlers/swiss_army_knife/swiss_army_knife.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -377,6 +378,7 @@ comptime {
     _ = even_better_sinewave;
     _ = hilbert_transformer_indicator;
     _ = mesa_stochastic;
+    _ = swiss_army_knife;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

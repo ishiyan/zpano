@@ -388,6 +388,8 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     [out(0, S.Scalar, R.BoundedOscillator, P.Own), out(1, S.Scalar, R.Oscillator, P.Own)])],
   [IndicatorIdentifier.MesaStochastic, desc(IndicatorIdentifier.MesaStochastic, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume,
     [out(0, S.Scalar, R.Oscillator, P.Own)])],
+  [IndicatorIdentifier.SwissArmyKnife, desc(IndicatorIdentifier.SwissArmyKnife, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume,
+    [out(0, S.Scalar, R.Oscillator, P.Own)])],
 
   // ── joseph granville ───────────────────────────────────────────────────
 

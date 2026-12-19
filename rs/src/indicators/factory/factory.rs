@@ -158,6 +158,9 @@ use crate::indicators::john_ehlers::hilbert_transformer_indicator::{
     HilbertTransformerIndicator, HilbertTransformerIndicatorParams,
 };
 use crate::indicators::john_ehlers::mesa_stochastic::{MesaStochastic, MesaStochasticParams};
+use crate::indicators::john_ehlers::swiss_army_knife::{
+    SwissArmyKnife, SwissArmyKnifeFilterType, SwissArmyKnifeParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4361,6 +4364,30 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(MesaStochastic::new(&options)?))
+        }
+        Identifier::SwissArmyKnife => {
+            let mut options = SwissArmyKnifeParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("Swiss Army Knife parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "filterType" => {
+                            options.filter_type = value.as_str_val()
+                                .and_then(SwissArmyKnifeFilterType::from_str)
+                                .ok_or("unknown Swiss Army Knife filter type")?;
+                        }
+                        "n" => options.n = lvt_usize(number()?)?,
+                        "period" => options.period = number()?,
+                        "delta" => options.delta = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown Swiss Army Knife parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(SwissArmyKnife::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

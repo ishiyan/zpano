@@ -351,6 +351,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' MESA Stochastic (MESTO) indicator.
     MESA_STOCHASTIC = 188
 
+    # Identifies Ehlers' Swiss Army Knife (SAKN).
+    SWISS_ARMY_KNIFE = 189
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
