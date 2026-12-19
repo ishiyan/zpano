@@ -76,3 +76,4 @@ pub mod hilbert_transformer_indicator;
 pub mod mesa_stochastic;
 pub mod swiss_army_knife;
 pub mod fisher_adaptive_relative_strength_index;
+pub mod fisher_deviation_scaled_oscillator;

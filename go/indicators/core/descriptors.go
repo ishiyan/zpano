@@ -764,6 +764,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	FisherDeviationScaledOscillator: {
+		Identifier: FisherDeviationScaledOscillator, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

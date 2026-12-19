@@ -324,6 +324,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Fisher Adaptive Relative Strength Index (FARSI). */
     FisherAdaptiveRelativeStrengthIndex = 190,
 
+    /** Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO). */
+    FisherDeviationScaledOscillator = 191,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

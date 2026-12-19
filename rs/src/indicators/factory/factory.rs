@@ -164,6 +164,9 @@ use crate::indicators::john_ehlers::swiss_army_knife::{
 use crate::indicators::john_ehlers::fisher_adaptive_relative_strength_index::{
     FisherAdaptiveRelativeStrengthIndex, FisherAdaptiveRelativeStrengthIndexParams,
 };
+use crate::indicators::john_ehlers::fisher_deviation_scaled_oscillator::{
+    FisherDeviationScaledOscillator, FisherDeviationScaledOscillatorParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4413,6 +4416,38 @@ pub fn create_indicator(
             }
             Ok(Box::new(FisherAdaptiveRelativeStrengthIndex::new(&options)?))
         }
+        Identifier::FisherDeviationScaledOscillator => {
+            if matches!(params, JsonValue::Null) {
+                return Ok(Box::new(FisherDeviationScaledOscillator::new_default()?));
+            }
+            let pairs = params
+                .as_object()
+                .ok_or_else(|| "params must be a JSON object".to_string())?;
+            let mut options = FisherDeviationScaledOscillatorParams::default();
+            let mut seen_keys: Vec<&str> = Vec::with_capacity(pairs.len());
+            for (key, raw) in pairs {
+                if seen_keys.contains(&key.as_str()) {
+                    return Err(format!("duplicate parameter key: {key}"));
+                }
+                seen_keys.push(key.as_str());
+                let number = raw
+                    .as_f64()
+                    .ok_or_else(|| format!("FDSO parameter {key} must be numeric"))?;
+                match key.as_str() {
+                    "period" => {
+                        if number.fract() != 0.0 || !(1.0..=i32::MAX as f64).contains(&number) {
+                            return Err("period must be an integer >= 1".to_string());
+                        }
+                        options.period = number as i32;
+                    }
+                    "barComponent" => options.bar_component = Some(lvt_bar_component(number)?),
+                    "quoteComponent" => options.quote_component = Some(lvt_quote_component(number)?),
+                    "tradeComponent" => options.trade_component = Some(lvt_trade_component(number)?),
+                    _ => return Err(format!("unknown FDSO parameter: {key}")),
+                }
+            }
+            Ok(Box::new(FisherDeviationScaledOscillator::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5457,6 +5492,25 @@ mod tests {
             r#"{"minPeriod":5}"#, r#"{"maxPeriod":9}"#, r#"{"averagingLength":1}"#,
             r#"{"averagingLength":true}"#, r#"{"highpassPeriod":4}"#, r#"{"highpassPeriod":1e308}"#,
             r#"{"smoothingPeriod":1}"#, r#"{"smoothingPeriod":null}"#, r#"{"barComponent":99}"#,
+            r#"{"unknown":1}"#,
+        ] {
+            assert!(create_indicator(id, input).is_err(), "accepted {input}");
+        }
+    }
+
+    #[test]
+    fn fisher_deviation_scaled_oscillator_factory_defaults_and_overrides() {
+        let id = Identifier::FisherDeviationScaledOscillator;
+        assert_eq!(id.as_str(), "fisherDeviationScaledOscillator");
+        assert_eq!(Identifier::from_str(id.as_str()), Some(id));
+        assert_eq!(create_indicator(id, "{}").unwrap().metadata().mnemonic, "fdso(40)");
+        let custom = create_indicator(id, r#"{"period":41,"barComponent":5}"#).unwrap();
+        assert_eq!(custom.metadata().mnemonic, "fdso(41, hl/2)");
+        for input in [
+            r#"{"period":0}"#,
+            r#"{"period":40.5}"#,
+            r#"{"period":null}"#,
+            r#"{"barComponent":99}"#,
             r#"{"unknown":1}"#,
         ] {
             assert!(create_indicator(id, input).is_err(), "accepted {input}");

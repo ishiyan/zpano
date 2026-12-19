@@ -2819,6 +2819,38 @@ def create_indicator(
             normalized[name] = value
         return FisherAdaptiveRelativeStrengthIndex(FisherAdaptiveRelativeStrengthIndexParams(**normalized))
 
+    if identifier == Identifier.FISHER_DEVIATION_SCALED_OSCILLATOR:
+        from ...entities.bar_component import BarComponent
+        from ...entities.quote_component import QuoteComponent
+        from ...entities.trade_component import TradeComponent
+        from ..john_ehlers.fisher_deviation_scaled_oscillator import (
+            FisherDeviationScaledOscillator,
+            FisherDeviationScaledOscillatorParams,
+        )
+
+        aliases = {
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        components = {
+            "bar_component": BarComponent,
+            "quote_component": QuoteComponent,
+            "trade_component": TradeComponent,
+        }
+        normalized: dict[str, Any] = {}
+        for key, value in (params or {}).items():
+            name = aliases.get(key, key)
+            if (name != "period" and name not in components) or name in normalized:
+                raise ValueError(f"unknown or duplicate FDSO parameter: {key!r}")
+            if value is None:
+                raise ValueError(f"FDSO parameter {key!r} cannot be None")
+            component = components.get(name)
+            if component is not None and isinstance(value, int) and not isinstance(value, bool):
+                value = component(value)
+            normalized[name] = value
+        return FisherDeviationScaledOscillator.create(FisherDeviationScaledOscillatorParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

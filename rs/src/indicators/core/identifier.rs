@@ -257,6 +257,8 @@ pub enum Identifier {
     SwissArmyKnife = 189,
     /// Ehlers' Fisher Adaptive Relative Strength Index (FARSI).
     FisherAdaptiveRelativeStrengthIndex = 190,
+    /// Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
+    FisherDeviationScaledOscillator = 191,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -592,6 +594,7 @@ impl Identifier {
             Self::MesaStochastic => "mesaStochastic",
             Self::SwissArmyKnife => "swissArmyKnife",
             Self::FisherAdaptiveRelativeStrengthIndex => "fisherAdaptiveRelativeStrengthIndex",
+            Self::FisherDeviationScaledOscillator => "fisherDeviationScaledOscillator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -800,6 +803,7 @@ impl Identifier {
             "mesaStochastic" => Some(Self::MesaStochastic),
             "swissArmyKnife" => Some(Self::SwissArmyKnife),
             "fisherAdaptiveRelativeStrengthIndex" => Some(Self::FisherAdaptiveRelativeStrengthIndex),
+            "fisherDeviationScaledOscillator" => Some(Self::FisherDeviationScaledOscillator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

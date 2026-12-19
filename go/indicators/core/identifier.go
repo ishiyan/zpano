@@ -335,10 +335,13 @@ const (
 	// FisherAdaptiveRelativeStrengthIndex identifies Ehlers' FARSI indicator.
 	FisherAdaptiveRelativeStrengthIndex Identifier = 191
 
+	// FisherDeviationScaledOscillator identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
+	FisherDeviationScaledOscillator Identifier = 192
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 52
+	OnBalanceVolume Identifier = iota - 53
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -389,7 +392,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 70
+	NewMovingAverage Identifier = iota - 71
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -640,7 +643,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 192
+	last Identifier = 193
 )
 
 const (
@@ -762,6 +765,7 @@ const (
 	mesaStochastic                                 = "mesaStochastic"
 	swissArmyKnife                                 = "swissArmyKnife"
 	fisherAdaptiveRelativeStrengthIndex            = "fisherAdaptiveRelativeStrengthIndex"
+	fisherDeviationScaledOscillator                = "fisherDeviationScaledOscillator"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1097,6 +1101,8 @@ func (i Identifier) String() string {
 		return swissArmyKnife
 	case FisherAdaptiveRelativeStrengthIndex:
 		return fisherAdaptiveRelativeStrengthIndex
+	case FisherDeviationScaledOscillator:
+		return fisherDeviationScaledOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1546,6 +1552,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = SwissArmyKnife
 	case fisherAdaptiveRelativeStrengthIndex:
 		*i = FisherAdaptiveRelativeStrengthIndex
+	case fisherDeviationScaledOscillator:
+		*i = FisherDeviationScaledOscillator
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -106,6 +106,7 @@ const hurst_mod = @import("../john_ehlers/hurst_coefficient/hurst_coefficient.zi
 const emd_mod = @import("../john_ehlers/empirical_mode_decomposition/empirical_mode_decomposition.zig");
 const dsma_mod = @import("../john_ehlers/deviation_scaled_moving_average/deviation_scaled_moving_average.zig");
 const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
+const fdso_mod = @import("../john_ehlers/fisher_deviation_scaled_oscillator/fisher_deviation_scaled_oscillator.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3696,6 +3697,42 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(farsi_mod.FisherAdaptiveRelativeStrengthIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(farsi_mod.FisherAdaptiveRelativeStrengthIndex) };
         },
+        .fisher_deviation_scaled_oscillator => blk: {
+            const fields = std.StaticStringMap(enum { period, bar, quote, trade }).initComptime(.{
+                .{ "period", .period },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = fdso_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const field = fields.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                const number: i64 = switch (entry.value_ptr.*) {
+                    .integer => |integer| integer,
+                    .float => |real| if (field != .period and real >= 0 and
+                        real <= std.math.maxInt(u8) and @trunc(real) == real)
+                        @intFromFloat(real)
+                    else
+                        return FactoryError.InvalidParams,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (field) {
+                    .period => options.period = std.math.cast(i32, number) orelse return FactoryError.IndicatorInitFailed,
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                }
+            }
+            var instance = fdso_mod.FisherDeviationScaledOscillator.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.IndicatorInitFailed,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(fdso_mod.FisherDeviationScaledOscillator, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(fdso_mod.FisherDeviationScaledOscillator) };
+        },
+
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -7104,4 +7141,32 @@ test "create reversion index strict" {
         create(allocator, .reversion_index, "{\"triggerPeriod\": -1}"),
     );
     try std.testing.checkAllAllocationFailures(allocator, reviAllocationScenario, .{});
+}
+
+test "FisherDeviationScaledOscillator factory defaults and overrides" {
+    const allocator = std.testing.allocator;
+    const id = Identifier.fisher_deviation_scaled_oscillator;
+    try std.testing.expectEqualStrings("fisherDeviationScaledOscillator", id.asStr());
+    try std.testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+
+    const default_instance = try create(allocator, id, "{}");
+    defer default_instance.deinit(allocator);
+    var metadata: metadata_mod.Metadata = undefined;
+    default_instance.indicator.metadata(&metadata);
+    try std.testing.expectEqualStrings("fdso(40)", metadata.mnemonic);
+
+    const custom_instance = try create(allocator, id, "{\"period\":41,\"barComponent\":5}");
+    defer custom_instance.deinit(allocator);
+    custom_instance.indicator.metadata(&metadata);
+    try std.testing.expectEqualStrings("fdso(41, hl/2)", metadata.mnemonic);
+
+    try std.testing.expectError(FactoryError.IndicatorInitFailed, create(allocator, id, "{\"period\":0}"));
+    for ([_][]const u8{
+        "{\"period\":40.5}",
+        "{\"period\":null}",
+        "{\"barComponent\":99}",
+        "{\"unknown\":1}",
+    }) |parameters| {
+        try std.testing.expectError(FactoryError.InvalidParams, create(allocator, id, parameters));
+    }
 }

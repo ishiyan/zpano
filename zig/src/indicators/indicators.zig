@@ -184,6 +184,7 @@ pub const hilbert_transformer_indicator = @import("john_ehlers/hilbert_transform
 pub const mesa_stochastic = @import("john_ehlers/mesa_stochastic/mesa_stochastic.zig");
 pub const swiss_army_knife = @import("john_ehlers/swiss_army_knife/swiss_army_knife.zig");
 pub const fisher_adaptive_relative_strength_index = @import("john_ehlers/fisher_adaptive_relative_strength_index/fisher_adaptive_relative_strength_index.zig");
+pub const fisher_deviation_scaled_oscillator = @import("john_ehlers/fisher_deviation_scaled_oscillator/fisher_deviation_scaled_oscillator.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -381,6 +382,7 @@ comptime {
     _ = mesa_stochastic;
     _ = swiss_army_knife;
     _ = fisher_adaptive_relative_strength_index;
+    _ = fisher_deviation_scaled_oscillator;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

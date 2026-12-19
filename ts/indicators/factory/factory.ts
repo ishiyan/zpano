@@ -206,6 +206,7 @@ import { HilbertTransformerIndicator } from '../john-ehlers/hilbert-transformer-
 import { MesaStochastic } from '../john-ehlers/mesa-stochastic/mesa-stochastic.js';
 import { SwissArmyKnife } from '../john-ehlers/swiss-army-knife/swiss-army-knife.js';
 import { FisherAdaptiveRelativeStrengthIndex } from '../john-ehlers/fisher-adaptive-relative-strength-index/fisher-adaptive-relative-strength-index.js';
+import { FisherDeviationScaledOscillator } from '../john-ehlers/fisher-deviation-scaled-oscillator/fisher-deviation-scaled-oscillator.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -805,6 +806,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             return new SwissArmyKnife(p);
         case IndicatorIdentifier.FisherAdaptiveRelativeStrengthIndex:
             return new FisherAdaptiveRelativeStrengthIndex(p);
+
+        case IndicatorIdentifier.FisherDeviationScaledOscillator:
+            return FisherDeviationScaledOscillator.fromParams(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

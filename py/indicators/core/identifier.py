@@ -357,6 +357,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Fisher Adaptive Relative Strength Index (FARSI).
     FISHER_ADAPTIVE_RELATIVE_STRENGTH_INDEX = 190
 
+    # Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
+    FISHER_DEVIATION_SCALED_OSCILLATOR = 191
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

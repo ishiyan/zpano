@@ -231,6 +231,8 @@ pub const Identifier = enum(u8) {
     swiss_army_knife = 189,
     /// Ehlers' Fisher Adaptive Relative Strength Index (FARSI).
     fisher_adaptive_relative_strength_index = 190,
+    /// Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
+    fisher_deviation_scaled_oscillator = 191,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -578,6 +580,7 @@ pub const Identifier = enum(u8) {
             .mesa_stochastic => "mesaStochastic",
             .swiss_army_knife => "swissArmyKnife",
             .fisher_adaptive_relative_strength_index => "fisherAdaptiveRelativeStrengthIndex",
+            .fisher_deviation_scaled_oscillator => "fisherDeviationScaledOscillator",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -822,6 +825,7 @@ pub const Identifier = enum(u8) {
             .{ "mesaStochastic", Identifier.mesa_stochastic },
             .{ "swissArmyKnife", Identifier.swiss_army_knife },
             .{ "fisherAdaptiveRelativeStrengthIndex", Identifier.fisher_adaptive_relative_strength_index },
+            .{ "fisherDeviationScaledOscillator", Identifier.fisher_deviation_scaled_oscillator },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

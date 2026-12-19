@@ -83,6 +83,7 @@ import (
 	"zpano/indicators/johnehlers/evenbettersinewave"
 	"zpano/indicators/johnehlers/filterbankspectrum"
 	"zpano/indicators/johnehlers/fisheradaptiverelativestrengthindex"
+	"zpano/indicators/johnehlers/fisherdeviationscaledoscillator"
 	"zpano/indicators/johnehlers/fmdemodulator"
 	"zpano/indicators/johnehlers/fourierseriesanalysis"
 	"zpano/indicators/johnehlers/fractaladaptivemovingaverage"
@@ -1716,6 +1717,16 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return fisheradaptiverelativestrengthindex.NewFisherAdaptiveRelativeStrengthIndex(parameters)
+
+	case core.FisherDeviationScaledOscillator:
+		parameters := fisherdeviationscaledoscillator.DefaultParams()
+		allowed := map[string]struct{}{
+			"period": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return fisherdeviationscaledoscillator.NewFisherDeviationScaledOscillator(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 
