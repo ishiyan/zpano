@@ -115,6 +115,7 @@ import (
 	"zpano/indicators/johnehlers/reversionindex"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
+	"zpano/indicators/johnehlers/rsihann"
 	"zpano/indicators/johnehlers/sinewave"
 	"zpano/indicators/johnehlers/superpassbandfilter"
 	"zpano/indicators/johnehlers/supersmoother"
@@ -1756,6 +1757,16 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return directionalmovementhann.NewDirectionalMovementHann(parameters)
+
+	case core.RsiHann:
+		parameters := rsihann.DefaultParams()
+		allowed := map[string]struct{}{
+			"length": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return rsihann.NewRsiHann(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

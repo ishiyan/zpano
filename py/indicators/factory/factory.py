@@ -2904,6 +2904,27 @@ def create_indicator(
             raise ValueError('DMH parameters must be an object with an optional length')
         return DirectionalMovementHann(DirectionalMovementHannParams(**options))
 
+    if identifier == Identifier.RSI_HANN:
+        from ..john_ehlers.rsi_hann import RsiHann, RsiHannParams
+
+        if params is None:
+            return RsiHann()
+        if not isinstance(params, dict):
+            raise ValueError("RSIH parameters must be an object")
+        aliases = {
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        allowed = {"length", *aliases.values()}
+        options: dict[str, Any] = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in allowed or name in options or value is None:
+                raise ValueError(f"invalid RSIH parameter: {key!r}")
+            options[name] = value
+        return RsiHann(RsiHannParams(**options))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

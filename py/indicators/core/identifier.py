@@ -368,6 +368,7 @@ class Identifier(IntEnum):
 
     # Identifies Ehlers' Directional Movement Hann (DMH).
     DIRECTIONAL_MOVEMENT_HANN = 194
+    RSI_HANN = 195
 
     # ── joseph granville ───────────────────────────────────────────────────
 

@@ -110,6 +110,7 @@ const fdso_mod = @import("../john_ehlers/fisher_deviation_scaled_oscillator/fish
 const ifast_mod = @import("../john_ehlers/inverse_fisher_adaptive_stochastic/inverse_fisher_adaptive_stochastic.zig");
 const ifcc_mod = @import("../john_ehlers/inverse_fisher_cyber_cycle/inverse_fisher_cyber_cycle.zig");
 const dmh_mod = @import("../john_ehlers/directional_movement_hann/directional_movement_hann.zig");
+const rsih_mod = @import("../john_ehlers/rsi_hann/rsi_hann.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3830,6 +3831,37 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
         },
+        .rsi_hann => blk: {
+            const keys = std.StaticStringMap(enum { length, bar, quote, trade }).initComptime(.{
+                .{ "length", .length },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options: rsih_mod.RsiHannParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = keys.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (key) {
+                    .length => options.length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                }
+            }
+            const T = rsih_mod.RsiHann;
+            var instance = T.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4623,6 +4655,30 @@ fn createWithAllocParams(
     const ind = T.init(allocator, params) catch return FactoryError.IndicatorInitFailed;
     const ptr = heapAlloc(T, allocator, ind) catch return FactoryError.OutOfMemory;
     return .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+}
+
+test "RSIH factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.rsi_hann;
+    try testing.expectEqualStrings("rsiHann", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("rsiHann").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var metadata: Metadata = undefined;
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("rsih(14)", metadata.mnemonic);
+    const configured = try create(allocator, id,
+        \\{"length":1,"barComponent":0,"quoteComponent":0,"tradeComponent":1}
+    );
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("rsih(1, o, b, v)", metadata.mnemonic);
+    for ([_][]const u8{
+        "{\"length\":0}", "{\"length\":-1}", "{\"length\":1.5}",
+        "{\"length\":true}", "{\"length\":null}", "{\"length\":\"14\"}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
 }
 
 test "FARSI factory applies defaults and validates overrides" {

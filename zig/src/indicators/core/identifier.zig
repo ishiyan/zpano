@@ -241,6 +241,7 @@ pub const Identifier = enum(u8) {
 
     /// Identifies Ehlers' Directional Movement Hann (DMH).
     directional_movement_hann = 194,
+    rsi_hann = 195,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -592,6 +593,7 @@ pub const Identifier = enum(u8) {
             .inverse_fisher_adaptive_stochastic => "inverseFisherAdaptiveStochastic",
             .inverse_fisher_cyber_cycle => "inverseFisherCyberCycle",
             .directional_movement_hann => "directionalMovementHann",
+            .rsi_hann => "rsiHann",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -840,6 +842,7 @@ pub const Identifier = enum(u8) {
             .{ "inverseFisherAdaptiveStochastic", Identifier.inverse_fisher_adaptive_stochastic },
             .{ "inverseFisherCyberCycle", Identifier.inverse_fisher_cyber_cycle },
             .{ "directionalMovementHann", Identifier.directional_movement_hann },
+            .{ "rsiHann", Identifier.rsi_hann },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

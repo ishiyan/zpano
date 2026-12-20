@@ -469,6 +469,10 @@ _descriptors: dict[Id, Descriptor] = {
         Id.DIRECTIONAL_MOVEMENT_HANN, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.DIRECTIONAL, P.OWN)]),
 
+    Id.RSI_HANN: _d(
+        Id.RSI_HANN, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

@@ -267,6 +267,7 @@ pub enum Identifier {
 
     /// Identifies Ehlers' Directional Movement Hann (DMH).
     DirectionalMovementHann = 194,
+    RsiHann = 195,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -606,6 +607,7 @@ impl Identifier {
             Self::InverseFisherAdaptiveStochastic => "inverseFisherAdaptiveStochastic",
             Self::InverseFisherCyberCycle => "inverseFisherCyberCycle",
             Self::DirectionalMovementHann => "directionalMovementHann",
+            Self::RsiHann => "rsiHann",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -818,6 +820,7 @@ impl Identifier {
             "inverseFisherAdaptiveStochastic" => Some(Self::InverseFisherAdaptiveStochastic),
             "inverseFisherCyberCycle" => Some(Self::InverseFisherCyberCycle),
             "directionalMovementHann" => Some(Self::DirectionalMovementHann),
+            "rsiHann" => Some(Self::RsiHann),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

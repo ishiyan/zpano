@@ -336,6 +336,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Directional Movement Hann (DMH). */
     DirectionalMovementHann = 194,
 
+    /** Identifies Ehlers' RSI with Hann windowing (RSIH). */
+    RsiHann = 195,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

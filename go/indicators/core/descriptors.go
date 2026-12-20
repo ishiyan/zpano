@@ -792,6 +792,11 @@ var descriptors = map[Identifier]Descriptor{
 		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
 		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Directional, Pane: Own}},
 	},
+	RsiHann: {
+		Identifier: RsiHann, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own}},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

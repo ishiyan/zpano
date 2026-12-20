@@ -347,10 +347,13 @@ const (
 	// DirectionalMovementHann identifies Ehlers' Directional Movement Hann (DMH).
 	DirectionalMovementHann Identifier = 195
 
+	// RsiHann identifies Ehlers' RSI with Hann windowing (RSIH).
+	RsiHann Identifier = 196
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 56
+	OnBalanceVolume Identifier = iota - 57
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -401,7 +404,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 74
+	NewMovingAverage Identifier = iota - 75
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -652,7 +655,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 196
+	last Identifier = 197
 )
 
 const (
@@ -778,6 +781,7 @@ const (
 	inverseFisherAdaptiveStochastic                = "inverseFisherAdaptiveStochastic"
 	inverseFisherCyberCycle                        = "inverseFisherCyberCycle"
 	directionalMovementHann                        = "directionalMovementHann"
+	rsiHann                                        = "rsiHann"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1121,6 +1125,8 @@ func (i Identifier) String() string {
 		return inverseFisherCyberCycle
 	case DirectionalMovementHann:
 		return directionalMovementHann
+	case RsiHann:
+		return rsiHann
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1578,6 +1584,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = InverseFisherCyberCycle
 	case directionalMovementHann:
 		*i = DirectionalMovementHann
+	case rsiHann:
+		*i = RsiHann
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -210,6 +210,7 @@ import { FisherDeviationScaledOscillator } from '../john-ehlers/fisher-deviation
 import { InverseFisherAdaptiveStochastic } from '../john-ehlers/inverse-fisher-adaptive-stochastic/inverse-fisher-adaptive-stochastic.js';
 import { InverseFisherCyberCycle } from '../john-ehlers/inverse-fisher-cyber-cycle/inverse-fisher-cyber-cycle.js';
 import { DirectionalMovementHann } from '../john-ehlers/directional-movement-hann/directional-movement-hann.js';
+import { RsiHann } from '../john-ehlers/rsi-hann/rsi-hann.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -821,6 +822,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
 
         case IndicatorIdentifier.DirectionalMovementHann:
             return new DirectionalMovementHann(p);
+
+        case IndicatorIdentifier.RsiHann:
+            return new RsiHann(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

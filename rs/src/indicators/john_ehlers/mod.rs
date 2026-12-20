@@ -80,4 +80,5 @@ pub mod fisher_deviation_scaled_oscillator;
 pub mod inverse_fisher_adaptive_stochastic;
 pub mod inverse_fisher_cyber_cycle;
 pub mod directional_movement_hann;
+pub mod rsi_hann;
 mod roofed_autocorrelation;

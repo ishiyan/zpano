@@ -176,6 +176,7 @@ use crate::indicators::john_ehlers::inverse_fisher_cyber_cycle::{
 use crate::indicators::john_ehlers::directional_movement_hann::{
     DirectionalMovementHann, DirectionalMovementHannParams,
 };
+use crate::indicators::john_ehlers::rsi_hann::{RsiHann, RsiHannParams};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4510,6 +4511,23 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(DirectionalMovementHann::new(&options)?))
+        }
+        Identifier::RsiHann => {
+            let mut options = RsiHannParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("RSIH parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "length" => options.length = lvt_usize(number()?)?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown RSIH parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(RsiHann::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
