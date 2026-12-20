@@ -265,6 +265,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC).
     InverseFisherCyberCycle = 193,
 
+    /// Identifies Ehlers' Directional Movement Hann (DMH).
+    DirectionalMovementHann = 194,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -602,6 +605,7 @@ impl Identifier {
             Self::FisherDeviationScaledOscillator => "fisherDeviationScaledOscillator",
             Self::InverseFisherAdaptiveStochastic => "inverseFisherAdaptiveStochastic",
             Self::InverseFisherCyberCycle => "inverseFisherCyberCycle",
+            Self::DirectionalMovementHann => "directionalMovementHann",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -813,6 +817,7 @@ impl Identifier {
             "fisherDeviationScaledOscillator" => Some(Self::FisherDeviationScaledOscillator),
             "inverseFisherAdaptiveStochastic" => Some(Self::InverseFisherAdaptiveStochastic),
             "inverseFisherCyberCycle" => Some(Self::InverseFisherCyberCycle),
+            "directionalMovementHann" => Some(Self::DirectionalMovementHann),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

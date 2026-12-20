@@ -333,6 +333,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC). */
     InverseFisherCyberCycle = 193,
 
+    /** Identifies Ehlers' Directional Movement Hann (DMH). */
+    DirectionalMovementHann = 194,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

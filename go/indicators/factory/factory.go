@@ -76,6 +76,7 @@ import (
 	"zpano/indicators/johnehlers/decycleroscillator"
 	"zpano/indicators/johnehlers/deviationscaledmovingaverage"
 	"zpano/indicators/johnehlers/deviationscaledoscillator"
+	"zpano/indicators/johnehlers/directionalmovementhann"
 	"zpano/indicators/johnehlers/discretefouriertransformspectrum"
 	"zpano/indicators/johnehlers/dominantcycle"
 	"zpano/indicators/johnehlers/elegantoscillator"
@@ -1748,6 +1749,13 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return inversefishercybercycle.NewInverseFisherCyberCycle(parameters)
+
+	case core.DirectionalMovementHann:
+		parameters := directionalmovementhann.DefaultParams()
+		if err := unmarshalStrictAllowed(b, parameters, map[string]struct{}{"length": {}}); err != nil {
+			return nil, err
+		}
+		return directionalmovementhann.NewDirectionalMovementHann(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

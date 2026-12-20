@@ -239,6 +239,9 @@ pub const Identifier = enum(u8) {
     /// Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC).
     inverse_fisher_cyber_cycle = 193,
 
+    /// Identifies Ehlers' Directional Movement Hann (DMH).
+    directional_movement_hann = 194,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -588,6 +591,7 @@ pub const Identifier = enum(u8) {
             .fisher_deviation_scaled_oscillator => "fisherDeviationScaledOscillator",
             .inverse_fisher_adaptive_stochastic => "inverseFisherAdaptiveStochastic",
             .inverse_fisher_cyber_cycle => "inverseFisherCyberCycle",
+            .directional_movement_hann => "directionalMovementHann",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -835,6 +839,7 @@ pub const Identifier = enum(u8) {
             .{ "fisherDeviationScaledOscillator", Identifier.fisher_deviation_scaled_oscillator },
             .{ "inverseFisherAdaptiveStochastic", Identifier.inverse_fisher_adaptive_stochastic },
             .{ "inverseFisherCyberCycle", Identifier.inverse_fisher_cyber_cycle },
+            .{ "directionalMovementHann", Identifier.directional_movement_hann },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

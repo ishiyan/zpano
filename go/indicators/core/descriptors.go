@@ -787,6 +787,11 @@ var descriptors = map[Identifier]Descriptor{
 		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
 		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own}},
 	},
+	DirectionalMovementHann: {
+		Identifier: DirectionalMovementHann, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Directional, Pane: Own}},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

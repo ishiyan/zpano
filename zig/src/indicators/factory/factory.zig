@@ -109,6 +109,7 @@ const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_
 const fdso_mod = @import("../john_ehlers/fisher_deviation_scaled_oscillator/fisher_deviation_scaled_oscillator.zig");
 const ifast_mod = @import("../john_ehlers/inverse_fisher_adaptive_stochastic/inverse_fisher_adaptive_stochastic.zig");
 const ifcc_mod = @import("../john_ehlers/inverse_fisher_cyber_cycle/inverse_fisher_cyber_cycle.zig");
+const dmh_mod = @import("../john_ehlers/directional_movement_hann/directional_movement_hann.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3809,6 +3810,26 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const instance = ifcc_mod.InverseFisherCyberCycle.init(options) catch return FactoryError.InvalidParams;
             break :blk createWithParams(ifcc_mod.InverseFisherCyberCycle, allocator, instance);
         },
+
+        .directional_movement_hann => blk: {
+            var options = dmh_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                if (!std.mem.eql(u8, entry.key_ptr.*, "length")) return FactoryError.InvalidParams;
+                options.length = switch (entry.value_ptr.*) {
+                    .integer => |number| std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    else => return FactoryError.InvalidParams,
+                };
+            }
+            const T = dmh_mod.DirectionalMovementHann;
+            var instance = T.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4650,6 +4671,40 @@ test "IFAST factory applies defaults and validates overrides" {
         "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":null}", "{\"barComponent\":99}",
         "{\"unknown\":1}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+fn dmhAllocationScenario(allocator: std.mem.Allocator) !void {
+    const result = try create(allocator, .directional_movement_hann, "{\"length\":2}");
+    defer result.deinit(allocator);
+}
+
+test "directional movement hann factory defaults, overrides, and invalid parameters" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.directional_movement_hann;
+    try testing.expectEqualStrings("directionalMovementHann", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+    for ([_]struct { params: []const u8, mnemonic: []const u8, description: []const u8 }{
+        .{ .params = "{}", .mnemonic = "dmh(14)", .description = "Directional Movement using Hann Windowing (DMH) dmh(14)" },
+        .{ .params = "{\"length\":2}", .mnemonic = "dmh(2)", .description = "Directional Movement using Hann Windowing (DMH) dmh(2)" },
+    }) |case| {
+        const result = try create(allocator, id, case.params);
+        defer result.deinit(allocator);
+        var meta: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&meta);
+        try testing.expectEqual(id, meta.identifier);
+        try testing.expectEqualStrings(case.mnemonic, meta.mnemonic);
+        try testing.expectEqualStrings(case.description, meta.description);
+        try testing.expectEqual(1, meta.outputs_len);
+        try testing.expectEqual(.scalar, meta.outputs_buf[0].shape);
+        try testing.expectEqual(@intFromEnum(dmh_mod.DirectionalMovementHannOutput.value), meta.outputs_buf[0].kind);
+        try testing.expectEqualStrings(case.mnemonic, meta.outputs_buf[0].mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"length\":0}", "{\"length\":-1}", "{\"length\":1.5}", "{\"length\":true}",
+        "{\"length\":null}", "{\"length\":\"14\"}", "{\"barComponent\":1}",
+    }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));
+    try testing.checkAllAllocationFailures(allocator, dmhAllocationScenario, .{});
 }
 
 test "inverse fisher cyber cycle factory defaults, overrides, and invalid parameters" {

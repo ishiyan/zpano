@@ -1850,6 +1850,14 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         volume_usage: NoVolume,
         outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own }],
     },
+    Descriptor {
+        identifier: DirectionalMovementHann,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: BarInput,
+        volume_usage: NoVolume,
+        outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: Directional, pane: Own }],
+    },
 
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {

@@ -173,6 +173,9 @@ use crate::indicators::john_ehlers::inverse_fisher_adaptive_stochastic::{
 use crate::indicators::john_ehlers::inverse_fisher_cyber_cycle::{
     InverseFisherCyberCycle, InverseFisherCyberCycleParams,
 };
+use crate::indicators::john_ehlers::directional_movement_hann::{
+    DirectionalMovementHann, DirectionalMovementHannParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4491,6 +4494,22 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(InverseFisherCyberCycle::new(&options)?))
+        }
+        Identifier::DirectionalMovementHann => {
+            let mut options = DirectionalMovementHannParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    if key != "length" {
+                        return Err(format!("unknown DMH parameter: {key}"));
+                    }
+                    let length = value.as_f64().ok_or("length must be a positive integer")?;
+                    if length.fract() != 0.0 || length < 1.0 || length >= usize::MAX as f64 {
+                        return Err("length must be a positive integer".into());
+                    }
+                    options.length = length as usize;
+                }
+            }
+            Ok(Box::new(DirectionalMovementHann::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

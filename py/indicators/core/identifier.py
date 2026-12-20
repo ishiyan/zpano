@@ -366,6 +366,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC).
     INVERSE_FISHER_CYBER_CYCLE = 193
 
+    # Identifies Ehlers' Directional Movement Hann (DMH).
+    DIRECTIONAL_MOVEMENT_HANN = 194
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

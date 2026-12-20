@@ -187,6 +187,7 @@ pub const fisher_adaptive_relative_strength_index = @import("john_ehlers/fisher_
 pub const fisher_deviation_scaled_oscillator = @import("john_ehlers/fisher_deviation_scaled_oscillator/fisher_deviation_scaled_oscillator.zig");
 pub const inverse_fisher_adaptive_stochastic = @import("john_ehlers/inverse_fisher_adaptive_stochastic/inverse_fisher_adaptive_stochastic.zig");
 pub const inverse_fisher_cyber_cycle = @import("john_ehlers/inverse_fisher_cyber_cycle/inverse_fisher_cyber_cycle.zig");
+pub const directional_movement_hann = @import("john_ehlers/directional_movement_hann/directional_movement_hann.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -387,6 +388,7 @@ comptime {
     _ = fisher_deviation_scaled_oscillator;
     _ = inverse_fisher_adaptive_stochastic;
     _ = inverse_fisher_cyber_cycle;
+    _ = directional_movement_hann;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

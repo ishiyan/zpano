@@ -196,5 +196,6 @@
   { "identifier": "fisherAdaptiveRelativeStrengthIndex", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } },
   { "identifier": "fisherDeviationScaledOscillator", "params": { "period": 40 } },
   { "identifier": "inverseFisherAdaptiveStochastic", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } },
-  { "identifier": "inverseFisherCyberCycle", "params": { "alpha": 0.07 } }
+  { "identifier": "inverseFisherCyberCycle", "params": { "alpha": 0.07 } },
+  { "identifier": "directionalMovementHann", "params": { "length": 14 } }
 ]

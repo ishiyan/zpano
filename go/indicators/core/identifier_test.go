@@ -122,6 +122,7 @@ func TestIdentifierString(t *testing.T) {
 		{FisherDeviationScaledOscillator, fisherDeviationScaledOscillator},
 		{InverseFisherAdaptiveStochastic, inverseFisherAdaptiveStochastic},
 		{InverseFisherCyberCycle, inverseFisherCyberCycle},
+		{DirectionalMovementHann, directionalMovementHann},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -356,6 +357,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{FisherDeviationScaledOscillator, true},
 		{InverseFisherAdaptiveStochastic, true},
 		{InverseFisherCyberCycle, true},
+		{DirectionalMovementHann, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -594,6 +596,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{FisherDeviationScaledOscillator, dqs + fisherDeviationScaledOscillator + dqs, true},
 		{InverseFisherAdaptiveStochastic, dqs + inverseFisherAdaptiveStochastic + dqs, true},
 		{InverseFisherCyberCycle, dqs + inverseFisherCyberCycle + dqs, true},
+		{DirectionalMovementHann, dqs + directionalMovementHann + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -845,6 +848,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{FisherDeviationScaledOscillator, dqs + fisherDeviationScaledOscillator + dqs, true},
 		{InverseFisherAdaptiveStochastic, dqs + inverseFisherAdaptiveStochastic + dqs, true},
 		{InverseFisherCyberCycle, dqs + inverseFisherCyberCycle + dqs, true},
+		{DirectionalMovementHann, dqs + directionalMovementHann + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

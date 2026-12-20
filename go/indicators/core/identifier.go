@@ -344,10 +344,13 @@ const (
 	// InverseFisherCyberCycle identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC).
 	InverseFisherCyberCycle Identifier = 194
 
+	// DirectionalMovementHann identifies Ehlers' Directional Movement Hann (DMH).
+	DirectionalMovementHann Identifier = 195
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 55
+	OnBalanceVolume Identifier = iota - 56
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -398,7 +401,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 73
+	NewMovingAverage Identifier = iota - 74
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -649,7 +652,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 195
+	last Identifier = 196
 )
 
 const (
@@ -774,6 +777,7 @@ const (
 	fisherDeviationScaledOscillator                = "fisherDeviationScaledOscillator"
 	inverseFisherAdaptiveStochastic                = "inverseFisherAdaptiveStochastic"
 	inverseFisherCyberCycle                        = "inverseFisherCyberCycle"
+	directionalMovementHann                        = "directionalMovementHann"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1115,6 +1119,8 @@ func (i Identifier) String() string {
 		return inverseFisherAdaptiveStochastic
 	case InverseFisherCyberCycle:
 		return inverseFisherCyberCycle
+	case DirectionalMovementHann:
+		return directionalMovementHann
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1570,6 +1576,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = InverseFisherAdaptiveStochastic
 	case inverseFisherCyberCycle:
 		*i = InverseFisherCyberCycle
+	case directionalMovementHann:
+		*i = DirectionalMovementHann
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -2894,6 +2894,16 @@ def create_indicator(
             normalized[name] = value
         return InverseFisherCyberCycle(InverseFisherCyberCycleParams(**normalized))
 
+    if identifier == Identifier.DIRECTIONAL_MOVEMENT_HANN:
+        from ..john_ehlers.directional_movement_hann import (
+            DirectionalMovementHann, DirectionalMovementHannParams,
+        )
+
+        options = params if params is not None else {}
+        if not isinstance(options, dict) or options.keys() - {'length'}:
+            raise ValueError('DMH parameters must be an object with an optional length')
+        return DirectionalMovementHann(DirectionalMovementHannParams(**options))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:
