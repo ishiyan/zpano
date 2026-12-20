@@ -111,6 +111,7 @@ const ifast_mod = @import("../john_ehlers/inverse_fisher_adaptive_stochastic/inv
 const ifcc_mod = @import("../john_ehlers/inverse_fisher_cyber_cycle/inverse_fisher_cyber_cycle.zig");
 const dmh_mod = @import("../john_ehlers/directional_movement_hann/directional_movement_hann.zig");
 const rsih_mod = @import("../john_ehlers/rsi_hann/rsi_hann.zig");
+const rsin_mod = @import("../john_ehlers/rsi_net/rsi_net.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3862,6 +3863,39 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
         },
+        .rsi_net => blk: {
+            const keys = std.StaticStringMap(enum { rsi_length, net_length, bar, quote, trade }).initComptime(.{
+                .{ "rsiLength", .rsi_length },
+                .{ "netLength", .net_length },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options: rsin_mod.RsiNetParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = keys.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (key) {
+                    .rsi_length => options.rsi_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    .net_length => options.net_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                }
+            }
+            const T = rsin_mod.RsiNet;
+            var instance = T.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4678,6 +4712,28 @@ test "RSIH factory applies defaults and validates overrides" {
     for ([_][]const u8{
         "{\"length\":0}", "{\"length\":-1}", "{\"length\":1.5}",
         "{\"length\":true}", "{\"length\":null}", "{\"length\":\"14\"}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "RSIN factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.rsi_net;
+    try testing.expectEqualStrings("rsiNet", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("rsiNet").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var metadata: Metadata = undefined;
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("rsin(14, 14)", metadata.mnemonic);
+    const configured = try create(allocator, id, "{\"rsiLength\":1,\"netLength\":2,\"barComponent\":0,\"quoteComponent\":0,\"tradeComponent\":1}");
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("rsin(1, 2, o, b, v)", metadata.mnemonic);
+    for ([_][]const u8{
+        "{\"rsiLength\":0}", "{\"rsiLength\":-1}", "{\"rsiLength\":1.5}", "{\"rsiLength\":true}",
+        "{\"netLength\":1}", "{\"netLength\":101}", "{\"netLength\":null}", "{\"netLength\":\"14\"}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
 }
 

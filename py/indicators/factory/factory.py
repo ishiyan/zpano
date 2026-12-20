@@ -2925,6 +2925,28 @@ def create_indicator(
             options[name] = value
         return RsiHann(RsiHannParams(**options))
 
+    if identifier == Identifier.RSI_NET:
+        from ..john_ehlers.rsi_net import RsiNet, RsiNetParams
+
+        if params is None:
+            return RsiNet()
+        if not isinstance(params, dict):
+            raise ValueError("RSIN parameters must be an object")
+        aliases = {
+            "rsiLength": "rsi_length",
+            "netLength": "net_length",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        options: dict[str, Any] = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in aliases.values() or name in options or value is None:
+                raise ValueError(f"invalid RSIN parameter: {key!r}")
+            options[name] = value
+        return RsiNet(RsiNetParams(**options))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

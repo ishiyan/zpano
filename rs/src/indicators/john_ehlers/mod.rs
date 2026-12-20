@@ -81,4 +81,5 @@ pub mod inverse_fisher_adaptive_stochastic;
 pub mod inverse_fisher_cyber_cycle;
 pub mod directional_movement_hann;
 pub mod rsi_hann;
+pub mod rsi_net;
 mod roofed_autocorrelation;

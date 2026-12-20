@@ -1866,6 +1866,17 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         volume_usage: NoVolume,
         outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own }],
     },
+    Descriptor {
+        identifier: RsiNet,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own },
+            OutputDescriptor { kind: 2, shape: Scalar, role: Correlation, pane: Own },
+        ],
+    },
 
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {

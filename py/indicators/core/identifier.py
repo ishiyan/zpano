@@ -369,6 +369,8 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Directional Movement Hann (DMH).
     DIRECTIONAL_MOVEMENT_HANN = 194
     RSI_HANN = 195
+    # Identifies Ehlers' RSI with Noise Elimination Technology (RSIN).
+    RSI_NET = 196
 
     # ── joseph granville ───────────────────────────────────────────────────
 

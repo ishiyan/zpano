@@ -339,6 +339,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' RSI with Hann windowing (RSIH). */
     RsiHann = 195,
 
+    /** Identifies Ehlers' RSI with Noise Elimination Technology (RSIN). */
+    RsiNet = 196,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

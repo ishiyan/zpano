@@ -116,6 +116,7 @@ import (
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
 	"zpano/indicators/johnehlers/rsihann"
+	"zpano/indicators/johnehlers/rsinet"
 	"zpano/indicators/johnehlers/sinewave"
 	"zpano/indicators/johnehlers/superpassbandfilter"
 	"zpano/indicators/johnehlers/supersmoother"
@@ -1767,6 +1768,16 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return rsihann.NewRsiHann(parameters)
+
+	case core.RsiNet:
+		parameters := rsinet.DefaultParams()
+		allowed := map[string]struct{}{
+			"rsiLength": {}, "netLength": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return rsinet.NewRsiNet(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

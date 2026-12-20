@@ -350,10 +350,13 @@ const (
 	// RsiHann identifies Ehlers' RSI with Hann windowing (RSIH).
 	RsiHann Identifier = 196
 
+	// RsiNet identifies Ehlers' RSI with Noise Elimination Technology (RSIN).
+	RsiNet Identifier = 197
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 57
+	OnBalanceVolume Identifier = iota - 58
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -404,7 +407,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 75
+	NewMovingAverage Identifier = iota - 76
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -655,7 +658,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 197
+	last Identifier = 198
 )
 
 const (
@@ -782,6 +785,7 @@ const (
 	inverseFisherCyberCycle                        = "inverseFisherCyberCycle"
 	directionalMovementHann                        = "directionalMovementHann"
 	rsiHann                                        = "rsiHann"
+	rsiNet                                         = "rsiNet"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1127,6 +1131,8 @@ func (i Identifier) String() string {
 		return directionalMovementHann
 	case RsiHann:
 		return rsiHann
+	case RsiNet:
+		return rsiNet
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1586,6 +1592,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = DirectionalMovementHann
 	case rsiHann:
 		*i = RsiHann
+	case rsiNet:
+		*i = RsiNet
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

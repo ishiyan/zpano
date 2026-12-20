@@ -198,5 +198,6 @@
   { "identifier": "inverseFisherAdaptiveStochastic", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } },
   { "identifier": "inverseFisherCyberCycle", "params": { "alpha": 0.07 } },
   { "identifier": "directionalMovementHann", "params": { "length": 14 } },
-  { "identifier": "rsiHann", "params": { "length": 14 } }
+  { "identifier": "rsiHann", "params": { "length": 14 } },
+  { "identifier": "rsiNet", "params": { "rsiLength": 14, "netLength": 14 } }
 ]

@@ -124,6 +124,7 @@ func TestIdentifierString(t *testing.T) {
 		{InverseFisherCyberCycle, inverseFisherCyberCycle},
 		{DirectionalMovementHann, directionalMovementHann},
 		{RsiHann, rsiHann},
+		{RsiNet, rsiNet},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -360,6 +361,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{InverseFisherCyberCycle, true},
 		{DirectionalMovementHann, true},
 		{RsiHann, true},
+		{RsiNet, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -600,6 +602,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{InverseFisherCyberCycle, dqs + inverseFisherCyberCycle + dqs, true},
 		{DirectionalMovementHann, dqs + directionalMovementHann + dqs, true},
 		{RsiHann, dqs + rsiHann + dqs, true},
+		{RsiNet, dqs + rsiNet + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -853,6 +856,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{InverseFisherCyberCycle, dqs + inverseFisherCyberCycle + dqs, true},
 		{DirectionalMovementHann, dqs + directionalMovementHann + dqs, true},
 		{RsiHann, dqs + rsiHann + dqs, true},
+		{RsiNet, dqs + rsiNet + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
