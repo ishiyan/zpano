@@ -78,4 +78,5 @@ pub mod swiss_army_knife;
 pub mod fisher_adaptive_relative_strength_index;
 pub mod fisher_deviation_scaled_oscillator;
 pub mod inverse_fisher_adaptive_stochastic;
+pub mod inverse_fisher_cyber_cycle;
 mod roofed_autocorrelation;

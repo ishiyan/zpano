@@ -363,6 +363,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST).
     INVERSE_FISHER_ADAPTIVE_STOCHASTIC = 192
 
+    # Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC).
+    INVERSE_FISHER_CYBER_CYCLE = 193
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

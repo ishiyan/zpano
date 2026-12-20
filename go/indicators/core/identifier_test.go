@@ -121,6 +121,7 @@ func TestIdentifierString(t *testing.T) {
 		{FisherAdaptiveRelativeStrengthIndex, fisherAdaptiveRelativeStrengthIndex},
 		{FisherDeviationScaledOscillator, fisherDeviationScaledOscillator},
 		{InverseFisherAdaptiveStochastic, inverseFisherAdaptiveStochastic},
+		{InverseFisherCyberCycle, inverseFisherCyberCycle},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -354,6 +355,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{FisherAdaptiveRelativeStrengthIndex, true},
 		{FisherDeviationScaledOscillator, true},
 		{InverseFisherAdaptiveStochastic, true},
+		{InverseFisherCyberCycle, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -591,6 +593,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{FisherAdaptiveRelativeStrengthIndex, dqs + fisherAdaptiveRelativeStrengthIndex + dqs, true},
 		{FisherDeviationScaledOscillator, dqs + fisherDeviationScaledOscillator + dqs, true},
 		{InverseFisherAdaptiveStochastic, dqs + inverseFisherAdaptiveStochastic + dqs, true},
+		{InverseFisherCyberCycle, dqs + inverseFisherCyberCycle + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -841,6 +844,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{FisherAdaptiveRelativeStrengthIndex, dqs + fisherAdaptiveRelativeStrengthIndex + dqs, true},
 		{FisherDeviationScaledOscillator, dqs + fisherDeviationScaledOscillator + dqs, true},
 		{InverseFisherAdaptiveStochastic, dqs + inverseFisherAdaptiveStochastic + dqs, true},
+		{InverseFisherCyberCycle, dqs + inverseFisherCyberCycle + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

@@ -330,6 +330,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST). */
     InverseFisherAdaptiveStochastic = 192,
 
+    /** Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC). */
+    InverseFisherCyberCycle = 193,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

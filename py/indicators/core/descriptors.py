@@ -461,6 +461,10 @@ _descriptors: dict[Id, Descriptor] = {
          _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
          _o(3, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
 
+    Id.INVERSE_FISHER_CYBER_CYCLE: _d(
+        Id.INVERSE_FISHER_CYBER_CYCLE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

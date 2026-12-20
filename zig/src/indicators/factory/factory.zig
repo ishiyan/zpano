@@ -108,6 +108,7 @@ const dsma_mod = @import("../john_ehlers/deviation_scaled_moving_average/deviati
 const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
 const fdso_mod = @import("../john_ehlers/fisher_deviation_scaled_oscillator/fisher_deviation_scaled_oscillator.zig");
 const ifast_mod = @import("../john_ehlers/inverse_fisher_adaptive_stochastic/inverse_fisher_adaptive_stochastic.zig");
+const ifcc_mod = @import("../john_ehlers/inverse_fisher_cyber_cycle/inverse_fisher_cyber_cycle.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3778,6 +3779,36 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(ifast_mod.InverseFisherAdaptiveStochastic, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ifast_mod.InverseFisherAdaptiveStochastic) };
         },
+
+        .inverse_fisher_cyber_cycle => blk: {
+            const keys = std.StaticStringMap(enum { alpha, bar, quote, trade }).initComptime(.{
+                .{ "alpha", .alpha },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options: ifcc_mod.InverseFisherCyberCycleParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const kind = keys.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                if (kind == .alpha) {
+                    options.alpha = getF64(obj, "alpha", std.math.nan(f64));
+                    continue;
+                }
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (kind) {
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                    .alpha => unreachable,
+                }
+            }
+            const instance = ifcc_mod.InverseFisherCyberCycle.init(options) catch return FactoryError.InvalidParams;
+            break :blk createWithParams(ifcc_mod.InverseFisherCyberCycle, allocator, instance);
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4619,6 +4650,28 @@ test "IFAST factory applies defaults and validates overrides" {
         "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":null}", "{\"barComponent\":99}",
         "{\"unknown\":1}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "inverse fisher cyber cycle factory defaults, overrides, and invalid parameters" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.inverse_fisher_cyber_cycle;
+    try testing.expectEqualStrings("inverseFisherCyberCycle", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+    for ([_]struct { params: []const u8, mnemonic: []const u8 }{
+        .{ .params = "{}", .mnemonic = "ifcc(0.07)" },
+        .{ .params = "{\"alpha\":0.5,\"barComponent\":5}", .mnemonic = "ifcc(0.5, hl/2)" },
+    }) |case| {
+        const result = try create(allocator, id, case.params);
+        defer result.deinit(allocator);
+        var meta: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&meta);
+        try testing.expectEqual(id, meta.identifier);
+        try testing.expectEqualStrings(case.mnemonic, meta.mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"alpha\":0}", "{\"alpha\":1e-300}", "{\"alpha\":null}", "{\"alpha\":\"0.07\"}", "{\"beta\":0.5}",
+    }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));
 }
 
 /// For indicators with `init(params)` or `initLength(params)` pattern (no allocator).

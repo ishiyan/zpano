@@ -170,6 +170,9 @@ use crate::indicators::john_ehlers::fisher_deviation_scaled_oscillator::{
 use crate::indicators::john_ehlers::inverse_fisher_adaptive_stochastic::{
     InverseFisherAdaptiveStochastic, InverseFisherAdaptiveStochasticParams,
 };
+use crate::indicators::john_ehlers::inverse_fisher_cyber_cycle::{
+    InverseFisherCyberCycle, InverseFisherCyberCycleParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4471,6 +4474,23 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(InverseFisherAdaptiveStochastic::new(&options)?))
+        }
+        Identifier::InverseFisherCyberCycle => {
+            let mut options = InverseFisherCyberCycleParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("IFCC parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "alpha" => options.alpha = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown IFCC parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(InverseFisherCyberCycle::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

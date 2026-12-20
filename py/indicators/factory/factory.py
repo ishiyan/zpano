@@ -2873,6 +2873,27 @@ def create_indicator(
             normalized[name] = value
         return InverseFisherAdaptiveStochastic(InverseFisherAdaptiveStochasticParams(**normalized))
 
+    if identifier == Identifier.INVERSE_FISHER_CYBER_CYCLE:
+        from ..john_ehlers.inverse_fisher_cyber_cycle import (
+            InverseFisherCyberCycle, InverseFisherCyberCycleParams,
+        )
+
+        aliases = {
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(InverseFisherCyberCycleParams)}
+        normalized = {}
+        for key, value in (params or {}).items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate IFCC parameter: {key!r}")
+            if name.endswith("_component") and (not isinstance(value, int) or isinstance(value, bool)):
+                raise ValueError(f"invalid IFCC component: {key!r}")
+            normalized[name] = value
+        return InverseFisherCyberCycle(InverseFisherCyberCycleParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

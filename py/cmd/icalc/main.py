@@ -159,6 +159,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'fisherAdaptiveRelativeStrengthIndex': Identifier.FISHER_ADAPTIVE_RELATIVE_STRENGTH_INDEX,
     'fisherDeviationScaledOscillator': Identifier.FISHER_DEVIATION_SCALED_OSCILLATOR,
     'inverseFisherAdaptiveStochastic': Identifier.INVERSE_FISHER_ADAPTIVE_STOCHASTIC,
+    'inverseFisherCyberCycle': Identifier.INVERSE_FISHER_CYBER_CYCLE,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

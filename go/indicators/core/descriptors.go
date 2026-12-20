@@ -782,6 +782,11 @@ var descriptors = map[Identifier]Descriptor{
 			{Kind: 4 /* LookbackLength */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
 		},
 	},
+	InverseFisherCyberCycle: {
+		Identifier: InverseFisherCyberCycle, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{{Kind: 1 /* Value */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own}},
+	},
 
 	// ── joseph granville ───────────────────────────────────────────────────
 

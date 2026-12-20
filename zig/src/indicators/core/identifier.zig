@@ -236,6 +236,9 @@ pub const Identifier = enum(u8) {
     /// Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST).
     inverse_fisher_adaptive_stochastic = 192,
 
+    /// Identifies Ehlers' Inverse Fisher Cyber Cycle (IFCC).
+    inverse_fisher_cyber_cycle = 193,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -584,6 +587,7 @@ pub const Identifier = enum(u8) {
             .fisher_adaptive_relative_strength_index => "fisherAdaptiveRelativeStrengthIndex",
             .fisher_deviation_scaled_oscillator => "fisherDeviationScaledOscillator",
             .inverse_fisher_adaptive_stochastic => "inverseFisherAdaptiveStochastic",
+            .inverse_fisher_cyber_cycle => "inverseFisherCyberCycle",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -830,6 +834,7 @@ pub const Identifier = enum(u8) {
             .{ "fisherAdaptiveRelativeStrengthIndex", Identifier.fisher_adaptive_relative_strength_index },
             .{ "fisherDeviationScaledOscillator", Identifier.fisher_deviation_scaled_oscillator },
             .{ "inverseFisherAdaptiveStochastic", Identifier.inverse_fisher_adaptive_stochastic },
+            .{ "inverseFisherCyberCycle", Identifier.inverse_fisher_cyber_cycle },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },
