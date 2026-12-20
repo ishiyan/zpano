@@ -233,6 +233,8 @@ pub const Identifier = enum(u8) {
     fisher_adaptive_relative_strength_index = 190,
     /// Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
     fisher_deviation_scaled_oscillator = 191,
+    /// Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST).
+    inverse_fisher_adaptive_stochastic = 192,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -581,6 +583,7 @@ pub const Identifier = enum(u8) {
             .swiss_army_knife => "swissArmyKnife",
             .fisher_adaptive_relative_strength_index => "fisherAdaptiveRelativeStrengthIndex",
             .fisher_deviation_scaled_oscillator => "fisherDeviationScaledOscillator",
+            .inverse_fisher_adaptive_stochastic => "inverseFisherAdaptiveStochastic",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -826,6 +829,7 @@ pub const Identifier = enum(u8) {
             .{ "swissArmyKnife", Identifier.swiss_army_knife },
             .{ "fisherAdaptiveRelativeStrengthIndex", Identifier.fisher_adaptive_relative_strength_index },
             .{ "fisherDeviationScaledOscillator", Identifier.fisher_deviation_scaled_oscillator },
+            .{ "inverseFisherAdaptiveStochastic", Identifier.inverse_fisher_adaptive_stochastic },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

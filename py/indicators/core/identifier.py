@@ -360,6 +360,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
     FISHER_DEVIATION_SCALED_OSCILLATOR = 191
 
+    # Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST).
+    INVERSE_FISHER_ADAPTIVE_STOCHASTIC = 192
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

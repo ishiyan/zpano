@@ -107,6 +107,7 @@ const emd_mod = @import("../john_ehlers/empirical_mode_decomposition/empirical_m
 const dsma_mod = @import("../john_ehlers/deviation_scaled_moving_average/deviation_scaled_moving_average.zig");
 const dsosc_mod = @import("../john_ehlers/deviation_scaled_oscillator/deviation_scaled_oscillator.zig");
 const fdso_mod = @import("../john_ehlers/fisher_deviation_scaled_oscillator/fisher_deviation_scaled_oscillator.zig");
+const ifast_mod = @import("../john_ehlers/inverse_fisher_adaptive_stochastic/inverse_fisher_adaptive_stochastic.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3733,6 +3734,50 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(fdso_mod.FisherDeviationScaledOscillator) };
         },
 
+        .inverse_fisher_adaptive_stochastic => blk: {
+            const keys = std.StaticStringMap(enum { minimum, maximum, averaging, highpass, smoothing, bar, quote, trade }).initComptime(.{
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "averagingLength", .averaging },
+                .{ "highpassPeriod", .highpass },
+                .{ "smoothingPeriod", .smoothing },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = ifast_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .highpass => options.highpass_period = getF64(obj, key, std.math.nan(f64)),
+                    .smoothing => options.smoothing_period = getF64(obj, key, std.math.nan(f64)),
+                    else => {
+                        const number = switch (entry.value_ptr.*) {
+                            .integer => |number| number,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => options.min_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .maximum => options.max_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .averaging => options.averaging_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                            .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                            .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                            .highpass, .smoothing => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = ifast_mod.InverseFisherAdaptiveStochastic.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(ifast_mod.InverseFisherAdaptiveStochastic, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(ifast_mod.InverseFisherAdaptiveStochastic) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4544,6 +4589,30 @@ test "FARSI factory applies defaults and validates overrides" {
     defer custom.deinit(allocator);
     custom.indicator.metadata(&meta);
     try testing.expectEqualStrings("farsi(10, 48, 0, 48, 10.5)", meta.mnemonic);
+    for ([_][]const u8{
+        "{\"minPeriod\":5}", "{\"maxPeriod\":9}", "{\"averagingLength\":1}",
+        "{\"averagingLength\":true}", "{\"highpassPeriod\":4}", "{\"highpassPeriod\":1e308}",
+        "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":null}", "{\"barComponent\":99}",
+        "{\"unknown\":1}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "IFAST factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.inverse_fisher_adaptive_stochastic;
+    try testing.expectEqualStrings("inverseFisherAdaptiveStochastic", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("inverseFisherAdaptiveStochastic").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var meta: Metadata = undefined;
+    defaults.indicator.metadata(&meta);
+    try testing.expectEqualStrings("ifast(10, 48, 3, 48, 10)", meta.mnemonic);
+    const custom = try create(allocator, id, "{\"averagingLength\":0,\"smoothingPeriod\":10.5}");
+    defer custom.deinit(allocator);
+    custom.indicator.metadata(&meta);
+    try testing.expectEqualStrings("ifast(10, 48, 0, 48, 10.5)", meta.mnemonic);
     for ([_][]const u8{
         "{\"minPeriod\":5}", "{\"maxPeriod\":9}", "{\"averagingLength\":1}",
         "{\"averagingLength\":true}", "{\"highpassPeriod\":4}", "{\"highpassPeriod\":1e308}",

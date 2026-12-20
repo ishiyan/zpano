@@ -96,6 +96,7 @@ import (
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/hurstcoefficient"
 	"zpano/indicators/johnehlers/instantaneoustrendline"
+	"zpano/indicators/johnehlers/inversefisheradaptivestochastic"
 	"zpano/indicators/johnehlers/jackandjill"
 	"zpano/indicators/johnehlers/laguerrefilter"
 	"zpano/indicators/johnehlers/laguerreoscillator"
@@ -1727,6 +1728,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return fisherdeviationscaledoscillator.NewFisherDeviationScaledOscillator(parameters)
+
+	case core.InverseFisherAdaptiveStochastic:
+		parameters := inversefisheradaptivestochastic.DefaultParams()
+		allowed := map[string]struct{}{
+			"minPeriod": {}, "maxPeriod": {}, "averagingLength": {}, "highpassPeriod": {}, "smoothingPeriod": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return inversefisheradaptivestochastic.NewInverseFisherAdaptiveStochastic(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

@@ -338,10 +338,13 @@ const (
 	// FisherDeviationScaledOscillator identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
 	FisherDeviationScaledOscillator Identifier = 192
 
+	// InverseFisherAdaptiveStochastic identifies Ehlers' IFAST indicator.
+	InverseFisherAdaptiveStochastic Identifier = 193
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 53
+	OnBalanceVolume Identifier = iota - 54
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -392,7 +395,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 71
+	NewMovingAverage Identifier = iota - 72
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -643,7 +646,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 193
+	last Identifier = 194
 )
 
 const (
@@ -766,6 +769,7 @@ const (
 	swissArmyKnife                                 = "swissArmyKnife"
 	fisherAdaptiveRelativeStrengthIndex            = "fisherAdaptiveRelativeStrengthIndex"
 	fisherDeviationScaledOscillator                = "fisherDeviationScaledOscillator"
+	inverseFisherAdaptiveStochastic                = "inverseFisherAdaptiveStochastic"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1103,6 +1107,8 @@ func (i Identifier) String() string {
 		return fisherAdaptiveRelativeStrengthIndex
 	case FisherDeviationScaledOscillator:
 		return fisherDeviationScaledOscillator
+	case InverseFisherAdaptiveStochastic:
+		return inverseFisherAdaptiveStochastic
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1554,6 +1560,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = FisherAdaptiveRelativeStrengthIndex
 	case fisherDeviationScaledOscillator:
 		*i = FisherDeviationScaledOscillator
+	case inverseFisherAdaptiveStochastic:
+		*i = InverseFisherAdaptiveStochastic
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -1828,6 +1828,21 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             pane: Own,
         }],
     },
+
+    Descriptor {
+        identifier: InverseFisherAdaptiveStochastic,
+        family: "John Ehlers",
+        adaptivity: Adaptive,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[
+            OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own },
+            OutputDescriptor { kind: 2, shape: Scalar, role: Signal, pane: Own },
+            OutputDescriptor { kind: 3, shape: Scalar, role: CyclePeriod, pane: Own },
+            OutputDescriptor { kind: 4, shape: Scalar, role: CyclePeriod, pane: Own },
+        ],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

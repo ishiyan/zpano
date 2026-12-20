@@ -1,7 +1,5 @@
 //! Streaming FARSI from Ehlers' Cycle Analytics for Traders, listings 11-1 and 15-1.
 
-use std::f64::consts::{PI, SQRT_2};
-
 use crate::entities::bar::Bar;
 use crate::entities::bar_component::{
     BarComponent, DEFAULT_BAR_COMPONENT, component_value as bar_component_value,
@@ -21,7 +19,9 @@ use crate::indicators::core::identifier::Identifier;
 use crate::indicators::core::indicator::{Indicator, Output};
 use crate::indicators::core::metadata::Metadata;
 
-const DFT_LAG_START: usize = 3;
+use crate::indicators::john_ehlers::roofed_autocorrelation::RoofedAutocorrelation;
+
+const PERIODOGRAM_DECAY: f64 = 0.991;
 const UNAVAILABLE: FisherOutput = FisherOutput {
     value: f64::NAN,
     dominant_cycle: f64::NAN,
@@ -101,15 +101,6 @@ pub fn mnemonic(params: &FisherAdaptiveRelativeStrengthIndexParams) -> String {
     )
 }
 
-fn zero_buffer(length: usize) -> Result<Vec<f64>, String> {
-    let mut values = Vec::new();
-    values
-        .try_reserve_exact(length)
-        .map_err(|error| error.to_string())?;
-    values.resize(length, 0.0);
-    Ok(values)
-}
-
 /// Applies a Fisher transform to the roofed, half-cycle adaptive RSI.
 pub struct FisherAdaptiveRelativeStrengthIndex {
     params: FisherAdaptiveRelativeStrengthIndexParams,
@@ -118,27 +109,7 @@ pub struct FisherAdaptiveRelativeStrengthIndex {
     bar_func: fn(&Bar) -> f64,
     quote_func: fn(&Quote) -> f64,
     trade_func: fn(&Trade) -> f64,
-    highpass0: f64,
-    highpass1: f64,
-    highpass2: f64,
-    smoother1: f64,
-    smoother2: f64,
-    smoother3: f64,
-    lag_span: usize,
-    cosines: Vec<f64>,
-    sines: Vec<f64>,
-    history: Vec<f64>,
-    next_history: Vec<f64>,
-    correlations: Vec<f64>,
-    next_correlations: Vec<f64>,
-    power: Vec<f64>,
-    next_power: Vec<f64>,
-    price1: f64,
-    price2: f64,
-    high1: f64,
-    high2: f64,
-    maximum: f64,
-    dominant_cycle: f64,
+    cycle: RoofedAutocorrelation,
     ratio: f64,
     denominator: f64,
     base1: f64,
@@ -150,66 +121,15 @@ pub struct FisherAdaptiveRelativeStrengthIndex {
 impl FisherAdaptiveRelativeStrengthIndex {
     /// Creates FARSI with the supplied parameters.
     pub fn new(params: &FisherAdaptiveRelativeStrengthIndexParams) -> Result<Self, String> {
-        let (minimum, maximum, averaging) = (
+        let cycle = RoofedAutocorrelation::new(
             params.min_period,
             params.max_period,
             params.averaging_length,
-        );
-        if minimum < 6 || maximum < minimum {
-            return Err("require maxPeriod >= minPeriod >= 6".into());
-        }
-        if averaging == 1 {
-            return Err("averagingLength must be zero or >= 2".into());
-        }
-        if !params.highpass_period.is_finite() || params.highpass_period < 5.0 {
-            return Err("highpassPeriod must be finite and >= 5".into());
-        }
-        if !params.smoothing_period.is_finite() || params.smoothing_period < 2.0 {
-            return Err("smoothingPeriod must be finite and >= 2".into());
-        }
-        let window = if averaging == 0 { maximum } else { averaging };
-        let max_float_elements = isize::MAX as usize / size_of::<f64>();
-        if maximum > max_float_elements - 2 || window > max_float_elements - maximum {
-            return Err("FARSI history size is too large".into());
-        }
-        let required = (maximum + window).max(maximum / 2 + 2);
-        let capacity = required.max(maximum + 2);
-        let bin_count = maximum - minimum + 1;
-        let lag_span = maximum - DFT_LAG_START + 1;
-        if bin_count > max_float_elements / lag_span {
-            return Err("FARSI periodogram size is too large".into());
-        }
-
-        let highpass_angle = (2.0 * PI) / (SQRT_2 * params.highpass_period);
-        let cosine = highpass_angle.cos();
-        let alpha = (cosine + highpass_angle.sin() - 1.0) / cosine;
-        let pole = 1.0 - alpha;
-        let smoothing_angle = (SQRT_2 * PI) / params.smoothing_period;
-        let decay = (-smoothing_angle).exp();
-        let smoother2 = 2.0 * decay * smoothing_angle.cos();
-        let smoother3 = -decay * decay;
-        let smoother1 = 1.0 - smoother2 - smoother3;
-        if !(pole > 0.0 && pole < 1.0 && decay > 0.0 && decay < 1.0 && smoother1 > 0.0) {
-            return Err("filter periods must yield stable coefficients".into());
-        }
-
-        let coefficient_count = bin_count * lag_span;
-        let mut cosines = Vec::new();
-        let mut sines = Vec::new();
-        cosines
-            .try_reserve_exact(coefficient_count)
-            .map_err(|error| error.to_string())?;
-        sines
-            .try_reserve_exact(coefficient_count)
-            .map_err(|error| error.to_string())?;
-        for period in minimum..=maximum {
-            for lag in DFT_LAG_START..=maximum {
-                let angle = (2.0 * PI) * lag as f64 / period as f64;
-                cosines.push(angle.cos());
-                sines.push(angle.sin());
-            }
-        }
-
+            params.highpass_period,
+            params.smoothing_period,
+            PERIODOGRAM_DECAY,
+            "FARSI",
+        )?;
         let text = mnemonic(params);
         let description = format!("Fisher Adaptive Relative Strength Index (FARSI) {text}");
         let suffix = &text["farsi".len()..];
@@ -234,7 +154,7 @@ impl FisherAdaptiveRelativeStrengthIndex {
         );
         Ok(Self {
             params: *params,
-            required,
+            required: cycle.required,
             meta,
             bar_func: bar_component_value(params.bar_component.unwrap_or(DEFAULT_BAR_COMPONENT)),
             quote_func: quote_component_value(
@@ -243,27 +163,7 @@ impl FisherAdaptiveRelativeStrengthIndex {
             trade_func: trade_component_value(
                 params.trade_component.unwrap_or(DEFAULT_TRADE_COMPONENT),
             ),
-            highpass0: (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0),
-            highpass1: 2.0 * pole,
-            highpass2: pole * pole,
-            smoother1,
-            smoother2,
-            smoother3,
-            lag_span,
-            cosines,
-            sines,
-            history: zero_buffer(capacity)?,
-            next_history: zero_buffer(capacity)?,
-            correlations: zero_buffer(maximum + 1)?,
-            next_correlations: zero_buffer(maximum + 1)?,
-            power: zero_buffer(bin_count)?,
-            next_power: zero_buffer(bin_count)?,
-            price1: 0.0,
-            price2: 0.0,
-            high1: 0.0,
-            high2: 0.0,
-            maximum: 0.0,
-            dominant_cycle: minimum as f64,
+            cycle,
             ratio: 0.0,
             denominator: 0.0,
             base1: 0.0,
@@ -300,15 +200,7 @@ impl FisherAdaptiveRelativeStrengthIndex {
 
     /// Restores zero prehistory while retaining the configuration.
     pub fn reset(&mut self) {
-        self.history.fill(0.0);
-        self.correlations.fill(0.0);
-        self.power.fill(0.0);
-        self.price1 = 0.0;
-        self.price2 = 0.0;
-        self.high1 = 0.0;
-        self.high2 = 0.0;
-        self.maximum = 0.0;
-        self.dominant_cycle = self.params.min_period as f64;
+        self.cycle.reset();
         self.ratio = 0.0;
         self.denominator = 0.0;
         self.base1 = 0.0;
@@ -325,24 +217,14 @@ impl FisherAdaptiveRelativeStrengthIndex {
         if !sample.is_finite() {
             return Err("sample must be finite or NaN".into());
         }
-        let high = self.highpass0 * (sample - 2.0 * self.price1 + self.price2)
-            + self.highpass1 * self.high1
-            - self.highpass2 * self.high2;
-        let filtered = self.smoother1 * (high + self.high1) / 2.0
-            + self.smoother2 * self.history[0]
-            + self.smoother3 * self.history[1];
-        if !high.is_finite() || !filtered.is_finite() {
-            return Err("roofing arithmetic overflowed".into());
-        }
-        self.next_history[0] = filtered;
-        self.next_history[1..].copy_from_slice(&self.history[..self.history.len() - 1]);
-
-        let (maximum, dominant_cycle) = self.estimate_cycle()?;
+        let candidate = self.cycle.prepare(sample)?;
+        let dominant_cycle = candidate.dominant_cycle;
+        let history = self.cycle.candidate_history();
         let lookback_length = (dominant_cycle / 2.0 - 1.0) as usize + 1;
         let mut up = 0.0;
         let mut down = 0.0;
         for j in 0..lookback_length {
-            let (newer, older) = (self.next_history[j], self.next_history[j + 1]);
+            let (newer, older) = (history[j], history[j + 1]);
             if newer > older {
                 up += newer - older;
             } else if newer < older {
@@ -356,9 +238,7 @@ impl FisherAdaptiveRelativeStrengthIndex {
             self.ratio
         };
         let base = if denominator != 0.0 && self.denominator != 0.0 {
-            self.smoother1 * (ratio + self.ratio) / 2.0
-                + self.smoother2 * self.base1
-                + self.smoother3 * self.base2
+            self.cycle.smooth(ratio, self.ratio, self.base1, self.base2)
         } else {
             self.base1
         };
@@ -376,16 +256,7 @@ impl FisherAdaptiveRelativeStrengthIndex {
             return Err("Fisher transform arithmetic overflowed".into());
         }
 
-        // Scratch buffers become visible only after every stage succeeds.
-        std::mem::swap(&mut self.history, &mut self.next_history);
-        std::mem::swap(&mut self.correlations, &mut self.next_correlations);
-        std::mem::swap(&mut self.power, &mut self.next_power);
-        self.price2 = self.price1;
-        self.price1 = sample;
-        self.high2 = self.high1;
-        self.high1 = high;
-        self.maximum = maximum;
-        self.dominant_cycle = dominant_cycle;
+        self.cycle.commit(sample, candidate);
         self.denominator = denominator;
         self.ratio = ratio;
         self.base2 = self.base1;
@@ -399,80 +270,6 @@ impl FisherAdaptiveRelativeStrengthIndex {
             };
         }
         Ok(self.last_output)
-    }
-
-    fn estimate_cycle(&mut self) -> Result<(f64, f64), String> {
-        for (lag, correlation) in self.next_correlations.iter_mut().enumerate() {
-            let length = if self.params.averaging_length == 0 {
-                lag
-            } else {
-                self.params.averaging_length
-            };
-            let (mut sx, mut sy, mut sxx, mut sxy, mut syy) = (0.0, 0.0, 0.0, 0.0, 0.0);
-            for j in 0..length {
-                let (x, y) = (self.next_history[j], self.next_history[lag + j]);
-                sx += x;
-                sy += y;
-                sxx += x * x;
-                sxy += x * y;
-                syy += y * y;
-            }
-            let window = length as f64;
-            let denominator = (window * sxx - sx * sx) * (window * syy - sy * sy);
-            if ![sx, sy, sxx, sxy, syy, denominator]
-                .into_iter()
-                .all(f64::is_finite)
-            {
-                return Err("Pearson arithmetic overflowed".into());
-            }
-            *correlation = if denominator > 0.0 {
-                (window * sxy - sx * sy) / denominator.sqrt()
-            } else {
-                self.correlations[lag]
-            };
-            if !correlation.is_finite() {
-                return Err("Pearson correlation overflowed".into());
-            }
-        }
-
-        let mut maximum = 0.991 * self.maximum;
-        for (i, power) in self.next_power.iter_mut().enumerate() {
-            let (mut cosine_part, mut sine_part) = (0.0, 0.0);
-            for j in 0..self.lag_span {
-                let correlation = self.next_correlations[DFT_LAG_START + j];
-                cosine_part += correlation * self.cosines[i * self.lag_span + j];
-                sine_part += correlation * self.sines[i * self.lag_span + j];
-            }
-            let squared_sum = cosine_part * cosine_part + sine_part * sine_part;
-            *power = 0.2 * squared_sum * squared_sum + 0.8 * self.power[i];
-            if !power.is_finite() {
-                return Err("periodogram arithmetic overflowed".into());
-            }
-            maximum = maximum.max(*power);
-        }
-
-        let (mut weight, mut weighted_period) = (0.0, 0.0);
-        if maximum != 0.0 {
-            for (i, power) in self.next_power.iter().enumerate() {
-                let normalized = power / maximum;
-                if normalized >= 0.5 {
-                    weighted_period += (self.params.min_period + i) as f64 * normalized;
-                    weight += normalized;
-                }
-            }
-        }
-        let dominant_cycle = if weight != 0.0 {
-            weighted_period / weight
-        } else {
-            self.dominant_cycle
-        };
-        if !dominant_cycle.is_finite() {
-            return Err("dominant period arithmetic overflowed".into());
-        }
-        Ok((
-            maximum,
-            dominant_cycle.clamp(self.params.min_period as f64, self.params.max_period as f64),
-        ))
     }
 
     /// Processes one sample, panicking on invalid input or arithmetic.

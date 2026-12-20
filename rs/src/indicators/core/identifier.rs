@@ -259,6 +259,8 @@ pub enum Identifier {
     FisherAdaptiveRelativeStrengthIndex = 190,
     /// Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO).
     FisherDeviationScaledOscillator = 191,
+    /// Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST).
+    InverseFisherAdaptiveStochastic = 192,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -595,6 +597,7 @@ impl Identifier {
             Self::SwissArmyKnife => "swissArmyKnife",
             Self::FisherAdaptiveRelativeStrengthIndex => "fisherAdaptiveRelativeStrengthIndex",
             Self::FisherDeviationScaledOscillator => "fisherDeviationScaledOscillator",
+            Self::InverseFisherAdaptiveStochastic => "inverseFisherAdaptiveStochastic",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -804,6 +807,7 @@ impl Identifier {
             "swissArmyKnife" => Some(Self::SwissArmyKnife),
             "fisherAdaptiveRelativeStrengthIndex" => Some(Self::FisherAdaptiveRelativeStrengthIndex),
             "fisherDeviationScaledOscillator" => Some(Self::FisherDeviationScaledOscillator),
+            "inverseFisherAdaptiveStochastic" => Some(Self::InverseFisherAdaptiveStochastic),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

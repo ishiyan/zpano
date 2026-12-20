@@ -120,6 +120,7 @@ func TestIdentifierString(t *testing.T) {
 		{SwissArmyKnife, swissArmyKnife},
 		{FisherAdaptiveRelativeStrengthIndex, fisherAdaptiveRelativeStrengthIndex},
 		{FisherDeviationScaledOscillator, fisherDeviationScaledOscillator},
+		{InverseFisherAdaptiveStochastic, inverseFisherAdaptiveStochastic},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -352,6 +353,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{SwissArmyKnife, true},
 		{FisherAdaptiveRelativeStrengthIndex, true},
 		{FisherDeviationScaledOscillator, true},
+		{InverseFisherAdaptiveStochastic, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -588,6 +590,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{SwissArmyKnife, dqs + swissArmyKnife + dqs, true},
 		{FisherAdaptiveRelativeStrengthIndex, dqs + fisherAdaptiveRelativeStrengthIndex + dqs, true},
 		{FisherDeviationScaledOscillator, dqs + fisherDeviationScaledOscillator + dqs, true},
+		{InverseFisherAdaptiveStochastic, dqs + inverseFisherAdaptiveStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -837,6 +840,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{SwissArmyKnife, dqs + swissArmyKnife + dqs, true},
 		{FisherAdaptiveRelativeStrengthIndex, dqs + fisherAdaptiveRelativeStrengthIndex + dqs, true},
 		{FisherDeviationScaledOscillator, dqs + fisherDeviationScaledOscillator + dqs, true},
+		{InverseFisherAdaptiveStochastic, dqs + inverseFisherAdaptiveStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

@@ -194,5 +194,6 @@
   { "identifier": "mesaStochastic", "params": { "length": 20, "shortestCyclePeriod": 10, "longestCyclePeriod": 48 } },
   { "identifier": "swissArmyKnife", "params": { "filterType": "BP", "n": 0, "period": 20, "delta": 0.1 } },
   { "identifier": "fisherAdaptiveRelativeStrengthIndex", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } },
-  { "identifier": "fisherDeviationScaledOscillator", "params": { "period": 40 } }
+  { "identifier": "fisherDeviationScaledOscillator", "params": { "period": 40 } },
+  { "identifier": "inverseFisherAdaptiveStochastic", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } }
 ]

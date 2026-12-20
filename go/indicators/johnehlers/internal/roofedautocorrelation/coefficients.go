@@ -1,4 +1,4 @@
-package fisheradaptiverelativestrengthindex
+package roofedautocorrelation
 
 import (
 	"math"

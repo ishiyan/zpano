@@ -16,7 +16,9 @@ const Metadata = @import("../../core/metadata.zig").Metadata;
 const output_metadata = @import("../../core/output_metadata.zig");
 const OutputArray = indicator_mod.OutputArray;
 
-const dft_lag_start = 3;
+const RoofedAutocorrelation = @import("../roofed_autocorrelation.zig").RoofedAutocorrelation;
+
+const periodogram_decay = 0.991;
 const unavailable: FisherOutput = .{
     .value = math.nan(f64),
     .dominant_cycle = math.nan(f64),
@@ -79,71 +81,15 @@ pub fn mnemonic(storage: []u8, params: FisherAdaptiveRelativeStrengthIndexParams
     }) catch error.MnemonicTooLong;
 }
 
-const FourierWeights = struct { sine: f64, cosine: f64 };
-
-// Round once after evaluating in wide precision. A one-ulp error at
-// construction can change the integer lookback selected by the centroid.
-fn coefficientSinCos(angle: f64) FourierWeights {
-    @setFloatMode(.strict);
-    const two_pi: f128 = 2.0 * math.pi;
-    const turns: f128 = @round(@as(f128, angle) / two_pi);
-    const x = @as(f128, angle) - turns * two_pi;
-    const negative_square = -x * x;
-    var sine_term = x;
-    var sine = x;
-    var cosine_term: f128 = 1.0;
-    var cosine: f128 = 1.0;
-    for (1..49) |i| {
-        const order = 2 * i;
-        sine_term = sine_term * negative_square / @as(f128, @floatFromInt(order * (order + 1)));
-        cosine_term = cosine_term * negative_square / @as(f128, @floatFromInt(order * (order - 1)));
-        sine += sine_term;
-        cosine += cosine_term;
-    }
-    return .{ .sine = @floatCast(sine), .cosine = @floatCast(cosine) };
-}
-
-// The exponent is between -sqrt(2)*pi/2 and zero.
-fn coefficientExp(exponent: f64) f64 {
-    @setFloatMode(.strict);
-    var term: f128 = 1.0;
-    var sum: f128 = 1.0;
-    for (1..49) |i| {
-        term = term * @as(f128, exponent) / @as(f128, @floatFromInt(i));
-        sum += term;
-    }
-    return @floatCast(sum);
-}
-
 /// Applies the Fisher transform to the roofed, half-cycle adaptive RSI.
 /// See Ehlers' Cycle Analytics for Traders, listings 11-1 and 15-1.
 pub const FisherAdaptiveRelativeStrengthIndex = struct {
-    allocator: std.mem.Allocator,
     params: FisherAdaptiveRelativeStrengthIndexParams,
     required: usize,
     bar_func: bar_component.BarFunc,
     quote_func: quote_component.QuoteFunc,
     trade_func: trade_component.TradeFunc,
-    highpass0: f64,
-    highpass1: f64,
-    highpass2: f64,
-    smoother1: f64,
-    smoother2: f64,
-    smoother3: f64,
-    lag_span: usize,
-    fourier_weights: []FourierWeights,
-    history: []f64,
-    next_history: []f64,
-    correlations: []f64,
-    next_correlations: []f64,
-    power: []f64,
-    next_power: []f64,
-    price1: f64 = 0.0,
-    price2: f64 = 0.0,
-    high1: f64 = 0.0,
-    high2: f64 = 0.0,
-    maximum: f64 = 0.0,
-    dominant_cycle: f64,
+    cycle: RoofedAutocorrelation,
     ratio: f64 = 0.0,
     denominator: f64 = 0.0,
     base1: f64 = 0.0,
@@ -157,101 +103,28 @@ pub const FisherAdaptiveRelativeStrengthIndex = struct {
 
     /// Creates FARSI and allocates the history and periodogram buffers.
     pub fn init(allocator: std.mem.Allocator, params: FisherAdaptiveRelativeStrengthIndexParams) Error!FisherAdaptiveRelativeStrengthIndex {
-        @setFloatMode(.strict);
-        const minimum = params.min_period;
-        const maximum = params.max_period;
-        const averaging = params.averaging_length;
-        if (minimum < 6 or maximum < minimum or averaging == 1) return error.InvalidParameters;
-        if (!math.isFinite(params.highpass_period) or params.highpass_period < 5.0 or
-            !math.isFinite(params.smoothing_period) or params.smoothing_period < 2.0) return error.InvalidParameters;
-
-        const window = if (averaging == 0) maximum else averaging;
-        const max_float_elements = math.maxInt(usize) / @sizeOf(f64);
-        if (maximum > max_float_elements - 2 or window > max_float_elements - maximum) return error.InvalidParameters;
-        const required = @max(maximum + window, maximum / 2 + 2);
-        const capacity = @max(required, maximum + 2);
-        const bin_count = maximum - minimum + 1;
-        const lag_span = maximum - dft_lag_start + 1;
-        if (bin_count > math.maxInt(usize) / @sizeOf(FourierWeights) / lag_span) return error.InvalidParameters;
-
-        const sqrt_two = @sqrt(@as(f64, 2.0));
-        const pi: f64 = math.pi;
-        const highpass_angle = (2.0 * pi) / (sqrt_two * params.highpass_period);
-        const highpass_weights = coefficientSinCos(highpass_angle);
-        const alpha = (highpass_weights.cosine + highpass_weights.sine - 1.0) / highpass_weights.cosine;
-        const pole = 1.0 - alpha;
-        const smoothing_angle = (sqrt_two * pi) / params.smoothing_period;
-        const decay = coefficientExp(-smoothing_angle);
-        const smoother2 = 2.0 * decay * coefficientSinCos(smoothing_angle).cosine;
-        const smoother3 = -decay * decay;
-        const smoother1 = 1.0 - smoother2 - smoother3;
-        if (!(pole > 0.0 and pole < 1.0 and decay > 0.0 and decay < 1.0 and smoother1 > 0.0)) {
-            return error.UnstableCoefficients;
-        }
-
-        const fourier_weights = try allocator.alloc(FourierWeights, bin_count * lag_span);
-        errdefer allocator.free(fourier_weights);
-        const history = try allocator.alloc(f64, capacity);
-        errdefer allocator.free(history);
-        const next_history = try allocator.alloc(f64, capacity);
-        errdefer allocator.free(next_history);
-        const correlations = try allocator.alloc(f64, maximum + 1);
-        errdefer allocator.free(correlations);
-        const next_correlations = try allocator.alloc(f64, maximum + 1);
-        errdefer allocator.free(next_correlations);
-        const power = try allocator.alloc(f64, bin_count);
-        errdefer allocator.free(power);
-        const next_power = try allocator.alloc(f64, bin_count);
-        errdefer allocator.free(next_power);
+        var cycle = try RoofedAutocorrelation.init(allocator, params.min_period, params.max_period, params.averaging_length, params.highpass_period, params.smoothing_period, periodogram_decay);
+        errdefer cycle.deinit();
 
         var self = FisherAdaptiveRelativeStrengthIndex{
-            .allocator = allocator,
             .params = params,
-            .required = required,
+            .required = cycle.required,
             .bar_func = bar_component.componentValue(params.bar_component orelse bar_component.default_bar_component),
             .quote_func = quote_component.componentValue(params.quote_component orelse quote_component.default_quote_component),
             .trade_func = trade_component.componentValue(params.trade_component orelse trade_component.default_trade_component),
-            .highpass0 = (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0),
-            .highpass1 = 2.0 * pole,
-            .highpass2 = pole * pole,
-            .smoother1 = smoother1,
-            .smoother2 = smoother2,
-            .smoother3 = smoother3,
-            .lag_span = lag_span,
-            .fourier_weights = fourier_weights,
-            .history = history,
-            .next_history = next_history,
-            .correlations = correlations,
-            .next_correlations = next_correlations,
-            .power = power,
-            .next_power = next_power,
-            .dominant_cycle = @floatFromInt(minimum),
+            .cycle = cycle,
         };
         const text = try mnemonic(&self.mnemonic_storage, params);
         self.mnemonic_len = text.len;
         const description = std.fmt.bufPrint(&self.description_storage, "Fisher Adaptive Relative Strength Index (FARSI) {s}", .{text}) catch
             return error.MnemonicTooLong;
         self.description_len = description.len;
-        for (0..bin_count) |i| {
-            const period: f64 = @floatFromInt(minimum + i);
-            for (0..lag_span) |j| {
-                const lag: f64 = @floatFromInt(dft_lag_start + j);
-                fourier_weights[i * lag_span + j] = coefficientSinCos((2.0 * pi) * lag / period);
-            }
-        }
-        self.reset();
         return self;
     }
 
     /// Releases all owned buffers.
     pub fn deinit(self: *FisherAdaptiveRelativeStrengthIndex) void {
-        self.allocator.free(self.fourier_weights);
-        self.allocator.free(self.history);
-        self.allocator.free(self.next_history);
-        self.allocator.free(self.correlations);
-        self.allocator.free(self.next_correlations);
-        self.allocator.free(self.power);
-        self.allocator.free(self.next_power);
+        self.cycle.deinit();
     }
 
     pub fn parameters(self: *const FisherAdaptiveRelativeStrengthIndex) FisherAdaptiveRelativeStrengthIndexParams {
@@ -276,15 +149,7 @@ pub const FisherAdaptiveRelativeStrengthIndex = struct {
 
     /// Restores zero prehistory while retaining the configuration.
     pub fn reset(self: *FisherAdaptiveRelativeStrengthIndex) void {
-        @memset(self.history, 0.0);
-        @memset(self.correlations, 0.0);
-        @memset(self.power, 0.0);
-        self.price1 = 0.0;
-        self.price2 = 0.0;
-        self.high1 = 0.0;
-        self.high2 = 0.0;
-        self.maximum = 0.0;
-        self.dominant_cycle = @floatFromInt(self.params.min_period);
+        self.cycle.reset();
         self.ratio = 0.0;
         self.denominator = 0.0;
         self.base1 = 0.0;
@@ -299,16 +164,9 @@ pub const FisherAdaptiveRelativeStrengthIndex = struct {
         if (math.isNan(sample)) return unavailable;
         if (!math.isFinite(sample)) return error.InvalidSample;
 
-        const high = self.highpass0 * (sample - 2.0 * self.price1 + self.price2) +
-            self.highpass1 * self.high1 - self.highpass2 * self.high2;
-        const filtered = self.smoother1 * (high + self.high1) / 2.0 +
-            self.smoother2 * self.history[0] + self.smoother3 * self.history[1];
-        if (!math.isFinite(high) or !math.isFinite(filtered)) return error.ArithmeticOverflow;
-        const history = self.next_history;
-        history[0] = filtered;
-        @memcpy(history[1..], self.history[0 .. history.len - 1]);
-
-        const maximum, const dominant_cycle = try self.estimateCycle(history);
+        const candidate = try self.cycle.prepare(sample);
+        const history = candidate.history;
+        const dominant_cycle = candidate.dominant_cycle;
         const lookback_length = @as(usize, @intFromFloat(dominant_cycle / 2.0 - 1.0)) + 1;
         var up: f64 = 0.0;
         var down: f64 = 0.0;
@@ -324,7 +182,7 @@ pub const FisherAdaptiveRelativeStrengthIndex = struct {
         const denominator = up + down;
         const ratio = if (denominator != 0.0) up / denominator else self.ratio;
         const base = if (denominator != 0.0 and self.denominator != 0.0)
-            self.smoother1 * (ratio + self.ratio) / 2.0 + self.smoother2 * self.base1 + self.smoother3 * self.base2
+            self.cycle.smooth(ratio, self.ratio, self.base1, self.base2)
         else
             self.base1;
         const amplified = 1.5 * (2.0 * (base - 0.5));
@@ -335,16 +193,7 @@ pub const FisherAdaptiveRelativeStrengthIndex = struct {
         const value = 0.5 * @log((1.0 + clipped) / (1.0 - clipped));
         if (!math.isFinite(value)) return error.ArithmeticOverflow;
 
-        // Scratch buffers become visible only after every stage succeeds.
-        std.mem.swap([]f64, &self.history, &self.next_history);
-        std.mem.swap([]f64, &self.correlations, &self.next_correlations);
-        std.mem.swap([]f64, &self.power, &self.next_power);
-        self.price2 = self.price1;
-        self.price1 = sample;
-        self.high2 = self.high1;
-        self.high1 = high;
-        self.maximum = maximum;
-        self.dominant_cycle = dominant_cycle;
+        self.cycle.commit(sample, candidate);
         self.denominator = denominator;
         self.ratio = ratio;
         self.base2 = self.base1;
@@ -356,71 +205,6 @@ pub const FisherAdaptiveRelativeStrengthIndex = struct {
             .lookback_length = @floatFromInt(lookback_length),
         };
         return self.last_output;
-    }
-
-    fn estimateCycle(self: *FisherAdaptiveRelativeStrengthIndex, history: []const f64) Error!struct { f64, f64 } {
-        @setFloatMode(.strict);
-        const correlations = self.next_correlations;
-        for (correlations, 0..) |*correlation, lag| {
-            const length = if (self.params.averaging_length == 0) lag else self.params.averaging_length;
-            var sx: f64 = 0.0;
-            var sy: f64 = 0.0;
-            var sxx: f64 = 0.0;
-            var sxy: f64 = 0.0;
-            var syy: f64 = 0.0;
-            for (0..length) |j| {
-                const x = history[j];
-                const y = history[lag + j];
-                sx += x;
-                sy += y;
-                sxx += x * x;
-                sxy += x * y;
-                syy += y * y;
-            }
-            const window: f64 = @floatFromInt(length);
-            const denominator = (window * sxx - sx * sx) * (window * syy - sy * sy);
-            if (!math.isFinite(sx) or !math.isFinite(sy) or !math.isFinite(sxx) or
-                !math.isFinite(sxy) or !math.isFinite(syy) or !math.isFinite(denominator)) return error.ArithmeticOverflow;
-            correlation.* = if (denominator > 0.0)
-                (window * sxy - sx * sy) / @sqrt(denominator)
-            else
-                self.correlations[lag];
-            if (!math.isFinite(correlation.*)) return error.ArithmeticOverflow;
-        }
-
-        var maximum = 0.991 * self.maximum;
-        for (self.power, self.next_power, 0..) |previous_power, *power, i| {
-            var cosine_part: f64 = 0.0;
-            var sine_part: f64 = 0.0;
-            for (0..self.lag_span) |j| {
-                const correlation = correlations[dft_lag_start + j];
-                const weights = self.fourier_weights[i * self.lag_span + j];
-                cosine_part += correlation * weights.cosine;
-                sine_part += correlation * weights.sine;
-            }
-            const squared_sum = cosine_part * cosine_part + sine_part * sine_part;
-            power.* = 0.2 * squared_sum * squared_sum + 0.8 * previous_power;
-            if (!math.isFinite(power.*)) return error.ArithmeticOverflow;
-            maximum = @max(maximum, power.*);
-        }
-
-        var weight: f64 = 0.0;
-        var weighted_period: f64 = 0.0;
-        if (maximum != 0.0) {
-            for (self.next_power, 0..) |power, i| {
-                const normalized = power / maximum;
-                if (normalized >= 0.5) {
-                    const period: f64 = @floatFromInt(self.params.min_period + i);
-                    weighted_period += period * normalized;
-                    weight += normalized;
-                }
-            }
-        }
-        const dominant_cycle = if (weight != 0.0) weighted_period / weight else self.dominant_cycle;
-        if (!math.isFinite(dominant_cycle)) return error.ArithmeticOverflow;
-        const minimum: f64 = @floatFromInt(self.params.min_period);
-        const maximum_period: f64 = @floatFromInt(self.params.max_period);
-        return .{ maximum, @min(maximum_period, @max(minimum, dominant_cycle)) };
     }
 
     /// Processes one observation, panicking on invalid input or arithmetic.

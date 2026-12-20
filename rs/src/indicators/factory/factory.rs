@@ -167,6 +167,9 @@ use crate::indicators::john_ehlers::fisher_adaptive_relative_strength_index::{
 use crate::indicators::john_ehlers::fisher_deviation_scaled_oscillator::{
     FisherDeviationScaledOscillator, FisherDeviationScaledOscillatorParams,
 };
+use crate::indicators::john_ehlers::inverse_fisher_adaptive_stochastic::{
+    InverseFisherAdaptiveStochastic, InverseFisherAdaptiveStochasticParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4448,6 +4451,27 @@ pub fn create_indicator(
             }
             Ok(Box::new(FisherDeviationScaledOscillator::new(&options)?))
         }
+        Identifier::InverseFisherAdaptiveStochastic => {
+            let mut options = InverseFisherAdaptiveStochasticParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("IFAST parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number()?)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number()?)?,
+                        "averagingLength" => options.averaging_length = lvt_usize(number()?)?,
+                        "highpassPeriod" => options.highpass_period = number()?,
+                        "smoothingPeriod" => options.smoothing_period = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown IFAST parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(InverseFisherAdaptiveStochastic::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5488,6 +5512,29 @@ mod tests {
         let meta = custom.metadata();
         assert_eq!(meta.mnemonic, "farsi(10, 48, 0, 48, 10.5)");
         assert_eq!(meta.outputs.len(), 3);
+        for input in [
+            r#"{"minPeriod":5}"#, r#"{"maxPeriod":9}"#, r#"{"averagingLength":1}"#,
+            r#"{"averagingLength":true}"#, r#"{"highpassPeriod":4}"#, r#"{"highpassPeriod":1e308}"#,
+            r#"{"smoothingPeriod":1}"#, r#"{"smoothingPeriod":null}"#, r#"{"barComponent":99}"#,
+            r#"{"unknown":1}"#,
+        ] {
+            assert!(create_indicator(id, input).is_err(), "accepted {input}");
+        }
+    }
+
+    #[test]
+    fn inverse_fisher_adaptive_stochastic_factory_defaults_and_overrides() {
+        let id = Identifier::InverseFisherAdaptiveStochastic;
+        assert_eq!(id.as_str(), "inverseFisherAdaptiveStochastic");
+        assert_eq!(Identifier::from_str(id.as_str()), Some(id));
+        assert_eq!(
+            create_indicator(id, "{}").unwrap().metadata().mnemonic,
+            "ifast(10, 48, 3, 48, 10)",
+        );
+        let custom = create_indicator(id, r#"{"averagingLength":0,"smoothingPeriod":10.5}"#).unwrap();
+        let meta = custom.metadata();
+        assert_eq!(meta.mnemonic, "ifast(10, 48, 0, 48, 10.5)");
+        assert_eq!(meta.outputs.len(), 4);
         for input in [
             r#"{"minPeriod":5}"#, r#"{"maxPeriod":9}"#, r#"{"averagingLength":1}"#,
             r#"{"averagingLength":true}"#, r#"{"highpassPeriod":4}"#, r#"{"highpassPeriod":1e308}"#,

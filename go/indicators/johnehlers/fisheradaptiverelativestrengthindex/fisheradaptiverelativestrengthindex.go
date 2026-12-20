@@ -5,15 +5,15 @@ package fisheradaptiverelativestrengthindex
 import (
 	"errors"
 	"math"
-	"math/big"
 	"sync"
 	"time"
 
 	"zpano/entities"
 	"zpano/indicators/core"
+	"zpano/indicators/johnehlers/internal/roofedautocorrelation"
 )
 
-const dftLagStart = 3
+const periodogramDecay = 0.991
 
 // FisherAdaptiveRelativeStrengthIndex applies a Fisher transform to the roofed,
 // half-cycle adaptive RSI.
@@ -26,26 +26,12 @@ type FisherAdaptiveRelativeStrengthIndex struct {
 	barFunc   entities.BarFunc
 	quoteFunc entities.QuoteFunc
 	tradeFunc entities.TradeFunc
-	highpass0 float64
-	highpass1 float64
-	highpass2 float64
-	smoother1 float64
-	smoother2 float64
-	smoother3 float64
-	cosines   []float64
-	sines     []float64
-	lagSpan   int
+	cycle     *roofedautocorrelation.Estimator
 
-	history, nextHistory           []float64
-	correlations, nextCorrelations []float64
-	power, nextPower               []float64
-	price1, price2                 float64
-	high1, high2                   float64
-	maximum, dominantCycle         float64
-	ratio, denominator             float64
-	base1, base2                   float64
-	count                          int
-	output                         FisherOutput
+	ratio, denominator float64
+	base1, base2       float64
+	count              int
+	output             FisherOutput
 }
 
 // NewFisherAdaptiveRelativeStrengthIndexDefault creates FARSI with the reference defaults.
@@ -58,34 +44,6 @@ func NewFisherAdaptiveRelativeStrengthIndex(params *Params) (*FisherAdaptiveRela
 	if params == nil {
 		params = DefaultParams()
 	}
-	minimum, maximum, averaging := params.MinPeriod, params.MaxPeriod, params.AveragingLength
-	if minimum < 6 || maximum < minimum {
-		return nil, errors.New("require maxPeriod >= minPeriod >= 6")
-	}
-	if averaging < 0 || averaging == 1 {
-		return nil, errors.New("averagingLength must be zero or >= 2")
-	}
-	if !isFinite(params.HighpassPeriod) || params.HighpassPeriod < 5 {
-		return nil, errors.New("highpassPeriod must be finite and >= 5")
-	}
-	if !isFinite(params.SmoothingPeriod) || params.SmoothingPeriod < 2 {
-		return nil, errors.New("smoothingPeriod must be finite and >= 2")
-	}
-	window := averaging
-	if window == 0 {
-		window = maximum
-	}
-	const maxFloatElements = math.MaxInt / 8
-	if maximum > maxFloatElements-2 || window > maxFloatElements-maximum {
-		return nil, errors.New("FARSI history size is too large")
-	}
-	required := max(maximum+window, maximum/2+2)
-	capacity := max(required, maximum+2)
-	binCount, lagSpan := maximum-minimum+1, maximum-dftLagStart+1
-	if binCount > maxFloatElements/lagSpan {
-		return nil, errors.New("FARSI periodogram size is too large")
-	}
-
 	bc, qc, tc := params.components()
 	barFunc, err := entities.BarComponentFunc(bc)
 	if err != nil {
@@ -100,39 +58,15 @@ func NewFisherAdaptiveRelativeStrengthIndex(params *Params) (*FisherAdaptiveRela
 		return nil, err
 	}
 
-	twoPi, _, _ := big.ParseFloat("6.283185307179586476925286766559005768394338798750211641949889184615632812572", 10, coefficientPrecision, big.ToNearestEven)
-	sqrtTwo := math.Sqrt2
-	angle := (2 * math.Pi) / (sqrtTwo * params.HighpassPeriod)
-	sine, cosine := coefficientSinCos(angle, twoPi)
-	alpha := (cosine + sine - 1) / cosine
-	pole := 1 - alpha
-	angle = (sqrtTwo * math.Pi) / params.SmoothingPeriod
-	decay := coefficientExp(-angle)
-	_, cosine = coefficientSinCos(angle, twoPi)
-	smoother2, smoother3 := 2*decay*cosine, -decay*decay
-	smoother1 := 1 - smoother2 - smoother3
-	if !(pole > 0 && pole < 1 && decay > 0 && decay < 1 && smoother1 > 0) {
-		return nil, errors.New("filter periods must yield stable coefficients")
-	}
-
-	cosines, sines := make([]float64, binCount*lagSpan), make([]float64, binCount*lagSpan)
-	for i := range binCount {
-		period := float64(minimum + i)
-		for j := range lagSpan {
-			lag := float64(dftLagStart + j)
-			sines[i*lagSpan+j], cosines[i*lagSpan+j] = coefficientSinCos((2*math.Pi)*lag/period, twoPi)
-		}
+	cycle, err := roofedautocorrelation.New(params.MinPeriod, params.MaxPeriod, params.AveragingLength,
+		params.HighpassPeriod, params.SmoothingPeriod, periodogramDecay, "FARSI")
+	if err != nil {
+		return nil, err
 	}
 	return &FisherAdaptiveRelativeStrengthIndex{
-		params: *params, required: required, mnemonic: params.Mnemonic(),
+		params: *params, required: cycle.RequiredHistory(), mnemonic: params.Mnemonic(),
 		barFunc: barFunc, quoteFunc: quoteFunc, tradeFunc: tradeFunc,
-		highpass0: (1 - alpha/2) * (1 - alpha/2), highpass1: 2 * pole, highpass2: pole * pole,
-		smoother1: smoother1, smoother2: smoother2, smoother3: smoother3,
-		cosines: cosines, sines: sines, lagSpan: lagSpan,
-		history: make([]float64, capacity), nextHistory: make([]float64, capacity),
-		correlations: make([]float64, maximum+1), nextCorrelations: make([]float64, maximum+1),
-		power: make([]float64, binCount), nextPower: make([]float64, binCount),
-		dominantCycle: float64(minimum), output: unavailable(),
+		cycle: cycle, output: unavailable(),
 	}, nil
 }
 
@@ -180,12 +114,8 @@ func (s *FisherAdaptiveRelativeStrengthIndex) Output() FisherOutput {
 func (s *FisherAdaptiveRelativeStrengthIndex) Reset() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	clear(s.history)
-	clear(s.correlations)
-	clear(s.power)
-	s.price1, s.price2, s.high1, s.high2 = 0, 0, 0, 0
-	s.maximum, s.ratio, s.denominator, s.base1, s.base2 = 0, 0, 0, 0, 0
-	s.dominantCycle = float64(s.params.MinPeriod)
+	s.cycle.Reset()
+	s.ratio, s.denominator, s.base1, s.base2 = 0, 0, 0, 0
 	s.count, s.output = 0, unavailable()
 }
 
@@ -200,19 +130,11 @@ func (s *FisherAdaptiveRelativeStrengthIndex) TryUpdate(sample float64) (FisherO
 	if math.IsInf(sample, 0) {
 		return FisherOutput{}, errors.New("sample must be finite or NaN")
 	}
-	high := s.highpass0*(sample-2*s.price1+s.price2) + s.highpass1*s.high1 - s.highpass2*s.high2
-	filtered := s.smoother1*(high+s.high1)/2 + s.smoother2*s.history[0] + s.smoother3*s.history[1]
-	if !isFinite(high) || !isFinite(filtered) {
-		return FisherOutput{}, errors.New("roofing arithmetic overflowed")
-	}
-	history := s.nextHistory
-	history[0] = filtered
-	copy(history[1:], s.history[:len(history)-1])
-
-	maximum, dominantCycle, err := s.estimateCycle(history)
+	candidate, err := s.cycle.Prepare(sample)
 	if err != nil {
 		return FisherOutput{}, err
 	}
+	history, dominantCycle := candidate.History, candidate.DominantCycle
 	lookbackLength := int(dominantCycle/2-1) + 1
 	var up, down float64
 	for j := range lookbackLength {
@@ -230,7 +152,7 @@ func (s *FisherAdaptiveRelativeStrengthIndex) TryUpdate(sample float64) (FisherO
 	}
 	base := s.base1
 	if denominator != 0 && s.denominator != 0 {
-		base = s.smoother1*(ratio+s.ratio)/2 + s.smoother2*s.base1 + s.smoother3*s.base2
+		base = s.cycle.Smooth(ratio, s.ratio, s.base1, s.base2)
 	}
 	amplified := 1.5 * (2 * (base - 0.5))
 	if !isFinite(denominator) || !isFinite(ratio) || !isFinite(base) || !isFinite(amplified) {
@@ -242,13 +164,7 @@ func (s *FisherAdaptiveRelativeStrengthIndex) TryUpdate(sample float64) (FisherO
 		return FisherOutput{}, errors.New("Fisher transform arithmetic overflowed")
 	}
 
-	// Scratch buffers become visible only after every stage succeeds.
-	s.history, s.nextHistory = history, s.history
-	s.correlations, s.nextCorrelations = s.nextCorrelations, s.correlations
-	s.power, s.nextPower = s.nextPower, s.power
-	s.price2, s.price1 = s.price1, sample
-	s.high2, s.high1 = s.high1, high
-	s.maximum, s.dominantCycle = maximum, dominantCycle
+	s.cycle.Commit(sample, candidate)
 	s.denominator, s.ratio = denominator, ratio
 	s.base2, s.base1 = s.base1, base
 	s.count++
@@ -256,75 +172,6 @@ func (s *FisherAdaptiveRelativeStrengthIndex) TryUpdate(sample float64) (FisherO
 		s.output = FisherOutput{value, dominantCycle, float64(lookbackLength)}
 	}
 	return s.output, nil
-}
-
-func (s *FisherAdaptiveRelativeStrengthIndex) estimateCycle(history []float64) (float64, float64, error) {
-	correlations := s.nextCorrelations
-	for lag := range correlations {
-		length := s.params.AveragingLength
-		if length == 0 {
-			length = lag
-		}
-		var sx, sy, sxx, sxy, syy float64
-		for j := range length {
-			x, y := history[j], history[lag+j]
-			sx += x
-			sy += y
-			sxx += x * x
-			sxy += x * y
-			syy += y * y
-		}
-		window := float64(length)
-		denominator := (window*sxx - sx*sx) * (window*syy - sy*sy)
-		if !isFinite(sx) || !isFinite(sy) || !isFinite(sxx) || !isFinite(sxy) ||
-			!isFinite(syy) || !isFinite(denominator) {
-			return 0, 0, errors.New("Pearson arithmetic overflowed")
-		}
-		correlation := s.correlations[lag]
-		if denominator > 0 {
-			correlation = (window*sxy - sx*sy) / math.Sqrt(denominator)
-		}
-		if !isFinite(correlation) {
-			return 0, 0, errors.New("Pearson correlation overflowed")
-		}
-		correlations[lag] = correlation
-	}
-
-	maximum := 0.991 * s.maximum
-	for i := range s.power {
-		var cosinePart, sinePart float64
-		for j := range s.lagSpan {
-			correlation := correlations[dftLagStart+j]
-			cosinePart += correlation * s.cosines[i*s.lagSpan+j]
-			sinePart += correlation * s.sines[i*s.lagSpan+j]
-		}
-		squaredSum := cosinePart*cosinePart + sinePart*sinePart
-		power := 0.2*squaredSum*squaredSum + 0.8*s.power[i]
-		if !isFinite(power) {
-			return 0, 0, errors.New("periodogram arithmetic overflowed")
-		}
-		s.nextPower[i] = power
-		maximum = max(maximum, power)
-	}
-
-	var weight, weightedPeriod float64
-	if maximum != 0 {
-		for i, power := range s.nextPower {
-			normalized := power / maximum
-			if normalized >= 0.5 {
-				weightedPeriod += float64(s.params.MinPeriod+i) * normalized
-				weight += normalized
-			}
-		}
-	}
-	dominantCycle := s.dominantCycle
-	if weight != 0 {
-		dominantCycle = weightedPeriod / weight
-	}
-	if !isFinite(dominantCycle) {
-		return 0, 0, errors.New("dominant period arithmetic overflowed")
-	}
-	return maximum, min(float64(s.params.MaxPeriod), max(float64(s.params.MinPeriod), dominantCycle)), nil
 }
 
 // Update processes one sample, panicking on invalid input or arithmetic.

@@ -453,6 +453,14 @@ _descriptors: dict[Id, Descriptor] = {
     Id.FISHER_DEVIATION_SCALED_OSCILLATOR: _d(
         Id.FISHER_DEVIATION_SCALED_OSCILLATOR, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+
+    Id.INVERSE_FISHER_ADAPTIVE_STOCHASTIC: _d(
+        Id.INVERSE_FISHER_ADAPTIVE_STOCHASTIC, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN),
+         _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
+         _o(3, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

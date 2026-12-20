@@ -327,6 +327,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Fisher Deviation-Scaled Oscillator (FDSO). */
     FisherDeviationScaledOscillator = 191,
 
+    /** Identifies Ehlers' Inverse Fisher Adaptive Stochastic (IFAST). */
+    InverseFisherAdaptiveStochastic = 192,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */
