@@ -54,6 +54,7 @@ import (
 	"zpano/indicators/jeanphilippepoton/rescaledfractaladaptivesimplemovingaverage"
 	"zpano/indicators/johnbollinger/bollingerbands"
 	"zpano/indicators/johnbollinger/bollingerbandstrend"
+	"zpano/indicators/johnehlers/adaptiverelativestrengthindex"
 	"zpano/indicators/johnehlers/amdetector"
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
 	"zpano/indicators/johnehlers/autocorrelationindicator"
@@ -1811,6 +1812,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return modifiedrelativestrengthindex.NewModifiedRelativeStrengthIndex(parameters)
+
+	case core.AdaptiveRelativeStrengthIndex:
+		parameters := adaptiverelativestrengthindex.DefaultParams()
+		allowed := map[string]struct{}{
+			"minPeriod": {}, "maxPeriod": {}, "averagingLength": {}, "highpassPeriod": {}, "smoothingPeriod": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return adaptiverelativestrengthindex.NewAdaptiveRelativeStrengthIndex(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

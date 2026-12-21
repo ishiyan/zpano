@@ -250,6 +250,8 @@ pub const Identifier = enum(u8) {
     my_rsi = 198,
     // Ehlers' Modified Relative Strength Index (MODRSI).
     modified_relative_strength_index = 199,
+    /// Identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
+    adaptive_relative_strength_index = 200,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -606,6 +608,7 @@ pub const Identifier = enum(u8) {
             .rocket_rsi => "rocketRsi",
             .my_rsi => "myRsi",
             .modified_relative_strength_index => "modifiedRelativeStrengthIndex",
+            .adaptive_relative_strength_index => "adaptiveRelativeStrengthIndex",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -859,6 +862,7 @@ pub const Identifier = enum(u8) {
             .{ "rocketRsi", Identifier.rocket_rsi },
             .{ "myRsi", Identifier.my_rsi },
             .{ "modifiedRelativeStrengthIndex", Identifier.modified_relative_strength_index },
+            .{ "adaptiveRelativeStrengthIndex", Identifier.adaptive_relative_strength_index },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

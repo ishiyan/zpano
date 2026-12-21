@@ -362,10 +362,13 @@ const (
 	// ModifiedRelativeStrengthIndex identifies Ehlers' Modified Relative Strength Index (MODRSI).
 	ModifiedRelativeStrengthIndex Identifier = 200
 
+	// AdaptiveRelativeStrengthIndex identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
+	AdaptiveRelativeStrengthIndex Identifier = 201
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 61
+	OnBalanceVolume Identifier = iota - 62
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -416,7 +419,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 79
+	NewMovingAverage Identifier = iota - 80
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -667,7 +670,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 201
+	last Identifier = 202
 )
 
 const (
@@ -798,6 +801,7 @@ const (
 	rocketRsi                                      = "rocketRsi"
 	myRsi                                          = "myRsi"
 	modifiedRelativeStrengthIndex                  = "modifiedRelativeStrengthIndex"
+	adaptiveRelativeStrengthIndex                  = "adaptiveRelativeStrengthIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1151,6 +1155,8 @@ func (i Identifier) String() string {
 		return myRsi
 	case ModifiedRelativeStrengthIndex:
 		return modifiedRelativeStrengthIndex
+	case AdaptiveRelativeStrengthIndex:
+		return adaptiveRelativeStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1618,6 +1624,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = MyRsi
 	case modifiedRelativeStrengthIndex:
 		*i = ModifiedRelativeStrengthIndex
+	case adaptiveRelativeStrengthIndex:
+		*i = AdaptiveRelativeStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -19,6 +19,19 @@ pub(super) struct Candidate {
     pub(super) dominant_cycle: f64,
 }
 
+/// An independent snapshot of committed roofing and cycle diagnostics.
+#[derive(Debug, Clone, PartialEq)]
+pub struct CycleState {
+    pub high_pass: f64,
+    pub filtered: f64,
+    pub correlations: Vec<f64>,
+    pub smoothed_power: Vec<f64>,
+    pub normalized_power: Vec<f64>,
+    pub normalization_maximum: f64,
+    pub dominant_cycle: f64,
+    pub has_cycle: bool,
+}
+
 pub(super) struct RoofedAutocorrelation {
     min_period: usize,
     max_period: usize,
@@ -152,6 +165,24 @@ impl RoofedAutocorrelation {
         self.high2 = 0.0;
         self.maximum = 0.0;
         self.dominant_cycle = self.min_period as f64;
+    }
+
+    pub(super) fn state(&self) -> CycleState {
+        let normalized_power = if self.maximum > 0.0 {
+            self.power.iter().map(|power| power / self.maximum).collect()
+        } else {
+            vec![0.0; self.power.len()]
+        };
+        CycleState {
+            high_pass: self.high1,
+            filtered: self.history[0],
+            correlations: self.correlations.clone(),
+            smoothed_power: self.power.clone(),
+            normalized_power,
+            normalization_maximum: self.maximum,
+            dominant_cycle: self.dominant_cycle,
+            has_cycle: self.maximum > 0.0,
+        }
     }
 
     pub(super) fn smooth(

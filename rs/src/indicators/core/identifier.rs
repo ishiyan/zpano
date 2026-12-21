@@ -276,6 +276,8 @@ pub enum Identifier {
     MyRsi = 198,
     /// Identifies Ehlers' Modified Relative Strength Index (MODRSI).
     ModifiedRelativeStrengthIndex = 199,
+    /// Identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
+    AdaptiveRelativeStrengthIndex = 200,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -620,6 +622,7 @@ impl Identifier {
             Self::RocketRsi => "rocketRsi",
             Self::MyRsi => "myRsi",
             Self::ModifiedRelativeStrengthIndex => "modifiedRelativeStrengthIndex",
+            Self::AdaptiveRelativeStrengthIndex => "adaptiveRelativeStrengthIndex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -837,6 +840,7 @@ impl Identifier {
             "rocketRsi" => Some(Self::RocketRsi),
             "myRsi" => Some(Self::MyRsi),
             "modifiedRelativeStrengthIndex" => Some(Self::ModifiedRelativeStrengthIndex),
+            "adaptiveRelativeStrengthIndex" => Some(Self::AdaptiveRelativeStrengthIndex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

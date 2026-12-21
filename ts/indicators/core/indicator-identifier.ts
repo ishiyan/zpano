@@ -351,6 +351,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Modified Relative Strength Index (MODRSI). */
     ModifiedRelativeStrengthIndex = 199,
 
+    /** Identifies Ehlers' Adaptive Relative Strength Index (ADARSI). */
+    AdaptiveRelativeStrengthIndex = 200,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

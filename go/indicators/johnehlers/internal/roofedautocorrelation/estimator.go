@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"math/big"
+	"slices"
 )
 
 const dftLagStart = 3
@@ -38,6 +39,14 @@ type Candidate struct {
 	History       []float64
 	DominantCycle float64
 	high, maximum float64
+}
+
+// State holds an independent snapshot of committed roofing and cycle diagnostics.
+type State struct {
+	HighPass, Filtered                           float64
+	Correlations, SmoothedPower, NormalizedPower []float64
+	NormalizationMaximum, DominantCycle          float64
+	HasCycle                                     bool
 }
 
 // New validates the periods and preallocates all estimator histories.
@@ -119,6 +128,22 @@ func (s *Estimator) Reset() {
 	s.price1, s.price2, s.high1, s.high2 = 0, 0, 0, 0
 	s.maximum = 0
 	s.dominantCycle = float64(s.minPeriod)
+}
+
+// State returns the most recently committed diagnostics.
+func (s *Estimator) State() State {
+	normalized := make([]float64, len(s.power))
+	if s.maximum > 0 {
+		for i, power := range s.power {
+			normalized[i] = power / s.maximum
+		}
+	}
+	return State{
+		HighPass: s.high1, Filtered: s.history[0],
+		Correlations: slices.Clone(s.correlations), SmoothedPower: slices.Clone(s.power),
+		NormalizedPower: normalized, NormalizationMaximum: s.maximum,
+		DominantCycle: s.dominantCycle, HasCycle: s.maximum > 0,
+	}
 }
 
 // Smooth applies the same SuperSmoother coefficients used by the roofing filter.

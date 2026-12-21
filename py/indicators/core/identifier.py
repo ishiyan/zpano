@@ -377,6 +377,8 @@ class Identifier(IntEnum):
     MY_RSI = 198
     # Identifies Ehlers' Modified Relative Strength Index (MODRSI).
     MODIFIED_RELATIVE_STRENGTH_INDEX = 199
+    # Identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
+    ADAPTIVE_RELATIVE_STRENGTH_INDEX = 200
 
     # ── joseph granville ───────────────────────────────────────────────────
 

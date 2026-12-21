@@ -2,6 +2,7 @@
 
 import math
 import sys
+from typing import NamedTuple
 
 
 _DFT_LAG_START = 3
@@ -14,6 +15,19 @@ def real(value: float, name: str) -> float:
         return float(value)
     except OverflowError as error:
         raise ValueError(f"{name} cannot be represented as a float") from error
+
+
+class CycleState(NamedTuple):
+    """Committed roofing values and periodogram diagnostics."""
+
+    high_pass: float
+    filtered: float
+    correlations: tuple[float, ...]
+    smoothed_power: tuple[float, ...]
+    normalized_power: tuple[float, ...]
+    normalization_maximum: float
+    dominant_cycle: float
+    has_cycle: bool
 
 
 class RoofedAutocorrelation:
@@ -78,6 +92,15 @@ class RoofedAutocorrelation:
         self._price1 = self._price2 = self._high1 = self._high2 = 0.0
         self._maximum = 0.0
         self._dominant_cycle = float(self._min_period)
+
+    def state(self) -> CycleState:
+        """Return a snapshot of the most recently committed calculation."""
+        maximum = self._maximum
+        return CycleState(
+            self._high1, self._history[0], tuple(self._correlations), tuple(self._power),
+            tuple(power / maximum if maximum else 0.0 for power in self._power),
+            maximum, self._dominant_cycle, maximum > 0.0,
+        )
 
     def smooth(self, value: float, previous_value: float, output1: float, output2: float) -> float:
         return (self._smoother1 * (value + previous_value) / 2.0

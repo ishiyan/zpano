@@ -7,6 +7,18 @@ interface Candidate {
     readonly maximum: number;
 }
 
+/** Committed roofing values and periodogram diagnostics. */
+export interface CycleState {
+    readonly highPass: number;
+    readonly filtered: number;
+    readonly correlations: Float64Array;
+    readonly smoothedPower: Float64Array;
+    readonly normalizedPower: Float64Array;
+    readonly normalizationMaximum: number;
+    readonly dominantCycle: number;
+    readonly hasCycle: boolean;
+}
+
 /** Roofed autocorrelation cycle estimator from Ehlers’ Chapter 11. */
 export class RoofedAutocorrelation {
     public readonly required: number;
@@ -103,6 +115,21 @@ export class RoofedAutocorrelation {
         this.price1 = this.price2 = this.high1 = this.high2 = 0;
         this.maximum = 0;
         this.dominantCycle = this.minPeriod;
+    }
+
+    /** Returns an independent snapshot of the most recently committed calculation. */
+    public state(): CycleState {
+        const maximum = this.maximum;
+        return {
+            highPass: this.high1,
+            filtered: this.history[0],
+            correlations: this.correlations.slice(),
+            smoothedPower: this.power.slice(),
+            normalizedPower: this.power.map(power => maximum > 0 ? power / maximum : 0),
+            normalizationMaximum: maximum,
+            dominantCycle: this.dominantCycle,
+            hasCycle: maximum > 0,
+        };
     }
 
     public smooth(value: number, previousValue: number, output1: number, output2: number): number {

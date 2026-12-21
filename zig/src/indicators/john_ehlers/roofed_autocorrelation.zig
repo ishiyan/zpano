@@ -50,6 +50,26 @@ const Candidate = struct {
     maximum: f64,
 };
 
+/// An independent snapshot of committed roofing and cycle diagnostics.
+pub const CycleState = struct {
+    allocator: std.mem.Allocator,
+    high_pass: f64,
+    filtered: f64,
+    correlations: []f64,
+    smoothed_power: []f64,
+    normalized_power: []f64,
+    normalization_maximum: f64,
+    dominant_cycle: f64,
+    has_cycle: bool,
+
+    pub fn deinit(self: *CycleState) void {
+        self.allocator.free(self.correlations);
+        self.allocator.free(self.smoothed_power);
+        self.allocator.free(self.normalized_power);
+        self.* = undefined;
+    }
+};
+
 pub const RoofedAutocorrelation = struct {
     allocator: std.mem.Allocator,
     min_period: usize,
@@ -184,6 +204,30 @@ pub const RoofedAutocorrelation = struct {
         self.high2 = 0.0;
         self.maximum = 0.0;
         self.dominant_cycle = @floatFromInt(self.min_period);
+    }
+
+    /// Copies committed diagnostics using the caller's allocator.
+    pub fn state(self: *const RoofedAutocorrelation, allocator: std.mem.Allocator) std.mem.Allocator.Error!CycleState {
+        @setFloatMode(.strict);
+        const correlations = try allocator.dupe(f64, self.correlations);
+        errdefer allocator.free(correlations);
+        const power = try allocator.dupe(f64, self.power);
+        errdefer allocator.free(power);
+        const normalized = try allocator.alloc(f64, self.power.len);
+        for (self.power, normalized) |value, *target| {
+            target.* = if (self.maximum > 0.0) value / self.maximum else 0.0;
+        }
+        return .{
+            .allocator = allocator,
+            .high_pass = self.high1,
+            .filtered = self.history[0],
+            .correlations = correlations,
+            .smoothed_power = power,
+            .normalized_power = normalized,
+            .normalization_maximum = self.maximum,
+            .dominant_cycle = self.dominant_cycle,
+            .has_cycle = self.maximum > 0.0,
+        };
     }
 
     pub fn smooth(self: *const RoofedAutocorrelation, value: f64, previous_value: f64, output1: f64, output2: f64) f64 {
