@@ -127,6 +127,7 @@ func TestIdentifierString(t *testing.T) {
 		{RsiNet, rsiNet},
 		{RocketRsi, rocketRsi},
 		{MyRsi, myRsi},
+		{ModifiedRelativeStrengthIndex, modifiedRelativeStrengthIndex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -366,6 +367,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{RsiNet, true},
 		{RocketRsi, true},
 		{MyRsi, true},
+		{ModifiedRelativeStrengthIndex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -609,6 +611,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{RsiNet, dqs + rsiNet + dqs, true},
 		{RocketRsi, dqs + rocketRsi + dqs, true},
 		{MyRsi, dqs + myRsi + dqs, true},
+		{ModifiedRelativeStrengthIndex, dqs + modifiedRelativeStrengthIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -865,6 +868,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{RsiNet, dqs + rsiNet + dqs, true},
 		{RocketRsi, dqs + rocketRsi + dqs, true},
 		{MyRsi, dqs + myRsi + dqs, true},
+		{ModifiedRelativeStrengthIndex, dqs + modifiedRelativeStrengthIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

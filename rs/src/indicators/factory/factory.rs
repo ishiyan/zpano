@@ -180,6 +180,9 @@ use crate::indicators::john_ehlers::rsi_hann::{RsiHann, RsiHannParams};
 use crate::indicators::john_ehlers::rsi_net::{RsiNet, RsiNetParams};
 use crate::indicators::john_ehlers::rocket_rsi::{RocketRsi, RocketRsiParams};
 use crate::indicators::john_ehlers::my_rsi::{MyRsi, MyRsiParams};
+use crate::indicators::john_ehlers::modified_relative_strength_index::{
+    ModifiedRelativeStrengthIndex, ModifiedRelativeStrengthIndexParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4585,6 +4588,25 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(MyRsi::new(&options)?))
+        }
+        Identifier::ModifiedRelativeStrengthIndex => {
+            let mut options = ModifiedRelativeStrengthIndexParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("MODRSI parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "length" => options.length = lvt_usize(number()?)?,
+                        "highpassPeriod" => options.highpass_period = number()?,
+                        "smoothingPeriod" => options.smoothing_period = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown MODRSI parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(ModifiedRelativeStrengthIndex::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

@@ -214,6 +214,7 @@ import { RsiHann } from '../john-ehlers/rsi-hann/rsi-hann.js';
 import { RsiNet } from '../john-ehlers/rsi-net/rsi-net.js';
 import { RocketRsi } from '../john-ehlers/rocket-rsi/rocket-rsi.js';
 import { MyRsi } from '../john-ehlers/my-rsi/my-rsi.js';
+import { ModifiedRelativeStrengthIndex } from '../john-ehlers/modified-relative-strength-index/modified-relative-strength-index.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -834,6 +835,8 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             return new RocketRsi(p);
         case IndicatorIdentifier.MyRsi:
             return new MyRsi(p);
+        case IndicatorIdentifier.ModifiedRelativeStrengthIndex:
+            return new ModifiedRelativeStrengthIndex(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

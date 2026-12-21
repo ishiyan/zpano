@@ -348,6 +348,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' My RSI (MYRSI). */
     MyRsi = 198,
 
+    /** Identifies Ehlers' Modified Relative Strength Index (MODRSI). */
+    ModifiedRelativeStrengthIndex = 199,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

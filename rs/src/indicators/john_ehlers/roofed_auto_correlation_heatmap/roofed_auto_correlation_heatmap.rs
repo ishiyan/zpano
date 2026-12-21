@@ -1,4 +1,5 @@
 use std::any::Any;
+#[cfg(test)]
 use std::f64::consts::{PI, SQRT_2};
 
 use crate::entities::bar::Bar;
@@ -21,6 +22,9 @@ use crate::indicators::core::indicator::{Indicator, Output};
 use crate::indicators::core::metadata::Metadata;
 use crate::indicators::core::outputs::heatmap::Heatmap;
 
+use crate::indicators::john_ehlers::roof_filter::RoofFilter;
+
+#[cfg(test)]
 const TWO_PI: f64 = 2.0 * PI;
 
 // ---------------------------------------------------------------------------
@@ -147,100 +151,6 @@ pub struct ResolvedParams {
     pub averaging_length: usize,
     pub highpass_period: f64,
     pub smoothing_period: f64,
-}
-
-#[derive(Debug, Clone)]
-struct RoofFilter {
-    hp0: f64,
-    hp1: f64,
-    hp2: f64,
-    ss1: f64,
-    ss2: f64,
-    ss3: f64,
-    x1: f64,
-    x2: f64,
-    h1: f64,
-    h2: f64,
-    f1: f64,
-    f2: f64,
-}
-
-impl RoofFilter {
-    fn new(highpass_period: f64, smoothing_period: f64) -> Result<Self, String> {
-        if !highpass_period.is_finite() || highpass_period < 5.0 {
-            return Err("highpass_period must be a finite real number >= 5.0".to_string());
-        }
-        if !smoothing_period.is_finite() || smoothing_period < 2.0 {
-            return Err("smoothing_period must be a finite real number >= 2.0".to_string());
-        }
-
-        let angle = TWO_PI / (SQRT_2 * highpass_period);
-        let cosine = angle.cos();
-        let alpha = (cosine + angle.sin() - 1.0) / cosine;
-        let pole = 1.0 - alpha;
-        let attenuation = (-SQRT_2 * PI / smoothing_period).exp();
-        let hp0 = (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0);
-        let hp1 = 2.0 * pole;
-        let hp2 = pole * pole;
-        let ss2 = 2.0 * attenuation * (SQRT_2 * PI / smoothing_period).cos();
-        let ss3 = -attenuation * attenuation;
-        let ss1 = 1.0 - ss2 - ss3;
-
-        if !(pole > 0.0 && pole < 1.0 && attenuation > 0.0 && attenuation < 1.0 && ss1 > 0.0)
-            || !hp0.is_finite()
-            || !hp1.is_finite()
-            || !hp2.is_finite()
-            || !ss1.is_finite()
-            || !ss2.is_finite()
-            || !ss3.is_finite()
-        {
-            return Err("periods must produce finite resolvable stable coefficients".to_string());
-        }
-
-        Ok(Self {
-            hp0,
-            hp1,
-            hp2,
-            ss1,
-            ss2,
-            ss3,
-            x1: 0.0,
-            x2: 0.0,
-            h1: 0.0,
-            h2: 0.0,
-            f1: 0.0,
-            f2: 0.0,
-        })
-    }
-
-    fn reset(&mut self) {
-        self.x1 = 0.0;
-        self.x2 = 0.0;
-        self.h1 = 0.0;
-        self.h2 = 0.0;
-        self.f1 = 0.0;
-        self.f2 = 0.0;
-    }
-
-    fn candidate(&self, price: f64) -> Result<(f64, f64), String> {
-        let high =
-            self.hp0 * (price - 2.0 * self.x1 + self.x2) + self.hp1 * self.h1 - self.hp2 * self.h2;
-        let filtered =
-            self.ss1 * (high + self.h1) / 2.0 + self.ss2 * self.f1 + self.ss3 * self.f2;
-        if !high.is_finite() || !filtered.is_finite() {
-            return Err("roofing arithmetic overflowed".to_string());
-        }
-        Ok((high, filtered))
-    }
-
-    fn commit(&mut self, price: f64, high: f64, filtered: f64) {
-        self.x2 = self.x1;
-        self.x1 = price;
-        self.h2 = self.h1;
-        self.h1 = high;
-        self.f2 = self.f1;
-        self.f1 = filtered;
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -404,8 +314,8 @@ impl RoofedAutoCorrelationHeatmap {
     /// Returns an owned snapshot of committed internal roofing and correlation state.
     pub fn state(&self) -> AutocorrelationState {
         AutocorrelationState {
-            high_pass: self.roof.h1,
-            filtered: self.roof.f1,
+            high_pass: self.roof.high_pass(),
+            filtered: self.roof.filtered(),
             correlations: self.correlations.clone(),
         }
     }

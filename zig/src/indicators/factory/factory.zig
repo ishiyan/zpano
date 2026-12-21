@@ -114,6 +114,7 @@ const rsih_mod = @import("../john_ehlers/rsi_hann/rsi_hann.zig");
 const rsin_mod = @import("../john_ehlers/rsi_net/rsi_net.zig");
 const rorsi_mod = @import("../john_ehlers/rocket_rsi/rocket_rsi.zig");
 const myrsi_mod = @import("../john_ehlers/my_rsi/my_rsi.zig");
+const modrsi_mod = @import("../john_ehlers/modified_relative_strength_index/modified_relative_strength_index.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3982,6 +3983,53 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
         },
+        .modified_relative_strength_index => blk: {
+            const keys = comptime keys: {
+                @setEvalBranchQuota(5000);
+                break :keys std.StaticStringMap(enum { length, highpass_period, smoothing_period, bar, quote, trade }).initComptime(.{
+                    .{ "length", .length },
+                    .{ "highpassPeriod", .highpass_period },
+                    .{ "smoothingPeriod", .smoothing_period },
+                    .{ "barComponent", .bar },
+                    .{ "quoteComponent", .quote },
+                    .{ "tradeComponent", .trade },
+                });
+            };
+            var options: modrsi_mod.ModifiedRelativeStrengthIndexParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = keys.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                const value = entry.value_ptr.*;
+                if (key == .highpass_period or key == .smoothing_period) {
+                    const period: f64 = switch (value) {
+                        .integer => |number| @floatFromInt(number),
+                        .float => |number| number,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    if (key == .highpass_period) options.highpass_period = period else options.smoothing_period = period;
+                    continue;
+                }
+                const number = switch (value) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (key) {
+                    .highpass_period, .smoothing_period => unreachable,
+                    .length => options.length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                }
+            }
+            const T = modrsi_mod.ModifiedRelativeStrengthIndex;
+            var instance = T.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4866,6 +4914,35 @@ test "MYRSI factory applies defaults and validates overrides" {
         "{\"smoothLength\":2.9}", "{\"smoothLength\":1e300}", "{\"smoothLength\":true}",
         "{\"rsiLength\":0}",      "{\"rsiLength\":-1}",       "{\"rsiLength\":1.5}",
         "{\"rsiLength\":null}",   "{\"unknown\":1}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "MODRSI factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.modified_relative_strength_index;
+    try testing.expectEqualStrings("modifiedRelativeStrengthIndex", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("modifiedRelativeStrengthIndex").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var metadata: Metadata = undefined;
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("modrsi(10, 48, 10)", metadata.mnemonic);
+    const configured = try create(allocator, id, "{\"length\":2,\"highpassPeriod\":24.5,\"smoothingPeriod\":10.5,\"barComponent\":0}");
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("modrsi(2, 24.5, 10.5, o)", metadata.mnemonic);
+    for ([_][]const u8{
+        "{\"length\":0}",
+        "{\"length\":-1}",
+        "{\"length\":1.5}",
+        "{\"length\":null}",
+        "{\"highpassPeriod\":4.9}",
+        "{\"highpassPeriod\":true}",
+        "{\"smoothingPeriod\":1.9}",
+        "{\"smoothingPeriod\":1e300}",
+        "{\"unknown\":1}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
 }
 

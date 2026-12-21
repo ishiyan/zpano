@@ -201,5 +201,6 @@
   { "identifier": "rsiHann", "params": { "length": 14 } },
   { "identifier": "rsiNet", "params": { "rsiLength": 14, "netLength": 14 } },
   { "identifier": "rocketRsi", "params": { "smoothLength": 8, "rsiLength": 10 } },
-  { "identifier": "myRsi", "params": { "smoothLength": 8, "rsiLength": 10 } }
+  { "identifier": "myRsi", "params": { "smoothLength": 8, "rsiLength": 10 } },
+  { "identifier": "modifiedRelativeStrengthIndex", "params": { "length": 10, "highpassPeriod": 48, "smoothingPeriod": 10 } }
 ]

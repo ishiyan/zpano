@@ -26,6 +26,7 @@ import { IndicatorIdentifier } from '../../core/indicator-identifier';
 import { IndicatorMetadata } from '../../core/indicator-metadata';
 import { IndicatorOutput } from '../../core/indicator-output';
 import { Heatmap } from '../../core/outputs/heatmap';
+import { RoofFilter, validateRealAtLeast } from '../roof-filter.js';
 import {
     RoofedAutoCorrelationHeatmapParams,
     defaultParams,
@@ -37,9 +38,6 @@ export {
     defaultParams,
     roofedAutoCorrelationHeatmapMnemonic,
 };
-
-const TWO_PI = 2.0 * Math.PI;
-const SQRT_TWO = Math.SQRT2;
 
 const ALLOWED_KEYS = new Set<string>([
     'minLag',
@@ -73,13 +71,6 @@ function validateIntegerMin(value: unknown, name: string, minimum: number): numb
     return value;
 }
 
-function validateRealAtLeast(value: unknown, name: string, minimum: number): number {
-    if (typeof value !== 'number' || !Number.isFinite(value) || value < minimum) {
-        throw new Error(`${name} must be a finite real >= ${minimum}`);
-    }
-    return value;
-}
-
 function validateSample(value: unknown): number {
     if (typeof value !== 'number') {
         throw new Error('price must be finite or NaN (missing)');
@@ -88,82 +79,6 @@ function validateSample(value: unknown): number {
         throw new Error('price must be finite or NaN (missing)');
     }
     return value;
-}
-
-class RoofFilter {
-    private readonly hp0: number;
-    private readonly hp1: number;
-    private readonly hp2: number;
-    private readonly ss1: number;
-    private readonly ss2: number;
-    private readonly ss3: number;
-
-    public x1 = 0.0;
-    public x2 = 0.0;
-    public h1 = 0.0;
-    public h2 = 0.0;
-    public f1 = 0.0;
-    public f2 = 0.0;
-
-    public constructor(highpassPeriod: number, smoothingPeriod: number) {
-        const hp = validateRealAtLeast(highpassPeriod, 'highpassPeriod', 5.0);
-        const lp = validateRealAtLeast(smoothingPeriod, 'smoothingPeriod', 2.0);
-        const angle = TWO_PI / (SQRT_TWO * hp);
-        const cosine = Math.cos(angle);
-        const alpha = (cosine + Math.sin(angle) - 1.0) / cosine;
-        const pole = 1.0 - alpha;
-        const attenuation = Math.exp((-SQRT_TWO * Math.PI) / lp);
-        this.hp0 = (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0);
-        this.hp1 = 2.0 * pole;
-        this.hp2 = pole * pole;
-        this.ss2 = 2.0 * attenuation * Math.cos((SQRT_TWO * Math.PI) / lp);
-        this.ss3 = -attenuation * attenuation;
-        this.ss1 = 1.0 - this.ss2 - this.ss3;
-        if (
-            !(pole > 0.0 && pole < 1.0 && attenuation > 0.0 && attenuation < 1.0 && this.ss1 > 0.0) ||
-            !Number.isFinite(this.hp0) ||
-            !Number.isFinite(this.hp1) ||
-            !Number.isFinite(this.hp2) ||
-            !Number.isFinite(this.ss1) ||
-            !Number.isFinite(this.ss2) ||
-            !Number.isFinite(this.ss3)
-        ) {
-            throw new Error('periods must produce finite resolvable stable coefficients');
-        }
-    }
-
-    public reset(): void {
-        this.x1 = 0.0;
-        this.x2 = 0.0;
-        this.h1 = 0.0;
-        this.h2 = 0.0;
-        this.f1 = 0.0;
-        this.f2 = 0.0;
-    }
-
-    public candidate(price: number): { readonly high: number; readonly filtered: number } {
-        const high =
-            this.hp0 * (price - 2.0 * this.x1 + this.x2) +
-            this.hp1 * this.h1 -
-            this.hp2 * this.h2;
-        const filtered =
-            (this.ss1 * (high + this.h1)) / 2.0 +
-            this.ss2 * this.f1 +
-            this.ss3 * this.f2;
-        if (!Number.isFinite(high) || !Number.isFinite(filtered)) {
-            throw new Error('roofing arithmetic overflowed');
-        }
-        return { high, filtered };
-    }
-
-    public commit(price: number, high: number, filtered: number): void {
-        this.x2 = this.x1;
-        this.x1 = price;
-        this.h2 = this.h1;
-        this.h1 = high;
-        this.f2 = this.f1;
-        this.f1 = filtered;
-    }
 }
 
 /** Ehlers' 2013 Roofed Autocorrelation Heatmap indicator (RACH, Book Listing 8-2). */
@@ -307,8 +222,8 @@ export class RoofedAutoCorrelationHeatmap implements Indicator {
 
     public get state(): AutocorrelationState {
         return {
-            highPass: this.roof.h1,
-            filtered: this.roof.f1,
+            highPass: this.roof.highPass,
+            filtered: this.roof.filtered,
             correlations: this.correlations.slice(),
         };
     }

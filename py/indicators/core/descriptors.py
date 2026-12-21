@@ -486,6 +486,10 @@ _descriptors: dict[Id, Descriptor] = {
         Id.MY_RSI, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
 
+    Id.MODIFIED_RELATIVE_STRENGTH_INDEX: _d(
+        Id.MODIFIED_RELATIVE_STRENGTH_INDEX, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

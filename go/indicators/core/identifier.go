@@ -359,10 +359,13 @@ const (
 	// MyRsi identifies Ehlers' My RSI (MYRSI).
 	MyRsi Identifier = 199
 
+	// ModifiedRelativeStrengthIndex identifies Ehlers' Modified Relative Strength Index (MODRSI).
+	ModifiedRelativeStrengthIndex Identifier = 200
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 60
+	OnBalanceVolume Identifier = iota - 61
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -413,7 +416,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 78
+	NewMovingAverage Identifier = iota - 79
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -664,7 +667,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 200
+	last Identifier = 201
 )
 
 const (
@@ -794,6 +797,7 @@ const (
 	rsiNet                                         = "rsiNet"
 	rocketRsi                                      = "rocketRsi"
 	myRsi                                          = "myRsi"
+	modifiedRelativeStrengthIndex                  = "modifiedRelativeStrengthIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1145,6 +1149,8 @@ func (i Identifier) String() string {
 		return rocketRsi
 	case MyRsi:
 		return myRsi
+	case ModifiedRelativeStrengthIndex:
+		return modifiedRelativeStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1610,6 +1616,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = RocketRsi
 	case myRsi:
 		*i = MyRsi
+	case modifiedRelativeStrengthIndex:
+		*i = ModifiedRelativeStrengthIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

@@ -409,6 +409,8 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     [out(0, S.Scalar, R.BoundedOscillator, P.Own)])],
   [IndicatorIdentifier.MyRsi, desc(IndicatorIdentifier.MyRsi, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume,
     [out(0, S.Scalar, R.BoundedOscillator, P.Own)])],
+  [IndicatorIdentifier.ModifiedRelativeStrengthIndex, desc(IndicatorIdentifier.ModifiedRelativeStrengthIndex, 'John Ehlers', A.Static, I.ScalarInput, V.NoVolume,
+    [out(0, S.Scalar, R.Oscillator, P.Own)])],
   // ── joseph granville ───────────────────────────────────────────────────
 
   [IndicatorIdentifier.OnBalanceVolume, desc(IndicatorIdentifier.OnBalanceVolume, 'Joseph Granville', A.Static, I.BarInput, V.AggregateBarVolume, [out(0, S.Scalar, R.VolumeFlow, P.Own)])],

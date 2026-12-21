@@ -14,11 +14,7 @@ import (
 	"zpano/entities"
 	"zpano/indicators/core"
 	"zpano/indicators/core/outputs"
-)
-
-const (
-	twoPi   = 2.0 * math.Pi
-	sqrtTwo = math.Sqrt2
+	"zpano/indicators/johnehlers/internal/rooffilter"
 )
 
 // AutocorrelationState holds an immutable diagnostic snapshot of committed internal state.
@@ -28,84 +24,6 @@ type AutocorrelationState struct {
 	Correlations []float64
 }
 
-type roofFilter struct {
-	hp0 float64
-	hp1 float64
-	hp2 float64
-	ss1 float64
-	ss2 float64
-	ss3 float64
-	x1  float64
-	x2  float64
-	h1  float64
-	h2  float64
-	f1  float64
-	f2  float64
-}
-
-func newRoofFilter(highpassPeriod, smoothingPeriod float64) (roofFilter, error) {
-	if !isFiniteFloat(highpassPeriod) || highpassPeriod < 5.0 {
-		return roofFilter{}, errors.New("highpassPeriod must be a finite real >= 5.0")
-	}
-	if !isFiniteFloat(smoothingPeriod) || smoothingPeriod < 2.0 {
-		return roofFilter{}, errors.New("smoothingPeriod must be a finite real >= 2.0")
-	}
-
-	angle := twoPi / (sqrtTwo * highpassPeriod)
-	cosine := math.Cos(angle)
-	alpha := (cosine + math.Sin(angle) - 1.0) / cosine
-	pole := 1.0 - alpha
-	attenuation := math.Exp(-sqrtTwo * math.Pi / smoothingPeriod)
-	hp0 := (1.0 - alpha/2.0) * (1.0 - alpha/2.0)
-	hp1 := 2.0 * pole
-	hp2 := pole * pole
-	ss2 := 2.0 * attenuation * math.Cos(sqrtTwo*math.Pi/smoothingPeriod)
-	ss3 := -attenuation * attenuation
-	ss1 := 1.0 - ss2 - ss3
-
-	if !(pole > 0.0 && pole < 1.0 && attenuation > 0.0 && attenuation < 1.0 && ss1 > 0.0) ||
-		!isFiniteFloat(hp0) || !isFiniteFloat(hp1) || !isFiniteFloat(hp2) ||
-		!isFiniteFloat(ss1) || !isFiniteFloat(ss2) || !isFiniteFloat(ss3) {
-		return roofFilter{}, errors.New("periods must produce finite resolvable stable coefficients")
-	}
-
-	return roofFilter{
-		hp0: hp0,
-		hp1: hp1,
-		hp2: hp2,
-		ss1: ss1,
-		ss2: ss2,
-		ss3: ss3,
-	}, nil
-}
-
-func (r *roofFilter) reset() {
-	r.x1 = 0.0
-	r.x2 = 0.0
-	r.h1 = 0.0
-	r.h2 = 0.0
-	r.f1 = 0.0
-	r.f2 = 0.0
-}
-
-func (r *roofFilter) candidate(price float64) (float64, float64, error) {
-	high := float64(float64(r.hp0*(price-float64(2.0*r.x1)+r.x2))+float64(r.hp1*r.h1)) - float64(r.hp2*r.h2)
-	filtered := float64(float64(r.ss1*(high+r.h1)/2.0)+float64(r.ss2*r.f1)) + float64(r.ss3*r.f2)
-	if !isFiniteFloat(high) || !isFiniteFloat(filtered) {
-		return 0.0, 0.0, errors.New("roofing arithmetic overflowed")
-	}
-	return high, filtered, nil
-}
-
-func (r *roofFilter) commit(price, high, filtered float64) {
-	r.x2 = r.x1
-	r.x1 = price
-	r.h2 = r.h1
-	r.h1 = high
-	r.f2 = r.f1
-	r.f1 = filtered
-}
-
 // RoofedAutoCorrelationHeatmap implements Ehlers' 2013 Roofed Autocorrelation Heatmap (RACH).
 type RoofedAutoCorrelationHeatmap struct {
 	mu            sync.RWMutex
@@ -113,7 +31,7 @@ type RoofedAutoCorrelationHeatmap struct {
 	mnemonic      string
 	description   string
 	historyLength int
-	roof          roofFilter
+	roof          rooffilter.Filter
 	samplesSeen   int
 	history       []float64
 	correlations  []float64
@@ -153,7 +71,7 @@ func NewRoofedAutoCorrelationHeatmapParams(p *Params) (*RoofedAutoCorrelationHea
 		return nil, fmt.Errorf("%s: averagingLength must be >= 0", invalid)
 	}
 
-	roof, err := newRoofFilter(source.HighpassPeriod, source.SmoothingPeriod)
+	roof, err := rooffilter.New(source.HighpassPeriod, source.SmoothingPeriod)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", invalid, err)
 	}
@@ -215,7 +133,7 @@ func (s *RoofedAutoCorrelationHeatmap) emptyHeatmap(t time.Time) *outputs.Heatma
 }
 
 func (s *RoofedAutoCorrelationHeatmap) resetLocked() {
-	s.roof.reset()
+	s.roof.Reset()
 	s.samplesSeen = 0
 	s.history = make([]float64, s.historyLength)
 	s.correlations = make([]float64, s.params.MaxLag+1)
@@ -295,8 +213,8 @@ func (s *RoofedAutoCorrelationHeatmap) State() AutocorrelationState {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	return AutocorrelationState{
-		HighPass:     s.roof.h1,
-		Filtered:     s.roof.f1,
+		HighPass:     s.roof.HighPass(),
+		Filtered:     s.roof.Filtered(),
 		Correlations: slices.Clone(s.correlations),
 	}
 }
@@ -348,7 +266,7 @@ func (s *RoofedAutoCorrelationHeatmap) TryUpdate(sample float64, t time.Time) (*
 		return s.emptyHeatmap(t), nil
 	}
 
-	high, filtered, err := s.roof.candidate(sample)
+	high, filtered, err := s.roof.Candidate(sample)
 	if err != nil {
 		return nil, err
 	}
@@ -396,7 +314,7 @@ func (s *RoofedAutoCorrelationHeatmap) TryUpdate(sample float64, t time.Time) (*
 		}
 	}
 
-	s.roof.commit(sample, high, filtered)
+	s.roof.Commit(sample, high, filtered)
 	s.history = nextHistory
 	s.correlations = nextCorrelations
 	s.samplesSeen++

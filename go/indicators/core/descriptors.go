@@ -822,6 +822,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	ModifiedRelativeStrengthIndex: {
+		Identifier: ModifiedRelativeStrengthIndex, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

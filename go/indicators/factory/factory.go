@@ -93,6 +93,7 @@ import (
 	"zpano/indicators/johnehlers/griffithsspectrum"
 	"zpano/indicators/johnehlers/hilberttransformerindicator"
 	"zpano/indicators/johnehlers/mesastochastic"
+	"zpano/indicators/johnehlers/modifiedrelativestrengthindex"
 	"zpano/indicators/johnehlers/swissarmyknife"
 	"zpano/indicators/johnehlers/hilberttransformerinstantaneoustrendline"
 	"zpano/indicators/johnehlers/hurstcoefficient"
@@ -1800,6 +1801,16 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return myrsi.NewMyRsi(parameters)
+
+	case core.ModifiedRelativeStrengthIndex:
+		parameters := modifiedrelativestrengthindex.DefaultParams()
+		allowed := map[string]struct{}{
+			"length": {}, "highpassPeriod": {}, "smoothingPeriod": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return modifiedrelativestrengthindex.NewModifiedRelativeStrengthIndex(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

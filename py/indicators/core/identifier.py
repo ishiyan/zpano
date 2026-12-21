@@ -375,6 +375,8 @@ class Identifier(IntEnum):
     ROCKET_RSI = 197
     # Identifies Ehlers' My RSI (MYRSI).
     MY_RSI = 198
+    # Identifies Ehlers' Modified Relative Strength Index (MODRSI).
+    MODIFIED_RELATIVE_STRENGTH_INDEX = 199
 
     # ── joseph granville ───────────────────────────────────────────────────
 

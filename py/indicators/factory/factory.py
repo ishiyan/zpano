@@ -2991,6 +2991,31 @@ def create_indicator(
             options[name] = value
         return MyRsi(MyRsiParams(**options))
 
+    if identifier == Identifier.MODIFIED_RELATIVE_STRENGTH_INDEX:
+        from ..john_ehlers.modified_relative_strength_index import (
+            ModifiedRelativeStrengthIndex, ModifiedRelativeStrengthIndexParams,
+        )
+
+        if params is None:
+            return ModifiedRelativeStrengthIndex()
+        if not isinstance(params, dict):
+            raise ValueError("MODRSI parameters must be an object")
+        aliases = {
+            "length": "length",
+            "highpassPeriod": "highpass_period",
+            "smoothingPeriod": "smoothing_period",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        options: dict[str, Any] = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in aliases.values() or name in options or value is None:
+                raise ValueError(f"invalid MODRSI parameter: {key!r}")
+            options[name] = value
+        return ModifiedRelativeStrengthIndex(ModifiedRelativeStrengthIndexParams(**options))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:
