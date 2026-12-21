@@ -1877,6 +1877,14 @@ pub static DESCRIPTORS: &[Descriptor] = &[
             OutputDescriptor { kind: 2, shape: Scalar, role: Correlation, pane: Own },
         ],
     },
+    Descriptor {
+        identifier: RocketRsi,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[OutputDescriptor { kind: 1, shape: Scalar, role: BoundedOscillator, pane: Own }],
+    },
 
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {

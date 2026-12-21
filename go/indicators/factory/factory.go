@@ -113,6 +113,7 @@ import (
 	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/relativevigorindex"
 	"zpano/indicators/johnehlers/reversionindex"
+	"zpano/indicators/johnehlers/rocketrsi"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
 	"zpano/indicators/johnehlers/roofingfilter"
 	"zpano/indicators/johnehlers/rsihann"
@@ -1778,6 +1779,16 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return rsinet.NewRsiNet(parameters)
+
+	case core.RocketRsi:
+		parameters := rocketrsi.DefaultParams()
+		allowed := map[string]struct{}{
+			"smoothLength": {}, "rsiLength": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return rocketrsi.NewRocketRsi(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

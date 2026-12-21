@@ -478,6 +478,10 @@ _descriptors: dict[Id, Descriptor] = {
         [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN),
          _o(1, S.SCALAR, R.CORRELATION, P.OWN)]),
 
+    Id.ROCKET_RSI: _d(
+        Id.ROCKET_RSI, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

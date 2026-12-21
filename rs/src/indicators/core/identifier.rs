@@ -270,6 +270,8 @@ pub enum Identifier {
     RsiHann = 195,
     /// Ehlers' RSI with Noise Elimination Technology (RSIN).
     RsiNet = 196,
+    /// Identifies Ehlers' Rocket RSI (RORSI).
+    RocketRsi = 197,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -611,6 +613,7 @@ impl Identifier {
             Self::DirectionalMovementHann => "directionalMovementHann",
             Self::RsiHann => "rsiHann",
             Self::RsiNet => "rsiNet",
+            Self::RocketRsi => "rocketRsi",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -825,6 +828,7 @@ impl Identifier {
             "directionalMovementHann" => Some(Self::DirectionalMovementHann),
             "rsiHann" => Some(Self::RsiHann),
             "rsiNet" => Some(Self::RsiNet),
+            "rocketRsi" => Some(Self::RocketRsi),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

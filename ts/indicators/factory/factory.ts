@@ -212,6 +212,7 @@ import { InverseFisherCyberCycle } from '../john-ehlers/inverse-fisher-cyber-cyc
 import { DirectionalMovementHann } from '../john-ehlers/directional-movement-hann/directional-movement-hann.js';
 import { RsiHann } from '../john-ehlers/rsi-hann/rsi-hann.js';
 import { RsiNet } from '../john-ehlers/rsi-net/rsi-net.js';
+import { RocketRsi } from '../john-ehlers/rocket-rsi/rocket-rsi.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
 import { OnBalanceVolume } from '../joseph-granville/on-balance-volume/on-balance-volume.js';
@@ -828,6 +829,8 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             return new RsiHann(p);
         case IndicatorIdentifier.RsiNet:
             return new RsiNet(p);
+        case IndicatorIdentifier.RocketRsi:
+            return new RocketRsi(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

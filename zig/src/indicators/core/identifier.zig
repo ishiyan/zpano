@@ -244,6 +244,8 @@ pub const Identifier = enum(u8) {
     rsi_hann = 195,
     /// Ehlers' RSI with Noise Elimination Technology (RSIN).
     rsi_net = 196,
+    // Ehlers' Rocket RSI (RORSI).
+    rocket_rsi = 197,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -597,6 +599,7 @@ pub const Identifier = enum(u8) {
             .directional_movement_hann => "directionalMovementHann",
             .rsi_hann => "rsiHann",
             .rsi_net => "rsiNet",
+            .rocket_rsi => "rocketRsi",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -847,6 +850,7 @@ pub const Identifier = enum(u8) {
             .{ "directionalMovementHann", Identifier.directional_movement_hann },
             .{ "rsiHann", Identifier.rsi_hann },
             .{ "rsiNet", Identifier.rsi_net },
+            .{ "rocketRsi", Identifier.rocket_rsi },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

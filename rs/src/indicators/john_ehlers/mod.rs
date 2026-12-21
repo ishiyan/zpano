@@ -82,4 +82,5 @@ pub mod inverse_fisher_cyber_cycle;
 pub mod directional_movement_hann;
 pub mod rsi_hann;
 pub mod rsi_net;
+pub mod rocket_rsi;
 mod roofed_autocorrelation;

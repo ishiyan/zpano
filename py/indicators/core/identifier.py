@@ -371,6 +371,8 @@ class Identifier(IntEnum):
     RSI_HANN = 195
     # Identifies Ehlers' RSI with Noise Elimination Technology (RSIN).
     RSI_NET = 196
+    # Identifies Ehlers' Rocket RSI (RORSI).
+    ROCKET_RSI = 197
 
     # ── joseph granville ───────────────────────────────────────────────────
 
