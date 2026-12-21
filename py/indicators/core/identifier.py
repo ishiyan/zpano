@@ -373,6 +373,8 @@ class Identifier(IntEnum):
     RSI_NET = 196
     # Identifies Ehlers' Rocket RSI (RORSI).
     ROCKET_RSI = 197
+    # Identifies Ehlers' My RSI (MYRSI).
+    MY_RSI = 198
 
     # ── joseph granville ───────────────────────────────────────────────────
 

@@ -164,6 +164,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'rsiHann': Identifier.RSI_HANN,
     'rsiNet': Identifier.RSI_NET,
     'rocketRsi': Identifier.ROCKET_RSI,
+    'myRsi': Identifier.MY_RSI,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

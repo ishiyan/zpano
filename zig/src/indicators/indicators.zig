@@ -191,6 +191,7 @@ pub const directional_movement_hann = @import("john_ehlers/directional_movement_
 pub const rsi_hann = @import("john_ehlers/rsi_hann/rsi_hann.zig");
 pub const rsi_net = @import("john_ehlers/rsi_net/rsi_net.zig");
 pub const rocket_rsi = @import("john_ehlers/rocket_rsi/rocket_rsi.zig");
+pub const my_rsi = @import("john_ehlers/my_rsi/my_rsi.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -395,6 +396,7 @@ comptime {
     _ = rsi_hann;
     _ = rsi_net;
     _ = rocket_rsi;
+    _ = my_rsi;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

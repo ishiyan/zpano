@@ -246,6 +246,8 @@ pub const Identifier = enum(u8) {
     rsi_net = 196,
     // Ehlers' Rocket RSI (RORSI).
     rocket_rsi = 197,
+    // Ehlers' My RSI (MYRSI).
+    my_rsi = 198,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -600,6 +602,7 @@ pub const Identifier = enum(u8) {
             .rsi_hann => "rsiHann",
             .rsi_net => "rsiNet",
             .rocket_rsi => "rocketRsi",
+            .my_rsi => "myRsi",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -851,6 +854,7 @@ pub const Identifier = enum(u8) {
             .{ "rsiHann", Identifier.rsi_hann },
             .{ "rsiNet", Identifier.rsi_net },
             .{ "rocketRsi", Identifier.rocket_rsi },
+            .{ "myRsi", Identifier.my_rsi },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

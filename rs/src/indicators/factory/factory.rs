@@ -179,6 +179,7 @@ use crate::indicators::john_ehlers::directional_movement_hann::{
 use crate::indicators::john_ehlers::rsi_hann::{RsiHann, RsiHannParams};
 use crate::indicators::john_ehlers::rsi_net::{RsiNet, RsiNetParams};
 use crate::indicators::john_ehlers::rocket_rsi::{RocketRsi, RocketRsiParams};
+use crate::indicators::john_ehlers::my_rsi::{MyRsi, MyRsiParams};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4566,6 +4567,24 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(RocketRsi::new(&options)?))
+        }
+        Identifier::MyRsi => {
+            let mut options = MyRsiParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("MYRSI parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "smoothLength" => options.smooth_length = number()?,
+                        "rsiLength" => options.rsi_length = lvt_usize(number()?)?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown MYRSI parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(MyRsi::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

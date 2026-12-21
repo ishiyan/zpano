@@ -83,4 +83,5 @@ pub mod directional_movement_hann;
 pub mod rsi_hann;
 pub mod rsi_net;
 pub mod rocket_rsi;
+pub mod my_rsi;
 mod roofed_autocorrelation;

@@ -345,6 +345,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Rocket RSI (RORSI). */
     RocketRsi = 197,
 
+    /** Identifies Ehlers' My RSI (MYRSI). */
+    MyRsi = 198,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

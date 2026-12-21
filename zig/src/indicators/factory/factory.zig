@@ -113,6 +113,7 @@ const dmh_mod = @import("../john_ehlers/directional_movement_hann/directional_mo
 const rsih_mod = @import("../john_ehlers/rsi_hann/rsi_hann.zig");
 const rsin_mod = @import("../john_ehlers/rsi_net/rsi_net.zig");
 const rorsi_mod = @import("../john_ehlers/rocket_rsi/rocket_rsi.zig");
+const myrsi_mod = @import("../john_ehlers/my_rsi/my_rsi.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -3939,6 +3940,48 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
         },
+        .my_rsi => blk: {
+            const keys = std.StaticStringMap(enum { smooth_length, rsi_length, bar, quote, trade }).initComptime(.{
+                .{ "smoothLength", .smooth_length },
+                .{ "rsiLength", .rsi_length },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options: myrsi_mod.MyRsiParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = keys.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                const value = entry.value_ptr.*;
+                if (key == .smooth_length) {
+                    options.smooth_length = switch (value) {
+                        .integer => |number| @floatFromInt(number),
+                        .float => |number| number,
+                        else => return FactoryError.InvalidParams,
+                    };
+                    continue;
+                }
+                const number = switch (value) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (key) {
+                    .smooth_length => unreachable,
+                    .rsi_length => options.rsi_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                }
+            }
+            const T = myrsi_mod.MyRsi;
+            var instance = T.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(T, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -4796,6 +4839,29 @@ test "RORSI factory applies defaults and validates overrides" {
     defer configured.deinit(allocator);
     configured.indicator.metadata(&metadata);
     try testing.expectEqualStrings("rorsi(8.5, 2, o)", metadata.mnemonic);
+    for ([_][]const u8{
+        "{\"smoothLength\":2.9}", "{\"smoothLength\":1e300}", "{\"smoothLength\":true}",
+        "{\"rsiLength\":0}",      "{\"rsiLength\":-1}",       "{\"rsiLength\":1.5}",
+        "{\"rsiLength\":null}",   "{\"unknown\":1}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "MYRSI factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.my_rsi;
+    try testing.expectEqualStrings("myRsi", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("myRsi").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var metadata: Metadata = undefined;
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("myrsi(8, 10)", metadata.mnemonic);
+    const configured = try create(allocator, id, "{\"smoothLength\":8.5,\"rsiLength\":2,\"barComponent\":0}");
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("myrsi(8.5, 2, o)", metadata.mnemonic);
     for ([_][]const u8{
         "{\"smoothLength\":2.9}", "{\"smoothLength\":1e300}", "{\"smoothLength\":true}",
         "{\"rsiLength\":0}",      "{\"rsiLength\":-1}",       "{\"rsiLength\":1.5}",

@@ -106,6 +106,7 @@ import (
 	"zpano/indicators/johnehlers/mesaadaptivemovingaverage"
 	"zpano/indicators/johnehlers/movingaveragedifference"
 	"zpano/indicators/johnehlers/movingaveragedifferencehann"
+	"zpano/indicators/johnehlers/myrsi"
 	"zpano/indicators/johnehlers/oneeurofilter"
 	"zpano/indicators/johnehlers/projectedmovingaverage"
 	"zpano/indicators/johnehlers/quotienttransform"
@@ -1789,6 +1790,16 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return rocketrsi.NewRocketRsi(parameters)
+
+	case core.MyRsi:
+		parameters := myrsi.DefaultParams()
+		allowed := map[string]struct{}{
+			"smoothLength": {}, "rsiLength": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return myrsi.NewMyRsi(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

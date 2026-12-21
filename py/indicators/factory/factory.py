@@ -2969,6 +2969,28 @@ def create_indicator(
             options[name] = value
         return RocketRsi(RocketRsiParams(**options))
 
+    if identifier == Identifier.MY_RSI:
+        from ..john_ehlers.my_rsi import MyRsi, MyRsiParams
+
+        if params is None:
+            return MyRsi()
+        if not isinstance(params, dict):
+            raise ValueError("MYRSI parameters must be an object")
+        aliases = {
+            "smoothLength": "smooth_length",
+            "rsiLength": "rsi_length",
+            "barComponent": "bar_component",
+            "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        options: dict[str, Any] = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in aliases.values() or name in options or value is None:
+                raise ValueError(f"invalid MYRSI parameter: {key!r}")
+            options[name] = value
+        return MyRsi(MyRsiParams(**options))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:
