@@ -861,6 +861,17 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	AdaptiveBandPassIndicator: {
+		Identifier: AdaptiveBandPassIndicator, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Signal */, Shape: shape.Scalar, Role: BoundedOscillator, Pane: Own},
+			{Kind: 2 /* Trigger */, Shape: shape.Scalar, Role: Signal, Pane: Own},
+			{Kind: 3 /* DominantCycle */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+			{Kind: 4 /* TunedPeriod */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

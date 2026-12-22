@@ -386,6 +386,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Adaptive Stochastic (ADASTO).
     ADAPTIVE_STOCHASTIC = 202
 
+    # Identifies Ehlers’ Adaptive Band-Pass Indicator (ADABPI).
+    ADAPTIVE_BAND_PASS_INDICATOR = 203
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

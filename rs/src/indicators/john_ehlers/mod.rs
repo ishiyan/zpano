@@ -88,5 +88,6 @@ pub mod modified_relative_strength_index;
 pub mod adaptive_relative_strength_index;
 pub mod adaptive_super_smoother;
 pub mod adaptive_stochastic;
+pub mod adaptive_band_pass_indicator;
 mod roofed_autocorrelation;
 mod roof_filter;

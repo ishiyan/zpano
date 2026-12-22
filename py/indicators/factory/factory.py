@@ -3092,6 +3092,32 @@ def create_indicator(
             normalized[name] = value
         return AdaptiveStochastic(AdaptiveStochasticParams(**normalized))
 
+    if identifier == Identifier.ADAPTIVE_BAND_PASS_INDICATOR:
+        from ..john_ehlers.adaptive_band_pass_indicator import (
+            AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
+        )
+
+        if params is None:
+            return AdaptiveBandPassIndicator()
+        if not isinstance(params, dict):
+            raise ValueError("ADABPI parameters must be an object")
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "averagingLength": "averaging_length", "highpassPeriod": "highpass_period",
+            "smoothingPeriod": "smoothing_period", "barComponent": "bar_component",
+            "quoteComponent": "quote_component", "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(AdaptiveBandPassIndicatorParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate ADABPI parameter: {key!r}")
+            if name.endswith("_component") and (not isinstance(value, int) or isinstance(value, bool)):
+                raise ValueError(f"invalid ADABPI component: {key!r}")
+            normalized[name] = value
+        return AdaptiveBandPassIndicator(AdaptiveBandPassIndicatorParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

@@ -189,6 +189,9 @@ use crate::indicators::john_ehlers::adaptive_relative_strength_index::{
 use crate::indicators::john_ehlers::adaptive_stochastic::{
     AdaptiveStochastic, AdaptiveStochasticParams,
 };
+use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
+    AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
+};
 use crate::indicators::john_ehlers::adaptive_super_smoother::{
     AdaptiveSuperSmoother, AdaptiveSuperSmootherParams,
 };
@@ -4678,6 +4681,28 @@ pub fn create_indicator(
             }
             Ok(Box::new(AdaptiveStochastic::new(&options)?))
         }
+        Identifier::AdaptiveBandPassIndicator => {
+            let mut options = AdaptiveBandPassIndicatorParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("ADABPI parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number()?)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number()?)?,
+                        "averagingLength" => options.averaging_length = lvt_usize(number()?)?,
+                        "highpassPeriod" => options.highpass_period = number()?,
+                        "smoothingPeriod" => options.smoothing_period = number()?,
+                        "bandwidth" => options.bandwidth = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown ADABPI parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(AdaptiveBandPassIndicator::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5748,6 +5773,28 @@ mod tests {
             r#"{"unknown":1}"#,
         ] {
             assert!(create_indicator(id, input).is_err(), "accepted {input}");
+        }
+    }
+
+    #[test]
+    fn adaptive_band_pass_indicator_factory_defaults_and_overrides() {
+        let id = Identifier::AdaptiveBandPassIndicator;
+        assert_eq!(id.as_str(), "adaptiveBandPassIndicator");
+        assert_eq!(Identifier::from_str(id.as_str()), Some(id));
+        assert_eq!(
+            create_indicator(id, "{}").unwrap().metadata().mnemonic,
+            "adabpi(10, 48, 3, 48, 10, 0.3)",
+        );
+        let params = r#"{"averagingLength":0,"smoothingPeriod":10.5,"bandwidth":0.1}"#;
+        let metadata = create_indicator(id, params).unwrap().metadata();
+        assert_eq!(metadata.mnemonic, "adabpi(10, 48, 0, 48, 10.5, 0.1)");
+        assert_eq!(metadata.outputs.len(), 4);
+        for params in [
+            r#"{"bandwidth":0}"#, r#"{"bandwidth":2.25}"#, r#"{"bandwidth":1e-10}"#,
+            r#"{"bandwidth":null}"#, r#"{"bandwidth":true}"#, r#"{"bandwidth":"0.1"}"#,
+            r#"{"barComponent":99}"#, r#"{"unknown":1}"#,
+        ] {
+            assert!(create_indicator(id, params).is_err(), "accepted {params}");
         }
     }
 

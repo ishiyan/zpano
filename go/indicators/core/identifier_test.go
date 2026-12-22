@@ -131,6 +131,7 @@ func TestIdentifierString(t *testing.T) {
 		{AdaptiveRelativeStrengthIndex, adaptiveRelativeStrengthIndex},
 		{AdaptiveSuperSmoother, adaptiveSuperSmoother},
 		{AdaptiveStochastic, adaptiveStochastic},
+		{AdaptiveBandPassIndicator, adaptiveBandPassIndicator},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -374,6 +375,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AdaptiveRelativeStrengthIndex, true},
 		{AdaptiveSuperSmoother, true},
 		{AdaptiveStochastic, true},
+		{AdaptiveBandPassIndicator, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -621,6 +623,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AdaptiveRelativeStrengthIndex, dqs + adaptiveRelativeStrengthIndex + dqs, true},
 		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
 		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
+		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -881,6 +884,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AdaptiveRelativeStrengthIndex, dqs + adaptiveRelativeStrengthIndex + dqs, true},
 		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
 		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
+		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

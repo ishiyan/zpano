@@ -509,6 +509,13 @@ _descriptors: dict[Id, Descriptor] = {
          _o(1, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
          _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
 
+    Id.ADAPTIVE_BAND_PASS_INDICATOR: _d(
+        Id.ADAPTIVE_BAND_PASS_INDICATOR, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.BOUNDED_OSCILLATOR, P.OWN),
+         _o(1, S.SCALAR, R.SIGNAL, P.OWN),
+         _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
+         _o(3, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

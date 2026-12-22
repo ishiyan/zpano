@@ -285,6 +285,9 @@ pub enum Identifier {
     /// Ehlers' Adaptive Stochastic (ADASTO).
     AdaptiveStochastic = 202,
 
+    /// Ehlers’ Adaptive Band-Pass Indicator (ADABPI).
+    AdaptiveBandPassIndicator = 203,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -631,6 +634,7 @@ impl Identifier {
             Self::AdaptiveRelativeStrengthIndex => "adaptiveRelativeStrengthIndex",
             Self::AdaptiveSuperSmoother => "adaptiveSuperSmoother",
             Self::AdaptiveStochastic => "adaptiveStochastic",
+            Self::AdaptiveBandPassIndicator => "adaptiveBandPassIndicator",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -851,6 +855,7 @@ impl Identifier {
             "adaptiveRelativeStrengthIndex" => Some(Self::AdaptiveRelativeStrengthIndex),
             "adaptiveSuperSmoother" => Some(Self::AdaptiveSuperSmoother),
             "adaptiveStochastic" => Some(Self::AdaptiveStochastic),
+            "adaptiveBandPassIndicator" => Some(Self::AdaptiveBandPassIndicator),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),
