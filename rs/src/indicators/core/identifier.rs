@@ -282,6 +282,9 @@ pub enum Identifier {
     /// Ehlers' Adaptive SuperSmoother (ADASUS).
     AdaptiveSuperSmoother = 201,
 
+    /// Ehlers' Adaptive Stochastic (ADASTO).
+    AdaptiveStochastic = 202,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -627,6 +630,7 @@ impl Identifier {
             Self::ModifiedRelativeStrengthIndex => "modifiedRelativeStrengthIndex",
             Self::AdaptiveRelativeStrengthIndex => "adaptiveRelativeStrengthIndex",
             Self::AdaptiveSuperSmoother => "adaptiveSuperSmoother",
+            Self::AdaptiveStochastic => "adaptiveStochastic",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -846,6 +850,7 @@ impl Identifier {
             "modifiedRelativeStrengthIndex" => Some(Self::ModifiedRelativeStrengthIndex),
             "adaptiveRelativeStrengthIndex" => Some(Self::AdaptiveRelativeStrengthIndex),
             "adaptiveSuperSmoother" => Some(Self::AdaptiveSuperSmoother),
+            "adaptiveStochastic" => Some(Self::AdaptiveStochastic),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

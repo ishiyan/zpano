@@ -116,6 +116,7 @@ const rorsi_mod = @import("../john_ehlers/rocket_rsi/rocket_rsi.zig");
 const myrsi_mod = @import("../john_ehlers/my_rsi/my_rsi.zig");
 const modrsi_mod = @import("../john_ehlers/modified_relative_strength_index/modified_relative_strength_index.zig");
 const adarsi_mod = @import("../john_ehlers/adaptive_relative_strength_index/adaptive_relative_strength_index.zig");
+const adasto_mod = @import("../john_ehlers/adaptive_stochastic/adaptive_stochastic.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4114,6 +4115,50 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(AdaptiveSuperSmoother, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(AdaptiveSuperSmoother) };
         },
+        .adaptive_stochastic => blk: {
+            const keys = std.StaticStringMap(enum { minimum, maximum, averaging, highpass, smoothing, bar, quote, trade }).initComptime(.{
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "averagingLength", .averaging },
+                .{ "highpassPeriod", .highpass },
+                .{ "smoothingPeriod", .smoothing },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = adasto_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .highpass => options.highpass_period = getF64(obj, key, std.math.nan(f64)),
+                    .smoothing => options.smoothing_period = getF64(obj, key, std.math.nan(f64)),
+                    else => {
+                        const number = switch (entry.value_ptr.*) {
+                            .integer => |number| number,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => options.min_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .maximum => options.max_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .averaging => options.averaging_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                            .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                            .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                            .highpass, .smoothing => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = adasto_mod.AdaptiveStochastic.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(adasto_mod.AdaptiveStochastic, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(adasto_mod.AdaptiveStochastic) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5046,6 +5091,30 @@ test "ADARSI factory applies defaults and validates overrides" {
     defer custom.deinit(allocator);
     custom.indicator.metadata(&meta);
     try testing.expectEqualStrings("adarsi(10, 48, 0, 48, 10.5)", meta.mnemonic);
+    for ([_][]const u8{
+        "{\"minPeriod\":5}", "{\"maxPeriod\":9}", "{\"averagingLength\":1}",
+        "{\"averagingLength\":true}", "{\"highpassPeriod\":4}", "{\"highpassPeriod\":1e308}",
+        "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":null}", "{\"barComponent\":99}",
+        "{\"unknown\":1}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "ADASTO factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.adaptive_stochastic;
+    try testing.expectEqualStrings("adaptiveStochastic", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("adaptiveStochastic").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var meta: Metadata = undefined;
+    defaults.indicator.metadata(&meta);
+    try testing.expectEqualStrings("adasto(10, 48, 3, 48, 10)", meta.mnemonic);
+    const custom = try create(allocator, id, "{\"averagingLength\":0,\"smoothingPeriod\":10.5}");
+    defer custom.deinit(allocator);
+    custom.indicator.metadata(&meta);
+    try testing.expectEqualStrings("adasto(10, 48, 0, 48, 10.5)", meta.mnemonic);
     for ([_][]const u8{
         "{\"minPeriod\":5}", "{\"maxPeriod\":9}", "{\"averagingLength\":1}",
         "{\"averagingLength\":true}", "{\"highpassPeriod\":4}", "{\"highpassPeriod\":1e308}",

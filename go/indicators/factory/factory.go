@@ -55,6 +55,7 @@ import (
 	"zpano/indicators/johnbollinger/bollingerbands"
 	"zpano/indicators/johnbollinger/bollingerbandstrend"
 	"zpano/indicators/johnehlers/adaptiverelativestrengthindex"
+	"zpano/indicators/johnehlers/adaptivestochastic"
 	"zpano/indicators/johnehlers/adaptivesupersmoother"
 	"zpano/indicators/johnehlers/amdetector"
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
@@ -1835,6 +1836,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 		}
 
 		return adaptivesupersmoother.NewAdaptiveSuperSmoother(parameters)
+
+	case core.AdaptiveStochastic:
+		parameters := adaptivestochastic.DefaultParams()
+		allowed := map[string]struct{}{
+			"minPeriod": {}, "maxPeriod": {}, "averagingLength": {}, "highpassPeriod": {}, "smoothingPeriod": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return adaptivestochastic.NewAdaptiveStochastic(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

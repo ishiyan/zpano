@@ -383,6 +383,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Adaptive SuperSmoother (ADASUS).
     ADAPTIVE_SUPER_SMOOTHER = 201
 
+    # Identifies Ehlers' Adaptive Stochastic (ADASTO).
+    ADAPTIVE_STOCHASTIC = 202
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

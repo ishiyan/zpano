@@ -168,6 +168,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'modifiedRelativeStrengthIndex': Identifier.MODIFIED_RELATIVE_STRENGTH_INDEX,
     'adaptiveRelativeStrengthIndex': Identifier.ADAPTIVE_RELATIVE_STRENGTH_INDEX,
     'adaptiveSuperSmoother': Identifier.ADAPTIVE_SUPER_SMOOTHER,
+    'adaptiveStochastic': Identifier.ADAPTIVE_STOCHASTIC,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

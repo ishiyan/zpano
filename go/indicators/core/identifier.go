@@ -368,10 +368,13 @@ const (
 	// AdaptiveSuperSmoother identifies Ehlers' Adaptive SuperSmoother (ADASUS).
 	AdaptiveSuperSmoother Identifier = 202
 
+	// AdaptiveStochastic identifies Ehlers' Adaptive Stochastic (ADASTO).
+	AdaptiveStochastic Identifier = 203
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 63
+	OnBalanceVolume Identifier = iota - 64
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -422,7 +425,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 81
+	NewMovingAverage Identifier = iota - 82
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -673,7 +676,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 203
+	last Identifier = 204
 )
 
 const (
@@ -806,6 +809,7 @@ const (
 	modifiedRelativeStrengthIndex                  = "modifiedRelativeStrengthIndex"
 	adaptiveRelativeStrengthIndex                  = "adaptiveRelativeStrengthIndex"
 	adaptiveSuperSmoother                          = "adaptiveSuperSmoother"
+	adaptiveStochastic                             = "adaptiveStochastic"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1163,6 +1167,8 @@ func (i Identifier) String() string {
 		return adaptiveRelativeStrengthIndex
 	case AdaptiveSuperSmoother:
 		return adaptiveSuperSmoother
+	case AdaptiveStochastic:
+		return adaptiveStochastic
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1634,6 +1640,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = AdaptiveRelativeStrengthIndex
 	case adaptiveSuperSmoother:
 		*i = AdaptiveSuperSmoother
+	case adaptiveStochastic:
+		*i = AdaptiveStochastic
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

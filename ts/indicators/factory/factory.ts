@@ -216,6 +216,7 @@ import { RocketRsi } from '../john-ehlers/rocket-rsi/rocket-rsi.js';
 import { MyRsi } from '../john-ehlers/my-rsi/my-rsi.js';
 import { ModifiedRelativeStrengthIndex } from '../john-ehlers/modified-relative-strength-index/modified-relative-strength-index.js';
 import { AdaptiveRelativeStrengthIndex } from '../john-ehlers/adaptive-relative-strength-index/adaptive-relative-strength-index.js';
+import { AdaptiveStochastic } from '../john-ehlers/adaptive-stochastic/adaptive-stochastic.js';
 import { AdaptiveSuperSmoother } from '../john-ehlers/adaptive-super-smoother/adaptive-super-smoother.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
@@ -850,6 +851,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             }
             return new AdaptiveSuperSmoother(p);
         }
+
+        case IndicatorIdentifier.AdaptiveStochastic:
+            return new AdaptiveStochastic(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

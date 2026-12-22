@@ -357,6 +357,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Adaptive SuperSmoother (ADASUS). */
     AdaptiveSuperSmoother = 201,
 
+    /** Identifies Ehlers' Adaptive Stochastic (ADASTO). */
+    AdaptiveStochastic = 202,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

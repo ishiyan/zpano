@@ -256,6 +256,9 @@ pub const Identifier = enum(u8) {
     /// Ehlers' Adaptive SuperSmoother (ADASUS).
     adaptive_super_smoother = 201,
 
+    /// Ehlers' Adaptive Stochastic (ADASTO).
+    adaptive_stochastic = 202,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -613,6 +616,7 @@ pub const Identifier = enum(u8) {
             .modified_relative_strength_index => "modifiedRelativeStrengthIndex",
             .adaptive_relative_strength_index => "adaptiveRelativeStrengthIndex",
             .adaptive_super_smoother => "adaptiveSuperSmoother",
+            .adaptive_stochastic => "adaptiveStochastic",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -868,6 +872,7 @@ pub const Identifier = enum(u8) {
             .{ "modifiedRelativeStrengthIndex", Identifier.modified_relative_strength_index },
             .{ "adaptiveRelativeStrengthIndex", Identifier.adaptive_relative_strength_index },
             .{ "adaptiveSuperSmoother", Identifier.adaptive_super_smoother },
+            .{ "adaptiveStochastic", Identifier.adaptive_stochastic },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

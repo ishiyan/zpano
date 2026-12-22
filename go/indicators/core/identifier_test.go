@@ -130,6 +130,7 @@ func TestIdentifierString(t *testing.T) {
 		{ModifiedRelativeStrengthIndex, modifiedRelativeStrengthIndex},
 		{AdaptiveRelativeStrengthIndex, adaptiveRelativeStrengthIndex},
 		{AdaptiveSuperSmoother, adaptiveSuperSmoother},
+		{AdaptiveStochastic, adaptiveStochastic},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -372,6 +373,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{ModifiedRelativeStrengthIndex, true},
 		{AdaptiveRelativeStrengthIndex, true},
 		{AdaptiveSuperSmoother, true},
+		{AdaptiveStochastic, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -618,6 +620,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{ModifiedRelativeStrengthIndex, dqs + modifiedRelativeStrengthIndex + dqs, true},
 		{AdaptiveRelativeStrengthIndex, dqs + adaptiveRelativeStrengthIndex + dqs, true},
 		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
+		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -877,6 +880,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{ModifiedRelativeStrengthIndex, dqs + modifiedRelativeStrengthIndex + dqs, true},
 		{AdaptiveRelativeStrengthIndex, dqs + adaptiveRelativeStrengthIndex + dqs, true},
 		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
+		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
