@@ -496,6 +496,13 @@ _descriptors: dict[Id, Descriptor] = {
          _o(1, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
          _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
 
+    Id.ADAPTIVE_SUPER_SMOOTHER: _d(
+        Id.ADAPTIVE_SUPER_SMOOTHER, "John Ehlers", A.ADAPTIVE, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.SMOOTHER, P.PRICE),
+         _o(1, S.SCALAR, R.SMOOTHER, P.PRICE),
+         _o(2, S.SCALAR, R.OSCILLATOR, P.OWN),
+         _o(3, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

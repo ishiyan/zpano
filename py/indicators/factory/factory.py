@@ -3042,6 +3042,30 @@ def create_indicator(
             normalized[name] = value
         return AdaptiveRelativeStrengthIndex(AdaptiveRelativeStrengthIndexParams(**normalized))
 
+    if identifier == Identifier.ADAPTIVE_SUPER_SMOOTHER:
+        from ..john_ehlers.adaptive_super_smoother import (
+            AdaptiveSuperSmoother, AdaptiveSuperSmootherParams,
+        )
+
+        if params is None:
+            return AdaptiveSuperSmoother()
+        if not isinstance(params, dict):
+            raise ValueError("ADASUS parameters must be an object")
+        aliases = {
+            "rmsLength": "rms_length", "barComponent": "bar_component",
+            "quoteComponent": "quote_component", "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(AdaptiveSuperSmootherParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate ADASUS parameter: {key!r}")
+            if name.endswith("_component") and (not isinstance(value, int) or isinstance(value, bool)):
+                raise ValueError(f"invalid ADASUS component: {key!r}")
+            normalized[name] = value
+        return AdaptiveSuperSmoother(AdaptiveSuperSmootherParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

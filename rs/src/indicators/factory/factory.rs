@@ -186,6 +186,9 @@ use crate::indicators::john_ehlers::modified_relative_strength_index::{
 use crate::indicators::john_ehlers::adaptive_relative_strength_index::{
     AdaptiveRelativeStrengthIndex, AdaptiveRelativeStrengthIndexParams,
 };
+use crate::indicators::john_ehlers::adaptive_super_smoother::{
+    AdaptiveSuperSmoother, AdaptiveSuperSmootherParams,
+};
 use crate::indicators::john_ehlers::fourier_series_analysis::{
     FourierSeriesAnalysis, FourierSeriesAnalysisParams,
 };
@@ -4631,6 +4634,25 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(AdaptiveRelativeStrengthIndex::new(&options)?))
+        }
+        Identifier::AdaptiveSuperSmoother => {
+            let mut options = AdaptiveSuperSmootherParams::default();
+            if !matches!(params, JsonValue::Null) {
+                let entries = params.as_object().ok_or("params must be a JSON object")?;
+                for (key, value) in entries {
+                    let number = value.as_f64()
+                        .ok_or_else(|| format!("ADASUS parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "period0" => options.period0 = number,
+                        "rmsLength" => options.rms_length = lvt_usize(number)?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number)?),
+                        _ => return Err(format!("unknown ADASUS parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(AdaptiveSuperSmoother::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

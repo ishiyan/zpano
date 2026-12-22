@@ -354,6 +354,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Adaptive Relative Strength Index (ADARSI). */
     AdaptiveRelativeStrengthIndex = 200,
 
+    /** Identifies Ehlers' Adaptive SuperSmoother (ADASUS). */
+    AdaptiveSuperSmoother = 201,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

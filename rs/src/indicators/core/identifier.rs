@@ -279,6 +279,9 @@ pub enum Identifier {
     /// Identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
     AdaptiveRelativeStrengthIndex = 200,
 
+    /// Ehlers' Adaptive SuperSmoother (ADASUS).
+    AdaptiveSuperSmoother = 201,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -623,6 +626,7 @@ impl Identifier {
             Self::MyRsi => "myRsi",
             Self::ModifiedRelativeStrengthIndex => "modifiedRelativeStrengthIndex",
             Self::AdaptiveRelativeStrengthIndex => "adaptiveRelativeStrengthIndex",
+            Self::AdaptiveSuperSmoother => "adaptiveSuperSmoother",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -841,6 +845,7 @@ impl Identifier {
             "myRsi" => Some(Self::MyRsi),
             "modifiedRelativeStrengthIndex" => Some(Self::ModifiedRelativeStrengthIndex),
             "adaptiveRelativeStrengthIndex" => Some(Self::AdaptiveRelativeStrengthIndex),
+            "adaptiveSuperSmoother" => Some(Self::AdaptiveSuperSmoother),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

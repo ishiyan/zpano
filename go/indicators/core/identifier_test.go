@@ -129,6 +129,7 @@ func TestIdentifierString(t *testing.T) {
 		{MyRsi, myRsi},
 		{ModifiedRelativeStrengthIndex, modifiedRelativeStrengthIndex},
 		{AdaptiveRelativeStrengthIndex, adaptiveRelativeStrengthIndex},
+		{AdaptiveSuperSmoother, adaptiveSuperSmoother},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -370,6 +371,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{MyRsi, true},
 		{ModifiedRelativeStrengthIndex, true},
 		{AdaptiveRelativeStrengthIndex, true},
+		{AdaptiveSuperSmoother, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -615,6 +617,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{MyRsi, dqs + myRsi + dqs, true},
 		{ModifiedRelativeStrengthIndex, dqs + modifiedRelativeStrengthIndex + dqs, true},
 		{AdaptiveRelativeStrengthIndex, dqs + adaptiveRelativeStrengthIndex + dqs, true},
+		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -873,6 +876,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{MyRsi, dqs + myRsi + dqs, true},
 		{ModifiedRelativeStrengthIndex, dqs + modifiedRelativeStrengthIndex + dqs, true},
 		{AdaptiveRelativeStrengthIndex, dqs + adaptiveRelativeStrengthIndex + dqs, true},
+		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

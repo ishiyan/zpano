@@ -116,6 +116,7 @@ const rorsi_mod = @import("../john_ehlers/rocket_rsi/rocket_rsi.zig");
 const myrsi_mod = @import("../john_ehlers/my_rsi/my_rsi.zig");
 const modrsi_mod = @import("../john_ehlers/modified_relative_strength_index/modified_relative_strength_index.zig");
 const adarsi_mod = @import("../john_ehlers/adaptive_relative_strength_index/adaptive_relative_strength_index.zig");
+const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
 const ulb_mod = @import("../john_ehlers/ultimate_bands/ultimate_bands.zig");
@@ -4075,6 +4076,44 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(adarsi_mod.AdaptiveRelativeStrengthIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(adarsi_mod.AdaptiveRelativeStrengthIndex) };
         },
+        .adaptive_super_smoother => blk: {
+            const keys = std.StaticStringMap(enum { period, length, bar, quote, trade }).initComptime(.{
+                .{ "period0", .period },
+                .{ "rmsLength", .length },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options: adaptive_super_smoother.AdaptiveSuperSmootherParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                if (kind == .period) {
+                    options.period0 = getF64(obj, key, std.math.nan(f64));
+                    continue;
+                }
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (kind) {
+                    .length => options.rms_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                    .period => unreachable,
+                }
+            }
+            const AdaptiveSuperSmoother = adaptive_super_smoother.AdaptiveSuperSmoother;
+            var instance = AdaptiveSuperSmoother.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(AdaptiveSuperSmoother, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(AdaptiveSuperSmoother) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -7735,5 +7774,35 @@ test "FisherDeviationScaledOscillator factory defaults and overrides" {
         "{\"unknown\":1}",
     }) |parameters| {
         try std.testing.expectError(FactoryError.InvalidParams, create(allocator, id, parameters));
+    }
+}
+
+test "ADASUS factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const identifier = Identifier.adaptive_super_smoother;
+    try testing.expectEqualStrings("adaptiveSuperSmoother", identifier.asStr());
+    try testing.expectEqual(identifier, Identifier.fromStr(identifier.asStr()).?);
+
+    const defaults = try create(allocator, identifier, "{}");
+    defer defaults.deinit(allocator);
+    var metadata: Metadata = undefined;
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("adasus(20, 81)", metadata.mnemonic);
+
+    const configured = try create(allocator, identifier,
+        \\{"period0":12.5,"rmsLength":1,"barComponent":0,"quoteComponent":0,"tradeComponent":1}
+    );
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("adasus(12.5, 1, o, b, v)", metadata.mnemonic);
+
+    for ([_][]const u8{
+        "{\"period0\":0}",         "{\"period0\":true}", "{\"period0\":\"20\"}",
+        "{\"rmsLength\":0}",       "{\"rmsLength\":1.5}", "{\"rmsLength\":null}",
+        "{\"unknown\":1}",
+    }) |params| {
+        try testing.expectError(FactoryError.InvalidParams, create(allocator, identifier, params));
     }
 }

@@ -380,6 +380,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
     ADAPTIVE_RELATIVE_STRENGTH_INDEX = 200
 
+    # Identifies Ehlers' Adaptive SuperSmoother (ADASUS).
+    ADAPTIVE_SUPER_SMOOTHER = 201
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

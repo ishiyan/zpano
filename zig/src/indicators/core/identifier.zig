@@ -253,6 +253,9 @@ pub const Identifier = enum(u8) {
     /// Identifies Ehlers' Adaptive Relative Strength Index (ADARSI).
     adaptive_relative_strength_index = 200,
 
+    /// Ehlers' Adaptive SuperSmoother (ADASUS).
+    adaptive_super_smoother = 201,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -609,6 +612,7 @@ pub const Identifier = enum(u8) {
             .my_rsi => "myRsi",
             .modified_relative_strength_index => "modifiedRelativeStrengthIndex",
             .adaptive_relative_strength_index => "adaptiveRelativeStrengthIndex",
+            .adaptive_super_smoother => "adaptiveSuperSmoother",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -863,6 +867,7 @@ pub const Identifier = enum(u8) {
             .{ "myRsi", Identifier.my_rsi },
             .{ "modifiedRelativeStrengthIndex", Identifier.modified_relative_strength_index },
             .{ "adaptiveRelativeStrengthIndex", Identifier.adaptive_relative_strength_index },
+            .{ "adaptiveSuperSmoother", Identifier.adaptive_super_smoother },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

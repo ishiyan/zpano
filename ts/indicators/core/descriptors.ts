@@ -413,6 +413,12 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     [out(0, S.Scalar, R.Oscillator, P.Own)])],
   [IndicatorIdentifier.AdaptiveRelativeStrengthIndex, desc(IndicatorIdentifier.AdaptiveRelativeStrengthIndex, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume,
     [out(0, S.Scalar, R.Oscillator, P.Own), out(1, S.Scalar, R.CyclePeriod, P.Own), out(2, S.Scalar, R.CyclePeriod, P.Own)])],
+  [IndicatorIdentifier.AdaptiveSuperSmoother, desc(IndicatorIdentifier.AdaptiveSuperSmoother, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume, [
+    out(0, S.Scalar, R.Smoother, P.Price),
+    out(1, S.Scalar, R.Smoother, P.Price),
+    out(2, S.Scalar, R.Oscillator, P.Own),
+    out(3, S.Scalar, R.CyclePeriod, P.Own),
+  ])],
   // ── joseph granville ───────────────────────────────────────────────────
 
   [IndicatorIdentifier.OnBalanceVolume, desc(IndicatorIdentifier.OnBalanceVolume, 'Joseph Granville', A.Static, I.BarInput, V.AggregateBarVolume, [out(0, S.Scalar, R.VolumeFlow, P.Own)])],

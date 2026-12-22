@@ -203,5 +203,6 @@
   { "identifier": "rocketRsi", "params": { "smoothLength": 8, "rsiLength": 10 } },
   { "identifier": "myRsi", "params": { "smoothLength": 8, "rsiLength": 10 } },
   { "identifier": "modifiedRelativeStrengthIndex", "params": { "length": 10, "highpassPeriod": 48, "smoothingPeriod": 10 } },
-  { "identifier": "adaptiveRelativeStrengthIndex", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } }
+  { "identifier": "adaptiveRelativeStrengthIndex", "params": { "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "highpassPeriod": 48, "smoothingPeriod": 10 } },
+  { "identifier": "adaptiveSuperSmoother", "params": { "period0": 20, "rmsLength": 81 } }
 ]

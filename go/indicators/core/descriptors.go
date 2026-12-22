@@ -840,6 +840,17 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	AdaptiveSuperSmoother: {
+		Identifier: AdaptiveSuperSmoother, Family: "John Ehlers",
+		Adaptivity: Adaptive, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* SS */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 2 /* FixedSS */, Shape: shape.Scalar, Role: Smoother, Pane: Price},
+			{Kind: 3 /* Osc */, Shape: shape.Scalar, Role: Oscillator, Pane: Own},
+			{Kind: 4 /* Period */, Shape: shape.Scalar, Role: CyclePeriod, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

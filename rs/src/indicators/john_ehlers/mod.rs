@@ -86,5 +86,6 @@ pub mod rocket_rsi;
 pub mod my_rsi;
 pub mod modified_relative_strength_index;
 pub mod adaptive_relative_strength_index;
+pub mod adaptive_super_smoother;
 mod roofed_autocorrelation;
 mod roof_filter;
