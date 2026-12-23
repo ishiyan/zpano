@@ -198,6 +198,9 @@ use crate::indicators::john_ehlers::swami_commodity_channel_index::{
 use crate::indicators::john_ehlers::swami_relative_strength_index::{
     SwamiRelativeStrengthIndex, SwamiRelativeStrengthIndexParams, SwamiRelativeStrengthIndexVariant,
 };
+use crate::indicators::john_ehlers::swami_stochastic::{
+    SwamiStochastic, SwamiStochasticParams, SwamiStochasticVariant,
+};
 use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
     AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
 };
@@ -4775,6 +4778,33 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(SwamiRelativeStrengthIndex::new(&options)?))
+        }
+        Identifier::SwamiStochastic => {
+            let mut options = SwamiStochasticParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("SWASTO parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "variant" => options.variant = match value.as_str_val() {
+                            Some("classic_2012") => SwamiStochasticVariant::Classic2012,
+                            Some("roofed_2013") => SwamiStochasticVariant::Roofed2013,
+                            _ => return Err("unknown SWASTO variant".into()),
+                        },
+                        "minPeriod" => options.min_period = Some(lvt_usize(number()?)?),
+                        "maxPeriod" => options.max_period = lvt_usize(number()?)?,
+                        "rangeAlpha" => options.range_alpha = number()?,
+                        "outputAlpha" => options.output_alpha = number()?,
+                        "shortestCyclePeriod" => options.shortest_cycle_period = number()?,
+                        "longestCyclePeriod" => options.longest_cycle_period = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown SWASTO parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(SwamiStochastic::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

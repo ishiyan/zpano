@@ -31,6 +31,26 @@ impl RoofFilter {
         let angle = TWO_PI / (SQRT_2 * highpass_period);
         let cosine = angle.cos();
         let alpha = (cosine + angle.sin() - 1.0) / cosine;
+        Self::new_with_alpha(alpha, smoothing_period, false)
+    }
+
+    pub(super) fn new_swami(highpass_period: f64, smoothing_period: f64) -> Result<Self, String> {
+        if !highpass_period.is_finite()
+            || !smoothing_period.is_finite()
+            || smoothing_period < 2.0
+            || highpass_period <= smoothing_period
+        {
+            return Err("require finite highpass_period > smoothing_period >= 2".into());
+        }
+        let angle = SQRT_2 * PI / highpass_period;
+        if !(angle > 0.0 && angle < PI) {
+            return Err("high-pass angle must be strictly between zero and pi".into());
+        }
+        let tangent = (angle / 2.0).tan();
+        Self::new_with_alpha(2.0 * tangent / (1.0 + tangent), smoothing_period, true)
+    }
+
+    fn new_with_alpha(alpha: f64, smoothing_period: f64, swami: bool) -> Result<Self, String> {
         let pole = 1.0 - alpha;
         let attenuation = (-SQRT_2 * PI / smoothing_period).exp();
         let hp0 = (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0);
@@ -40,7 +60,12 @@ impl RoofFilter {
         let ss3 = -attenuation * attenuation;
         let ss1 = 1.0 - ss2 - ss3;
 
-        if !(pole > 0.0 && pole < 1.0 && attenuation > 0.0 && attenuation < 1.0 && ss1 > 0.0)
+        let stable_pole = if swami {
+            pole.abs() < 1.0
+        } else {
+            pole > 0.0 && pole < 1.0
+        };
+        if !(stable_pole && attenuation > 0.0 && attenuation < 1.0 && ss1 > 0.0)
             || !hp0.is_finite()
             || !hp1.is_finite()
             || !hp2.is_finite()

@@ -39,16 +39,40 @@ func New(highpassPeriod, smoothingPeriod float64) (Filter, error) {
 	angle := twoPi / (sqrtTwo * highpassPeriod)
 	cosine := math.Cos(angle)
 	alpha := (cosine + math.Sin(angle) - 1.0) / cosine
+	return newWithAlpha(alpha, sqrtTwo*math.Pi/smoothingPeriod, false)
+}
+
+// NewSwami uses the book's half-angle coefficients and admits stable negative poles.
+func NewSwami(highpassPeriod, smoothingPeriod float64) (Filter, error) {
+	if !isFiniteFloat(highpassPeriod) || !isFiniteFloat(smoothingPeriod) ||
+		smoothingPeriod < 2.0 || highpassPeriod <= smoothingPeriod {
+		return Filter{}, errors.New("require finite highpassPeriod > smoothingPeriod >= 2")
+	}
+	squareRootTwo := math.Sqrt2
+	angle := squareRootTwo * math.Pi / highpassPeriod
+	if !(angle > 0 && angle < math.Pi) {
+		return Filter{}, errors.New("high-pass angle must be strictly between zero and pi")
+	}
+	tangent := math.Tan(angle / 2)
+	alpha := 2 * tangent / (1 + tangent)
+	return newWithAlpha(alpha, squareRootTwo*math.Pi/smoothingPeriod, true)
+}
+
+func newWithAlpha(alpha, smoothingAngle float64, swami bool) (Filter, error) {
 	pole := 1.0 - alpha
-	attenuation := math.Exp(-sqrtTwo * math.Pi / smoothingPeriod)
+	attenuation := math.Exp(-smoothingAngle)
 	hp0 := (1.0 - alpha/2.0) * (1.0 - alpha/2.0)
 	hp1 := 2.0 * pole
 	hp2 := pole * pole
-	ss2 := 2.0 * attenuation * math.Cos(sqrtTwo*math.Pi/smoothingPeriod)
+	ss2 := 2.0 * attenuation * math.Cos(smoothingAngle)
 	ss3 := -attenuation * attenuation
 	ss1 := 1.0 - ss2 - ss3
 
-	if !(pole > 0.0 && pole < 1.0 && attenuation > 0.0 && attenuation < 1.0 && ss1 > 0.0) ||
+	stablePole := pole > 0.0 && pole < 1.0
+	if swami {
+		stablePole = math.Abs(pole) < 1.0
+	}
+	if !(stablePole && attenuation > 0.0 && attenuation < 1.0 && ss1 > 0.0) ||
 		!isFiniteFloat(hp0) || !isFiniteFloat(hp1) || !isFiniteFloat(hp2) ||
 		!isFiniteFloat(ss1) || !isFiniteFloat(ss2) || !isFiniteFloat(ss3) {
 		return Filter{}, errors.New("periods must produce finite resolvable stable coefficients")

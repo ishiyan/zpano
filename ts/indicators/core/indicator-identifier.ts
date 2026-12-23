@@ -372,6 +372,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Swami Relative Strength Index (SWARSI). */
     SwamiRelativeStrengthIndex = 206,
 
+    /** Identifies Ehlers' Swami Stochastic (SWASTO). */
+    SwamiStochastic = 207,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

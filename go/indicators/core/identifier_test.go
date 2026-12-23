@@ -135,6 +135,7 @@ func TestIdentifierString(t *testing.T) {
 		{AdaptiveCommodityChannelIndex, adaptiveCommodityChannelIndex},
 		{SwamiCommodityChannelIndex, swamiCommodityChannelIndex},
 		{SwamiRelativeStrengthIndex, swamiRelativeStrengthIndex},
+		{SwamiStochastic, swamiStochastic},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -382,6 +383,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AdaptiveCommodityChannelIndex, true},
 		{SwamiCommodityChannelIndex, true},
 		{SwamiRelativeStrengthIndex, true},
+		{SwamiStochastic, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -633,6 +635,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
 		{SwamiCommodityChannelIndex, dqs + swamiCommodityChannelIndex + dqs, true},
 		{SwamiRelativeStrengthIndex, dqs + swamiRelativeStrengthIndex + dqs, true},
+		{SwamiStochastic, dqs + swamiStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -897,6 +900,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
 		{SwamiCommodityChannelIndex, dqs + swamiCommodityChannelIndex + dqs, true},
 		{SwamiRelativeStrengthIndex, dqs + swamiRelativeStrengthIndex + dqs, true},
+		{SwamiStochastic, dqs + swamiStochastic + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

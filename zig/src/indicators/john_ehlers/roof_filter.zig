@@ -32,6 +32,24 @@ pub const RoofFilter = struct {
         const angle = two_pi / (sqrt_two * highpass_period);
         const cosine = @cos(angle);
         const alpha = (cosine + @sin(angle) - 1.0) / cosine;
+        return initWithAlpha(alpha, smoothing_period, false);
+    }
+
+    pub fn initSwami(highpass_period: f64, smoothing_period: f64) Error!RoofFilter {
+        @setFloatMode(.strict);
+        if (!math.isFinite(smoothing_period) or smoothing_period < 2) {
+            return error.InvalidSmoothingPeriod;
+        }
+        if (!math.isFinite(highpass_period) or highpass_period <= smoothing_period) {
+            return error.InvalidHighpassPeriod;
+        }
+        const angle = sqrt_two * math.pi / highpass_period;
+        if (!(angle > 0 and angle < math.pi)) return error.UnstableFilterCoefficients;
+        const tangent = @tan(angle / 2);
+        return initWithAlpha(2 * tangent / (1 + tangent), smoothing_period, true);
+    }
+
+    fn initWithAlpha(alpha: f64, smoothing_period: f64, swami: bool) Error!RoofFilter {
         const pole = 1.0 - alpha;
         const attenuation = @exp(-sqrt_two * math.pi / smoothing_period);
         const hp0 = (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0);
@@ -41,7 +59,8 @@ pub const RoofFilter = struct {
         const ss3 = -attenuation * attenuation;
         const ss1 = 1.0 - ss2 - ss3;
 
-        if (!(pole > 0.0 and pole < 1.0 and attenuation > 0.0 and attenuation < 1.0 and ss1 > 0.0) or
+        const stable_pole = if (swami) @abs(pole) < 1.0 else pole > 0.0 and pole < 1.0;
+        if (!(stable_pole and attenuation > 0.0 and attenuation < 1.0 and ss1 > 0.0) or
             !math.isFinite(hp0) or
             !math.isFinite(hp1) or
             !math.isFinite(hp2) or

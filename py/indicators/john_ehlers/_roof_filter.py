@@ -21,13 +21,23 @@ def validate_real(value: object, name: str, minimum: float) -> float:
 class RoofFilter:
     """Two-pole high-pass followed by two-pole SuperSmoother (Book Equation 3-3)."""
 
-    def __init__(self, highpass_period: float, smoothing_period: float) -> None:
-        hp = validate_real(highpass_period, "highpass_period", 5.0)
+    def __init__(self, highpass_period: float, smoothing_period: float, *, swami: bool = False) -> None:
+        hp = validate_real(highpass_period, "highpass_period", 2.0 if swami else 5.0)
         lp = validate_real(smoothing_period, "smoothing_period", 2.0)
-        angle = TWO_PI / (SQRT_TWO * hp)
-        cosine = math.cos(angle)
-        alpha = (cosine + math.sin(angle) - 1.0) / cosine
+        if swami:
+            if hp <= lp:
+                raise ValueError("highpass_period must exceed smoothing_period")
+            angle = SQRT_TWO * math.pi / hp
+            if not 0.0 < angle < math.pi:
+                raise ValueError("high-pass angle must be strictly between zero and pi")
+            tangent = math.tan(angle / 2.0)
+            alpha = 2.0 * tangent / (1.0 + tangent)
+        else:
+            angle = TWO_PI / (SQRT_TWO * hp)
+            cosine = math.cos(angle)
+            alpha = (cosine + math.sin(angle) - 1.0) / cosine
         pole = 1.0 - alpha
+        stable_pole = abs(pole) < 1.0 if swami else 0.0 < pole < 1.0
         attenuation = math.exp(-SQRT_TWO * math.pi / lp)
         self.hp0 = (1.0 - alpha / 2.0) * (1.0 - alpha / 2.0)
         self.hp1 = 2.0 * pole
@@ -36,7 +46,7 @@ class RoofFilter:
         self.ss3 = -attenuation * attenuation
         self.ss1 = 1.0 - self.ss2 - self.ss3
         if (
-            not (0.0 < pole < 1.0 and 0.0 < attenuation < 1.0 and self.ss1 > 0.0)
+            not (stable_pole and 0.0 < attenuation < 1.0 and self.ss1 > 0.0)
             or not all(
                 math.isfinite(coefficient)
                 for coefficient in (

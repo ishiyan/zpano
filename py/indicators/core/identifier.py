@@ -398,6 +398,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Swami Relative Strength Index (SWARSI).
     SWAMI_RELATIVE_STRENGTH_INDEX = 206
 
+    # Identifies Ehlers' Swami Stochastic (SWASTO).
+    SWAMI_STOCHASTIC = 207
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

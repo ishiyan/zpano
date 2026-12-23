@@ -3190,6 +3190,34 @@ def create_indicator(
             normalized[name] = value
         return SwamiRelativeStrengthIndex(SwamiRelativeStrengthIndexParams(**normalized))
 
+    if identifier == Identifier.SWAMI_STOCHASTIC:
+        from ..john_ehlers.swami_stochastic import (
+            SwamiStochastic, SwamiStochasticParams,
+        )
+
+        if params is None:
+            return SwamiStochastic()
+        if not isinstance(params, dict):
+            raise ValueError("SWASTO parameters must be an object")
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "rangeAlpha": "range_alpha", "outputAlpha": "output_alpha",
+            "shortestCyclePeriod": "shortest_cycle_period", "longestCyclePeriod": "longest_cycle_period",
+            "barComponent": "bar_component", "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(SwamiStochasticParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate SWASTO parameter: {key!r}")
+            if value is None or (name.endswith("_component") and
+                                 (not isinstance(value, int) or isinstance(value, bool))):
+                raise ValueError(f"invalid SWASTO parameter: {key!r}")
+            normalized[name] = value
+        return SwamiStochastic(SwamiStochasticParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:
