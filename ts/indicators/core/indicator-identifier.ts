@@ -366,6 +366,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Adaptive Commodity Channel Index (ADACCI). */
     AdaptiveCommodityChannelIndex = 204,
 
+    /** Identifies Ehlers' Swami Commodity Channel Index (SWACCI). */
+    SwamiCommodityChannelIndex = 205,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

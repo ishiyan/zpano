@@ -522,6 +522,10 @@ _descriptors: dict[Id, Descriptor] = {
          _o(1, S.SCALAR, R.CYCLE_PERIOD, P.OWN),
          _o(2, S.SCALAR, R.CYCLE_PERIOD, P.OWN)]),
 
+    Id.SWAMI_COMMODITY_CHANNEL_INDEX: _d(
+        Id.SWAMI_COMMODITY_CHANNEL_INDEX, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.HEATMAP, R.BOUNDED_OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

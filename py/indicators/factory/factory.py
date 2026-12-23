@@ -3144,6 +3144,25 @@ def create_indicator(
             normalized[name] = value
         return AdaptiveCommodityChannelIndex(AdaptiveCommodityChannelIndexParams(**normalized))
 
+    if identifier == Identifier.SWAMI_COMMODITY_CHANNEL_INDEX:
+        from ..john_ehlers.swami_commodity_channel_index import (
+            SwamiCommodityChannelIndex, SwamiCommodityChannelIndexParams,
+        )
+
+        if params is None:
+            return SwamiCommodityChannelIndex()
+        if not isinstance(params, dict):
+            raise ValueError("SWACCI parameters must be an object")
+        aliases = {"minPeriod": "min_period", "maxPeriod": "max_period"}
+        names = {field.name for field in dataclass_fields(SwamiCommodityChannelIndexParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate SWACCI parameter: {key!r}")
+            normalized[name] = value
+        return SwamiCommodityChannelIndex(SwamiCommodityChannelIndexParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

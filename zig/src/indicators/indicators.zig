@@ -198,6 +198,7 @@ pub const adaptive_super_smoother = @import("john_ehlers/adaptive_super_smoother
 pub const adaptive_stochastic = @import("john_ehlers/adaptive_stochastic/adaptive_stochastic.zig");
 pub const adaptive_band_pass_indicator = @import("john_ehlers/adaptive_band_pass_indicator/adaptive_band_pass_indicator.zig");
 pub const adaptive_commodity_channel_index = @import("john_ehlers/adaptive_commodity_channel_index/adaptive_commodity_channel_index.zig");
+pub const swami_commodity_channel_index = @import("john_ehlers/swami_commodity_channel_index/swami_commodity_channel_index.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -409,6 +410,7 @@ comptime {
     _ = adaptive_stochastic;
     _ = adaptive_band_pass_indicator;
     _ = adaptive_commodity_channel_index;
+    _ = swami_commodity_channel_index;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;

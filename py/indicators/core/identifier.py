@@ -392,6 +392,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Adaptive Commodity Channel Index (ADACCI).
     ADAPTIVE_COMMODITY_CHANNEL_INDEX = 204
 
+    # Identifies Ehlers' Swami Commodity Channel Index (SWACCI).
+    SWAMI_COMMODITY_CHANNEL_INDEX = 205
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

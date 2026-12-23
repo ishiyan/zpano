@@ -377,10 +377,13 @@ const (
 	// AdaptiveCommodityChannelIndex identifies Ehlers' Adaptive Commodity Channel Index (ADACCI).
 	AdaptiveCommodityChannelIndex Identifier = 205
 
+	// SwamiCommodityChannelIndex identifies Ehlers' Swami Commodity Channel Index (SWACCI).
+	SwamiCommodityChannelIndex Identifier = 206
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 66
+	OnBalanceVolume Identifier = iota - 67
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -431,7 +434,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 84
+	NewMovingAverage Identifier = iota - 85
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -682,7 +685,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 206
+	last Identifier = 207
 )
 
 const (
@@ -818,6 +821,7 @@ const (
 	adaptiveStochastic                             = "adaptiveStochastic"
 	adaptiveBandPassIndicator                      = "adaptiveBandPassIndicator"
 	adaptiveCommodityChannelIndex                  = "adaptiveCommodityChannelIndex"
+	swamiCommodityChannelIndex                     = "swamiCommodityChannelIndex"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1181,6 +1185,8 @@ func (i Identifier) String() string {
 		return adaptiveBandPassIndicator
 	case AdaptiveCommodityChannelIndex:
 		return adaptiveCommodityChannelIndex
+	case SwamiCommodityChannelIndex:
+		return swamiCommodityChannelIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1658,6 +1664,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = AdaptiveBandPassIndicator
 	case adaptiveCommodityChannelIndex:
 		*i = AdaptiveCommodityChannelIndex
+	case swamiCommodityChannelIndex:
+		*i = SwamiCommodityChannelIndex
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

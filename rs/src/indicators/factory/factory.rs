@@ -192,6 +192,9 @@ use crate::indicators::john_ehlers::adaptive_stochastic::{
 use crate::indicators::john_ehlers::adaptive_commodity_channel_index::{
     AdaptiveCommodityChannelIndex, AdaptiveCommodityChannelIndexParams,
 };
+use crate::indicators::john_ehlers::swami_commodity_channel_index::{
+    SwamiCommodityChannelIndex, SwamiCommodityChannelIndexParams,
+};
 use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
     AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
 };
@@ -4726,6 +4729,22 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(AdaptiveCommodityChannelIndex::new(&options)?))
+        }
+        Identifier::SwamiCommodityChannelIndex => {
+            let mut options = SwamiCommodityChannelIndexParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = value.as_f64()
+                        .ok_or_else(|| format!("SWACCI parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number)?,
+                        "alpha" => options.alpha = number,
+                        _ => return Err(format!("unknown SWACCI parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(SwamiCommodityChannelIndex::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

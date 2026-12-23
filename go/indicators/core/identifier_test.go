@@ -133,6 +133,7 @@ func TestIdentifierString(t *testing.T) {
 		{AdaptiveStochastic, adaptiveStochastic},
 		{AdaptiveBandPassIndicator, adaptiveBandPassIndicator},
 		{AdaptiveCommodityChannelIndex, adaptiveCommodityChannelIndex},
+		{SwamiCommodityChannelIndex, swamiCommodityChannelIndex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -378,6 +379,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AdaptiveStochastic, true},
 		{AdaptiveBandPassIndicator, true},
 		{AdaptiveCommodityChannelIndex, true},
+		{SwamiCommodityChannelIndex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -627,6 +629,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
 		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
 		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
+		{SwamiCommodityChannelIndex, dqs + swamiCommodityChannelIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -889,6 +892,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
 		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
 		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
+		{SwamiCommodityChannelIndex, dqs + swamiCommodityChannelIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

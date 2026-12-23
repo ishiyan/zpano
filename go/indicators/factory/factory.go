@@ -58,6 +58,7 @@ import (
 	"zpano/indicators/johnehlers/adaptivestochastic"
 	"zpano/indicators/johnehlers/adaptivebandpassindicator"
 	"zpano/indicators/johnehlers/adaptivecommoditychannelindex"
+	"zpano/indicators/johnehlers/swamicommoditychannelindex"
 	"zpano/indicators/johnehlers/adaptivesupersmoother"
 	"zpano/indicators/johnehlers/amdetector"
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
@@ -1871,6 +1872,14 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return adaptivecommoditychannelindex.NewAdaptiveCommodityChannelIndex(parameters)
+
+	case core.SwamiCommodityChannelIndex:
+		parameters := swamicommoditychannelindex.DefaultParams()
+		allowed := map[string]struct{}{"minPeriod": {}, "maxPeriod": {}, "alpha": {}}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return swamicommoditychannelindex.NewSwamiCommodityChannelIndex(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

@@ -119,6 +119,7 @@ const adarsi_mod = @import("../john_ehlers/adaptive_relative_strength_index/adap
 const adasto_mod = @import("../john_ehlers/adaptive_stochastic/adaptive_stochastic.zig");
 const adabpi_mod = @import("../john_ehlers/adaptive_band_pass_indicator/adaptive_band_pass_indicator.zig");
 const adacci_mod = @import("../john_ehlers/adaptive_commodity_channel_index/adaptive_commodity_channel_index.zig");
+const swacci_mod = @import("../john_ehlers/swami_commodity_channel_index/swami_commodity_channel_index.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4251,6 +4252,40 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(adacci_mod.AdaptiveCommodityChannelIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(adacci_mod.AdaptiveCommodityChannelIndex) };
         },
+        .swami_commodity_channel_index => blk: {
+            const keys = std.StaticStringMap(enum { minimum, maximum, alpha }).initComptime(.{
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "alpha", .alpha },
+            });
+            var params = swacci_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .alpha => params.alpha = getF64(obj, key, std.math.nan(f64)),
+                    .minimum, .maximum => {
+                        const period = switch (entry.value_ptr.*) {
+                            .integer => |value| std.math.cast(usize, value) orelse return FactoryError.InvalidParams,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => params.min_period = period,
+                            .maximum => params.max_period = period,
+                            .alpha => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = swacci_mod.SwamiCommodityChannelIndex.init(allocator, params) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(swacci_mod.SwamiCommodityChannelIndex, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swacci_mod.SwamiCommodityChannelIndex) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5260,6 +5295,30 @@ test "ADACCI factory applies defaults and validates overrides" {
         "{\"averagingLength\":true}", "{\"highpassPeriod\":4}", "{\"highpassPeriod\":1e308}",
         "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":null}", "{\"barComponent\":99}",
         "{\"unknown\":1}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "SWACCI factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.swami_commodity_channel_index;
+    try testing.expectEqualStrings("swamiCommodityChannelIndex", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var meta: Metadata = undefined;
+    defaults.indicator.metadata(&meta);
+    try testing.expectEqualStrings("swacci(12, 48, 0.33)", meta.mnemonic);
+    const custom = try create(allocator, id, "{\"minPeriod\":2,\"maxPeriod\":4,\"alpha\":0.5}");
+    defer custom.deinit(allocator);
+    custom.indicator.metadata(&meta);
+    try testing.expectEqualStrings("swacci(2, 4, 0.5)", meta.mnemonic);
+    for ([_][]const u8{
+        "{\"minPeriod\":1}",    "{\"maxPeriod\":2}", "{\"minPeriod\":2.5}",
+        "{\"minPeriod\":true}", "{\"alpha\":0}",     "{\"alpha\":1.1}",
+        "{\"alpha\":null}",     "{\"alpha\":true}",  "{\"unknown\":1}",
+        "{\"minPeriod\":2,\"maxPeriod\":258}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
 }
 

@@ -11,6 +11,7 @@ use zpano::entities::scalar::Scalar;
 use zpano::indicators::core::identifier::Identifier;
 use zpano::indicators::core::indicator::{Indicator, Output};
 use zpano::indicators::core::outputs::band::Band;
+use zpano::indicators::core::outputs::heatmap::Heatmap;
 use zpano::indicators::core::outputs::levels::Levels;
 use zpano::indicators::core::outputs::polyline::Polyline;
 use zpano::indicators::core::outputs::metadata::OutputMetadata;
@@ -178,6 +179,8 @@ fn print_output(outputs_meta: &[OutputMetadata], output: &Output) {
             } else {
                 print!("{}=Band({:.4},{:.4}) ", name, b.lower, b.upper);
             }
+        } else if let Some(h) = val.downcast_ref::<Heatmap>() {
+            print!("{}=Heatmap({}pts) ", name, h.values.len());
         } else if let Some(l) = val.downcast_ref::<Levels>() {
             print!("{}=Levels[", name);
             for (k, lv) in l.levels.iter().enumerate() {

@@ -882,6 +882,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	SwamiCommodityChannelIndex: {
+		Identifier: SwamiCommodityChannelIndex, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Heatmap, Role: BoundedOscillator, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

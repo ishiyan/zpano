@@ -425,6 +425,8 @@ const descriptors: Map<IndicatorIdentifier, Descriptor> = new Map<IndicatorIdent
     [out(0, S.Scalar, R.BoundedOscillator, P.Own), out(1, S.Scalar, R.Signal, P.Own), out(2, S.Scalar, R.CyclePeriod, P.Own), out(3, S.Scalar, R.CyclePeriod, P.Own)])],
   [IndicatorIdentifier.AdaptiveCommodityChannelIndex, desc(IndicatorIdentifier.AdaptiveCommodityChannelIndex, 'John Ehlers', A.Adaptive, I.ScalarInput, V.NoVolume,
     [out(0, S.Scalar, R.Oscillator, P.Own), out(1, S.Scalar, R.CyclePeriod, P.Own), out(2, S.Scalar, R.CyclePeriod, P.Own)])],
+  [IndicatorIdentifier.SwamiCommodityChannelIndex, desc(IndicatorIdentifier.SwamiCommodityChannelIndex, 'John Ehlers', A.Static, I.BarInput, V.NoVolume,
+    [out(0, S.Heatmap, R.BoundedOscillator, P.Own)])],
   // ── joseph granville ───────────────────────────────────────────────────
 
   [IndicatorIdentifier.OnBalanceVolume, desc(IndicatorIdentifier.OnBalanceVolume, 'Joseph Granville', A.Static, I.BarInput, V.AggregateBarVolume, [out(0, S.Scalar, R.VolumeFlow, P.Own)])],
