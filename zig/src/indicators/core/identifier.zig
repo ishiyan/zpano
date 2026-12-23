@@ -268,6 +268,9 @@ pub const Identifier = enum(u8) {
     /// Ehlers' Swami Commodity Channel Index (SWACCI).
     swami_commodity_channel_index = 205,
 
+    /// Ehlers' Swami Relative Strength Index (SWARSI).
+    swami_relative_strength_index = 206,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -629,6 +632,7 @@ pub const Identifier = enum(u8) {
             .adaptive_band_pass_indicator => "adaptiveBandPassIndicator",
             .adaptive_commodity_channel_index => "adaptiveCommodityChannelIndex",
             .swami_commodity_channel_index => "swamiCommodityChannelIndex",
+            .swami_relative_strength_index => "swamiRelativeStrengthIndex",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -888,6 +892,7 @@ pub const Identifier = enum(u8) {
             .{ "adaptiveBandPassIndicator", Identifier.adaptive_band_pass_indicator },
             .{ "adaptiveCommodityChannelIndex", Identifier.adaptive_commodity_channel_index },
             .{ "swamiCommodityChannelIndex", Identifier.swami_commodity_channel_index },
+            .{ "swamiRelativeStrengthIndex", Identifier.swami_relative_strength_index },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

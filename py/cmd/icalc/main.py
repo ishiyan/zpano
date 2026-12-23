@@ -172,6 +172,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'adaptiveBandPassIndicator': Identifier.ADAPTIVE_BAND_PASS_INDICATOR,
     'adaptiveCommodityChannelIndex': Identifier.ADAPTIVE_COMMODITY_CHANNEL_INDEX,
     'swamiCommodityChannelIndex': Identifier.SWAMI_COMMODITY_CHANNEL_INDEX,
+    'swamiRelativeStrengthIndex': Identifier.SWAMI_RELATIVE_STRENGTH_INDEX,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

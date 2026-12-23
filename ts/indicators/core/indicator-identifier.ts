@@ -369,6 +369,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Swami Commodity Channel Index (SWACCI). */
     SwamiCommodityChannelIndex = 205,
 
+    /** Identifies Ehlers' Swami Relative Strength Index (SWARSI). */
+    SwamiRelativeStrengthIndex = 206,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

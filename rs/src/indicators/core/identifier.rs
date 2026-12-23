@@ -294,6 +294,9 @@ pub enum Identifier {
     /// Ehlers' Swami Commodity Channel Index (SWACCI).
     SwamiCommodityChannelIndex = 205,
 
+    /// Ehlers' Swami Relative Strength Index (SWARSI).
+    SwamiRelativeStrengthIndex = 206,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -643,6 +646,7 @@ impl Identifier {
             Self::AdaptiveBandPassIndicator => "adaptiveBandPassIndicator",
             Self::AdaptiveCommodityChannelIndex => "adaptiveCommodityChannelIndex",
             Self::SwamiCommodityChannelIndex => "swamiCommodityChannelIndex",
+            Self::SwamiRelativeStrengthIndex => "swamiRelativeStrengthIndex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -866,6 +870,7 @@ impl Identifier {
             "adaptiveBandPassIndicator" => Some(Self::AdaptiveBandPassIndicator),
             "adaptiveCommodityChannelIndex" => Some(Self::AdaptiveCommodityChannelIndex),
             "swamiCommodityChannelIndex" => Some(Self::SwamiCommodityChannelIndex),
+            "swamiRelativeStrengthIndex" => Some(Self::SwamiRelativeStrengthIndex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

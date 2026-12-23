@@ -120,6 +120,7 @@ const adasto_mod = @import("../john_ehlers/adaptive_stochastic/adaptive_stochast
 const adabpi_mod = @import("../john_ehlers/adaptive_band_pass_indicator/adaptive_band_pass_indicator.zig");
 const adacci_mod = @import("../john_ehlers/adaptive_commodity_channel_index/adaptive_commodity_channel_index.zig");
 const swacci_mod = @import("../john_ehlers/swami_commodity_channel_index/swami_commodity_channel_index.zig");
+const swarsi_mod = @import("../john_ehlers/swami_relative_strength_index/swami_relative_strength_index.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4286,6 +4287,61 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(swacci_mod.SwamiCommodityChannelIndex, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swacci_mod.SwamiCommodityChannelIndex) };
         },
+        .swami_relative_strength_index => blk: {
+            const keys = std.StaticStringMap(enum { variant, minimum, maximum, alpha, contrast, shortest, longest, bar, quote, trade }).initComptime(.{
+                .{ "variant", .variant },
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "alpha", .alpha },
+                .{ "contrast", .contrast },
+                .{ "shortestCyclePeriod", .shortest },
+                .{ "longestCyclePeriod", .longest },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = swarsi_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .variant => {
+                        const name = switch (entry.value_ptr.*) {
+                            .string => |value| value,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        options.variant = std.meta.stringToEnum(swarsi_mod.SwamiRelativeStrengthIndexVariant, name) orelse
+                            return FactoryError.InvalidParams;
+                    },
+                    .alpha => options.alpha = getF64(obj, key, std.math.nan(f64)),
+                    .contrast => options.contrast = getF64(obj, key, std.math.nan(f64)),
+                    .shortest => options.shortest_cycle_period = getF64(obj, key, std.math.nan(f64)),
+                    .longest => options.longest_cycle_period = getF64(obj, key, std.math.nan(f64)),
+                    else => {
+                        const number = switch (entry.value_ptr.*) {
+                            .integer => |number| number,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => options.min_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .maximum => options.max_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                            .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                            .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                            else => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = swarsi_mod.SwamiRelativeStrengthIndex.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(swarsi_mod.SwamiRelativeStrengthIndex, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swarsi_mod.SwamiRelativeStrengthIndex) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5319,6 +5375,31 @@ test "SWACCI factory applies defaults and validates overrides" {
         "{\"minPeriod\":true}", "{\"alpha\":0}",     "{\"alpha\":1.1}",
         "{\"alpha\":null}",     "{\"alpha\":true}",  "{\"unknown\":1}",
         "{\"minPeriod\":2,\"maxPeriod\":258}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "SWARSI factory applies variant defaults and validates overrides" {
+    const testing = std.testing;
+    const Metadata = @import("../core/metadata.zig").Metadata;
+    const allocator = testing.allocator;
+    const id = Identifier.swami_relative_strength_index;
+    try testing.expectEqualStrings("swamiRelativeStrengthIndex", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+    for ([_]struct { input: []const u8, expected: []const u8 }{
+        .{ .input = "{}", .expected = "swarsi(2013, 5, 48, 10, 48)" },
+        .{ .input = "{\"variant\":\"classic_2012\"}", .expected = "swarsi(2012, 12, 48, 0.33, 4)" },
+        .{ .input = "{\"minPeriod\":1,\"maxPeriod\":2,\"shortestCyclePeriod\":10.5}", .expected = "swarsi(2013, 1, 2, 10.5, 48)" },
+    }) |item| {
+        const instance = try create(allocator, id, item.input);
+        defer instance.deinit(allocator);
+        var metadata: Metadata = undefined;
+        instance.indicator.metadata(&metadata);
+        try testing.expectEqualStrings(item.expected, metadata.mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"variant\":\"unknown\"}", "{\"minPeriod\":0}", "{\"maxPeriod\":4.5}",
+        "{\"maxPeriod\":null}", "{\"alpha\":0.5}", "{\"variant\":\"classic_2012\",\"shortestCyclePeriod\":9}",
+        "{\"unknown\":1}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
 }
 

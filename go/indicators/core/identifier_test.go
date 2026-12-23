@@ -134,6 +134,7 @@ func TestIdentifierString(t *testing.T) {
 		{AdaptiveBandPassIndicator, adaptiveBandPassIndicator},
 		{AdaptiveCommodityChannelIndex, adaptiveCommodityChannelIndex},
 		{SwamiCommodityChannelIndex, swamiCommodityChannelIndex},
+		{SwamiRelativeStrengthIndex, swamiRelativeStrengthIndex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -380,6 +381,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AdaptiveBandPassIndicator, true},
 		{AdaptiveCommodityChannelIndex, true},
 		{SwamiCommodityChannelIndex, true},
+		{SwamiRelativeStrengthIndex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -630,6 +632,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
 		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
 		{SwamiCommodityChannelIndex, dqs + swamiCommodityChannelIndex + dqs, true},
+		{SwamiRelativeStrengthIndex, dqs + swamiRelativeStrengthIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -893,6 +896,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
 		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
 		{SwamiCommodityChannelIndex, dqs + swamiCommodityChannelIndex + dqs, true},
+		{SwamiRelativeStrengthIndex, dqs + swamiRelativeStrengthIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

@@ -91,5 +91,6 @@ pub mod adaptive_stochastic;
 pub mod adaptive_band_pass_indicator;
 pub mod adaptive_commodity_channel_index;
 pub mod swami_commodity_channel_index;
+pub mod swami_relative_strength_index;
 mod roofed_autocorrelation;
 mod roof_filter;
