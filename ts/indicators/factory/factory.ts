@@ -200,7 +200,7 @@ import { JackAndJill } from '../john-ehlers/jack-and-jill/jack-and-jill.js';
 import { QuotientTransform } from '../john-ehlers/quotient-transform/quotient-transform.js';
 import { ReversionIndex } from '../john-ehlers/reversion-index/reversion-index.js';
 import { RelativeVigorIndex } from '../john-ehlers/relative-vigor-index/relative-vigor-index.js';
-import { ContinuationIndex } from '../john-ehlers/continuation_index/continuation-index.js';
+import { ContinuationIndex } from '../john-ehlers/continuation-index/continuation-index.js';
 import { EvenBetterSinewave } from '../john-ehlers/even-better-sinewave/even-better-sinewave.js';
 import { HilbertTransformerIndicator } from '../john-ehlers/hilbert-transformer-indicator/hilbert-transformer-indicator.js';
 import { MesaStochastic } from '../john-ehlers/mesa-stochastic/mesa-stochastic.js';

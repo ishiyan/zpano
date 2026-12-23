@@ -1,4 +1,5 @@
-pub mod autocorrelation_indicator;
+pub mod auto_correlation_indicator;
+pub use auto_correlation_indicator as autocorrelation_indicator;
 pub mod corona;
 pub mod corona_signal_to_noise_ratio;
 pub mod corona_spectrum;
@@ -14,7 +15,8 @@ pub mod instantaneous_trendline;
 pub mod roofing_filter;
 pub mod dominant_cycle;
 pub mod fractal_adaptive_moving_average;
-pub mod hilbert_transformer_instantaneous_trendline;
+pub mod hilbert_transformer_instantaneous_trend_line;
+pub use hilbert_transformer_instantaneous_trend_line as hilbert_transformer_instantaneous_trendline;
 pub mod mesa_adaptive_moving_average;
 pub mod trend_cycle_mode;
 pub mod sine_wave;

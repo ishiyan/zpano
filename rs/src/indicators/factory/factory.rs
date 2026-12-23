@@ -113,13 +113,15 @@ use crate::indicators::john_ehlers::mesa_adaptive_moving_average::{MesaAdaptiveM
 use crate::indicators::john_ehlers::fractal_adaptive_moving_average::{FractalAdaptiveMovingAverage, FractalAdaptiveMovingAverageParams};
 use crate::indicators::john_ehlers::dominant_cycle::{DominantCycle, DominantCycleParams};
 use crate::indicators::john_ehlers::sine_wave::{SineWave, SineWaveParams};
-use crate::indicators::john_ehlers::hilbert_transformer_instantaneous_trendline::{HilbertTransformerInstantaneousTrendLine, HilbertTransformerInstantaneousTrendLineParams};
+use crate::indicators::john_ehlers::hilbert_transformer_instantaneous_trend_line::{
+    HilbertTransformerInstantaneousTrendLine, HilbertTransformerInstantaneousTrendLineParams,
+};
 use crate::indicators::john_ehlers::trend_cycle_mode::{TrendCycleMode, TrendCycleModeParams};
 use crate::indicators::john_ehlers::corona_spectrum::corona_spectrum::{CoronaSpectrum, CoronaSpectrumParams};
 use crate::indicators::john_ehlers::corona_signal_to_noise_ratio::corona_signal_to_noise_ratio::{CoronaSignalToNoiseRatio, CoronaSignalToNoiseRatioParams};
 use crate::indicators::john_ehlers::corona_swing_position::corona_swing_position::{CoronaSwingPosition, CoronaSwingPositionParams};
 use crate::indicators::john_ehlers::corona_trend_vigor::corona_trend_vigor::{CoronaTrendVigor, CoronaTrendVigorParams};
-use crate::indicators::john_ehlers::autocorrelation_indicator::{AutoCorrelationIndicator, AutoCorrelationIndicatorParams};
+use crate::indicators::john_ehlers::auto_correlation_indicator::{AutoCorrelationIndicator, AutoCorrelationIndicatorParams};
 use crate::indicators::john_ehlers::auto_correlation_periodogram::auto_correlation_periodogram::{
     AutoCorrelationPeriodogram, AutoCorrelationPeriodogramParams, AutoCorrelationPeriodogramSource,
 };
