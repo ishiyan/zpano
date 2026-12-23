@@ -122,6 +122,7 @@ const adacci_mod = @import("../john_ehlers/adaptive_commodity_channel_index/adap
 const swacci_mod = @import("../john_ehlers/swami_commodity_channel_index/swami_commodity_channel_index.zig");
 const swarsi_mod = @import("../john_ehlers/swami_relative_strength_index/swami_relative_strength_index.zig");
 const swasto_mod = @import("../john_ehlers/swami_stochastic/swami_stochastic.zig");
+const swaaro_mod = @import("../john_ehlers/swami_aroon/swami_aroon.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4398,6 +4399,26 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(swasto_mod.SwamiStochastic, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swasto_mod.SwamiStochastic) };
         },
+        .swami_aroon => blk: {
+            var params = swaaro_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const period = switch (entry.value_ptr.*) {
+                    .integer => |value| std.math.cast(usize, value) orelse return FactoryError.InvalidParams,
+                    else => return FactoryError.InvalidParams,
+                };
+                const key = entry.key_ptr.*;
+                if (std.mem.eql(u8, key, "minPeriod")) {
+                    params.min_period = period;
+                } else if (std.mem.eql(u8, key, "maxPeriod")) {
+                    params.max_period = period;
+                } else {
+                    return FactoryError.InvalidParams;
+                }
+            }
+            const instance = swaaro_mod.SwamiAroon.init(params) catch return FactoryError.InvalidParams;
+            break :blk createWithParams(swaaro_mod.SwamiAroon, allocator, instance);
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5407,6 +5428,29 @@ test "ADACCI factory applies defaults and validates overrides" {
         "{\"averagingLength\":true}", "{\"highpassPeriod\":4}", "{\"highpassPeriod\":1e308}",
         "{\"smoothingPeriod\":1}", "{\"smoothingPeriod\":null}", "{\"barComponent\":99}",
         "{\"unknown\":1}",
+    }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
+}
+
+test "SWAARO factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.swami_aroon;
+    try testing.expectEqualStrings("swamiAroon", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+    for ([_]struct { input: []const u8, expected: []const u8 }{
+        .{ .input = "{}", .expected = "swaaro(8, 48)" },
+        .{ .input = "{\"minPeriod\":4,\"maxPeriod\":4}", .expected = "swaaro(4, 4)" },
+        .{ .input = "{\"maxPeriod\":60}", .expected = "swaaro(8, 60)" },
+    }) |test_case| {
+        const instance = try create(allocator, id, test_case.input);
+        defer instance.deinit(allocator);
+        var meta: metadata_mod.Metadata = undefined;
+        instance.indicator.metadata(&meta);
+        try testing.expectEqualStrings(test_case.expected, meta.mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"minPeriod\":3}", "{\"maxPeriod\":61}", "{\"maxPeriod\":7}",
+        "{\"minPeriod\":4.5}", "{\"minPeriod\":true}", "{\"maxPeriod\":null}", "{\"unknown\":1}",
     }) |input| try testing.expectError(error.InvalidParams, create(allocator, id, input));
 }
 

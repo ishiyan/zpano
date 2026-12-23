@@ -906,6 +906,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	SwamiAroon: {
+		Identifier: SwamiAroon, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: BarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Heatmap, Role: RegimeFlag, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

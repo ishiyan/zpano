@@ -274,6 +274,9 @@ pub const Identifier = enum(u8) {
     /// Ehlers' Swami Stochastic (SWASTO).
     swami_stochastic = 207,
 
+    /// Ehlers' Swami Aroon (SWAARO).
+    swami_aroon = 208,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -637,6 +640,7 @@ pub const Identifier = enum(u8) {
             .swami_commodity_channel_index => "swamiCommodityChannelIndex",
             .swami_relative_strength_index => "swamiRelativeStrengthIndex",
             .swami_stochastic => "swamiStochastic",
+            .swami_aroon => "swamiAroon",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -898,6 +902,7 @@ pub const Identifier = enum(u8) {
             .{ "swamiCommodityChannelIndex", Identifier.swami_commodity_channel_index },
             .{ "swamiRelativeStrengthIndex", Identifier.swami_relative_strength_index },
             .{ "swamiStochastic", Identifier.swami_stochastic },
+            .{ "swamiAroon", Identifier.swami_aroon },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

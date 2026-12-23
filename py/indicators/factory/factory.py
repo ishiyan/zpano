@@ -3218,6 +3218,23 @@ def create_indicator(
             normalized[name] = value
         return SwamiStochastic(SwamiStochasticParams(**normalized))
 
+    if identifier == Identifier.SWAMI_AROON:
+        from ..john_ehlers.swami_aroon import SwamiAroon, SwamiAroonParams
+
+        if params is None:
+            return SwamiAroon()
+        if not isinstance(params, dict):
+            raise ValueError("SWAARO parameters must be an object")
+        aliases = {"minPeriod": "min_period", "maxPeriod": "max_period"}
+        names = {field.name for field in dataclass_fields(SwamiAroonParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate SWAARO parameter: {key!r}")
+            normalized[name] = value
+        return SwamiAroon(SwamiAroonParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

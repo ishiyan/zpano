@@ -534,6 +534,10 @@ _descriptors: dict[Id, Descriptor] = {
         Id.SWAMI_STOCHASTIC, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.HEATMAP, R.BOUNDED_OSCILLATOR, P.OWN)]),
 
+    Id.SWAMI_AROON: _d(
+        Id.SWAMI_AROON, "John Ehlers", A.STATIC, I.BAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.HEATMAP, R.REGIME_FLAG, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

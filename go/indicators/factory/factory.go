@@ -61,6 +61,7 @@ import (
 	"zpano/indicators/johnehlers/swamicommoditychannelindex"
 	"zpano/indicators/johnehlers/swamirelativestrengthindex"
 	"zpano/indicators/johnehlers/swamistochastic"
+	"zpano/indicators/johnehlers/swamiaroon"
 	"zpano/indicators/johnehlers/adaptivesupersmoother"
 	"zpano/indicators/johnehlers/amdetector"
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
@@ -1906,6 +1907,14 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return swamistochastic.NewSwamiStochastic(parameters)
+
+	case core.SwamiAroon:
+		parameters := swamiaroon.DefaultParams()
+		allowed := map[string]struct{}{"minPeriod": {}, "maxPeriod": {}}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return swamiaroon.NewSwamiAroon(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

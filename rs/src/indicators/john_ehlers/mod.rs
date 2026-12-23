@@ -93,5 +93,6 @@ pub mod adaptive_commodity_channel_index;
 pub mod swami_commodity_channel_index;
 pub mod swami_relative_strength_index;
 pub mod swami_stochastic;
+pub mod swami_aroon;
 mod roofed_autocorrelation;
 mod roof_filter;

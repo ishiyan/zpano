@@ -386,10 +386,13 @@ const (
 	// SwamiStochastic identifies Ehlers' Swami Stochastic (SWASTO).
 	SwamiStochastic Identifier = 208
 
+	// SwamiAroon identifies Ehlers' Swami Aroon (SWAARO).
+	SwamiAroon Identifier = 209
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 69
+	OnBalanceVolume Identifier = iota - 70
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -440,7 +443,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 87
+	NewMovingAverage Identifier = iota - 88
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -691,7 +694,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 209
+	last Identifier = 210
 )
 
 const (
@@ -831,6 +834,7 @@ const (
 	swamiRelativeStrengthIndex                     = "swamiRelativeStrengthIndex"
 
 	swamiStochastic = "swamiStochastic"
+	swamiAroon      = "swamiAroon"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1200,6 +1204,8 @@ func (i Identifier) String() string {
 		return swamiRelativeStrengthIndex
 	case SwamiStochastic:
 		return swamiStochastic
+	case SwamiAroon:
+		return swamiAroon
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1683,6 +1689,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = SwamiRelativeStrengthIndex
 	case swamiStochastic:
 		*i = SwamiStochastic
+	case swamiAroon:
+		*i = SwamiAroon
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

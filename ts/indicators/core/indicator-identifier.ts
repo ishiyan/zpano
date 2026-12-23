@@ -375,6 +375,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Swami Stochastic (SWASTO). */
     SwamiStochastic = 207,
 
+    /** Identifies Ehlers' Swami Aroon (SWAARO). */
+    SwamiAroon = 208,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

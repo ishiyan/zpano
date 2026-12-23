@@ -300,6 +300,9 @@ pub enum Identifier {
     /// Ehlers' Swami Stochastic (SWASTO).
     SwamiStochastic = 207,
 
+    /// Ehlers' Swami Aroon (SWAARO).
+    SwamiAroon = 208,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -651,6 +654,7 @@ impl Identifier {
             Self::SwamiCommodityChannelIndex => "swamiCommodityChannelIndex",
             Self::SwamiRelativeStrengthIndex => "swamiRelativeStrengthIndex",
             Self::SwamiStochastic => "swamiStochastic",
+            Self::SwamiAroon => "swamiAroon",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -876,6 +880,7 @@ impl Identifier {
             "swamiCommodityChannelIndex" => Some(Self::SwamiCommodityChannelIndex),
             "swamiRelativeStrengthIndex" => Some(Self::SwamiRelativeStrengthIndex),
             "swamiStochastic" => Some(Self::SwamiStochastic),
+            "swamiAroon" => Some(Self::SwamiAroon),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

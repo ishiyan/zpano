@@ -201,6 +201,7 @@ use crate::indicators::john_ehlers::swami_relative_strength_index::{
 use crate::indicators::john_ehlers::swami_stochastic::{
     SwamiStochastic, SwamiStochasticParams, SwamiStochasticVariant,
 };
+use crate::indicators::john_ehlers::swami_aroon::{SwamiAroon, SwamiAroonParams};
 use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
     AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
 };
@@ -4805,6 +4806,21 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(SwamiStochastic::new(&options)?))
+        }
+        Identifier::SwamiAroon => {
+            let mut options = SwamiAroonParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = value.as_f64()
+                        .ok_or_else(|| format!("SWAARO parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number)?,
+                        _ => return Err(format!("unknown SWAARO parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(SwamiAroon::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {

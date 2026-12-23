@@ -201,6 +201,7 @@ pub const adaptive_commodity_channel_index = @import("john_ehlers/adaptive_commo
 pub const swami_commodity_channel_index = @import("john_ehlers/swami_commodity_channel_index/swami_commodity_channel_index.zig");
 pub const swami_relative_strength_index = @import("john_ehlers/swami_relative_strength_index/swami_relative_strength_index.zig");
 pub const swami_stochastic = @import("john_ehlers/swami_stochastic/swami_stochastic.zig");
+pub const swami_aroon = @import("john_ehlers/swami_aroon/swami_aroon.zig");
 pub const autocorrelation_indicator = @import("john_ehlers/autocorrelation_indicator/autocorrelation_indicator.zig");
 pub const auto_correlation_periodogram = @import("john_ehlers/auto_correlation_periodogram/auto_correlation_periodogram.zig");
 pub const comb_band_pass_spectrum = @import("john_ehlers/comb_band_pass_spectrum/comb_band_pass_spectrum.zig");
@@ -415,6 +416,7 @@ comptime {
     _ = swami_commodity_channel_index;
     _ = swami_relative_strength_index;
     _ = swami_stochastic;
+    _ = swami_aroon;
     _ = autocorrelation_indicator;
     _ = auto_correlation_periodogram;
     _ = comb_band_pass_spectrum;
