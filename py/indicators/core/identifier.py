@@ -389,6 +389,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers’ Adaptive Band-Pass Indicator (ADABPI).
     ADAPTIVE_BAND_PASS_INDICATOR = 203
 
+    # Identifies Ehlers' Adaptive Commodity Channel Index (ADACCI).
+    ADAPTIVE_COMMODITY_CHANNEL_INDEX = 204
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

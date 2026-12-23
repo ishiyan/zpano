@@ -262,6 +262,9 @@ pub const Identifier = enum(u8) {
     /// Ehlers’ Adaptive Band-Pass Indicator (ADABPI).
     adaptive_band_pass_indicator = 203,
 
+    /// Ehlers' Adaptive Commodity Channel Index (ADACCI).
+    adaptive_commodity_channel_index = 204,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -621,6 +624,7 @@ pub const Identifier = enum(u8) {
             .adaptive_super_smoother => "adaptiveSuperSmoother",
             .adaptive_stochastic => "adaptiveStochastic",
             .adaptive_band_pass_indicator => "adaptiveBandPassIndicator",
+            .adaptive_commodity_channel_index => "adaptiveCommodityChannelIndex",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -878,6 +882,7 @@ pub const Identifier = enum(u8) {
             .{ "adaptiveSuperSmoother", Identifier.adaptive_super_smoother },
             .{ "adaptiveStochastic", Identifier.adaptive_stochastic },
             .{ "adaptiveBandPassIndicator", Identifier.adaptive_band_pass_indicator },
+            .{ "adaptiveCommodityChannelIndex", Identifier.adaptive_commodity_channel_index },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },

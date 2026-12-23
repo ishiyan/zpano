@@ -363,6 +363,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers’ Adaptive Band-Pass Indicator (ADABPI). */
     AdaptiveBandPassIndicator = 203,
 
+    /** Identifies Ehlers' Adaptive Commodity Channel Index (ADACCI). */
+    AdaptiveCommodityChannelIndex = 204,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

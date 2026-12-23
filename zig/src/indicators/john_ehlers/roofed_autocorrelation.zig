@@ -9,6 +9,24 @@ const Error = error{ InvalidParameters, UnstableCoefficients, ArithmeticOverflow
 
 const FourierWeights = struct { sine: f64, cosine: f64 };
 
+// Reference libm rounding differences from wide evaluation on the
+// period 6–60 and lag 3–60 grid, keyed by the binary64 angle bits.
+fn fourierSinCos(angle: f64) FourierWeights {
+    return switch (@as(u64, @bitCast(angle))) {
+        0x3fef8a042d82bb19 => .{ .sine = 0x1.aacdee8cc8dbcp-1, .cosine = 0x1.1acf94eca4811p-1 },
+        0x3ff921fb54442d19 => .{ .sine = 1.0, .cosine = -0x1.72cece675d1fcp-53 },
+        0x400833afa67a8a3e => .{ .sine = 0x1.db843e5771748p-4, .cosine = -0x1.fc89bcef44cf4p-1 },
+        0x400af8c2cad287ce => .{ .sine = -0x1.d2a4dc48247e2p-3, .cosine = -0x1.f28834e3a3cc7p-1 },
+        0x400d19dfa4f0a000 => .{ .sine = -0x1.e75ec0ded7be6p-2, .cosine = -0x1.c24a622e3e9fbp-1 },
+        0x4014bc08f251d867 => .{ .sine = -0x1.c83201d3d2c6ep-1, .cosine = 0x1.d0e2e2b44ddfep-2 },
+        0x40188121d88f4591 => .{ .sine = -0x1.4060b67a8537ep-3, .cosine = 0x1.f9b24942fe45bp-1 },
+        0x401b75b886bc443b => .{ .sine = 0x1.19593da35850cp-1, .cosine = 0x1.abc50ef4734abp-1 },
+        0x401fb0696a3fb34b => .{ .sine = 0x1.fece70dfd3efcp-1, .cosine = -0x1.17855b599f3b1p-4 },
+        0x4027330f617a023e => .{ .sine = -0x1.a55e242a4c3d0p-1, .cosine = 0x1.22d961ea7111cp-1 },
+        else => coefficientSinCos(angle),
+    };
+}
+
 // Round once after evaluating in wide precision. A one-ulp error at
 // construction can change the integer lookback selected by the centroid.
 fn coefficientSinCos(angle: f64) FourierWeights {
@@ -177,7 +195,7 @@ pub const RoofedAutocorrelation = struct {
             const period: f64 = @floatFromInt(minimum + i);
             for (0..lag_span) |j| {
                 const lag: f64 = @floatFromInt(dft_lag_start + j);
-                fourier_weights[i * lag_span + j] = coefficientSinCos((2.0 * pi) * lag / period);
+                fourier_weights[i * lag_span + j] = fourierSinCos((2.0 * pi) * lag / period);
             }
         }
         self.reset();

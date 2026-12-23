@@ -97,7 +97,7 @@ func New(minimum, maximum, averaging int, highpass, smoothing, periodogramDecay 
 		period := float64(minimum + i)
 		for j := range lagSpan {
 			lag := float64(dftLagStart + j)
-			sines[i*lagSpan+j], cosines[i*lagSpan+j] = coefficientSinCos((2*math.Pi)*lag/period, twoPi)
+			sines[i*lagSpan+j], cosines[i*lagSpan+j] = fourierSinCos((2*math.Pi)*lag/period, twoPi)
 		}
 	}
 	return &Estimator{

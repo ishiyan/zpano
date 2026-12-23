@@ -288,6 +288,9 @@ pub enum Identifier {
     /// Ehlers’ Adaptive Band-Pass Indicator (ADABPI).
     AdaptiveBandPassIndicator = 203,
 
+    /// Ehlers' Adaptive Commodity Channel Index (ADACCI).
+    AdaptiveCommodityChannelIndex = 204,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -635,6 +638,7 @@ impl Identifier {
             Self::AdaptiveSuperSmoother => "adaptiveSuperSmoother",
             Self::AdaptiveStochastic => "adaptiveStochastic",
             Self::AdaptiveBandPassIndicator => "adaptiveBandPassIndicator",
+            Self::AdaptiveCommodityChannelIndex => "adaptiveCommodityChannelIndex",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -856,6 +860,7 @@ impl Identifier {
             "adaptiveSuperSmoother" => Some(Self::AdaptiveSuperSmoother),
             "adaptiveStochastic" => Some(Self::AdaptiveStochastic),
             "adaptiveBandPassIndicator" => Some(Self::AdaptiveBandPassIndicator),
+            "adaptiveCommodityChannelIndex" => Some(Self::AdaptiveCommodityChannelIndex),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

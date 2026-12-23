@@ -3118,6 +3118,32 @@ def create_indicator(
             normalized[name] = value
         return AdaptiveBandPassIndicator(AdaptiveBandPassIndicatorParams(**normalized))
 
+    if identifier == Identifier.ADAPTIVE_COMMODITY_CHANNEL_INDEX:
+        from ..john_ehlers.adaptive_commodity_channel_index import (
+            AdaptiveCommodityChannelIndex, AdaptiveCommodityChannelIndexParams,
+        )
+
+        if params is None:
+            return AdaptiveCommodityChannelIndex()
+        if not isinstance(params, dict):
+            raise ValueError("ADACCI parameters must be an object")
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "averagingLength": "averaging_length", "highpassPeriod": "highpass_period",
+            "smoothingPeriod": "smoothing_period", "barComponent": "bar_component",
+            "quoteComponent": "quote_component", "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(AdaptiveCommodityChannelIndexParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate ADACCI parameter: {key!r}")
+            if name.endswith("_component") and (not isinstance(value, int) or isinstance(value, bool)):
+                raise ValueError(f"invalid ADACCI component: {key!r}")
+            normalized[name] = value
+        return AdaptiveCommodityChannelIndex(AdaptiveCommodityChannelIndexParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

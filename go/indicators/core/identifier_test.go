@@ -132,6 +132,7 @@ func TestIdentifierString(t *testing.T) {
 		{AdaptiveSuperSmoother, adaptiveSuperSmoother},
 		{AdaptiveStochastic, adaptiveStochastic},
 		{AdaptiveBandPassIndicator, adaptiveBandPassIndicator},
+		{AdaptiveCommodityChannelIndex, adaptiveCommodityChannelIndex},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -376,6 +377,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{AdaptiveSuperSmoother, true},
 		{AdaptiveStochastic, true},
 		{AdaptiveBandPassIndicator, true},
+		{AdaptiveCommodityChannelIndex, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -624,6 +626,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
 		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
 		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
+		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -885,6 +888,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{AdaptiveSuperSmoother, dqs + adaptiveSuperSmoother + dqs, true},
 		{AdaptiveStochastic, dqs + adaptiveStochastic + dqs, true},
 		{AdaptiveBandPassIndicator, dqs + adaptiveBandPassIndicator + dqs, true},
+		{AdaptiveCommodityChannelIndex, dqs + adaptiveCommodityChannelIndex + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

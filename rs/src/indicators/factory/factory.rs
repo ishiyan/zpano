@@ -189,6 +189,9 @@ use crate::indicators::john_ehlers::adaptive_relative_strength_index::{
 use crate::indicators::john_ehlers::adaptive_stochastic::{
     AdaptiveStochastic, AdaptiveStochasticParams,
 };
+use crate::indicators::john_ehlers::adaptive_commodity_channel_index::{
+    AdaptiveCommodityChannelIndex, AdaptiveCommodityChannelIndexParams,
+};
 use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
     AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
 };
@@ -4703,6 +4706,27 @@ pub fn create_indicator(
             }
             Ok(Box::new(AdaptiveBandPassIndicator::new(&options)?))
         }
+        Identifier::AdaptiveCommodityChannelIndex => {
+            let mut options = AdaptiveCommodityChannelIndexParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = || value.as_f64()
+                        .ok_or_else(|| format!("ADACCI parameter {key} must be numeric"));
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number()?)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number()?)?,
+                        "averagingLength" => options.averaging_length = lvt_usize(number()?)?,
+                        "highpassPeriod" => options.highpass_period = number()?,
+                        "smoothingPeriod" => options.smoothing_period = number()?,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number()?)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number()?)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number()?)?),
+                        _ => return Err(format!("unknown ADACCI parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(AdaptiveCommodityChannelIndex::new(&options)?))
+        }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
             let p = OnBalanceVolumeParams::default();
@@ -5795,6 +5819,29 @@ mod tests {
             r#"{"barComponent":99}"#, r#"{"unknown":1}"#,
         ] {
             assert!(create_indicator(id, params).is_err(), "accepted {params}");
+        }
+    }
+
+    #[test]
+    fn adaptive_commodity_channel_index_factory_defaults_and_overrides() {
+        let id = Identifier::AdaptiveCommodityChannelIndex;
+        assert_eq!(id.as_str(), "adaptiveCommodityChannelIndex");
+        assert_eq!(Identifier::from_str(id.as_str()), Some(id));
+        assert_eq!(
+            create_indicator(id, "{}").unwrap().metadata().mnemonic,
+            "adacci(10, 48, 3, 48, 10)",
+        );
+        let custom = create_indicator(id, r#"{"averagingLength":0,"smoothingPeriod":10.5}"#).unwrap();
+        let meta = custom.metadata();
+        assert_eq!(meta.mnemonic, "adacci(10, 48, 0, 48, 10.5)");
+        assert_eq!(meta.outputs.len(), 3);
+        for input in [
+            r#"{"minPeriod":5}"#, r#"{"maxPeriod":9}"#, r#"{"averagingLength":1}"#,
+            r#"{"averagingLength":true}"#, r#"{"highpassPeriod":4}"#, r#"{"highpassPeriod":1e308}"#,
+            r#"{"smoothingPeriod":1}"#, r#"{"smoothingPeriod":null}"#, r#"{"barComponent":99}"#,
+            r#"{"unknown":1}"#,
+        ] {
+            assert!(create_indicator(id, input).is_err(), "accepted {input}");
         }
     }
 

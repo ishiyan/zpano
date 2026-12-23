@@ -1,3 +1,5 @@
+import { coefficientExp, coefficientSinCos, fourierSinCos } from './roofed-autocorrelation-coefficients.js';
+
 const dftLagStart = 3;
 
 interface Candidate {
@@ -66,15 +68,15 @@ export class RoofedAutocorrelation {
             throw new Error('smoothingPeriod must be finite and >= 2');
         }
         const highpassAngle = (2 * Math.PI) / (Math.SQRT2 * highpassPeriod);
-        const cosine = Math.cos(highpassAngle);
-        const alpha = (cosine + Math.sin(highpassAngle) - 1) / cosine;
+        const [sine, cosine] = coefficientSinCos(highpassAngle);
+        const alpha = (cosine + sine - 1) / cosine;
         const pole = 1 - alpha;
         const smoothingAngle = (Math.SQRT2 * Math.PI) / smoothingPeriod;
-        const decay = Math.exp(-smoothingAngle);
+        const decay = coefficientExp(-smoothingAngle);
         this.highpass0 = (1 - alpha / 2) * (1 - alpha / 2);
         this.highpass1 = 2 * pole;
         this.highpass2 = pole * pole;
-        this.smoother2 = 2 * decay * Math.cos(smoothingAngle);
+        this.smoother2 = 2 * decay * coefficientSinCos(smoothingAngle)[1];
         this.smoother3 = -decay * decay;
         this.smoother1 = 1 - this.smoother2 - this.smoother3;
         if (!(pole > 0 && pole < 1 && decay > 0 && decay < 1 && this.smoother1 > 0)) {
@@ -94,9 +96,9 @@ export class RoofedAutocorrelation {
             const period = minPeriod + i;
             for (let j = 0; j < this.lagSpan; j++) {
                 const lag = dftLagStart + j;
-                const angle = (2 * Math.PI) * lag / period;
-                this.cosines[i * this.lagSpan + j] = Math.cos(angle);
-                this.sines[i * this.lagSpan + j] = Math.sin(angle);
+                const [sineWeight, cosineWeight] = fourierSinCos((2 * Math.PI) * lag / period);
+                this.sines[i * this.lagSpan + j] = sineWeight;
+                this.cosines[i * this.lagSpan + j] = cosineWeight;
             }
         }
         this.history = new Float64Array(this.required);

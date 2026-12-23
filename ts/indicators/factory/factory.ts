@@ -218,6 +218,7 @@ import { ModifiedRelativeStrengthIndex } from '../john-ehlers/modified-relative-
 import { AdaptiveRelativeStrengthIndex } from '../john-ehlers/adaptive-relative-strength-index/adaptive-relative-strength-index.js';
 import { AdaptiveStochastic } from '../john-ehlers/adaptive-stochastic/adaptive-stochastic.js';
 import { AdaptiveBandPassIndicator } from '../john-ehlers/adaptive-band-pass-indicator/adaptive-band-pass-indicator.js';
+import { AdaptiveCommodityChannelIndex } from '../john-ehlers/adaptive-commodity-channel-index/adaptive-commodity-channel-index.js';
 import { AdaptiveSuperSmoother } from '../john-ehlers/adaptive-super-smoother/adaptive-super-smoother.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
@@ -858,6 +859,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
 
         case IndicatorIdentifier.AdaptiveBandPassIndicator:
             return new AdaptiveBandPassIndicator(p);
+
+        case IndicatorIdentifier.AdaptiveCommodityChannelIndex:
+            return new AdaptiveCommodityChannelIndex(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 
