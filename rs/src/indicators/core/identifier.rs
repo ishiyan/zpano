@@ -306,6 +306,9 @@ pub enum Identifier {
     /// Ehlers' Swami Convolution (SWACON).
     SwamiConvolution = 209,
 
+    /// Identifies Ehlers' Swami Market Mode (SWAMAM).
+    SwamiMarketMode = 210,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     OnBalanceVolume = 44,
@@ -659,6 +662,7 @@ impl Identifier {
             Self::SwamiStochastic => "swamiStochastic",
             Self::SwamiAroon => "swamiAroon",
             Self::SwamiConvolution => "swamiConvolution",
+            Self::SwamiMarketMode => "swamiMarketMode",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -886,6 +890,7 @@ impl Identifier {
             "swamiStochastic" => Some(Self::SwamiStochastic),
             "swamiAroon" => Some(Self::SwamiAroon),
             "swamiConvolution" => Some(Self::SwamiConvolution),
+            "swamiMarketMode" => Some(Self::SwamiMarketMode),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

@@ -922,6 +922,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	SwamiMarketMode: {
+		Identifier: SwamiMarketMode, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Heatmap, Role: RegimeFlag, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

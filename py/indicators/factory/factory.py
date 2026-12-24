@@ -3260,6 +3260,31 @@ def create_indicator(
             normalized[name] = value
         return SwamiConvolution(SwamiConvolutionParams(**normalized))
 
+    if identifier == Identifier.SWAMI_MARKET_MODE:
+        from ..john_ehlers.swami_market_mode import SwamiMarketMode, SwamiMarketModeParams
+
+        if params is None:
+            return SwamiMarketMode()
+        if not isinstance(params, dict):
+            raise ValueError("SWAMAM parameters must be an object")
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "peakAverageLength": "peak_average_length",
+            "barComponent": "bar_component", "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(SwamiMarketModeParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate SWAMAM parameter: {key!r}")
+            if value is None or (name.endswith("_component") and
+                                 (not isinstance(value, int) or isinstance(value, bool))):
+                raise ValueError(f"invalid SWAMAM parameter: {key!r}")
+            normalized[name] = value
+        return SwamiMarketMode(SwamiMarketModeParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

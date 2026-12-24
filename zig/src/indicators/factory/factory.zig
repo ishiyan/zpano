@@ -124,6 +124,7 @@ const swarsi_mod = @import("../john_ehlers/swami_relative_strength_index/swami_r
 const swasto_mod = @import("../john_ehlers/swami_stochastic/swami_stochastic.zig");
 const swaaro_mod = @import("../john_ehlers/swami_aroon/swami_aroon.zig");
 const swacon_mod = @import("../john_ehlers/swami_convolution/swami_convolution.zig");
+const swamam_mod = @import("../john_ehlers/swami_market_mode/swami_market_mode.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4462,6 +4463,50 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(swacon_mod.SwamiConvolution, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swacon_mod.SwamiConvolution) };
         },
+        .swami_market_mode => blk: {
+            const keys = std.StaticStringMap(enum { minimum, maximum, delta, fraction, peak_average, bar, quote, trade }).initComptime(.{
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "delta", .delta },
+                .{ "fraction", .fraction },
+                .{ "peakAverageLength", .peak_average },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = swamam_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .delta => options.delta = getF64(obj, key, std.math.nan(f64)),
+                    .fraction => options.fraction = getF64(obj, key, std.math.nan(f64)),
+                    else => {
+                        const number = switch (entry.value_ptr.*) {
+                            .integer => |number| number,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => options.min_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .maximum => options.max_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .peak_average => options.peak_average_length = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                            .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                            .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                            else => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = swamam_mod.SwamiMarketMode.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(swamam_mod.SwamiMarketMode, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swamam_mod.SwamiMarketMode) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5282,6 +5327,40 @@ test "SWACON factory applies defaults and validates overrides" {
         "{\"longestCyclePeriod\":40}",
         "{\"shortestCyclePeriod\":2,\"longestCyclePeriod\":2.5}",
         "{\"longestCyclePeriod\":1e300}",
+        "{\"barComponent\":255}",
+        "{\"unknown\":0}",
+    }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));
+}
+
+test "SWAMAM factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.swami_market_mode;
+    try testing.expectEqualStrings("swamiMarketMode", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("swamiMarketMode").?);
+    var metadata: metadata_mod.Metadata = undefined;
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("swamam(4, 48, 0.25, 0.25, 50, hl/2)", metadata.mnemonic);
+    const configured = try create(allocator, id,
+        "{\"maxPeriod\":5,\"delta\":0.1,\"fraction\":0.5,\"peakAverageLength\":2}");
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("swamam(4, 5, 0.1, 0.5, 2, hl/2)", metadata.mnemonic);
+    for ([_][]const u8{
+        "{\"minPeriod\":2}",
+        "{\"minPeriod\":true}",
+        "{\"maxPeriod\":3}",
+        "{\"maxPeriod\":5.5}",
+        "{\"peakAverageLength\":0}",
+        "{\"peakAverageLength\":1.5}",
+        "{\"delta\":0}",
+        "{\"delta\":0.5}",
+        "{\"delta\":1e-20}",
+        "{\"fraction\":0}",
+        "{\"fraction\":-1}",
+        "{\"fraction\":null}",
         "{\"barComponent\":255}",
         "{\"unknown\":0}",
     }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));

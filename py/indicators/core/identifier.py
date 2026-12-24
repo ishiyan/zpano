@@ -407,6 +407,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Swami Convolution (SWACON).
     SWAMI_CONVOLUTION = 209
 
+    # Identifies Ehlers' Swami Market Mode (SWAMAM).
+    SWAMI_MARKET_MODE = 210
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

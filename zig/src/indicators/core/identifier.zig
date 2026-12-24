@@ -280,6 +280,9 @@ pub const Identifier = enum(u8) {
     /// Ehlers' Swami Convolution (SWACON).
     swami_convolution = 209,
 
+    /// Identifies Ehlers' Swami Market Mode (SWAMAM).
+    swami_market_mode = 210,
+
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
     on_balance_volume = 44,
@@ -645,6 +648,7 @@ pub const Identifier = enum(u8) {
             .swami_stochastic => "swamiStochastic",
             .swami_aroon => "swamiAroon",
             .swami_convolution => "swamiConvolution",
+            .swami_market_mode => "swamiMarketMode",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -908,6 +912,7 @@ pub const Identifier = enum(u8) {
             .{ "swamiStochastic", Identifier.swami_stochastic },
             .{ "swamiAroon", Identifier.swami_aroon },
             .{ "swamiConvolution", Identifier.swami_convolution },
+            .{ "swamiMarketMode", Identifier.swami_market_mode },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },
