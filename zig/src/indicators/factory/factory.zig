@@ -125,6 +125,7 @@ const swasto_mod = @import("../john_ehlers/swami_stochastic/swami_stochastic.zig
 const swaaro_mod = @import("../john_ehlers/swami_aroon/swami_aroon.zig");
 const swacon_mod = @import("../john_ehlers/swami_convolution/swami_convolution.zig");
 const swamam_mod = @import("../john_ehlers/swami_market_mode/swami_market_mode.zig");
+const swasw_mod = @import("../john_ehlers/swami_swing_wave/swami_swing_wave.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4507,6 +4508,46 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(swamam_mod.SwamiMarketMode, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swamam_mod.SwamiMarketMode) };
         },
+        .swami_swing_wave => blk: {
+            const keys = std.StaticStringMap(enum { minimum, maximum, delta, bar, quote, trade }).initComptime(.{
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "delta", .delta },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = swasw_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .delta => options.delta = getF64(obj, key, std.math.nan(f64)),
+                    else => {
+                        const number = switch (entry.value_ptr.*) {
+                            .integer => |number| number,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => options.min_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .maximum => options.max_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                            .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                            .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                            else => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = swasw_mod.SwamiSwingWave.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(swasw_mod.SwamiSwingWave, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swasw_mod.SwamiSwingWave) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5361,6 +5402,38 @@ test "SWAMAM factory applies defaults and validates overrides" {
         "{\"fraction\":0}",
         "{\"fraction\":-1}",
         "{\"fraction\":null}",
+        "{\"barComponent\":255}",
+        "{\"unknown\":0}",
+    }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));
+}
+
+test "SWASW factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.swami_swing_wave;
+    try testing.expectEqualStrings("swamiSwingWave", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("swamiSwingWave").?);
+    for ([_]struct { input: []const u8, expected: []const u8 }{
+        .{ .input = "{}", .expected = "swasw(8, 40, 0.1)" },
+        .{ .input = "{\"maxPeriod\":12,\"delta\":0.25,\"barComponent\":1}", .expected = "swasw(8, 12, 0.25, h)" },
+    }) |example| {
+        const result = try create(allocator, id, example.input);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try testing.expectEqual(id, metadata.identifier);
+        try testing.expectEqualStrings(example.expected, metadata.mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"minPeriod\":2}",
+        "{\"minPeriod\":true}",
+        "{\"maxPeriod\":7}",
+        "{\"maxPeriod\":9.5}",
+        "{\"maxPeriod\":null}",
+        "{\"delta\":0}",
+        "{\"delta\":1}",
+        "{\"delta\":1e-20}",
+        "{\"delta\":null}",
         "{\"barComponent\":255}",
         "{\"unknown\":0}",
     }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));

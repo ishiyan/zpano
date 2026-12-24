@@ -384,6 +384,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Swami Market Mode (SWAMAM). */
     SwamiMarketMode = 210,
 
+    /** Identifies Ehlers' Swami Swing Wave (SWASW). */
+    SwamiSwingWave = 211,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

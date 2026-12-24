@@ -98,5 +98,6 @@ pub mod swami_stochastic;
 pub mod swami_aroon;
 pub mod swami_convolution;
 pub mod swami_market_mode;
+pub mod swami_swing_wave;
 mod roofed_autocorrelation;
 mod roof_filter;

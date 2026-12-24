@@ -139,6 +139,7 @@ func TestIdentifierString(t *testing.T) {
 		{SwamiAroon, swamiAroon},
 		{SwamiConvolution, swamiConvolution},
 		{SwamiMarketMode, swamiMarketMode},
+		{SwamiSwingWave, swamiSwingWave},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -390,6 +391,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{SwamiAroon, true},
 		{SwamiConvolution, true},
 		{SwamiMarketMode, true},
+		{SwamiSwingWave, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -645,6 +647,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{SwamiAroon, dqs + swamiAroon + dqs, true},
 		{SwamiConvolution, dqs + swamiConvolution + dqs, true},
 		{SwamiMarketMode, dqs + swamiMarketMode + dqs, true},
+		{SwamiSwingWave, dqs + swamiSwingWave + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -913,6 +916,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{SwamiAroon, dqs + swamiAroon + dqs, true},
 		{SwamiConvolution, dqs + swamiConvolution + dqs, true},
 		{SwamiMarketMode, dqs + swamiMarketMode + dqs, true},
+		{SwamiSwingWave, dqs + swamiSwingWave + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

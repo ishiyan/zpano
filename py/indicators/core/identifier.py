@@ -410,6 +410,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Swami Market Mode (SWAMAM).
     SWAMI_MARKET_MODE = 210
 
+    # Ehlers' Swami Swing Wave (SWASW).
+    SWAMI_SWING_WAVE = 211
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

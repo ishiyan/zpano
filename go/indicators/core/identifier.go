@@ -395,10 +395,13 @@ const (
 	// SwamiMarketMode identifies Ehlers' Swami Market Mode (SWAMAM).
 	SwamiMarketMode Identifier = 211
 
+	// SwamiSwingWave identifies Ehlers' Swami Swing Wave (SWASW).
+	SwamiSwingWave Identifier = 212
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 72
+	OnBalanceVolume Identifier = iota - 73
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -449,7 +452,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 90
+	NewMovingAverage Identifier = iota - 91
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -700,7 +703,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 212
+	last Identifier = 213
 )
 
 const (
@@ -843,6 +846,7 @@ const (
 	swamiAroon       = "swamiAroon"
 	swamiConvolution = "swamiConvolution"
 	swamiMarketMode  = "swamiMarketMode"
+	swamiSwingWave   = "swamiSwingWave"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1218,6 +1222,8 @@ func (i Identifier) String() string {
 		return swamiConvolution
 	case SwamiMarketMode:
 		return swamiMarketMode
+	case SwamiSwingWave:
+		return swamiSwingWave
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1707,6 +1713,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = SwamiConvolution
 	case swamiMarketMode:
 		*i = SwamiMarketMode
+	case swamiSwingWave:
+		*i = SwamiSwingWave
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

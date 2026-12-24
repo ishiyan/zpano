@@ -225,6 +225,7 @@ import { SwamiStochastic } from '../john-ehlers/swami-stochastic/swami-stochasti
 import { SwamiAroon } from '../john-ehlers/swami-aroon/swami-aroon.js';
 import { SwamiConvolution } from '../john-ehlers/swami-convolution/swami-convolution.js';
 import { SwamiMarketMode } from '../john-ehlers/swami-market-mode/swami-market-mode.js';
+import { SwamiSwingWave } from '../john-ehlers/swami-swing-wave/swami-swing-wave.js';
 import { AdaptiveSuperSmoother } from '../john-ehlers/adaptive-super-smoother/adaptive-super-smoother.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
@@ -885,6 +886,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
             return new SwamiConvolution(p);
         case IndicatorIdentifier.SwamiMarketMode:
             return new SwamiMarketMode(p);
+
+        case IndicatorIdentifier.SwamiSwingWave:
+            return new SwamiSwingWave(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

@@ -2025,6 +2025,15 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         outputs: &[OutputDescriptor { kind: 1, shape: Heatmap, role: RegimeFlag, pane: Own }],
     },
 
+    Descriptor {
+        identifier: SwamiSwingWave,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[OutputDescriptor { kind: 1, shape: Heatmap, role: Oscillator, pane: Own }],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

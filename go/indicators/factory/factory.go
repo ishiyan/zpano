@@ -64,6 +64,7 @@ import (
 	"zpano/indicators/johnehlers/swamiaroon"
 	"zpano/indicators/johnehlers/swamiconvolution"
 	"zpano/indicators/johnehlers/swamimarketmode"
+	"zpano/indicators/johnehlers/swamiswingwave"
 	"zpano/indicators/johnehlers/adaptivesupersmoother"
 	"zpano/indicators/johnehlers/amdetector"
 	"zpano/indicators/johnehlers/autocorrelationheatmap"
@@ -1939,6 +1940,17 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return swamimarketmode.NewSwamiMarketMode(parameters)
+
+	case core.SwamiSwingWave:
+		parameters := swamiswingwave.DefaultParams()
+		allowed := map[string]struct{}{
+			"minPeriod": {}, "maxPeriod": {}, "delta": {},
+			"barComponent": {}, "quoteComponent": {}, "tradeComponent": {},
+		}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return swamiswingwave.NewSwamiSwingWave(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

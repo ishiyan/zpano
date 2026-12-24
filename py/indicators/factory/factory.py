@@ -3285,6 +3285,30 @@ def create_indicator(
             normalized[name] = value
         return SwamiMarketMode(SwamiMarketModeParams(**normalized))
 
+    if identifier == Identifier.SWAMI_SWING_WAVE:
+        from ..john_ehlers.swami_swing_wave import SwamiSwingWave, SwamiSwingWaveParams
+
+        if params is None:
+            return SwamiSwingWave()
+        if not isinstance(params, dict):
+            raise ValueError("SWASW parameters must be an object")
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "barComponent": "bar_component", "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(SwamiSwingWaveParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate SWASW parameter: {key!r}")
+            if value is None or (name.endswith("_component") and
+                                 (not isinstance(value, int) or isinstance(value, bool))):
+                raise ValueError(f"invalid SWASW parameter: {key!r}")
+            normalized[name] = value
+        return SwamiSwingWave(SwamiSwingWaveParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

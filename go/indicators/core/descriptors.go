@@ -930,6 +930,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	SwamiSwingWave: {
+		Identifier: SwamiSwingWave, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Heatmap, Role: Oscillator, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

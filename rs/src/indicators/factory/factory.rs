@@ -206,6 +206,7 @@ use crate::indicators::john_ehlers::swami_stochastic::{
 use crate::indicators::john_ehlers::swami_aroon::{SwamiAroon, SwamiAroonParams};
 use crate::indicators::john_ehlers::swami_convolution::{SwamiConvolution, SwamiConvolutionParams};
 use crate::indicators::john_ehlers::swami_market_mode::{SwamiMarketMode, SwamiMarketModeParams};
+use crate::indicators::john_ehlers::swami_swing_wave::{SwamiSwingWave, SwamiSwingWaveParams};
 use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
     AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
 };
@@ -4866,6 +4867,25 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(SwamiMarketMode::new(&options)?))
+        }
+        Identifier::SwamiSwingWave => {
+            let mut options = SwamiSwingWaveParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = value.as_f64()
+                        .ok_or_else(|| format!("SWASW parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number)?,
+                        "delta" => options.delta = number,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number)?),
+                        _ => return Err(format!("unknown SWASW parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(SwamiSwingWave::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
