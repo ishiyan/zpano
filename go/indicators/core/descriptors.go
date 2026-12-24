@@ -914,6 +914,14 @@ var descriptors = map[Identifier]Descriptor{
 		},
 	},
 
+	SwamiConvolution: {
+		Identifier: SwamiConvolution, Family: "John Ehlers",
+		Adaptivity: Static, InputRequirement: ScalarInput, VolumeUsage: NoVolume,
+		Outputs: []OutputDescriptor{
+			{Kind: 1 /* Value */, Shape: shape.Heatmap, Role: BoundedOscillator, Pane: Own},
+		},
+	},
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	OnBalanceVolume: {

@@ -21,13 +21,16 @@ def validate_real(value: object, name: str, minimum: float) -> float:
 class RoofFilter:
     """Two-pole high-pass followed by two-pole SuperSmoother (Book Equation 3-3)."""
 
-    def __init__(self, highpass_period: float, smoothing_period: float, *, swami: bool = False) -> None:
+    def __init__(
+        self, highpass_period: float, smoothing_period: float, *,
+        swami: bool = False, highpass_angle_multiplier: float = 1.0,
+    ) -> None:
         hp = validate_real(highpass_period, "highpass_period", 2.0 if swami else 5.0)
         lp = validate_real(smoothing_period, "smoothing_period", 2.0)
         if swami:
             if hp <= lp:
                 raise ValueError("highpass_period must exceed smoothing_period")
-            angle = SQRT_TWO * math.pi / hp
+            angle = highpass_angle_multiplier * SQRT_TWO * math.pi / hp
             if not 0.0 < angle < math.pi:
                 raise ValueError("high-pass angle must be strictly between zero and pi")
             tangent = math.tan(angle / 2.0)

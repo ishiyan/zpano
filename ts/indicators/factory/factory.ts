@@ -223,6 +223,7 @@ import { SwamiCommodityChannelIndex } from '../john-ehlers/swami-commodity-chann
 import { SwamiRelativeStrengthIndex } from '../john-ehlers/swami-relative-strength-index/swami-relative-strength-index.js';
 import { SwamiStochastic } from '../john-ehlers/swami-stochastic/swami-stochastic.js';
 import { SwamiAroon } from '../john-ehlers/swami-aroon/swami-aroon.js';
+import { SwamiConvolution } from '../john-ehlers/swami-convolution/swami-convolution.js';
 import { AdaptiveSuperSmoother } from '../john-ehlers/adaptive-super-smoother/adaptive-super-smoother.js';
 
 // ── joseph-granville ────────────────────────────────────────────────────────
@@ -878,6 +879,9 @@ export function createIndicator(identifier: IndicatorIdentifier, params?: Record
 
         case IndicatorIdentifier.SwamiAroon:
             return new SwamiAroon(p);
+
+        case IndicatorIdentifier.SwamiConvolution:
+            return new SwamiConvolution(p);
 
         // ── joseph-granville ────────────────────────────────────────────
 

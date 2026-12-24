@@ -44,12 +44,21 @@ func New(highpassPeriod, smoothingPeriod float64) (Filter, error) {
 
 // NewSwami uses the book's half-angle coefficients and admits stable negative poles.
 func NewSwami(highpassPeriod, smoothingPeriod float64) (Filter, error) {
+	return newSwami(highpassPeriod, smoothingPeriod, 1.0)
+}
+
+// NewSwamiConvolution uses Listing 13-1's doubled high-pass angle.
+func NewSwamiConvolution(highpassPeriod, smoothingPeriod float64) (Filter, error) {
+	return newSwami(highpassPeriod, smoothingPeriod, 2.0)
+}
+
+func newSwami(highpassPeriod, smoothingPeriod, highpassAngleMultiplier float64) (Filter, error) {
 	if !isFiniteFloat(highpassPeriod) || !isFiniteFloat(smoothingPeriod) ||
 		smoothingPeriod < 2.0 || highpassPeriod <= smoothingPeriod {
 		return Filter{}, errors.New("require finite highpassPeriod > smoothingPeriod >= 2")
 	}
 	squareRootTwo := math.Sqrt2
-	angle := squareRootTwo * math.Pi / highpassPeriod
+	angle := highpassAngleMultiplier * squareRootTwo * math.Pi / highpassPeriod
 	if !(angle > 0 && angle < math.Pi) {
 		return Filter{}, errors.New("high-pass angle must be strictly between zero and pi")
 	}

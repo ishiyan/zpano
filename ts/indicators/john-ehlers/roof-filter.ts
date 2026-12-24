@@ -24,7 +24,7 @@ export class RoofFilter {
     private f1 = 0.0;
     private f2 = 0.0;
 
-    public constructor(highpassPeriod: number, smoothingPeriod: number, swami = false) {
+    public constructor(highpassPeriod: number, smoothingPeriod: number, swami = false, highpassAngleMultiplier = 1.0) {
         const hp = validateRealAtLeast(highpassPeriod, 'highpassPeriod', swami ? 2.0 : 5.0);
         const lp = validateRealAtLeast(smoothingPeriod, 'smoothingPeriod', 2.0);
         let alpha: number;
@@ -32,7 +32,7 @@ export class RoofFilter {
             if (hp <= lp) {
                 throw new Error('highpassPeriod must exceed smoothingPeriod');
             }
-            const angle = SQRT_TWO * Math.PI / hp;
+            const angle = highpassAngleMultiplier * SQRT_TWO * Math.PI / hp;
             if (!(angle > 0 && angle < Math.PI)) {
                 throw new Error('high-pass angle must be strictly between zero and pi');
             }

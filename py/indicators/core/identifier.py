@@ -404,6 +404,9 @@ class Identifier(IntEnum):
     # Identifies Ehlers' Swami Aroon (SWAARO).
     SWAMI_AROON = 208
 
+    # Identifies Ehlers' Swami Convolution (SWACON).
+    SWAMI_CONVOLUTION = 209
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

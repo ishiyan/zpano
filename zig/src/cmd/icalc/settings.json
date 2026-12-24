@@ -211,5 +211,6 @@
   { "identifier": "swamiCommodityChannelIndex", "params": { "minPeriod": 12, "maxPeriod": 48, "alpha": 0.33 } },
   { "identifier": "swamiRelativeStrengthIndex", "params": { "variant": "roofed_2013", "minPeriod": 5, "maxPeriod": 48, "shortestCyclePeriod": 10, "longestCyclePeriod": 48 } },
   { "identifier": "swamiStochastic", "params": { "variant": "roofed_2013", "minPeriod": 5, "maxPeriod": 48, "shortestCyclePeriod": 10, "longestCyclePeriod": 48 } },
-  { "identifier": "swamiAroon", "params": { "minPeriod": 8, "maxPeriod": 48 } }
+  { "identifier": "swamiAroon", "params": { "minPeriod": 8, "maxPeriod": 48 } },
+  { "identifier": "swamiConvolution", "params": { "minPeriod": 3, "maxPeriod": 48, "shortestCyclePeriod": 40, "longestCyclePeriod": 80 } }
 ]

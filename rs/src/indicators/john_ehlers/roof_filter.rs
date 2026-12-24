@@ -35,6 +35,21 @@ impl RoofFilter {
     }
 
     pub(super) fn new_swami(highpass_period: f64, smoothing_period: f64) -> Result<Self, String> {
+        Self::new_swami_with_angle(highpass_period, smoothing_period, 1.0)
+    }
+
+    pub(super) fn new_swami_convolution(
+        highpass_period: f64,
+        smoothing_period: f64,
+    ) -> Result<Self, String> {
+        Self::new_swami_with_angle(highpass_period, smoothing_period, 2.0)
+    }
+
+    fn new_swami_with_angle(
+        highpass_period: f64,
+        smoothing_period: f64,
+        highpass_angle_multiplier: f64,
+    ) -> Result<Self, String> {
         if !highpass_period.is_finite()
             || !smoothing_period.is_finite()
             || smoothing_period < 2.0
@@ -42,7 +57,7 @@ impl RoofFilter {
         {
             return Err("require finite highpass_period > smoothing_period >= 2".into());
         }
-        let angle = SQRT_2 * PI / highpass_period;
+        let angle = highpass_angle_multiplier * SQRT_2 * PI / highpass_period;
         if !(angle > 0.0 && angle < PI) {
             return Err("high-pass angle must be strictly between zero and pi".into());
         }

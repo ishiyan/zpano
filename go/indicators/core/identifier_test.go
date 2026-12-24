@@ -137,6 +137,7 @@ func TestIdentifierString(t *testing.T) {
 		{SwamiRelativeStrengthIndex, swamiRelativeStrengthIndex},
 		{SwamiStochastic, swamiStochastic},
 		{SwamiAroon, swamiAroon},
+		{SwamiConvolution, swamiConvolution},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, onBalanceVolume},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -386,6 +387,7 @@ func TestIdentifierIsKnown(t *testing.T) {
 		{SwamiRelativeStrengthIndex, true},
 		{SwamiStochastic, true},
 		{SwamiAroon, true},
+		{SwamiConvolution, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -639,6 +641,7 @@ func TestIdentifierMarshalJSON(t *testing.T) {
 		{SwamiRelativeStrengthIndex, dqs + swamiRelativeStrengthIndex + dqs, true},
 		{SwamiStochastic, dqs + swamiStochastic + dqs, true},
 		{SwamiAroon, dqs + swamiAroon + dqs, true},
+		{SwamiConvolution, dqs + swamiConvolution + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────
@@ -905,6 +908,7 @@ func TestIdentifierUnmarshalJSON(t *testing.T) {
 		{SwamiRelativeStrengthIndex, dqs + swamiRelativeStrengthIndex + dqs, true},
 		{SwamiStochastic, dqs + swamiStochastic + dqs, true},
 		{SwamiAroon, dqs + swamiAroon + dqs, true},
+		{SwamiConvolution, dqs + swamiConvolution + dqs, true},
 		// ── joseph granville ───────────────────────────────────────────────────
 		{OnBalanceVolume, dqs + onBalanceVolume + dqs, true},
 		// ── larry williams ─────────────────────────────────────────────────────

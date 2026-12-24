@@ -2007,6 +2007,15 @@ pub static DESCRIPTORS: &[Descriptor] = &[
         outputs: &[OutputDescriptor { kind: 1, shape: Heatmap, role: RegimeFlag, pane: Own }],
     },
 
+    Descriptor {
+        identifier: SwamiConvolution,
+        family: "John Ehlers",
+        adaptivity: Static,
+        input_requirement: ScalarInput,
+        volume_usage: NoVolume,
+        outputs: &[OutputDescriptor { kind: 1, shape: Heatmap, role: BoundedOscillator, pane: Own }],
+    },
+
     // ── joseph granville ──────────────────────────────────────────────────────────
     Descriptor {
         identifier: OnBalanceVolume,

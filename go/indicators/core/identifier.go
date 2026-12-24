@@ -389,10 +389,13 @@ const (
 	// SwamiAroon identifies Ehlers' Swami Aroon (SWAARO).
 	SwamiAroon Identifier = 209
 
+	// SwamiConvolution identifies Ehlers' Swami Convolution (SWACON).
+	SwamiConvolution Identifier = 210
+
 	// ── joseph granville ───────────────────────────────────────────────────
 
 	// OnBalanceVolume identifies the Joseph Granville On-Balance Volume (OBV) indicator.
-	OnBalanceVolume Identifier = iota - 70
+	OnBalanceVolume Identifier = iota - 71
 
 	// ── larry williams ─────────────────────────────────────────────────────
 
@@ -443,7 +446,7 @@ const (
 	// ── manfred durschner ──────────────────────────────────────────────────
 
 	// NewMovingAverage identifies the New Moving Average (NMA) indicator by Dürschner.
-	NewMovingAverage Identifier = iota - 88
+	NewMovingAverage Identifier = iota - 89
 
 	// ── marc chaikin ───────────────────────────────────────────────────────
 
@@ -694,7 +697,7 @@ const (
 	// NonambiguousTrendFilter identifies the William Blau Nonambiguous Trend Filter (NTF) indicator.
 	NonambiguousTrendFilter
 
-	last Identifier = 210
+	last Identifier = 211
 )
 
 const (
@@ -833,8 +836,9 @@ const (
 	swamiCommodityChannelIndex                     = "swamiCommodityChannelIndex"
 	swamiRelativeStrengthIndex                     = "swamiRelativeStrengthIndex"
 
-	swamiStochastic = "swamiStochastic"
-	swamiAroon      = "swamiAroon"
+	swamiStochastic  = "swamiStochastic"
+	swamiAroon       = "swamiAroon"
+	swamiConvolution = "swamiConvolution"
 
 	// ── joseph granville ───────────────────────────────────────────────────
 	onBalanceVolume = "onBalanceVolume"
@@ -1206,6 +1210,8 @@ func (i Identifier) String() string {
 		return swamiStochastic
 	case SwamiAroon:
 		return swamiAroon
+	case SwamiConvolution:
+		return swamiConvolution
 	// ── joseph granville ───────────────────────────────────────────────────
 	case OnBalanceVolume:
 		return onBalanceVolume
@@ -1691,6 +1697,8 @@ func (i *Identifier) UnmarshalJSON(data []byte) error {
 		*i = SwamiStochastic
 	case swamiAroon:
 		*i = SwamiAroon
+	case swamiConvolution:
+		*i = SwamiConvolution
 	// ── joseph granville ───────────────────────────────────────────────────
 	case onBalanceVolume:
 		*i = OnBalanceVolume

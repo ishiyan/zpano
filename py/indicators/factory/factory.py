@@ -3235,6 +3235,31 @@ def create_indicator(
             normalized[name] = value
         return SwamiAroon(SwamiAroonParams(**normalized))
 
+    if identifier == Identifier.SWAMI_CONVOLUTION:
+        from ..john_ehlers.swami_convolution import SwamiConvolution, SwamiConvolutionParams
+
+        if params is None:
+            return SwamiConvolution()
+        if not isinstance(params, dict):
+            raise ValueError("SWACON parameters must be an object")
+        aliases = {
+            "minPeriod": "min_period", "maxPeriod": "max_period",
+            "shortestCyclePeriod": "shortest_cycle_period", "longestCyclePeriod": "longest_cycle_period",
+            "barComponent": "bar_component", "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(SwamiConvolutionParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate SWACON parameter: {key!r}")
+            if value is None or (name.endswith("_component") and
+                                 (not isinstance(value, int) or isinstance(value, bool))):
+                raise ValueError(f"invalid SWACON parameter: {key!r}")
+            normalized[name] = value
+        return SwamiConvolution(SwamiConvolutionParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

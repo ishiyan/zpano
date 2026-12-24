@@ -123,6 +123,7 @@ const swacci_mod = @import("../john_ehlers/swami_commodity_channel_index/swami_c
 const swarsi_mod = @import("../john_ehlers/swami_relative_strength_index/swami_relative_strength_index.zig");
 const swasto_mod = @import("../john_ehlers/swami_stochastic/swami_stochastic.zig");
 const swaaro_mod = @import("../john_ehlers/swami_aroon/swami_aroon.zig");
+const swacon_mod = @import("../john_ehlers/swami_convolution/swami_convolution.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4419,6 +4420,48 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const instance = swaaro_mod.SwamiAroon.init(params) catch return FactoryError.InvalidParams;
             break :blk createWithParams(swaaro_mod.SwamiAroon, allocator, instance);
         },
+        .swami_convolution => blk: {
+            const keys = std.StaticStringMap(enum { minimum, maximum, shortest, longest, bar, quote, trade }).initComptime(.{
+                .{ "minPeriod", .minimum },
+                .{ "maxPeriod", .maximum },
+                .{ "shortestCyclePeriod", .shortest },
+                .{ "longestCyclePeriod", .longest },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options = swacon_mod.defaultParams();
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const key = entry.key_ptr.*;
+                const kind = keys.get(key) orelse return FactoryError.InvalidParams;
+                switch (kind) {
+                    .shortest => options.shortest_cycle_period = getF64(obj, key, std.math.nan(f64)),
+                    .longest => options.longest_cycle_period = getF64(obj, key, std.math.nan(f64)),
+                    else => {
+                        const number = switch (entry.value_ptr.*) {
+                            .integer => |number| number,
+                            else => return FactoryError.InvalidParams,
+                        };
+                        switch (kind) {
+                            .minimum => options.min_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .maximum => options.max_period = std.math.cast(usize, number) orelse return FactoryError.InvalidParams,
+                            .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                            .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                            .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                            else => unreachable,
+                        }
+                    },
+                }
+            }
+            var instance = swacon_mod.SwamiConvolution.init(allocator, options) catch |err| switch (err) {
+                error.OutOfMemory => return FactoryError.OutOfMemory,
+                else => return FactoryError.InvalidParams,
+            };
+            errdefer instance.deinit();
+            const ptr = heapAlloc(swacon_mod.SwamiConvolution, allocator, instance) catch return FactoryError.OutOfMemory;
+            break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swacon_mod.SwamiConvolution) };
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5212,6 +5255,36 @@ fn createWithAllocParams(
     const ind = T.init(allocator, params) catch return FactoryError.IndicatorInitFailed;
     const ptr = heapAlloc(T, allocator, ind) catch return FactoryError.OutOfMemory;
     return .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(T) };
+}
+
+test "SWACON factory applies defaults and validates overrides" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.swami_convolution;
+    try testing.expectEqualStrings("swamiConvolution", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr("swamiConvolution").?);
+    const defaults = try create(allocator, id, "{}");
+    defer defaults.deinit(allocator);
+    var metadata: metadata_mod.Metadata = undefined;
+    defaults.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("swacon(3, 48, 40, 80)", metadata.mnemonic);
+    const configured = try create(allocator, id, "{\"maxPeriod\":3,\"shortestCyclePeriod\":10.5}");
+    defer configured.deinit(allocator);
+    configured.indicator.metadata(&metadata);
+    try testing.expectEqualStrings("swacon(3, 3, 10.5, 80)", metadata.mnemonic);
+    for ([_][]const u8{
+        "{\"minPeriod\":2}",
+        "{\"minPeriod\":true}",
+        "{\"maxPeriod\":3.5}",
+        "{\"maxPeriod\":null}",
+        "{\"minPeriod\":5,\"maxPeriod\":3}",
+        "{\"shortestCyclePeriod\":1}",
+        "{\"longestCyclePeriod\":40}",
+        "{\"shortestCyclePeriod\":2,\"longestCyclePeriod\":2.5}",
+        "{\"longestCyclePeriod\":1e300}",
+        "{\"barComponent\":255}",
+        "{\"unknown\":0}",
+    }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));
 }
 
 test "RSIH factory applies defaults and validates overrides" {

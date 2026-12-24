@@ -36,6 +36,14 @@ pub const RoofFilter = struct {
     }
 
     pub fn initSwami(highpass_period: f64, smoothing_period: f64) Error!RoofFilter {
+        return initSwamiWithAngle(highpass_period, smoothing_period, 1.0);
+    }
+
+    pub fn initSwamiConvolution(highpass_period: f64, smoothing_period: f64) Error!RoofFilter {
+        return initSwamiWithAngle(highpass_period, smoothing_period, 2.0);
+    }
+
+    fn initSwamiWithAngle(highpass_period: f64, smoothing_period: f64, highpass_angle_multiplier: f64) Error!RoofFilter {
         @setFloatMode(.strict);
         if (!math.isFinite(smoothing_period) or smoothing_period < 2) {
             return error.InvalidSmoothingPeriod;
@@ -43,7 +51,7 @@ pub const RoofFilter = struct {
         if (!math.isFinite(highpass_period) or highpass_period <= smoothing_period) {
             return error.InvalidHighpassPeriod;
         }
-        const angle = sqrt_two * math.pi / highpass_period;
+        const angle = highpass_angle_multiplier * sqrt_two * math.pi / highpass_period;
         if (!(angle > 0 and angle < math.pi)) return error.UnstableFilterCoefficients;
         const tangent = @tan(angle / 2);
         return initWithAlpha(2 * tangent / (1 + tangent), smoothing_period, true);

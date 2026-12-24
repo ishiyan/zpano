@@ -204,6 +204,7 @@ use crate::indicators::john_ehlers::swami_stochastic::{
     SwamiStochastic, SwamiStochasticParams, SwamiStochasticVariant,
 };
 use crate::indicators::john_ehlers::swami_aroon::{SwamiAroon, SwamiAroonParams};
+use crate::indicators::john_ehlers::swami_convolution::{SwamiConvolution, SwamiConvolutionParams};
 use crate::indicators::john_ehlers::adaptive_band_pass_indicator::{
     AdaptiveBandPassIndicator, AdaptiveBandPassIndicatorParams,
 };
@@ -4823,6 +4824,26 @@ pub fn create_indicator(
                 }
             }
             Ok(Box::new(SwamiAroon::new(&options)?))
+        }
+        Identifier::SwamiConvolution => {
+            let mut options = SwamiConvolutionParams::default();
+            if !matches!(params, JsonValue::Null) {
+                for (key, value) in params.as_object().ok_or("params must be a JSON object")? {
+                    let number = value.as_f64()
+                        .ok_or_else(|| format!("SWACON parameter {key} must be numeric"))?;
+                    match key.as_str() {
+                        "minPeriod" => options.min_period = lvt_usize(number)?,
+                        "maxPeriod" => options.max_period = lvt_usize(number)?,
+                        "shortestCyclePeriod" => options.shortest_cycle_period = number,
+                        "longestCyclePeriod" => options.longest_cycle_period = number,
+                        "barComponent" => options.bar_component = Some(lvt_bar_component(number)?),
+                        "quoteComponent" => options.quote_component = Some(lvt_quote_component(number)?),
+                        "tradeComponent" => options.trade_component = Some(lvt_trade_component(number)?),
+                        _ => return Err(format!("unknown SWACON parameter: {key}")),
+                    }
+                }
+            }
+            Ok(Box::new(SwamiConvolution::new(&options)?))
         }
         // ── joseph granville ─────────────────────────────────────────────
         Identifier::OnBalanceVolume => {
