@@ -178,6 +178,7 @@ _IDENTIFIER_MAP: dict[str, Identifier] = {
     'swamiConvolution': Identifier.SWAMI_CONVOLUTION,
     'swamiMarketMode': Identifier.SWAMI_MARKET_MODE,
     'swamiSwingWave': Identifier.SWAMI_SWING_WAVE,
+    'reverseEma': Identifier.REVERSE_EMA,
     'jurikRelativeTrendStrengthIndex': Identifier.JURIK_RELATIVE_TREND_STRENGTH_INDEX,
     'jurikCompositeFractalBehaviorIndex': Identifier.JURIK_COMPOSITE_FRACTAL_BEHAVIOR_INDEX,
     'jurikZeroLagVelocity': Identifier.JURIK_ZERO_LAG_VELOCITY,

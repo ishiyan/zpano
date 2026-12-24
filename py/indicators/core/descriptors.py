@@ -550,6 +550,10 @@ _descriptors: dict[Id, Descriptor] = {
         Id.SWAMI_SWING_WAVE, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
         [_o(0, S.HEATMAP, R.OSCILLATOR, P.OWN)]),
 
+    Id.REVERSE_EMA: _d(
+        Id.REVERSE_EMA, "John Ehlers", A.STATIC, I.SCALAR_INPUT, V.NO_VOLUME,
+        [_o(0, S.SCALAR, R.OSCILLATOR, P.OWN)]),
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     Id.ON_BALANCE_VOLUME: _d(

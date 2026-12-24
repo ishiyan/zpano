@@ -311,6 +311,8 @@ pub enum Identifier {
 
     /// Ehlers' Swami Swing Wave (SWASW).
     SwamiSwingWave = 211,
+    /// Identifies Ehlers' Reverse EMA (REEMA).
+    ReverseEma = 212,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -667,6 +669,7 @@ impl Identifier {
             Self::SwamiConvolution => "swamiConvolution",
             Self::SwamiMarketMode => "swamiMarketMode",
             Self::SwamiSwingWave => "swamiSwingWave",
+            Self::ReverseEma => "reverseEma",
             Self::OnBalanceVolume => "onBalanceVolume",
             Self::UltimateOscillator => "ultimateOscillator",
             Self::WilliamsPercentR => "williamsPercentR",
@@ -896,6 +899,7 @@ impl Identifier {
             "swamiConvolution" => Some(Self::SwamiConvolution),
             "swamiMarketMode" => Some(Self::SwamiMarketMode),
             "swamiSwingWave" => Some(Self::SwamiSwingWave),
+            "reverseEma" => Some(Self::ReverseEma),
             "onBalanceVolume" => Some(Self::OnBalanceVolume),
             "ultimateOscillator" => Some(Self::UltimateOscillator),
             "williamsPercentR" => Some(Self::WilliamsPercentR),

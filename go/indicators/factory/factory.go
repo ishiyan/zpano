@@ -126,6 +126,7 @@ import (
 	"zpano/indicators/johnehlers/recursivemedianfilter"
 	"zpano/indicators/johnehlers/reflex"
 	"zpano/indicators/johnehlers/relativevigorindex"
+	"zpano/indicators/johnehlers/reverseema"
 	"zpano/indicators/johnehlers/reversionindex"
 	"zpano/indicators/johnehlers/rocketrsi"
 	"zpano/indicators/johnehlers/roofedautocorrelationheatmap"
@@ -1951,6 +1952,14 @@ func New(identifier core.Identifier, params string) (core.Indicator, error) {
 			return nil, err
 		}
 		return swamiswingwave.NewSwamiSwingWave(parameters)
+
+	case core.ReverseEma:
+		parameters := reverseema.DefaultParams()
+		allowed := map[string]struct{}{"alpha": {}, "barComponent": {}, "quoteComponent": {}, "tradeComponent": {}}
+		if err := unmarshalStrictAllowed(b, parameters, allowed); err != nil {
+			return nil, err
+		}
+		return reverseema.NewReverseEma(parameters)
 
 	// ── joseph granville ──────────────────────────────────────────────────
 

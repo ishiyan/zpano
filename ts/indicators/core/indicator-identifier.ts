@@ -387,6 +387,9 @@ export enum IndicatorIdentifier {
     /** Identifies Ehlers' Swami Swing Wave (SWASW). */
     SwamiSwingWave = 211,
 
+    /** Identifies Ehlers' Reverse EMA (REEMA). */
+    ReverseEma = 212,
+
     // ── joseph granville ───────────────────────────────────────────────────
 
     /** Identifies Joseph Granville's __On-Balance Volume__ (OBV) indicator. */

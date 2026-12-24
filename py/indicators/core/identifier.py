@@ -413,6 +413,9 @@ class Identifier(IntEnum):
     # Ehlers' Swami Swing Wave (SWASW).
     SWAMI_SWING_WAVE = 211
 
+    # Identifies Ehlers' Reverse EMA (REEMA).
+    REVERSE_EMA = 212
+
     # ── joseph granville ───────────────────────────────────────────────────
 
     # Identifies the Joseph Granville On-Balance Volume (OBV) indicator.

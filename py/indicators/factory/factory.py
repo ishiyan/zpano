@@ -3309,6 +3309,29 @@ def create_indicator(
             normalized[name] = value
         return SwamiSwingWave(SwamiSwingWaveParams(**normalized))
 
+    if identifier == Identifier.REVERSE_EMA:
+        from ..john_ehlers.reverse_ema import ReverseEma, ReverseEmaParams
+
+        if params is None:
+            return ReverseEma.create_default()
+        if not isinstance(params, dict):
+            raise ValueError("REEMA parameters must be an object")
+        aliases = {
+            "barComponent": "bar_component", "quoteComponent": "quote_component",
+            "tradeComponent": "trade_component",
+        }
+        names = {field.name for field in dataclass_fields(ReverseEmaParams)}
+        normalized = {}
+        for key, value in params.items():
+            name = aliases.get(key, key)
+            if name not in names or name in normalized:
+                raise ValueError(f"unknown or duplicate REEMA parameter: {key!r}")
+            if value is None or (name.endswith("_component") and
+                                 (not isinstance(value, int) or isinstance(value, bool))):
+                raise ValueError(f"invalid REEMA parameter: {key!r}")
+            normalized[name] = value
+        return ReverseEma.create(ReverseEmaParams(**normalized))
+
     # ── joseph granville ──────────────────────────────────────────────────
 
     if identifier == Identifier.ON_BALANCE_VOLUME:

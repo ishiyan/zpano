@@ -214,5 +214,6 @@
   { "identifier": "swamiAroon", "params": { "minPeriod": 8, "maxPeriod": 48 } },
   { "identifier": "swamiConvolution", "params": { "minPeriod": 3, "maxPeriod": 48, "shortestCyclePeriod": 40, "longestCyclePeriod": 80 } },
   { "identifier": "swamiMarketMode", "params": { "minPeriod": 4, "maxPeriod": 48, "delta": 0.25, "fraction": 0.25, "peakAverageLength": 50 } },
-  { "identifier": "swamiSwingWave", "params": { "minPeriod": 8, "maxPeriod": 40, "delta": 0.1 } }
+  { "identifier": "swamiSwingWave", "params": { "minPeriod": 8, "maxPeriod": 40, "delta": 0.1 } },
+  { "identifier": "reverseEma", "params": { "alpha": 0.1 } }
 ]

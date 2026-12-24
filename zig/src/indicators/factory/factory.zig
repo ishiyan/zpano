@@ -126,6 +126,7 @@ const swaaro_mod = @import("../john_ehlers/swami_aroon/swami_aroon.zig");
 const swacon_mod = @import("../john_ehlers/swami_convolution/swami_convolution.zig");
 const swamam_mod = @import("../john_ehlers/swami_market_mode/swami_market_mode.zig");
 const swasw_mod = @import("../john_ehlers/swami_swing_wave/swami_swing_wave.zig");
+const reema_mod = @import("../john_ehlers/reverse_ema/reverse_ema.zig");
 const adaptive_super_smoother = @import("../john_ehlers/adaptive_super_smoother/adaptive_super_smoother.zig");
 const ulsm_mod = @import("../john_ehlers/ultimate_smoother/ultimate_smoother.zig");
 const ehlers_ulosc_mod = @import("../john_ehlers/ultimate_oscillator/ultimate_oscillator.zig");
@@ -4548,6 +4549,35 @@ pub fn create(allocator: std.mem.Allocator, id: Identifier, params_json: []const
             const ptr = heapAlloc(swasw_mod.SwamiSwingWave, allocator, instance) catch return FactoryError.OutOfMemory;
             break :blk .{ .indicator = ptr.indicator(), .ctx = ptr, .deinit_fn = DeinitFn(swasw_mod.SwamiSwingWave) };
         },
+        .reverse_ema => blk: {
+            const keys = std.StaticStringMap(enum { alpha, bar, quote, trade }).initComptime(.{
+                .{ "alpha", .alpha },
+                .{ "barComponent", .bar },
+                .{ "quoteComponent", .quote },
+                .{ "tradeComponent", .trade },
+            });
+            var options: reema_mod.ReverseEmaParams = .{};
+            var iterator = obj.iterator();
+            while (iterator.next()) |entry| {
+                const kind = keys.get(entry.key_ptr.*) orelse return FactoryError.InvalidParams;
+                if (kind == .alpha) {
+                    options.alpha = getF64(obj, "alpha", std.math.nan(f64));
+                    continue;
+                }
+                const number = switch (entry.value_ptr.*) {
+                    .integer => |number| number,
+                    else => return FactoryError.InvalidParams,
+                };
+                switch (kind) {
+                    .bar => options.bar_component = std.enums.fromInt(bar_component.BarComponent, number) orelse return FactoryError.InvalidParams,
+                    .quote => options.quote_component = std.enums.fromInt(quote_component.QuoteComponent, number) orelse return FactoryError.InvalidParams,
+                    .trade => options.trade_component = std.enums.fromInt(trade_component.TradeComponent, number) orelse return FactoryError.InvalidParams,
+                    .alpha => unreachable,
+                }
+            }
+            const instance = reema_mod.ReverseEma.init(options) catch return FactoryError.InvalidParams;
+            break :blk createWithParams(reema_mod.ReverseEma, allocator, instance);
+        },
         // ── joseph granville ─────────────────────────────────────────────
 
         .on_balance_volume => createWithParams(obv_mod.OnBalanceVolume, allocator, obv_mod.OnBalanceVolume.init(.{})),
@@ -5875,6 +5905,28 @@ fn createWithParams(
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 const metadata_mod = @import("../core/metadata.zig");
+
+test "reverse ema factory defaults overrides and invalid parameters" {
+    const testing = std.testing;
+    const allocator = testing.allocator;
+    const id = Identifier.reverse_ema;
+    try testing.expectEqualStrings("reverseEma", id.asStr());
+    try testing.expectEqual(id, Identifier.fromStr(id.asStr()).?);
+    for ([_]struct { params: []const u8, mnemonic: []const u8 }{
+        .{ .params = "{}", .mnemonic = "reema(0.1)" },
+        .{ .params = "{\"alpha\":0.5,\"barComponent\":0}", .mnemonic = "reema(0.5, o)" },
+    }) |example| {
+        const result = try create(allocator, id, example.params);
+        defer result.deinit(allocator);
+        var metadata: metadata_mod.Metadata = undefined;
+        result.indicator.metadata(&metadata);
+        try testing.expectEqual(id, metadata.identifier);
+        try testing.expectEqualStrings(example.mnemonic, metadata.mnemonic);
+    }
+    for ([_][]const u8{
+        "{\"alpha\":0}", "{\"alpha\":null}", "{\"alpha\":\"0.1\"}", "{\"barComponent\":99}",
+    }) |invalid| try testing.expectError(error.InvalidParams, create(allocator, id, invalid));
+}
 
 test "SwissArmyKnife factory defaults, overrides, and invalid parameters" {
     const testing = std.testing;

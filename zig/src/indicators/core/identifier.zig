@@ -285,6 +285,8 @@ pub const Identifier = enum(u8) {
 
     /// Ehlers' Swami Swing Wave (SWASW).
     swami_swing_wave = 211,
+    /// Identifies Ehlers' Reverse EMA (REEMA).
+    reverse_ema = 212,
 
     // ── joseph granville ───────────────────────────────────────────────────
     /// Identifies the Joseph Granville On-Balance Volume (OBV) indicator.
@@ -653,6 +655,7 @@ pub const Identifier = enum(u8) {
             .swami_convolution => "swamiConvolution",
             .swami_market_mode => "swamiMarketMode",
             .swami_swing_wave => "swamiSwingWave",
+            .reverse_ema => "reverseEma",
 
             // ── joseph granville ───────────────────────────────────────────────────
             .on_balance_volume => "onBalanceVolume",
@@ -918,6 +921,7 @@ pub const Identifier = enum(u8) {
             .{ "swamiConvolution", Identifier.swami_convolution },
             .{ "swamiMarketMode", Identifier.swami_market_mode },
             .{ "swamiSwingWave", Identifier.swami_swing_wave },
+            .{ "reverseEma", Identifier.reverse_ema },
 
             // ── joseph granville ───────────────────────────────────────────────────
             .{ "onBalanceVolume", Identifier.on_balance_volume },
