@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draggable Heatmap Palette Editor</title>
+
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --bg2: #f5f5f5;
+    --border: #ddd;
+    --axis: #666;
+    --btn-bg: #e8e8e8;
+    --btn-hover: #d0d0d0;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1e1e1e;
+    --fg: #e0e0e0;
+    --bg2: #2a2a2a;
+    --border: #444;
+    --axis: #aaa;
+    --btn-bg: #3a3a3a;
+    --btn-hover: #4a4a4a;
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 20px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  h1 { margin: 0; }
+
+  .control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  select,
+  button {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--btn-bg);
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  select { padding: 4px 10px; }
+
+  button:hover { background: var(--btn-hover); }
+
+  .hint {
+    color: var(--axis);
+    margin-top: 0;
+  }
+
+  .editor {
+    position: relative;
+    margin: 42px 0 70px;
+  }
+
+  .track,
+  .gradient {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    box-sizing: border-box;
+  }
+
+  .track {
+    background: var(--bg2);
+    height: 34px;
+    position: relative;
+    touch-action: none;
+  }
+
+  .gradient {
+    height: 90px;
+    margin-top: 18px;
+  }
+
+  .stop {
+    position: absolute;
+    top: -9px;
+    width: 22px;
+    height: 52px;
+    transform: translateX(-50%);
+    border: 2px solid var(--bg);
+    outline: 1px solid var(--axis);
+    border-radius: 4px;
+    cursor: ew-resize;
+    touch-action: none;
+    box-sizing: border-box;
+  }
+
+  .stop-label {
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 11px monospace;
+    white-space: nowrap;
+  }
+
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(var(--stop-count, 5), minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .color-control {
+    display: grid;
+    gap: 6px;
+  }
+
+  input,
+  textarea {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg2);
+    color: var(--fg);
+  }
+
+  input[type="color"] {
+    width: 100%;
+    height: 48px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px;
+    font-family: monospace;
+  }
+
+  .samples {
+    display: grid;
+    grid-template-columns: repeat(var(--sample-count, 21), minmax(0, 1fr));
+    height: 52px;
+    margin-top: 28px;
+  }
+
+  .sample {
+    position: relative;
+  }
+
+  .sample span {
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 10px monospace;
+    white-space: nowrap;
+  }
+
+  textarea {
+    width: 100%;
+    height: 180px;
+    margin-top: 70px;
+    box-sizing: border-box;
+    padding: 10px;
+    font: 13px monospace;
+  }
+
+  button {
+    margin-top: 12px;
+    padding: 9px 14px;
+  }
+
+  .favorites {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .favorite-gradient { margin-bottom: 32px; }
+
+  .favorite-gradient .samples { margin-top: 0; }
+
+  .favorite-gradient button { margin-top: 32px; }
+
+  @media (max-width: 700px) {
+    .colors {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+<header class="header">
+  <h1>Draggable Heatmap Palette Editor</h1>
+  <div class="control">
+    <label for="theme-select">Theme</label>
+    <select id="theme-select">
+      <option value="light">Light</option>
+      <option value="dark" selected>Dark</option>
+    </select>
+  </div>
+</header>
+<p class="hint">
+  Change the colors, then drag the stops horizontally to control how much
+  space each transition occupies.
+</p>
+
+<div class="controls">
+  <div class="control">
+    <label for="sample-count-select">Generated colors</label>
+    <select id="sample-count-select">
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10">10</option>
+      <option value="11">11</option>
+      <option value="12">12</option>
+      <option value="13">13</option>
+      <option value="14">14</option>
+      <option value="15">15</option>
+      <option value="16">16</option>
+      <option value="17">17</option>
+      <option value="18">18</option>
+      <option value="19">19</option>
+      <option value="20">20</option>
+      <option value="21" selected>21</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="stop-count-select">Color stops</label>
+    <select id="stop-count-select">
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" selected>5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+    </select>
+  </div>
+</div>
+
+<div class="editor">
+  <div id="track" class="track"></div>
+  <div id="gradient" class="gradient"></div>
+</div>
+
+<div id="colors" class="colors"></div>
+
+<div id="samples" class="samples"></div>
+
+<textarea id="output" readonly></textarea>
+<br>
+<button id="copy">Copy colors</button>
+
+<section class="favorites" aria-labelledby="favorites-heading">
+  <h2 id="favorites-heading">Favorite gradients</h2>
+  <div id="favorites"></div>
+</section>
+
+<script>
+const themeSelect = document.querySelector("#theme-select");
+themeSelect.value = new URLSearchParams(window.location.search).get("theme") === "light"
+  ? "light"
+  : "dark";
+
+const applyTheme = () => {
+  if (themeSelect.value === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+};
+
+themeSelect.addEventListener("change", applyTheme);
+applyTheme();
+
+const stops = [
+  { color: "#030712", position: 0.00 },
+  { color: "#0B3F78", position: 0.25 },
+  { color: "#3F5FC4", position: 0.50 },
+  { color: "#8B4FBD", position: 0.72 },
+  { color: "#F7F9FF", position: 1.00 }
+];
+
+// Edit this collection by hand to add or remove favorite gradients.
+const favoriteGradients = [
+  ["#120006", "#3d0012", "#72001d", "#a9002b", "#d4003d", "#f0004f", "#ff5270", "#fbe4cf"],
+];
+
+const track = document.querySelector("#track");
+const gradient = document.querySelector("#gradient");
+const colorsPanel = document.querySelector("#colors");
+const samples = document.querySelector("#samples");
+const output = document.querySelector("#output");
+const sampleCountSelect = document.querySelector("#sample-count-select");
+const stopCountSelect = document.querySelector("#stop-count-select");
+const favoritesPanel = document.querySelector("#favorites");
+
+function hexToRgb(hex) {
+  hex = hex.replace("#", "");
+  return {
+    r: parseInt(hex.slice(0, 2), 16),
+    g: parseInt(hex.slice(2, 4), 16),
+    b: parseInt(hex.slice(4, 6), 16)
+  };
+}
+
+function rgbToHex(rgb) {
+  return "#" + [rgb.r, rgb.g, rgb.b]
+    .map(v => Math.round(v).toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase();
+}
+
+function interpolate(a, b, t) {
+  return {
+    r: a.r + (b.r - a.r) * t,
+    g: a.g + (b.g - a.g) * t,
+    b: a.b + (b.b - a.b) * t
+  };
+}
+
+function colorAt(value) {
+  if (value <= stops[0].position) {
+    return stops[0].color;
+  }
+  if (value >= stops[stops.length - 1].position) {
+    return stops[stops.length - 1].color;
+  }
+
+  let left = stops[0];
+  let right = stops[stops.length - 1];
+
+  for (let i = 0; i < stops.length - 1; i++) {
+    if (value >= stops[i].position &&
+        value <= stops[i + 1].position) {
+      left = stops[i];
+      right = stops[i + 1];
+      break;
+    }
+  }
+
+  const span = right.position - left.position;
+  const t = span === 0
+    ? 0
+    : (value - left.position) / span;
+
+  return rgbToHex(
+    interpolate(hexToRgb(left.color), hexToRgb(right.color), t)
+  );
+}
+
+let stopElements = [];
+
+const createStopControls = () => {
+  track.replaceChildren();
+  colorsPanel.replaceChildren();
+  colorsPanel.style.setProperty("--stop-count", stops.length);
+  stopElements = stops.map((stop, index) => {
+    const handle = document.createElement("div");
+    handle.className = "stop";
+    handle.title = "Drag to reposition";
+
+    const label = document.createElement("div");
+    label.className = "stop-label";
+    handle.appendChild(label);
+
+    handle.addEventListener("pointerdown", event => {
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+
+      const move = moveEvent => {
+        const rect = track.getBoundingClientRect();
+        const position = (moveEvent.clientX - rect.left) / rect.width;
+
+        const minimum =
+          index === 0 ? 0 : stops[index - 1].position + 0.01;
+
+        const maximum =
+          index === stops.length - 1
+            ? 1
+            : stops[index + 1].position - 0.01;
+
+        stop.position = Math.max(minimum, Math.min(maximum, position));
+        render();
+      };
+
+      const end = () => {
+        handle.removeEventListener("pointermove", move);
+        handle.removeEventListener("pointerup", end);
+        handle.removeEventListener("pointercancel", end);
+        handle.removeEventListener("lostpointercapture", end);
+        if (handle.hasPointerCapture(event.pointerId)) {
+          handle.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", end);
+      handle.addEventListener("pointercancel", end);
+      handle.addEventListener("lostpointercapture", end);
+    });
+
+    track.appendChild(handle);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "color-control";
+
+    wrapper.innerHTML = `
+      <label>Color ${index + 1}</label>
+      <input class="picker" type="color" value="${stop.color}">
+      <input class="hex" type="text" value="${stop.color}">
+    `;
+
+    const picker = wrapper.querySelector(".picker");
+    const hex = wrapper.querySelector(".hex");
+
+    picker.addEventListener("input", () => {
+      stop.color = picker.value.toUpperCase();
+      hex.value = stop.color;
+      render();
+    });
+
+    hex.addEventListener("input", () => {
+      if (/^#[0-9a-fA-F]{6}$/.test(hex.value)) {
+        stop.color = hex.value.toUpperCase();
+        picker.value = stop.color;
+        render();
+      }
+    });
+
+    colorsPanel.appendChild(wrapper);
+
+    return { handle, label };
+  });
+};
+
+const formatColors = palette => palette.map(color => JSON.stringify(color)).join(", ");
+
+const renderSamples = (container, palette) => {
+  container.replaceChildren();
+  container.style.setProperty("--sample-count", palette.length);
+
+  const labelCount = Math.min(5, Math.max(2, Math.ceil(palette.length / 2)));
+  const labelIndices = new Set(
+    Array.from({ length: labelCount }, (_, index) =>
+      Math.round(index * (palette.length - 1) / (labelCount - 1))
+    )
+  );
+
+  palette.forEach((color, index) => {
+    const sample = document.createElement("div");
+    sample.className = "sample";
+    sample.style.background = color;
+
+    if (labelIndices.has(index)) {
+      const label = document.createElement("span");
+      label.textContent = color;
+      sample.appendChild(label);
+    }
+
+    container.appendChild(sample);
+  });
+};
+
+function render() {
+  // Keep handles attached so pointer capture survives each drag update.
+  stopElements.forEach(({ handle, label }, index) => {
+    const stop = stops[index];
+    handle.style.left = `${stop.position * 100}%`;
+    handle.style.background = stop.color;
+    label.textContent = `${Math.round(stop.position * 100)}%`;
+  });
+
+  gradient.style.background =
+    `linear-gradient(to right, ${
+      stops.map(stop => `${stop.color} ${stop.position * 100}%`).join(", ")
+    })`;
+
+  const count = Number(sampleCountSelect.value);
+  const generated = Array.from({ length: count }, (_, index) => colorAt(index / (count - 1)));
+  renderSamples(samples, generated);
+  output.value = formatColors(generated);
+}
+
+sampleCountSelect.addEventListener("change", render);
+
+stopCountSelect.addEventListener("change", () => {
+  const count = Number(stopCountSelect.value);
+  const nextStops = Array.from({ length: count }, (_, index) => {
+    const position = index / (count - 1);
+    return { color: colorAt(position), position };
+  });
+  stops.splice(0, stops.length, ...nextStops);
+  createStopControls();
+  render();
+});
+
+document.querySelector("#copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(output.value);
+});
+
+favoriteGradients.forEach(palette => {
+  const favorite = document.createElement("article");
+  favorite.className = "favorite-gradient";
+
+  const swatches = document.createElement("div");
+  swatches.className = "samples";
+  renderSamples(swatches, palette);
+  favorite.appendChild(swatches);
+
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = "Copy colors";
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(formatColors(palette));
+  });
+  favorite.appendChild(copy);
+  favoritesPanel.appendChild(favorite);
+});
+
+createStopControls();
+render();
+</script>
+</body>
+</html>

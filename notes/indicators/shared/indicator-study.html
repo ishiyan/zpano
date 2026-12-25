@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator Study</title>
+<!--script src="https://d3js.org/d3.v7.min.js"></script-->
+<script src="./d3/d3.v7.min.js"></script>
+<script src="./d3/d3-primitives.js"></script>
+<style>
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+/* ── Theme tokens ──────────────────────────────────────────────── */
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --bg2: #f5f5f5; --border: #ddd;
+  --candle-up-fill: #ffffff; --candle-up-stroke: #26a69a;
+  --candle-down-fill: #ef5350; --candle-down-stroke: #ef5350;
+  --volume-up: rgba(38,166,154,0.25); --volume-down: rgba(239,83,80,0.25);
+  --volume-neutral: rgba(100,100,100,0.25);
+  --quote-ask-fill: rgba(239,83,80,0.35); --quote-bid-fill: rgba(38,166,154,0.35);
+  --area-fill: rgba(0,0,0,0.06); --nav-line: #999; --axis: #666;
+  --line-stroke: #1976d2; --point-fill: #1976d2; --point-radius: 2.5;
+  --quotebar-stroke: #7b1fa2; --quotebar-width: 1.5;
+  --quote-ask-fill: rgba(239,83,80,0.35); --quote-bid-fill: rgba(38,166,154,0.35);
+  --crosshair: #999; --selection: rgba(0,0,0,0.25);
+  --annotation-bg: #1a1a1a; --annotation-fg: #ffffff;
+  --btn-bg: #e8e8e8; --btn-hover: #d0d0d0;
+}
+[data-theme="dark"] {
+  --bg: #1e1e1e; --fg: #e0e0e0; --bg2: #2a2a2a; --border: #444;
+  --candle-up-fill: #1e1e1e; --candle-up-stroke: #26a69a;
+  --candle-down-fill: #ef5350; --candle-down-stroke: #ef5350;
+  --volume-up: rgba(38,166,154,0.3); --volume-down: rgba(239,83,80,0.3);
+  --volume-neutral: rgba(150,150,150,0.3);
+  --quote-ask-fill: rgba(239,83,80,0.4); --quote-bid-fill: rgba(38,166,154,0.4);
+  --area-fill: rgba(255,255,255,0.06); --nav-line: #888; --axis: #aaa;
+  --line-stroke: #4fc3f7; --point-fill: #4fc3f7; --point-radius: 2.5;
+  --quotebar-stroke: #ce93d8; --quotebar-width: 1.5;
+  --quote-ask-fill: rgba(239,83,80,0.4); --quote-bid-fill: rgba(38,166,154,0.4);
+  --crosshair: #888; --selection: rgba(255,255,255,0.25);
+  --annotation-bg: #e0e0e0; --annotation-fg: #1a1a1a;
+  --btn-bg: #3a3a3a; --btn-hover: #4a4a4a;
+}
+
+body { background: var(--bg); color: var(--fg); }
+
+/* ── Controls bar ──────────────────────────────────────────────── */
+#controls {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px;
+  background: var(--bg2); border-bottom: 1px solid var(--border); align-items: center;
+}
+#controls label { font-size: 13px; cursor: pointer; user-select: none; }
+#controls button, #controls select {
+  font-size: 13px; padding: 4px 10px; border: 1px solid var(--border);
+  background: var(--btn-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+}
+#controls button:hover { background: var(--btn-hover); }
+#controls input[type="file"] { font-size: 13px; }
+#controls .spacer { flex: 1; }
+#status { font-size: 12px; color: var(--axis); }
+#info-line { font-size: 12px; color: var(--axis); padding: 2px 6px 0; }
+#info-line span { margin-right: 12px; }
+#file-label-data::before { content: "data: "; opacity: 0.6; }
+#file-label-layout::before { content: "layout: "; opacity: 0.6; }
+#file-label-data:empty, #file-label-layout:empty { display: none; }
+#file-label-data:empty::before, #file-label-layout:empty::before { display: none; }
+
+/* ── Chart container ───────────────────────────────────────────── */
+#chart-container { padding: 12px; }
+
+/* ── SVG styling (theme-aware) ─────────────────────────────────── */
+#chart-container svg text { fill: var(--fg); font-family: Arial, Helvetica, sans-serif; }
+#chart-container svg .axis path, #chart-container svg .axis line { stroke: var(--axis); }
+#chart-container svg .axis text { fill: var(--axis); font-size: 10px; }
+
+#chart-container svg path.candle.up { fill: var(--candle-up-fill); stroke: var(--candle-up-stroke); }
+#chart-container svg path.candle.down { fill: var(--candle-down-fill); stroke: var(--candle-down-stroke); }
+#chart-container svg path.candle.equal { fill: var(--candle-up-fill); stroke: var(--candle-up-stroke); }
+
+#chart-container svg path.ohlc.up { fill: none; stroke: var(--candle-up-stroke); }
+#chart-container svg path.ohlc.down { fill: none; stroke: var(--candle-down-stroke); }
+#chart-container svg path.ohlc.equal { fill: none; stroke: var(--candle-up-stroke); }
+
+#chart-container svg path.volume.up { fill: var(--volume-up); }
+#chart-container svg path.volume.down { fill: var(--volume-down); }
+#chart-container svg path.volume.equal { fill: var(--volume-up); }
+#chart-container svg path.volume { fill: var(--volume-neutral); }
+#chart-container svg rect.quote-ask { fill: var(--quote-ask-fill); }
+#chart-container svg rect.quote-bid { fill: var(--quote-bid-fill); }
+#chart-container svg path.quotebar { fill: none; stroke: var(--quotebar-stroke); stroke-width: var(--quotebar-width); }
+
+#chart-container svg path.area { fill: var(--area-fill); }
+#chart-container svg path.line { fill: none; stroke: var(--line-stroke); stroke-width: 1.5; }
+#chart-container svg .nav path.line { stroke: var(--nav-line); stroke-width: 1; }
+#chart-container svg path.point { fill: var(--point-fill); stroke: none; }
+#chart-container svg rect.selection { fill: var(--selection); stroke: var(--axis); stroke-width: 0.5; }
+
+#chart-container svg .crosshair .wire { stroke: var(--crosshair); stroke-dasharray: 5,5; }
+
+/* ── Layout editor ─────────────────────────────────────────────── */
+#layout-editor {
+  border-top: 1px solid var(--border); margin: 0;
+}
+#layout-editor-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 12px; background: var(--bg2); cursor: pointer; user-select: none;
+  font-size: 13px; font-weight: 500;
+}
+#layout-editor-header button {
+  background: none; border: none; color: var(--fg); font-size: 14px; cursor: pointer;
+  transition: transform 0.2s;
+}
+#layout-editor.collapsed #layout-editor-header button { transform: rotate(-90deg); }
+#layout-editor.collapsed #layout-editor-body { display: none; }
+#layout-editor-body { padding: 8px 12px; }
+#series-info {
+  font-size: 11px; font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  color: var(--axis); margin-bottom: 6px; line-height: 1.6;
+}
+#series-info:empty { display: none; }
+#series-info .si-desc { color: var(--fg); opacity: 0.7; display: block; margin-bottom: 4px; white-space: pre-wrap; }
+#series-info .si-name { color: var(--fg); font-weight: 600; }
+#series-info .si-type { color: #2196F3; }
+#series-info .si-mnemonic { color: var(--axis); font-style: italic; }
+#series-info .si-count { color: var(--axis); }
+#series-info .si-series-desc { color: var(--axis); opacity: 0.7; font-size: 10px; }
+#layout-textarea {
+  width: 100%; resize: vertical; overflow: hidden;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px; line-height: 1.4; tab-size: 2;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 4px; padding: 8px; outline: none;
+}
+#layout-textarea:focus { border-color: var(--axis); }
+#layout-editor-controls {
+  display: flex; gap: 8px; align-items: center; margin-top: 6px;
+}
+#layout-editor-controls button {
+  font-size: 13px; padding: 4px 12px; border: 1px solid var(--border);
+  background: var(--btn-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+}
+#layout-editor-controls button:hover { background: var(--btn-hover); }
+#layout-error { font-size: 12px; color: #ef5350; }
+.layout-ref { font-size: 11px; color: var(--axis); opacity: 0.7; margin-top: 4px; word-break: break-all; }
+
+/* ── Theme editor ──────────────────────────────────────────────── */
+#theme-editor { border-top: 1px solid var(--border); }
+#theme-editor-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 12px; background: var(--bg2); cursor: pointer; user-select: none;
+  font-size: 13px; font-weight: 500;
+}
+#theme-editor-header button {
+  background: none; border: none; color: var(--fg); font-size: 14px; cursor: pointer;
+  transition: transform 0.2s;
+}
+#theme-editor.collapsed #theme-editor-header button { transform: rotate(-90deg); }
+#theme-editor.collapsed #theme-editor-body { display: none; }
+#theme-editor-body { padding: 8px 12px; }
+#theme-textarea {
+  width: 100%; resize: vertical; overflow: hidden;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px; line-height: 1.4; tab-size: 2;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 4px; padding: 8px; outline: none;
+}
+#theme-textarea:focus { border-color: var(--axis); }
+#theme-editor-controls {
+  display: flex; gap: 8px; align-items: center; margin-top: 6px;
+}
+#theme-editor-controls button {
+  font-size: 13px; padding: 4px 12px; border: 1px solid var(--border);
+  background: var(--btn-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+}
+#theme-editor-controls button:hover { background: var(--btn-hover); }
+#theme-error { font-size: 12px; color: #ef5350; }
+
+#chart-container svg .axisannotation path { fill: var(--annotation-bg); }
+#chart-container svg .axisannotation text { fill: var(--annotation-fg); font-size: 10px; }
+#chart-container svg .drag-interaction { opacity: 0; fill: none; cursor: grab; }
+#chart-container svg .drag-interaction:hover { opacity: 0.15; }
+#chart-container svg .drag-interaction:active { cursor: grabbing; }
+#chart-container svg .drag-interaction.drag-zone { fill: var(--fg); opacity: 0; cursor: grab; }
+#chart-container svg .drag-interaction.drag-zone:hover { opacity: 0.08; }
+#chart-container svg .drag-interaction.drag-zone:active { cursor: grabbing; }
+#chart-container svg .drag-endpoint { fill: var(--fg); opacity: 0; cursor: grab; }
+#chart-container svg .drag-endpoint:hover { opacity: 0.7; }
+#chart-container svg .drag-endpoint:active { cursor: grabbing; }
+</style>
+</head>
+<body>
+
+<div id="controls">
+  <span id="data-controls" style="display:none">
+  <label><input type="checkbox" id="candlestick-toggle" checked> Candlesticks</label>
+  <select id="linear-view-select" style="display:none">
+    <option value="candlesticks">Candlesticks</option>
+    <option value="bars">Bars</option>
+    <option value="line">Line</option>
+    <option value="area">Area</option>
+    <option value="dots">Dots</option>
+  </select>
+  <label><input type="checkbox" id="volume-toggle" checked> <span id="volume-label">Volume</span></label>
+  <label><input type="checkbox" id="crosshair-toggle"> Crosshair</label>
+  </span>
+  <select id="theme-select"><option value="light">Light</option><option value="dark" selected>Dark</option></select>
+  <div class="spacer"></div>
+  <span id="replay-controls" style="display:none">
+  <button id="btn-replay-reset" title="Clear data">Clear</button>
+  <button id="btn-replay-fwd" title="Add 1 bar">&raquo;</button>
+  <button id="btn-replay-fwd10" title="Add 10 bars">&raquo;&raquo;</button>
+  <button id="btn-replay-all" title="Show all bars">All</button>
+  <div class="spacer"></div>
+  </span>
+  <input type="file" id="file-input" accept=".json" style="width:0;height:0;overflow:hidden;opacity:0;position:absolute">
+  <button id="btn-choose-file">Load JSON</button>
+  <span id="export-controls" style="display:none">
+  <button id="btn-save-svg">Save SVG</button>
+  <button id="btn-save-png">Save PNG</button>
+  </span>
+</div>
+<div id="info-line">
+  <span id="file-label-data"></span>
+  <span id="file-label-layout"></span>
+  <span id="status"></span>
+</div>
+
+<div id="chart-container">
+  <div id="chart-width"></div>
+  <div id="chart-svg"></div>
+</div>
+
+<div id="layout-editor" class="collapsed">
+  <div id="layout-editor-header">
+    <span>Layout Editor</span>
+    <button id="btn-layout-toggle" title="Collapse/expand">&#9660;</button>
+  </div>
+  <div id="layout-editor-body">
+    <div id="series-info"></div>
+    <textarea id="layout-textarea" spellcheck="false" placeholder="Paste or edit layout JSON here..."></textarea>
+    <div id="layout-editor-controls">
+      <button id="btn-layout-apply">Apply</button>
+      <button id="btn-layout-format">Format</button>
+      <button id="btn-layout-copy">Copy</button>
+      <button id="btn-layout-save">Save</button>
+      <span id="layout-error"></span>
+    </div>
+    <div class="layout-ref">gradients: viridis, inferno, magma, plasma, warm, cool, rainbow, cubehelixdefault, bugn, bupu, gnbu, orrd, pubugn, pubu, purd, rdpu, ylgnbu, ylgn, ylorbr, ylorrd, blues, greens, greys, oranges, purples, reds</div>
+    <div class="layout-ref">interpolation: linear, step, stepBefore, stepAfter, natural, basis, catmullRom, cardinal</div>
+  </div>
+</div>
+
+<div id="theme-editor" class="collapsed">
+  <div id="theme-editor-header">
+    <span>Theme Editor</span>
+    <button id="btn-theme-toggle" title="Collapse/expand">&#9660;</button>
+  </div>
+  <div id="theme-editor-body">
+    <textarea id="theme-textarea" spellcheck="false" placeholder="CSS custom properties..."></textarea>
+    <div id="theme-editor-controls">
+      <button id="btn-theme-apply">Apply</button>
+      <button id="btn-theme-reset">Reset</button>
+      <button id="btn-theme-copy">Copy</button>
+      <button id="btn-theme-save">Save</button>
+      <span id="theme-error"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  CONFIGURATION DEFAULTS (mirrors Template.Configuration)
+ * ═══════════════════════════════════════════════════════════════════ */
+
+const defaultMargin = { left: 0, top: 0, right: 0, bottom: 0 };
+const defaultPane = () => ({
+  height: 0, heightMin: undefined, heightMax: undefined,
+  valueFormat: ',.2f', valueTicks: undefined, valueMarginPercentageFactor: 0,
+  heatmap: undefined, bands: [], lineAreas: [], horizontals: [], lines: [], arrows: []
+});
+const defaultNavPane = () => ({
+  height: 30, heightMin: undefined, heightMax: undefined,
+  hasLine: false, hasArea: true, hasTimeAxis: true,
+  timeTicksFormat: undefined, timeTicks: undefined
+});
+const defaultConfig = () => ({
+  width: '100%', widthMin: undefined, widthMax: undefined,
+  navigationPane: defaultNavPane(),
+  selection: undefined,
+  timeAnnotationFormat: undefined, timeTicksFormat: undefined, timeTicks: undefined,
+  axisLeft: true, axisRight: false,
+  margin: { ...defaultMargin },
+  ohlcv: { name: '', data: [], candlesticks: true },
+  pricePane: defaultPane(),
+  indicatorPanes: [],
+  crosshair: false, volumeInPricePane: false, volumeLogScale: false,
+  menuVisible: false, downloadSvgVisible: false
+});
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  CONSTANTS
+ * ═══════════════════════════════════════════════════════════════════ */
+const verticalAxisWidth = 50;
+const minSelection = 10;
+const timeAxisHeight = 22;
+const whitespaceBetweenAxisAndLegend = 8;
+const whitespaceBetweenLegendItems = 5;
+const whitespaceBelowLegend = 4;
+const legendHeatmapImageWidth = 50;
+const legendHeatmapImageHeight = 6;
+const legendAreaImageWidth = 20;
+const legendAreaImageHeight = 6;
+const legendLineImageWidth = 20;
+const legendLineImageHeight = 6;
+const defaultWhitespaceBetweenTimeTicks = 100;
+const defaultWhitespaceBetweenValueTicks = 20;
+const minDate = new Date(-8640000000000000);
+const maxDate = new Date(8640000000000000);
+const smoothBrushing = false;
+const verticalArrowGap = 3;
+const minArrowWidth = 3;
+const arrowHeightToWidthRatio = 5 / 4;
+const LINEAR_BAR = 'bar';
+const LINEAR_QUOTE = 'quote';
+const LINEAR_TRADE = 'trade';
+const LINEAR_SCALAR = 'scalar';
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  STATE
+ * ═══════════════════════════════════════════════════════════════════ */
+let config = null;
+let fullData = null;     // full OHLCV array for replay
+let replayIndex = 0;
+let currentSelectionDomain = null;
+let pendingSelection = undefined;
+let lastSelectionWarning = null;
+let isCandlestick = true;
+let linearViewMode = 'candlesticks';
+let isVolume = true;
+let isCrosshair = false;
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  HELPERS
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function valueToPixels(value, reference) {
+  if (typeof value === 'number') return +value;
+  const numeric = +('' + value).match(/-?\d+\.?\d*/);
+  if (('' + value).endsWith('%')) return numeric / 100 * reference;
+  return numeric;
+}
+
+function resolveSelectionBound(bound, isUpper, n, getTimes) {
+  if (bound === undefined || bound === null) {
+    return { index: isUpper ? n - 1 : 0, outOfRange: false, error: null };
+  }
+  if (typeof bound === 'number') {
+    if (!Number.isFinite(bound)) {
+      return { index: null, outOfRange: false, error: 'selection index must be a finite integer or ISO date' };
+    }
+    let idx = Math.trunc(bound);
+    if (idx < 0) idx = n + idx;
+    if (!isUpper && idx >= n) return { index: null, outOfRange: true, error: null };
+    if (isUpper && idx < 0) return { index: null, outOfRange: true, error: null };
+    return { index: Math.max(0, Math.min(n - 1, idx)), outOfRange: false, error: null };
+  }
+  if (bound instanceof Date || typeof bound === 'string') {
+    const ts = bound instanceof Date ? +bound : Date.parse(bound);
+    if (isNaN(ts)) {
+      return { index: null, outOfRange: false, error: `invalid selection date "${bound}"` };
+    }
+    const times = getTimes();
+    if (!isUpper) {
+      const idx = d3.bisectLeft(times, ts);
+      if (idx >= n) return { index: null, outOfRange: true, error: null };
+      return { index: idx, outOfRange: false, error: null };
+    }
+    const idx = d3.bisectRight(times, ts) - 1;
+    if (idx < 0) return { index: null, outOfRange: true, error: null };
+    return { index: idx, outOfRange: false, error: null };
+  }
+  return { index: null, outOfRange: false, error: 'selection bounds must be ISO dates, integers, or null' };
+}
+
+function resolveSelectionIndices(selection, data, timeAccessor) {
+  if (selection === undefined || selection === null) {
+    return { indices: null, warning: null };
+  }
+  let rawFrom;
+  let rawTo;
+  if (Array.isArray(selection)) {
+    if (selection.length === 0) return { indices: null, warning: null };
+    if (selection.length !== 2) {
+      return { indices: null, warning: 'Warning: selection array must have [from, to] elements' };
+    }
+    rawFrom = selection[0];
+    rawTo = selection[1];
+  } else if (typeof selection === 'object' && !(selection instanceof Date)) {
+    const keys = Object.keys(selection);
+    if (keys.length === 0) return { indices: null, warning: null };
+    if (!('from' in selection) && !('to' in selection)) {
+      return { indices: null, warning: 'Warning: selection object expects "from" and/or "to"' };
+    }
+    rawFrom = selection.from;
+    rawTo = selection.to;
+  } else {
+    return { indices: null, warning: 'Warning: invalid selection; expected { from, to } or [from, to]' };
+  }
+
+  if ((rawFrom === undefined || rawFrom === null) && (rawTo === undefined || rawTo === null)) {
+    return { indices: null, warning: null };
+  }
+  if (!data || data.length === 0) {
+    return { indices: null, warning: null };
+  }
+
+  let cachedTimes = null;
+  const getTimes = () => {
+    if (!cachedTimes) cachedTimes = data.map(d => +timeAccessor(d));
+    return cachedTimes;
+  };
+
+  const n = data.length;
+  const lo = resolveSelectionBound(rawFrom, false, n, getTimes);
+  if (lo.error) return { indices: null, warning: 'Warning: ' + lo.error };
+  if (lo.outOfRange) return { indices: null, warning: 'Warning: selection range is outside available data' };
+
+  const hi = resolveSelectionBound(rawTo, true, n, getTimes);
+  if (hi.error) return { indices: null, warning: 'Warning: ' + hi.error };
+  if (hi.outOfRange) return { indices: null, warning: 'Warning: selection range is outside available data' };
+
+  if (lo.index > hi.index) {
+    return { indices: null, warning: 'Warning: selection range is empty or reversed (from > to)' };
+  }
+  return { indices: [lo.index, hi.index], warning: null };
+}
+
+function indicesToZoomDomain(indices, n, fullZoomDomain) {
+  const lastIdx = n - 1;
+  const d0 = indices[0] <= 0 ? fullZoomDomain[0] : indices[0] - 0.45;
+  const d1 = indices[1] >= lastIdx ? fullZoomDomain[1] : indices[1] + 0.45;
+  return [d0, d1];
+}
+
+function convertInterpolation(interp) {
+  switch ((interp || '').toLowerCase()) {
+    case 'step': return d3.curveStep;
+    case 'stepbefore': return d3.curveStepBefore;
+    case 'stepafter': return d3.curveStepAfter;
+    case 'natural': return d3.curveNatural;
+    case 'basis': return d3.curveBasis;
+    case 'catmullrom': case 'camullrom': return d3.curveCatmullRom;
+    case 'cardinal': return d3.curveCardinal;
+    default: return d3.curveLinear;
+  }
+}
+
+function convertGradient(gradient) {
+  if (Array.isArray(gradient)) {
+    return d3.interpolateRgbBasis(gradient);
+  }
+  const map = {
+    viridis: d3.interpolateViridis, inferno: d3.interpolateInferno,
+    magma: d3.interpolateMagma, plasma: d3.interpolatePlasma,
+    warm: d3.interpolateWarm, cool: d3.interpolateCool,
+    rainbow: d3.interpolateRainbow, cubehelixdefault: d3.interpolateCubehelixDefault,
+    bugn: d3.interpolateBuGn, bupu: d3.interpolateBuPu, gnbu: d3.interpolateGnBu,
+    orrd: d3.interpolateOrRd, pubugn: d3.interpolatePuBuGn, pubu: d3.interpolatePuBu,
+    purd: d3.interpolatePuRd, rdpu: d3.interpolateRdPu, ylgnbu: d3.interpolateYlGnBu,
+    ylgn: d3.interpolateYlGn, ylorbr: d3.interpolateYlOrBr, ylorrd: d3.interpolateYlOrRd,
+    blues: d3.interpolateBlues, greens: d3.interpolateGreens, greys: d3.interpolateGreys,
+    oranges: d3.interpolateOranges, purples: d3.interpolatePurples, reds: d3.interpolateReds
+  };
+  return map[(gradient || '').toLowerCase()] || d3.interpolateGreys;
+}
+
+function estimateNumberOfVerticalTicks(height) {
+  return height / defaultWhitespaceBetweenValueTicks;
+}
+
+function textBoundingClientRect(t, remove) {
+  const node = t.node();
+  let rect;
+  if (node) {
+    rect = node.getBoundingClientRect();
+    if (remove) t.remove();
+  } else {
+    rect = { width: 100, height: 12 };
+  }
+  return rect;
+}
+
+function appendText(group, left, top, text) {
+  return group.append('text')
+    .attr('font-size', '10px').attr('font-family', 'sans-serif')
+    .attr('x', left).attr('y', top).text(text);
+}
+
+function measureTimeAnnotationWidth(svg, fmtStr) {
+  if (!fmtStr) return 65;
+  const sample = d3.timeFormat(fmtStr)(new Date(2026, 10, 30, 23, 59, 59));
+  const t = appendText(svg, 0, 0, sample);
+  const r = textBoundingClientRect(t, true);
+  const textWidth = r.width > 0 ? r.width : sample.length * 6;
+  return Math.max(65, Math.ceil(textWidth + 12));
+}
+
+function formatCountStatus(count, total, kind) {
+  const effectiveKind = kind || LINEAR_BAR;
+  if (count === 0 && total === null) {
+    return effectiveKind === LINEAR_BAR ? 'No OHLCV data' : 'No data';
+  }
+  const ratio = total !== null ? `${count} / ${total}` : `${count}`;
+  return effectiveKind === LINEAR_BAR ? `${ratio} bars` : `${ratio} points [${effectiveKind}]`;
+}
+
+function findOhlcv(data, time) {
+  for (const d of data) {
+    if (+d.time >= +time) return d;
+  }
+  return null;
+}
+
+function getArrowPrice(data, arrow, kind) {
+  if (arrow.value != null) return +arrow.value;
+  const item = findOhlcv(data, arrow.time);
+  if (item != null) {
+    let v;
+    if (kind === LINEAR_QUOTE) v = arrow.down ? item.askPrice : item.bidPrice;
+    else if (kind === LINEAR_TRADE) v = item.price;
+    else if (kind === LINEAR_SCALAR) v = item.value;
+    else v = arrow.down ? item.high : item.low;
+    return Number.isFinite(v) ? v : 0;
+  }
+  return 0;
+}
+
+function ramp(color, invertGradient, width, height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+  canvas.style.imageRendering = 'pixelated';
+  const context = canvas.getContext('2d');
+  if (!context) return canvas;
+  const k = 1 / (width - 1);
+  for (let i = 0; i < width; ++i) {
+    context.fillStyle = color(invertGradient ? (1 - i * k) : (i * k));
+    context.fillRect(i, 0, 1, height);
+  }
+  return canvas;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  LAYOUT
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function layoutHorizontal(cfg, referenceWidth) {
+  let totalWidth = valueToPixels(cfg.width, referenceWidth);
+  if (cfg.widthMin && cfg.widthMin > totalWidth) totalWidth = cfg.widthMin;
+  if (cfg.widthMax && cfg.widthMax < totalWidth) totalWidth = cfg.widthMax;
+  const chartLeft = cfg.margin.left;
+  const chartWidth = totalWidth - chartLeft - cfg.margin.right;
+  const contentLeft = cfg.axisLeft ? verticalAxisWidth : 0;
+  const contentWidth = chartWidth - contentLeft - (cfg.axisRight ? verticalAxisWidth : 0);
+  return { width: totalWidth, chart: { left: chartLeft, width: chartWidth }, content: { left: contentLeft, width: contentWidth } };
+}
+
+function appendLegend(g, top, lineHeight, left, width, pane, instrument) {
+  g = g.append('g').attr('class', 'legend');
+  top += lineHeight / 2;
+  left += whitespaceBetweenAxisAndLegend;
+  let l = left;
+  let height = 0;
+
+  if (instrument && instrument.length > 0) {
+    const t = appendText(g, l, top, ` ${instrument} `);
+    const r = textBoundingClientRect(t);
+    l += r.width + whitespaceBetweenAxisAndLegend;
+    height = r.height;
+  }
+
+  if (pane.heatmap) {
+    const q = g.append('image').attr('x', l).attr('y', top - legendHeatmapImageHeight)
+      .attr('width', legendHeatmapImageWidth).attr('height', legendHeatmapImageHeight).attr('preserveAspectRatio', 'none')
+      .attr('xlink:href',
+        ramp(convertGradient(pane.heatmap.gradient), pane.heatmap.invertGradient,
+          legendHeatmapImageWidth, legendHeatmapImageHeight).toDataURL());
+    const d1 = legendHeatmapImageWidth + whitespaceBetweenLegendItems;
+    l += d1;
+    const t = appendText(g, l, top, pane.heatmap.mnemonic || pane.heatmap.name || '');
+    const r = textBoundingClientRect(t);
+    if (height === 0) height = r.height;
+    const w = r.width;
+    if (l + w > width) {
+      top += r.height; height += r.height;
+      q.attr('x', left).attr('y', top - legendHeatmapImageHeight);
+      l = left + d1; t.attr('x', l).attr('y', top);
+    }
+    l += w + whitespaceBetweenAxisAndLegend;
+  }
+
+  for (const band of (pane.bands || [])) {
+    const q = g.append('rect').attr('x', l).attr('y', top - legendAreaImageHeight)
+      .attr('width', legendAreaImageWidth).attr('height', legendAreaImageHeight).attr('stroke-width', 0)
+      .attr('fill', band.color);
+    const d1 = legendAreaImageWidth + whitespaceBetweenLegendItems;
+    l += d1;
+    const t = appendText(g, l, top, band.mnemonic || band.name || '');
+    const r = textBoundingClientRect(t);
+    if (height === 0) height = r.height;
+    const w = r.width;
+    if (l + w > width) {
+      top += r.height; height += r.height;
+      q.attr('x', left).attr('y', top - legendAreaImageHeight);
+      l = left + d1; t.attr('x', l).attr('y', top);
+    }
+    l += w + whitespaceBetweenAxisAndLegend;
+  }
+
+  for (const lineArea of (pane.lineAreas || [])) {
+    const q = g.append('rect').attr('x', l).attr('y', top - legendAreaImageHeight)
+      .attr('width', legendAreaImageWidth).attr('height', legendAreaImageHeight).attr('stroke-width', 0)
+      .attr('fill', lineArea.color);
+    const d1 = legendAreaImageWidth + whitespaceBetweenLegendItems;
+    l += d1;
+    const t = appendText(g, l, top, lineArea.mnemonic || lineArea.name || '');
+    const r = textBoundingClientRect(t);
+    if (height === 0) height = r.height;
+    const w = r.width;
+    if (l + w > width) {
+      top += r.height; height += r.height;
+      q.attr('x', left).attr('y', top - legendAreaImageHeight);
+      l = left + d1; t.attr('x', l).attr('y', top);
+    }
+    l += w + whitespaceBetweenAxisAndLegend;
+  }
+
+  for (const line of (pane.lines || [])) {
+    const hei = (legendLineImageHeight - line.width) / 2;
+    const q = g.append('line').attr('x1', l).attr('y1', top - hei)
+      .attr('x2', l + legendLineImageWidth).attr('y2', top - hei).attr('stroke-width', line.width)
+      .attr('stroke', line.color).attr('stroke-dasharray', line.dash).attr('fill', 'none');
+    const d1 = legendLineImageWidth + whitespaceBetweenLegendItems;
+    l += d1;
+    const t = appendText(g, l, top, line.mnemonic || line.name || '');
+    const r = textBoundingClientRect(t);
+    if (height === 0) height = r.height;
+    const w = r.width;
+    if (l + w > width) {
+      top += r.height; height += r.height;
+      q.attr('x1', left).attr('y1', top - hei).attr('x2', left + legendLineImageWidth).attr('y2', top - hei);
+      l = left + d1; t.attr('x', l).attr('y', top);
+    }
+    l += w + whitespaceBetweenAxisAndLegend;
+  }
+  return height;
+}
+
+/**
+ * Generate SVG path for a triangle shape pointing in given direction.
+ * @param {number} x - center x
+ * @param {number} y - center y (tip for cardinal, center for diagonal)
+ * @param {number} sz - size (height for cardinal, hypotenuse for diagonal)
+ * @param {string} direction - up|down|left|right|upright|upleft|downright|downleft
+ */
+function trianglePath(x, y, sz, direction) {
+  const half = sz / 2;
+  switch (direction) {
+    case 'down':      return `M${x},${y + sz} L${x - half},${y} L${x + half},${y} Z`;
+    case 'left':      return `M${x - sz},${y} L${x},${y - half} L${x},${y + half} Z`;
+    case 'right':     return `M${x + sz},${y} L${x},${y - half} L${x},${y + half} Z`;
+    case 'upright':   return `M${x + half},${y - half} L${x - half},${y - half} L${x + half},${y + half} Z`;
+    case 'upleft':    return `M${x - half},${y - half} L${x + half},${y - half} L${x - half},${y + half} Z`;
+    case 'downright': return `M${x + half},${y + half} L${x - half},${y + half} L${x + half},${y - half} Z`;
+    case 'downleft':  return `M${x - half},${y + half} L${x + half},${y + half} L${x - half},${y - half} Z`;
+    default:          return `M${x},${y - sz} L${x - half},${y} L${x + half},${y} Z`; // up
+  }
+}
+
+/**
+ * Generate SVG path for a tailed arrow shape (classic arrow with stem).
+ * @param {number} x - tip x
+ * @param {number} y - tip y
+ * @param {number} sz - total length
+ * @param {string} direction - up|down|left|right
+ */
+function arrowPath(x, y, sz, direction) {
+  const w = sz * 0.8;       // head width
+  const hw = w / 2;         // half head width
+  const ph = sz / 2;        // point (head) height
+  const tw = sz / 3;        // tail width
+  const htw = tw / 2;       // half tail width
+  const th = sz - ph;       // tail height
+  switch (direction) {
+    case 'down':
+      return `M${x},${y + sz} L${x - hw},${y + th} L${x - htw},${y + th} L${x - htw},${y} L${x + htw},${y} L${x + htw},${y + th} L${x + hw},${y + th} Z`;
+    case 'left':
+      return `M${x - sz},${y} L${x - th},${y - hw} L${x - th},${y - htw} L${x},${y - htw} L${x},${y + htw} L${x - th},${y + htw} L${x - th},${y + hw} Z`;
+    case 'right':
+      return `M${x + sz},${y} L${x + th},${y - hw} L${x + th},${y - htw} L${x},${y - htw} L${x},${y + htw} L${x + th},${y + htw} L${x + th},${y + hw} Z`;
+    default: // up
+      return `M${x},${y - sz} L${x - hw},${y - th} L${x - htw},${y - th} L${x - htw},${y} L${x + htw},${y} L${x + htw},${y - th} L${x + hw},${y - th} Z`;
+  }
+}
+
+const DRAGGABLE_ANNOTATION_TYPES = new Set(['hline', 'vline', 'text', 'arrow', 'line', 'zone']);
+const ZONE_ANNOTATION_TYPES = new Set(['zone', 'zone-daily']);
+const _tzFormatterCache = new Map();
+
+/**
+ * Parse "HH:MM" or "HH:MM:SS" (00:00..24:00) into milliseconds from start of day.
+ * Returns null if invalid.
+ */
+function parseTimeOfDayMs(str) {
+  if (typeof str !== 'string') return null;
+  const m = str.trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (!m) return null;
+  const hh = +m[1];
+  const mm = +m[2];
+  const ss = m[3] !== undefined ? +m[3] : 0;
+  if (hh === 24 && mm === 0 && ss === 0) return 86400000;
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 59) return null;
+  return ((hh * 3600) + (mm * 60) + ss) * 1000;
+}
+
+function formatDateKey(year, month, day) {
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function extractIntlParts(formatter, date) {
+  let year = 0, month = 0, day = 0, hour = 0, minute = 0, second = 0;
+  for (const p of formatter.formatToParts(date)) {
+    switch (p.type) {
+      case 'year': year = +p.value; break;
+      case 'month': month = +p.value; break;
+      case 'day': day = +p.value; break;
+      case 'hour': hour = +p.value === 24 ? 0 : +p.value; break;
+      case 'minute': minute = +p.value; break;
+      case 'second': second = +p.value; break;
+    }
+  }
+  return { year, month, day, hour, minute, second };
+}
+
+function getTimeZoneAdapter(timeZone) {
+  const tz = typeof timeZone === 'string' && timeZone.trim() ? timeZone.trim() : 'UTC';
+  const upper = tz.toUpperCase();
+  if (upper === 'UTC' || upper === 'Z') {
+    return {
+      key: 'UTC',
+      getDateParts(d) {
+        const year = d.getUTCFullYear();
+        const month = d.getUTCMonth() + 1;
+        const day = d.getUTCDate();
+        return { year, month, day, dateKey: formatDateKey(year, month, day) };
+      },
+      buildTimestamp(year, month, day, timeOfDayMs) {
+        return Date.UTC(year, month - 1, day) + timeOfDayMs;
+      }
+    };
+  }
+  if (tz.toLowerCase() === 'local') {
+    return {
+      key: 'local',
+      getDateParts(d) {
+        const year = d.getFullYear();
+        const month = d.getMonth() + 1;
+        const day = d.getDate();
+        return { year, month, day, dateKey: formatDateKey(year, month, day) };
+      },
+      buildTimestamp(year, month, day, timeOfDayMs) {
+        const totalSec = Math.floor(timeOfDayMs / 1000);
+        const ms = timeOfDayMs % 1000;
+        const hh = Math.floor(totalSec / 3600);
+        const mm = Math.floor((totalSec % 3600) / 60);
+        const ss = totalSec % 60;
+        return +new Date(year, month - 1, day, hh, mm, ss, ms);
+      }
+    };
+  }
+
+  let formatter = _tzFormatterCache.get(tz);
+  if (formatter === undefined) {
+    try {
+      formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        hourCycle: 'h23',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    } catch (_err) {
+      formatter = null;
+    }
+    _tzFormatterCache.set(tz, formatter);
+  }
+  if (!formatter) return getTimeZoneAdapter('UTC');
+
+  return {
+    key: tz,
+    getDateParts(d) {
+      const p = extractIntlParts(formatter, d);
+      return { year: p.year, month: p.month, day: p.day, dateKey: formatDateKey(p.year, p.month, p.day) };
+    },
+    buildTimestamp(year, month, day, timeOfDayMs) {
+      const totalSec = Math.floor(timeOfDayMs / 1000);
+      const ms = timeOfDayMs % 1000;
+      const hh = Math.floor(totalSec / 3600);
+      const mm = Math.floor((totalSec % 3600) / 60);
+      const ss = totalSec % 60;
+      const desiredUtcLike = Date.UTC(year, month - 1, day, hh, mm, ss, ms);
+      let guess = desiredUtcLike;
+      for (let pass = 0; pass < 2; pass++) {
+        const p = extractIntlParts(formatter, new Date(guess));
+        const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second, ms);
+        guess += (desiredUtcLike - asUtc);
+      }
+      return guess;
+    }
+  };
+}
+
+/**
+ * Group full series timestamps into active trading-day buckets for a timezone,
+ * cached on timeScale so brushing/zooming never rescans all intraday bars.
+ */
+function getDailySeriesContext(timeScale, timeZone) {
+  const adapter = getTimeZoneAdapter(timeZone);
+  if (!timeScale._dailyContextCache) timeScale._dailyContextCache = new Map();
+  const cached = timeScale._dailyContextCache.get(adapter.key);
+  if (cached) return cached;
+
+  const fullDates = timeScale._fullDomain || timeScale.domain() || [];
+  const bucketMap = new Map();
+  const buckets = [];
+  for (let i = 0; i < fullDates.length; i++) {
+    const d = fullDates[i];
+    const ms = +d;
+    if (!Number.isFinite(ms)) continue;
+    const parts = adapter.getDateParts(d);
+    let bucket = bucketMap.get(parts.dateKey);
+    if (!bucket) {
+      bucket = {
+        year: parts.year,
+        month: parts.month,
+        day: parts.day,
+        dateKey: parts.dateKey,
+        bars: [],
+        times: [],
+        tFirst: Infinity,
+        tLast: -Infinity
+      };
+      bucketMap.set(parts.dateKey, bucket);
+      buckets.push(bucket);
+    }
+    bucket.bars.push(d);
+    bucket.times.push(ms);
+    if (ms < bucket.tFirst) bucket.tFirst = ms;
+    if (ms > bucket.tLast) bucket.tLast = ms;
+  }
+
+  const deltas = [];
+  outer: for (const bucket of buckets) {
+    for (let j = 1; j < bucket.times.length; j++) {
+      const dt = bucket.times[j] - bucket.times[j - 1];
+      if (dt > 0) {
+        deltas.push(dt);
+        if (deltas.length >= 2000) break outer;
+      }
+    }
+  }
+  let barStepMs = 60000;
+  if (deltas.length > 0) {
+    deltas.sort((a, b) => a - b);
+    barStepMs = deltas[Math.floor(deltas.length / 2)];
+  }
+
+  const ctx = { adapter, buckets, barStepMs, domainRef: fullDates };
+  timeScale._dailyContextCache.set(adapter.key, ctx);
+  return ctx;
+}
+
+function resolveDailyBarPoint(targetMs, bucket, barStepMs, clampOutside) {
+  if (!clampOutside) {
+    if (targetMs < bucket.tFirst - barStepMs || targetMs > bucket.tLast + barStepMs) {
+      return null;
+    }
+  }
+  if (targetMs < bucket.tFirst) {
+    return { bar: bucket.bars[0], offset: -0.5 };
+  }
+  if (targetMs > bucket.tLast) {
+    return { bar: bucket.bars[bucket.bars.length - 1], offset: 0.5 };
+  }
+  const idx = d3.bisectLeft(bucket.times, targetMs);
+  const safeIdx = Math.max(0, Math.min(bucket.bars.length - 1, idx));
+  return { bar: bucket.bars[safeIdx], offset: 0 };
+}
+
+function resolveDailyVlines(ann, timeScale) {
+  const ctx = getDailySeriesContext(timeScale, ann.timeZone);
+  if (ann._dailyVlineCache && ann._dailyVlineCache.domainRef === ctx.domainRef) {
+    return ann._dailyVlineCache.items;
+  }
+  const baseColor = ann.color || 'var(--fg)';
+  const baseWidth = ann.width || 1;
+  const baseDash = ann.dash || '';
+  const baseSize = ann.size || 9;
+  const specs = [];
+  for (const entry of (ann.times || [])) {
+    if (typeof entry === 'string') {
+      const tod = parseTimeOfDayMs(entry);
+      if (tod !== null) {
+        specs.push({ tod, color: baseColor, width: baseWidth, dash: baseDash, size: baseSize, label: ann.label });
+      }
+    } else if (entry && typeof entry === 'object') {
+      const tod = parseTimeOfDayMs(entry.time);
+      if (tod !== null) {
+        specs.push({
+          tod,
+          color: entry.color || baseColor,
+          width: entry.width !== undefined ? entry.width : baseWidth,
+          dash: entry.dash !== undefined ? entry.dash : baseDash,
+          size: entry.size || baseSize,
+          label: entry.label !== undefined ? entry.label : ann.label
+        });
+      }
+    }
+  }
+  const items = [];
+  for (const bucket of ctx.buckets) {
+    for (const spec of specs) {
+      const targetMs = ctx.adapter.buildTimestamp(bucket.year, bucket.month, bucket.day, spec.tod);
+      const pt = resolveDailyBarPoint(targetMs, bucket, ctx.barStepMs, false);
+      if (pt) {
+        items.push({ bar: pt.bar, offset: pt.offset, spec });
+      }
+    }
+  }
+  ann._dailyVlineCache = { domainRef: ctx.domainRef, items };
+  return items;
+}
+
+function resolveDailyZones(ann, timeScale) {
+  const ctx = getDailySeriesContext(timeScale, ann.timeZone);
+  if (ann._dailyZoneCache && ann._dailyZoneCache.domainRef === ctx.domainRef) {
+    return ann._dailyZoneCache.items;
+  }
+  const rawZones = Array.isArray(ann.zones)
+    ? ann.zones
+    : (ann.from !== undefined && ann.to !== undefined ? [ann] : []);
+  const baseColor = ann.color || 'rgba(128,128,128,0.1)';
+  const baseLabelColor = ann.labelColor || 'var(--fg)';
+  const specs = [];
+  for (const z of rawZones) {
+    if (!z || typeof z !== 'object') continue;
+    const fromTod = parseTimeOfDayMs(z.from);
+    const toTod = parseTimeOfDayMs(z.to);
+    if (fromTod === null || toTod === null || fromTod >= toTod) continue;
+    specs.push({
+      fromTod,
+      toTod,
+      color: z.color || baseColor,
+      label: z.label !== undefined ? z.label : (rawZones.length === 1 ? ann.label : undefined),
+      labelColor: z.labelColor || baseLabelColor,
+      value1: z.value1 !== undefined ? z.value1 : ann.value1,
+      value2: z.value2 !== undefined ? z.value2 : ann.value2
+    });
+  }
+  const items = [];
+  for (const bucket of ctx.buckets) {
+    for (const spec of specs) {
+      const fromMs = ctx.adapter.buildTimestamp(bucket.year, bucket.month, bucket.day, spec.fromTod);
+      const toMs = ctx.adapter.buildTimestamp(bucket.year, bucket.month, bucket.day, spec.toTod);
+      if (toMs <= bucket.tFirst || fromMs >= bucket.tLast) continue;
+      const start = resolveDailyBarPoint(fromMs, bucket, ctx.barStepMs, true);
+      const end = resolveDailyBarPoint(toMs, bucket, ctx.barStepMs, true);
+      if (start && end) {
+        items.push({ start, end, spec });
+      }
+    }
+  }
+  ann._dailyZoneCache = { domainRef: ctx.domainRef, items };
+  return items;
+}
+
+/**
+ * Draw annotations on a pane.
+ * @param {Array} annotations - annotation config objects with .group reference
+ * @param {Function} timeScale - d3 time scale (financetime)
+ * @param {Function} yScale - d3 linear scale for value axis
+ * @param {number} contentWidth - pane content width
+ * @param {number} contentHeight - pane content height
+ */
+function drawAnnotations(annotations, timeScale, yScale, contentWidth, contentHeight) {
+  if (!annotations || annotations.length === 0) return;
+  const group = annotations[0].group;
+  group.selectAll('*').remove();
+
+  const ordered = [
+    ...annotations.filter(a => ZONE_ANNOTATION_TYPES.has(a.type)),
+    ...annotations.filter(a => !ZONE_ANNOTATION_TYPES.has(a.type))
+  ];
+
+  for (const ann of ordered) {
+    if (ann.draggable && DRAGGABLE_ANNOTATION_TYPES.has(ann.type)) continue; // handled by setupDraggableAnnotations
+    const color = ann.color || 'var(--fg)';
+    const width = ann.width || 1;
+    const dash = ann.dash || '';
+    const fontSize = ann.size || 9;
+
+    switch (ann.type) {
+      case 'hline': {
+        const y = yScale(ann.value);
+        if (y < 0 || y > contentHeight) break;
+        group.append('line').attr('x1', 0).attr('y1', y).attr('x2', contentWidth).attr('y2', y)
+          .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+        if (ann.label) {
+          group.append('text').attr('x', contentWidth - 4).attr('y', y - 3)
+            .attr('text-anchor', 'end').attr('font-size', fontSize).attr('fill', color).text(ann.label);
+        }
+        break;
+      }
+      case 'vline': {
+        const x = timeScale(ann.time);
+        if (x === undefined || isNaN(x)) break;
+        group.append('line').attr('x1', x).attr('y1', 0).attr('x2', x).attr('y2', contentHeight)
+          .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+        if (ann.label) {
+          group.append('text').attr('x', x + 3).attr('y', fontSize + 2)
+            .attr('text-anchor', 'start').attr('font-size', fontSize).attr('fill', color).text(ann.label);
+        }
+        break;
+      }
+      case 'vline-daily': {
+        const items = resolveDailyVlines(ann, timeScale);
+        for (const item of items) {
+          const x = timeScale(item.bar, item.offset);
+          if (x === undefined || isNaN(x) || x < 0 || x > contentWidth) continue;
+          const s = item.spec;
+          group.append('line').attr('x1', x).attr('y1', 0).attr('x2', x).attr('y2', contentHeight)
+            .attr('stroke', s.color).attr('stroke-width', s.width).attr('stroke-dasharray', s.dash).attr('fill', 'none');
+          if (s.label) {
+            group.append('text').attr('x', x + 3).attr('y', s.size + 2)
+              .attr('text-anchor', 'start').attr('font-size', s.size).attr('fill', s.color).text(s.label);
+          }
+        }
+        break;
+      }
+      case 'text': {
+        const x = timeScale(ann.time);
+        const y = yScale(ann.value);
+        if (x === undefined || isNaN(x) || isNaN(y)) break;
+        group.append('text').attr('x', x).attr('y', y)
+          .attr('text-anchor', ann.anchor || 'start').attr('font-size', fontSize).attr('fill', color)
+          .text(ann.text || '');
+        break;
+      }
+      case 'arrow': {
+        const shape = ann.shape || 'triangle';
+        const direction = ann.direction || 'up';
+        const sz = ann.markerSize || 8;
+        // Data-driven: ann.data is an array of points
+        const points = ann.data || [ann];
+        for (const pt of points) {
+          const x = timeScale(pt.time);
+          const y = yScale(pt.value);
+          if (x === undefined || isNaN(x) || isNaN(y)) continue;
+          const d = shape === 'arrow' ? arrowPath(x, y, sz, direction) : trianglePath(x, y, sz, direction);
+          group.append('path').attr('d', d).attr('fill', color).attr('stroke', 'none');
+        }
+        break;
+      }
+      case 'zone': {
+        // Data-driven: ann.data is an array of {time1?, time2?, value1, value2}
+        const zones = ann.data || [ann];
+        for (const z of zones) {
+          const y1 = yScale(z.value1);
+          const y2 = yScale(z.value2);
+          const yTop = Math.min(y1, y2);
+          const h = Math.abs(y2 - y1);
+          const x1 = z.time1 ? timeScale(z.time1) : 0;
+          const x2 = z.time2 ? timeScale(z.time2) : contentWidth;
+          const xLeft = isNaN(x1) ? 0 : x1;
+          const xRight = isNaN(x2) ? contentWidth : x2;
+          group.append('rect').attr('x', xLeft).attr('y', yTop)
+            .attr('width', xRight - xLeft).attr('height', h)
+            .attr('fill', color).attr('stroke', 'none');
+          if (ann.label && zones.length === 1) {
+            group.append('text').attr('x', xLeft + 4).attr('y', yTop + fontSize + 2)
+              .attr('text-anchor', 'start').attr('font-size', fontSize).attr('fill', ann.labelColor || 'var(--fg)')
+              .text(ann.label);
+          }
+        }
+        break;
+      }
+      case 'zone-daily': {
+        const items = resolveDailyZones(ann, timeScale);
+        for (const item of items) {
+          const rawX1 = timeScale(item.start.bar, item.start.offset);
+          const rawX2 = timeScale(item.end.bar, item.end.offset);
+          if (rawX1 === undefined || rawX2 === undefined || isNaN(rawX1) || isNaN(rawX2)) continue;
+          const left = Math.min(rawX1, rawX2);
+          const right = Math.max(rawX1, rawX2);
+          if (right <= 0 || left >= contentWidth || right <= left) continue;
+          const visLeft = Math.max(0, left);
+          const visRight = Math.min(contentWidth, right);
+          const visWidth = visRight - visLeft;
+          const s = item.spec;
+          let yTop = 0;
+          let h = contentHeight;
+          if (s.value1 !== undefined && s.value2 !== undefined && !isNaN(s.value1) && !isNaN(s.value2)) {
+            const y1 = yScale(s.value1);
+            const y2 = yScale(s.value2);
+            if (isNaN(y1) || isNaN(y2)) continue;
+            yTop = Math.min(y1, y2);
+            h = Math.abs(y2 - y1);
+          }
+          group.append('rect').attr('x', visLeft).attr('y', yTop)
+            .attr('width', visWidth).attr('height', h)
+            .attr('fill', s.color).attr('stroke', 'none');
+          if (s.label && visWidth >= 20) {
+            group.append('text').attr('x', visLeft + 4).attr('y', yTop + fontSize + 2)
+              .attr('text-anchor', 'start').attr('font-size', fontSize).attr('fill', s.labelColor)
+              .text(s.label);
+          }
+        }
+        break;
+      }
+      case 'line': {
+        // Data-driven: ann.data is an array of {time1, value1, time2, value2}
+        const lines = ann.data || [ann];
+        for (const ln of lines) {
+          const x1 = timeScale(ln.time1);
+          const y1 = yScale(ln.value1);
+          const x2 = timeScale(ln.time2);
+          const y2 = yScale(ln.value2);
+          if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) continue;
+          group.append('line').attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
+            .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+        }
+        if (ann.label && lines.length === 1) {
+          const x1 = timeScale(lines[0].time1);
+          const y1 = yScale(lines[0].value1);
+          const x2 = timeScale(lines[0].time2);
+          const y2 = yScale(lines[0].value2);
+          if (!isNaN(x1) && !isNaN(y1) && !isNaN(x2) && !isNaN(y2)) {
+            group.append('text').attr('x', (x1 + x2) / 2).attr('y', (y1 + y2) / 2 - 3)
+              .attr('text-anchor', 'middle').attr('font-size', fontSize).attr('fill', color).text(ann.label);
+          }
+        }
+        break;
+      }
+      case 'hline-multi': {
+        // Data-driven: ann.data is an array of {value}
+        for (const pt of (ann.data || [])) {
+          const y = yScale(pt.value);
+          if (y < 0 || y > contentHeight) continue;
+          group.append('line').attr('x1', 0).attr('y1', y).attr('x2', contentWidth).attr('y2', y)
+            .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+          if (pt.label) {
+            group.append('text').attr('x', contentWidth - 4).attr('y', y - 3)
+              .attr('text-anchor', 'end').attr('font-size', fontSize).attr('fill', color).text(pt.label);
+          }
+        }
+        break;
+      }
+      case 'vline-multi': {
+        // Data-driven: ann.data is an array of {time}
+        for (const pt of (ann.data || [])) {
+          const x = timeScale(pt.time);
+          if (x === undefined || isNaN(x)) continue;
+          group.append('line').attr('x1', x).attr('y1', 0).attr('x2', x).attr('y2', contentHeight)
+            .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+          if (pt.label) {
+            group.append('text').attr('x', x + 3).attr('y', fontSize + 2)
+              .attr('text-anchor', 'start').attr('font-size', fontSize).attr('fill', color).text(pt.label);
+          }
+        }
+        break;
+      }
+      case 'text-multi': {
+        // Data-driven: ann.data is an array of {time, value, text?}
+        for (const pt of (ann.data || [])) {
+          const x = timeScale(pt.time);
+          const y = yScale(pt.value);
+          if (x === undefined || isNaN(x) || isNaN(y)) continue;
+          group.append('text').attr('x', x).attr('y', y)
+            .attr('text-anchor', ann.anchor || 'start').attr('font-size', fontSize).attr('fill', color)
+            .text(pt.text || ann.label || '');
+        }
+        break;
+      }
+    }
+  }
+}
+
+/**
+ * Render and set up drag behavior on annotations with draggable: true.
+ * Draws both the visual annotation AND the interaction overlay.
+ * On drag-end, updates annotation values and calls onDragEnd (which should re-render).
+ */
+function setupDraggableAnnotations(annotations, timeScale, yScale, contentWidth, contentHeight, onDragEnd) {
+  if (!annotations || annotations.length === 0) return;
+  const group = annotations[0].group;
+
+  // Render zones first (background), then other types on top
+  const sorted = annotations.filter(a => a.draggable);
+  const zones = sorted.filter(a => a.type === 'zone');
+  const others = sorted.filter(a => a.type !== 'zone');
+
+  for (const ann of [...zones, ...others]) {
+    const color = ann.color || 'var(--fg)';
+    const width = ann.width || 1;
+    const dash = ann.dash || '';
+    const fontSize = ann.size || 9;
+
+    switch (ann.type) {
+      case 'hline': {
+        const y = yScale(ann.value);
+        if (y < 0 || y > contentHeight) break;
+        // Visual line
+        const vis = group.append('line').attr('x1', 0).attr('y1', y).attr('x2', contentWidth).attr('y2', y)
+          .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+        let labelEl = null;
+        if (ann.label) {
+          labelEl = group.append('text').attr('x', contentWidth - 4).attr('y', y - 3)
+            .attr('text-anchor', 'end').attr('font-size', fontSize).attr('fill', color).text(ann.label);
+        }
+        // Interaction
+        group.append('line').attr('class', 'drag-interaction')
+          .attr('x1', 0).attr('y1', y).attr('x2', contentWidth).attr('y2', y)
+          .attr('stroke', color).attr('stroke-width', 16)
+          .call(d3.drag()
+            .on('drag', function(event) {
+              const ny = Math.max(0, Math.min(contentHeight, event.y));
+              d3.select(this).attr('y1', ny).attr('y2', ny);
+              vis.attr('y1', ny).attr('y2', ny);
+              if (labelEl) labelEl.attr('y', ny - 3);
+            })
+            .on('end', function(event) {
+              const ny = Math.max(0, Math.min(contentHeight, event.y));
+              const newVal = +yScale.invert(ny).toPrecision(6);
+              ann.value = newVal;
+              if (ann._layoutRef) ann._layoutRef.value = newVal;
+              if (onDragEnd) onDragEnd();
+            })
+          );
+        break;
+      }
+      case 'vline': {
+        const x = timeScale(ann.time);
+        if (x === undefined || isNaN(x)) break;
+        // Visual
+        const vis = group.append('line').attr('x1', x).attr('y1', 0).attr('x2', x).attr('y2', contentHeight)
+          .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+        let labelEl = null;
+        if (ann.label) {
+          labelEl = group.append('text').attr('x', x + 3).attr('y', fontSize + 2)
+            .attr('text-anchor', 'start').attr('font-size', fontSize).attr('fill', color).text(ann.label);
+        }
+        // Interaction
+        group.append('line').attr('class', 'drag-interaction')
+          .attr('x1', x).attr('y1', 0).attr('x2', x).attr('y2', contentHeight)
+          .attr('stroke', color).attr('stroke-width', 16)
+          .call(d3.drag()
+            .on('drag', function(event) {
+              const nx = Math.max(0, Math.min(contentWidth, event.x));
+              d3.select(this).attr('x1', nx).attr('x2', nx);
+              vis.attr('x1', nx).attr('x2', nx);
+              if (labelEl) labelEl.attr('x', nx + 3);
+            })
+            .on('end', function(event) {
+              const nx = Math.max(0, Math.min(contentWidth, event.x));
+              const t = timeScale.invert(nx);
+              if (t) {
+                ann.time = t;
+                if (ann._layoutRef) ann._layoutRef.time = t.toISOString();
+              }
+              if (onDragEnd) onDragEnd();
+            })
+          );
+        break;
+      }
+      case 'text': {
+        const x = timeScale(ann.time);
+        const y = yScale(ann.value);
+        if (x === undefined || isNaN(x) || isNaN(y)) break;
+        // Visual
+        const vis = group.append('text').attr('x', x).attr('y', y)
+          .attr('text-anchor', ann.anchor || 'start').attr('font-size', fontSize).attr('fill', color)
+          .text(ann.text || '');
+        // Interaction
+        group.append('circle').attr('class', 'drag-endpoint')
+          .attr('cx', x).attr('cy', y).attr('r', 8)
+          .call(d3.drag()
+            .on('drag', function(event) {
+              d3.select(this).attr('cx', event.x).attr('cy', event.y);
+              vis.attr('x', event.x).attr('y', event.y);
+            })
+            .on('end', function(event) {
+              ann.value = +yScale.invert(event.y).toPrecision(6);
+              const t = timeScale.invert(event.x);
+              if (t) {
+                ann.time = t;
+                if (ann._layoutRef) { ann._layoutRef.value = ann.value; ann._layoutRef.time = t.toISOString(); }
+              }
+              if (onDragEnd) onDragEnd();
+            })
+          );
+        break;
+      }
+      case 'arrow': {
+        const points = ann.data || [ann];
+        const shape = ann.shape || 'triangle';
+        const direction = ann.direction || 'up';
+        const sz = ann.markerSize || 8;
+        for (let pi = 0; pi < points.length; pi++) {
+          const pt = points[pi];
+          const x = timeScale(pt.time);
+          const y = yScale(pt.value);
+          if (x === undefined || isNaN(x) || isNaN(y)) continue;
+          // Visual
+          const d = shape === 'arrow' ? arrowPath(x, y, sz, direction) : trianglePath(x, y, sz, direction);
+          const vis = group.append('path').attr('d', d).attr('fill', color).attr('stroke', 'none');
+          // Interaction
+          group.append('circle').attr('class', 'drag-endpoint')
+            .attr('cx', x).attr('cy', y).attr('r', 8)
+            .datum(pi)
+            .call(d3.drag()
+              .on('drag', function(event) {
+                d3.select(this).attr('cx', event.x).attr('cy', event.y);
+                const nd = shape === 'arrow' ? arrowPath(event.x, event.y, sz, direction) : trianglePath(event.x, event.y, sz, direction);
+                vis.attr('d', nd);
+              })
+              .on('end', function(event) {
+                const idx = d3.select(this).datum();
+                const target = ann.data ? ann.data[idx] : ann;
+                target.value = +yScale.invert(event.y).toPrecision(6);
+                const t = timeScale.invert(event.x);
+                if (t) target.time = t;
+                if (ann._layoutRef) {
+                  const ref = ann._layoutRef.data ? ann._layoutRef.data[idx] : ann._layoutRef;
+                  ref.value = target.value;
+                  if (t) ref.time = t.toISOString();
+                }
+                if (onDragEnd) onDragEnd();
+              })
+            );
+        }
+        break;
+      }
+      case 'line': {
+        const lines = ann.data || [ann];
+        for (let li = 0; li < lines.length; li++) {
+          const ln = lines[li];
+          const x1 = timeScale(ln.time1), y1 = yScale(ln.value1);
+          const x2 = timeScale(ln.time2), y2 = yScale(ln.value2);
+          if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) continue;
+
+          // Visual line
+          const vis = group.append('line').attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
+            .attr('stroke', color).attr('stroke-width', width).attr('stroke-dasharray', dash).attr('fill', 'none');
+          let labelEl = null;
+          if (ann.label && lines.length === 1) {
+            labelEl = group.append('text').attr('x', (x1 + x2) / 2).attr('y', (y1 + y2) / 2 - 3)
+              .attr('text-anchor', 'middle').attr('font-size', fontSize).attr('fill', color).text(ann.label);
+          }
+
+          // Endpoint circles
+          const c1 = group.append('circle').attr('class', 'drag-endpoint')
+            .attr('cx', x1).attr('cy', y1).attr('r', 8);
+          const c2 = group.append('circle').attr('class', 'drag-endpoint')
+            .attr('cx', x2).attr('cy', y2).attr('r', 8);
+          // Body hit target
+          const body = group.append('line').attr('class', 'drag-interaction')
+            .attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
+            .attr('stroke', color).attr('stroke-width', 16);
+
+          function updateLabel() {
+            if (labelEl) {
+              const mx = (+vis.attr('x1') + +vis.attr('x2')) / 2;
+              const my = (+vis.attr('y1') + +vis.attr('y2')) / 2;
+              labelEl.attr('x', mx).attr('y', my - 3);
+            }
+          }
+
+          c1.call(d3.drag()
+            .on('drag', function(event) {
+              d3.select(this).attr('cx', event.x).attr('cy', event.y);
+              body.attr('x1', event.x).attr('y1', event.y);
+              vis.attr('x1', event.x).attr('y1', event.y);
+              updateLabel();
+            })
+            .on('end', function(event) {
+              const target = ann.data ? ann.data[li] : ann;
+              target.value1 = +yScale.invert(event.y).toPrecision(6);
+              const t = timeScale.invert(event.x);
+              if (t) target.time1 = t;
+              if (ann._layoutRef) {
+                const ref = ann._layoutRef.data ? ann._layoutRef.data[li] : ann._layoutRef;
+                ref.value1 = target.value1;
+                if (t) ref.time1 = t.toISOString();
+              }
+              if (onDragEnd) onDragEnd();
+            })
+          );
+
+          c2.call(d3.drag()
+            .on('drag', function(event) {
+              d3.select(this).attr('cx', event.x).attr('cy', event.y);
+              body.attr('x2', event.x).attr('y2', event.y);
+              vis.attr('x2', event.x).attr('y2', event.y);
+              updateLabel();
+            })
+            .on('end', function(event) {
+              const target = ann.data ? ann.data[li] : ann;
+              target.value2 = +yScale.invert(event.y).toPrecision(6);
+              const t = timeScale.invert(event.x);
+              if (t) target.time2 = t;
+              if (ann._layoutRef) {
+                const ref = ann._layoutRef.data ? ann._layoutRef.data[li] : ann._layoutRef;
+                ref.value2 = target.value2;
+                if (t) ref.time2 = t.toISOString();
+              }
+              if (onDragEnd) onDragEnd();
+            })
+          );
+
+          // Body drag — move whole line
+          body.call(d3.drag()
+            .subject(function() { return { x: 0, y: 0 }; })
+            .on('start', function() {
+              const el = d3.select(this);
+              el.attr('data-sx1', el.attr('x1')).attr('data-sy1', el.attr('y1'))
+                .attr('data-sx2', el.attr('x2')).attr('data-sy2', el.attr('y2'));
+            })
+            .on('drag', function(event) {
+              const el = d3.select(this);
+              const sx1 = +el.attr('data-sx1'), sy1 = +el.attr('data-sy1');
+              const sx2 = +el.attr('data-sx2'), sy2 = +el.attr('data-sy2');
+              const nx1 = sx1 + event.x, ny1 = sy1 + event.y;
+              const nx2 = sx2 + event.x, ny2 = sy2 + event.y;
+              el.attr('x1', nx1).attr('y1', ny1).attr('x2', nx2).attr('y2', ny2);
+              vis.attr('x1', nx1).attr('y1', ny1).attr('x2', nx2).attr('y2', ny2);
+              c1.attr('cx', nx1).attr('cy', ny1);
+              c2.attr('cx', nx2).attr('cy', ny2);
+              updateLabel();
+            })
+            .on('end', function(event) {
+              const el = d3.select(this);
+              const sx1 = +el.attr('data-sx1'), sy1 = +el.attr('data-sy1');
+              const sx2 = +el.attr('data-sx2'), sy2 = +el.attr('data-sy2');
+              const nx1 = sx1 + event.x, ny1 = sy1 + event.y;
+              const nx2 = sx2 + event.x, ny2 = sy2 + event.y;
+              const target = ann.data ? ann.data[li] : ann;
+              target.value1 = +yScale.invert(ny1).toPrecision(6);
+              target.value2 = +yScale.invert(ny2).toPrecision(6);
+              const t1 = timeScale.invert(nx1);
+              const t2 = timeScale.invert(nx2);
+              if (t1) target.time1 = t1;
+              if (t2) target.time2 = t2;
+              if (ann._layoutRef) {
+                const ref = ann._layoutRef.data ? ann._layoutRef.data[li] : ann._layoutRef;
+                ref.value1 = target.value1; ref.value2 = target.value2;
+                if (t1) ref.time1 = t1.toISOString();
+                if (t2) ref.time2 = t2.toISOString();
+              }
+              if (onDragEnd) onDragEnd();
+            })
+          );
+        }
+        break;
+      }
+      case 'zone': {
+        const zones = ann.data || [ann];
+        for (let zi = 0; zi < zones.length; zi++) {
+          const z = zones[zi];
+          const zy1 = yScale(z.value1), zy2 = yScale(z.value2);
+          const yTop = Math.min(zy1, zy2), h = Math.abs(zy2 - zy1);
+          const x1 = z.time1 ? timeScale(z.time1) : 0;
+          const x2 = z.time2 ? timeScale(z.time2) : contentWidth;
+          const xLeft = isNaN(x1) ? 0 : x1;
+          const xRight = isNaN(x2) ? contentWidth : x2;
+
+          // Visual
+          const vis = group.append('rect').attr('x', xLeft).attr('y', yTop)
+            .attr('width', xRight - xLeft).attr('height', h)
+            .attr('fill', color).attr('stroke', 'none').style('pointer-events', 'none');
+          let labelEl = null;
+          if (ann.label && zones.length === 1) {
+            labelEl = group.append('text').attr('x', xLeft + 4).attr('y', yTop + fontSize + 2)
+              .attr('text-anchor', 'start').attr('font-size', fontSize).attr('fill', ann.labelColor || 'var(--fg)')
+              .text(ann.label);
+          }
+          // Interaction
+          group.append('rect').attr('class', 'drag-interaction drag-zone')
+            .attr('x', xLeft).attr('y', yTop).attr('width', xRight - xLeft).attr('height', h)
+            .attr('stroke', 'none')
+            .call(d3.drag()
+              .subject(function() { return { x: 0, y: 0 }; })
+              .on('start', function() { d3.select(this).attr('data-oy', yTop); })
+              .on('drag', function(event) {
+                const newTop = +d3.select(this).attr('data-oy') + event.y;
+                d3.select(this).attr('y', newTop);
+                vis.attr('y', newTop);
+                if (labelEl) labelEl.attr('y', newTop + fontSize + 2);
+              })
+              .on('end', function(event) {
+                const newTop = +d3.select(this).attr('data-oy') + event.y;
+                const target = ann.data ? ann.data[zi] : ann;
+                const nv1 = +yScale.invert(newTop + h).toPrecision(6);
+                const nv2 = +yScale.invert(newTop).toPrecision(6);
+                if (zy1 > zy2) { target.value1 = nv2; target.value2 = nv1; }
+                else { target.value1 = nv1; target.value2 = nv2; }
+                if (ann._layoutRef) {
+                  const ref = ann._layoutRef.data ? ann._layoutRef.data[zi] : ann._layoutRef;
+                  ref.value1 = target.value1; ref.value2 = target.value2;
+                }
+                if (onDragEnd) onDragEnd();
+              })
+            );
+        }
+        break;
+      }
+    }
+  }
+}
+
+function layoutVertical(svg, cfg, lh) {
+  const t = svg.append('text').text('w');
+  const lineHeight = textBoundingClientRect(t, true).height;
+  const heightPricePaneLegend = appendLegend(svg, cfg.margin.top, lineHeight, lh.content.left,
+    lh.content.width, cfg.pricePane, cfg.ohlcv.name);
+  const l = {
+    pricePane: { top: cfg.margin.top + heightPricePaneLegend + whitespaceBelowLegend, height: 0 },
+    indicatorPanes: [],
+    timeAxis: { top: 0, height: timeAxisHeight },
+    navigationPane: { top: 0, height: 0 },
+    height: 0
+  };
+  let q = valueToPixels(cfg.pricePane.height, lh.content.width);
+  if (cfg.pricePane.heightMin && cfg.pricePane.heightMin > q) q = cfg.pricePane.heightMin;
+  if (cfg.pricePane.heightMax && cfg.pricePane.heightMax < q) q = cfg.pricePane.heightMax;
+  l.pricePane.height = q;
+
+  let top = l.pricePane.top + l.pricePane.height;
+  if (cfg.indicatorPanes && cfg.indicatorPanes.length) {
+    for (const pane of cfg.indicatorPanes) {
+      const legendHeight = appendLegend(svg, top, lineHeight, lh.content.left, lh.content.width, pane, undefined);
+      const block = { top: top + legendHeight + whitespaceBelowLegend, height: 0 };
+      q = valueToPixels(pane.height, lh.content.width);
+      if (pane.heightMin && pane.heightMin > q) q = pane.heightMin;
+      if (pane.heightMax && pane.heightMax < q) q = pane.heightMax;
+      block.height = q;
+      l.indicatorPanes.push(block);
+      top = block.top + block.height;
+    }
+  }
+
+  l.timeAxis.top = top;
+  l.timeAxis.height = timeAxisHeight;
+  top += timeAxisHeight;
+
+  l.navigationPane.top = top;
+  if (cfg.navigationPane) {
+    const nav = cfg.navigationPane;
+    q = valueToPixels(nav.height, lh.content.width);
+    if (nav.heightMin && nav.heightMin > q) q = nav.heightMin;
+    if (nav.heightMax && nav.heightMax < q) q = nav.heightMax;
+    if (nav.hasTimeAxis) {
+      if (!nav.timeTicks || nav.timeTicks > 0) q += timeAxisHeight;
+    }
+    l.navigationPane.height = q;
+    top += q;
+  }
+
+  l.height = top + cfg.margin.bottom;
+  return l;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  PANE CREATION
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function createTimePane(cfg, lh, lv, svg) {
+  const pane = { group: null, timeScale: null, timeAxis: null, timeAnnotation: null };
+  pane.timeScale = primitives.scale.financetime().range([0, lh.content.width]);
+  pane.timeAxis = d3.axisBottom(pane.timeScale).tickSizeOuter(0);
+  if (cfg.timeTicksFormat !== undefined) pane.timeAxis.tickFormat(d3.timeFormat(cfg.timeTicksFormat));
+  if (cfg.timeTicks !== undefined) pane.timeAxis.ticks(cfg.timeTicks);
+  else pane.timeAxis.ticks(lh.content.width / defaultWhitespaceBetweenTimeTicks);
+  const annotationWidth = measureTimeAnnotationWidth(svg, cfg.timeAnnotationFormat || cfg.timeTicksFormat);
+  pane.timeAnnotation = primitives.plot.axisannotation().axis(pane.timeAxis).orient('bottom')
+    .width(annotationWidth).translate([0, lv.timeAxis.top - lv.pricePane.top]);
+  if (cfg.timeAnnotationFormat !== undefined) pane.timeAnnotation.format(d3.timeFormat(cfg.timeAnnotationFormat));
+  pane.group = svg.append('g').attr('class', 'x axis').attr('height', lv.timeAxis.height)
+    .attr('transform', `translate(${lh.content.left}, ${lv.timeAxis.top})`);
+  pane.draw = function() { this.group.call(this.timeAxis); };
+  return pane;
+}
+
+function createPricePane(cfg, lh, lv, timeScale, timeAnnotationBottom, svg, viewMode, useVolume, useCrosshair, id, onDragEnd) {
+  const cf = cfg.pricePane;
+  const kind = cfg._primaryKind || LINEAR_BAR;
+  const data = (cfg.ohlcv && cfg.ohlcv.data) || [];
+  const pane = {
+    group: null, groupPrice: null, groupVolume: null, groupQuoteSize: null, groupAxisLeft: null, groupAxisRight: null,
+    yPrice: d3.scaleLinear().range([lv.pricePane.height, 0]),
+    yVolume: null, yQuoteSize: null, yMarginFactorTop: 1, yMarginFactorBottom: 1,
+    yAxisLeft: null, yAxisRight: null, priceShape: null, priceAccessor: null, volume: null,
+    indicatorBands: [], indicatorLineAreas: [], indicatorHorizontals: [], indicatorLines: [], indicatorArrows: []
+  };
+  const factor = cf.valueMarginPercentageFactor || 0;
+  pane.yMarginFactorTop = 1 + factor;
+  pane.yMarginFactorBottom = 1 - factor;
+  pane.priceShape = getLinearPriceShape(kind, viewMode)
+    .xScale(timeScale).yScale(pane.yPrice);
+  pane.priceAccessor = pane.priceShape.accessor();
+
+  const clip = 'price-clip-' + id;
+  const clipUrl = `url(#${clip})`;
+  pane.group = svg.append('g').attr('class', 'price-pane').attr('transform', `translate(${lh.content.left}, ${lv.pricePane.top})`);
+  pane.group.append('clipPath').attr('id', clip).append('rect').attr('x', 0).attr('y', 0)
+    .attr('width', lh.content.width).attr('height', lv.pricePane.height);
+
+  // Bands
+  for (let i = 0; i < (cf.bands || []).length; ++i) {
+    const band = cf.bands[i];
+    const ib = { path: null, area: null, data: band.data };
+    ib.path = pane.group.append('g').attr('class', `band-${i}`).attr('clip-path', clipUrl).append('path')
+      .attr('fill', band.color);
+    ib.area = d3.area()
+      .curve(convertInterpolation(band.interpolation))
+      .defined(d => !isNaN(d.lower) && !isNaN(d.upper))      .x(d => timeScale(d.time))
+      .y0(d => pane.yPrice(d.lower))
+      .y1(d => pane.yPrice(d.upper));
+    pane.indicatorBands.push(ib);
+  }
+
+  // Line areas
+  for (let i = 0; i < (cf.lineAreas || []).length; ++i) {
+    const la = cf.lineAreas[i];
+    const value = la.value;
+    const ila = { path: null, area: null, data: la.data, value: value };
+    ila.path = pane.group.append('g').attr('class', `linearea-${i}`).attr('clip-path', clipUrl).append('path')
+      .attr('fill', la.color);
+    ila.area = d3.area()
+      .curve(convertInterpolation(la.interpolation))
+      .defined(d => !isNaN(d.value))
+      .x(d => timeScale(d.time))
+      .y0(d => pane.yPrice(d.value))
+      .y1(() => pane.yPrice(value));
+    pane.indicatorLineAreas.push(ila);
+  }
+
+  // Horizontals (drawn as simple lines spanning content width)
+  for (let i = 0; i < (cf.horizontals || []).length; ++i) {
+    const h = cf.horizontals[i];
+    const ih = { path: null, value: h.value, contentWidth: lh.content.width, yScale: pane.yPrice };
+    ih.path = pane.group.append('line').attr('class', `horizontal-${i}`)
+      .attr('stroke', h.color || '#999').attr('stroke-width', h.width || 1)
+      .attr('stroke-dasharray', h.dash || '').attr('fill', 'none');
+    pane.indicatorHorizontals.push(ih);
+  }
+
+  // Lines
+  for (let i = 0; i < (cf.lines || []).length; ++i) {
+    const line = cf.lines[i];
+    const il = { path: null, line: null, data: line.data };
+    il.path = pane.group.append('g').attr('class', `line-${i}`).attr('clip-path', clipUrl).append('path')
+      .attr('stroke', line.color).attr('stroke-width', line.width).attr('stroke-dasharray', line.dash)
+      .attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('fill', 'none');
+    il.line = d3.line()
+      .curve(convertInterpolation(line.interpolation))
+      .defined(d => !isNaN(d.value))
+      .x(d => timeScale(d.time))
+      .y(d => pane.yPrice(d.value));
+    pane.indicatorLines.push(il);
+  }
+
+  const hasVolumeData = (kind === LINEAR_BAR || kind === LINEAR_TRADE) &&
+    data.some(d => d.volume != null && Number.isFinite(d.volume));
+  const hasQuoteSize = kind === LINEAR_QUOTE &&
+    data.some(d => (d.bidSize != null && Number.isFinite(d.bidSize)) || (d.askSize != null && Number.isFinite(d.askSize)));
+  if (useVolume && hasVolumeData) {
+    pane.yVolume = cfg.volumeLogScale === true ? d3.scaleSymlog().constant(1) : d3.scaleLinear();
+    pane.yVolume.range([pane.yPrice(0), pane.yPrice(0.3)]);
+    pane.volume = primitives.plot.volume().xScale(timeScale).yScale(pane.yVolume);
+    pane.groupVolume = pane.group.append('g').attr('class', 'volume').attr('clip-path', clipUrl);
+  }
+  if (useVolume && hasQuoteSize) {
+    const maxSize = d3.max(data, d => Math.max(d.bidSize || 0, d.askSize || 0)) || 0;
+    const zeroY = lv.pricePane.height * 0.7;
+    const topY = lv.pricePane.height * 0.5;
+    const botY = lv.pricePane.height * 0.9;
+    pane.yQuoteSize = d3.scaleLinear().domain([0, (maxSize || 1) * 1.1]).range([0, zeroY - topY]);
+    pane.yQuoteSize._zeroY = zeroY;
+    pane.yQuoteSize._botMax = botY - zeroY;
+    pane.groupQuoteSize = pane.group.append('g').attr('class', 'quote-size').attr('clip-path', clipUrl);
+  }
+
+  pane.groupPrice = pane.group.append('g').attr('class', 'price').attr('clip-path', clipUrl);
+
+  // Arrows
+  let gArrows;
+  for (const arrow of (cf.arrows || [])) {
+    if (!gArrows) gArrows = pane.group.append('g').attr('class', 'arrows').attr('clip-path', clipUrl);
+    const price = getArrowPrice(data, arrow, kind);
+    const ia = {
+      isDown: arrow.down, path: null, price: price, arrow: null
+    };
+    ia.path = gArrows.append('path').attr('stroke-width', 0).attr('fill', arrow.color);
+    ia.arrow = primitives.shapes.arrow()
+      .orient(arrow.down ? 'down' : 'up')
+      .x(() => timeScale(arrow.time))
+      .y(() => {
+        const p = pane.yPrice(price);
+        return arrow.down ? p - verticalArrowGap : p + verticalArrowGap;
+      });
+    pane.indicatorArrows.push(ia);
+  }
+
+  // Annotations
+  pane.annotations = [];
+  const gAnnotations = pane.group.append('g').attr('class', 'annotations').attr('clip-path', clipUrl);
+  for (let ai = 0; ai < (cf.annotations || []).length; ai++) {
+    const ann = cf.annotations[ai];
+    pane.annotations.push({ ...ann, group: gAnnotations, _dragId: `price-${ai}`, _layoutRef: ann });
+  }
+
+  // Axes
+  if (cfg.axisLeft) {
+    pane.yAxisLeft = d3.axisLeft(pane.yPrice).tickSizeOuter(0).tickFormat(d3.format(cf.valueFormat || ',.2f'));
+    if (cf.valueTicks) pane.yAxisLeft.ticks(cf.valueTicks);
+    else pane.yAxisLeft.ticks(estimateNumberOfVerticalTicks(lv.pricePane.height));
+    pane.groupAxisLeft = pane.group.append('g').attr('class', 'y axis left');
+  }
+  if (cfg.axisRight) {
+    pane.yAxisRight = d3.axisRight(pane.yPrice).tickSizeOuter(0).tickFormat(d3.format(cf.valueFormat || ',.2f'));
+    if (cf.valueTicks) pane.yAxisRight.ticks(cf.valueTicks);
+    else pane.yAxisRight.ticks(estimateNumberOfVerticalTicks(lv.pricePane.height));
+    pane.groupAxisRight = pane.group.append('g').attr('class', 'y axis right')
+      .attr('transform', `translate(${lh.content.width}, 0)`);
+  }
+
+  // Crosshair
+  if (useCrosshair) {
+    let crosshair = primitives.plot.crosshair().xScale(timeScale).yScale(pane.yPrice).xAnnotation(timeAnnotationBottom)
+      .verticalWireRange([0, lv.timeAxis.top]);
+    if (cfg.axisLeft && cfg.axisRight) {
+      const aL = primitives.plot.axisannotation().axis(pane.yAxisLeft).orient('left').format(d3.format(cf.valueFormat || ',.2f'));
+      const aR = primitives.plot.axisannotation().axis(pane.yAxisRight).orient('right')
+        .format(d3.format(cf.valueFormat || ',.2f')).translate([timeScale(1), 0]);
+      crosshair = crosshair.yAnnotation([aL, aR]);
+    } else if (cfg.axisLeft) {
+      crosshair = crosshair.yAnnotation(
+        primitives.plot.axisannotation().axis(pane.yAxisLeft).orient('left').format(d3.format(cf.valueFormat || ',.2f')));
+    } else if (cfg.axisRight) {
+      crosshair = crosshair.yAnnotation(
+        primitives.plot.axisannotation().axis(pane.yAxisRight).orient('right')
+          .format(d3.format(cf.valueFormat || ',.2f')).translate([timeScale(1), 0]));
+    }
+    pane.group.append('g').attr('class', 'crosshair').call(crosshair);
+  }
+
+  // draw method
+  pane.draw = function(timePane) {
+    const datum = this.groupPrice.datum();
+    if (!datum || datum.length === 0) return;
+    const datumLastIndex = datum.length - 1;
+    const timeDomain = timePane.timeScale.zoomable().domain();
+    let mn = Math.round(timeDomain[0]);
+    let mx = Math.round(timeDomain[1]);
+    if (mn < 0) mn = 0;
+    if (mx > datumLastIndex) mx = datumLastIndex;
+    const sliced = datum.slice(mn, mx + 1);
+    const priceDomain = getLinearYDomain(kind, sliced, this.priceAccessor);
+    let mnTime = datum[mn] !== undefined ? +datum[mn].time : 0;
+    let mxTime = datum[mx] !== undefined ? +datum[mx].time : 0;
+    let minPrice = priceDomain[0];
+    let maxPrice = priceDomain[1];
+
+    for (const item of this.indicatorBands) {
+      for (const d of item.data) {
+        const t = +d.time;
+        if (mnTime <= t && t <= mxTime) {
+          if (minPrice > d.lower) minPrice = d.lower;
+          if (maxPrice < d.upper) maxPrice = d.upper;
+        }
+      }
+    }
+    for (const item of this.indicatorLineAreas) {
+      const value = item.value;
+      for (const d of item.data) {
+        const t = +d.time;
+        if (mnTime <= t && t <= mxTime) {
+          if (minPrice > d.value) minPrice = d.value;
+          if (maxPrice < d.value) maxPrice = d.value;
+          if (minPrice > value) minPrice = value;
+          if (maxPrice < value) maxPrice = value;
+        }
+      }
+    }
+    for (const item of this.indicatorHorizontals) {
+      if (minPrice > item.value) minPrice = item.value;
+      if (maxPrice < item.value) maxPrice = item.value;
+    }
+    for (const item of this.indicatorLines) {
+      for (const d of item.data) {
+        const t = +d.time;
+        if (mnTime <= t && t <= mxTime) {
+          if (minPrice > d.value) minPrice = d.value;
+          if (maxPrice < d.value) maxPrice = d.value;
+        }
+      }
+    }
+
+    // Arrow domain expansion
+    let arrowWidth, arrowHeight;
+    if (this.indicatorArrows.length > 0) {
+      const slotWidth = typeof this.priceShape.width === 'function'
+        ? this.priceShape.width()(timePane.timeScale)
+        : timePane.timeScale.band();
+      arrowWidth = slotWidth < minArrowWidth ? minArrowWidth : slotWidth;
+      arrowHeight = arrowWidth * arrowHeightToWidthRatio;
+      const arrowDelta = arrowHeight + verticalArrowGap;
+      const h = this.yPrice.range()[0];
+      if (arrowDelta < h) {
+        const delta = h - arrowDelta;
+        for (const item of this.indicatorArrows) {
+          const p = item.price;
+          const ph = p * h;
+          if (maxPrice < p) maxPrice = p;
+          if (minPrice > p) minPrice = p;
+          if (item.isDown) {
+            const maxNew = (ph - minPrice * arrowDelta) / delta;
+            if (maxPrice < maxNew) maxPrice = maxNew;
+          } else {
+            const minNew = (ph - maxPrice * arrowDelta) / delta;
+            if (minPrice > minNew) minPrice = minNew;
+            if (minPrice < 0) minPrice = 0;
+          }
+        }
+      }
+    }
+
+    const priceMargin = (maxPrice - minPrice) * (this.yMarginFactorTop - 1);
+    if (minPrice === maxPrice) {
+      const pad = minPrice === 0 ? 1 : Math.abs(minPrice) * 0.01;
+      minPrice -= pad;
+      maxPrice += pad;
+    }
+    minPrice -= priceMargin;
+    maxPrice += priceMargin;
+    this.yPrice.domain([minPrice, maxPrice]).nice();
+
+    this.indicatorBands.forEach(item => item.path.attr('d', item.area));
+    this.indicatorLineAreas.forEach(item => item.path.attr('d', item.area));
+    if (this.volume && this.groupVolume) this.groupVolume.call(this.volume);
+    if (this.yQuoteSize && this.groupQuoteSize) {
+      drawQuoteSizeBars(this.groupQuoteSize, sliced, timeScale, this.yQuoteSize, lv.pricePane.height);
+    }
+    this.groupPrice.call(this.priceShape);
+    this.indicatorHorizontals.forEach(item => {
+      const y = item.yScale(item.value);
+      item.path.attr('x1', 0).attr('y1', y).attr('x2', item.contentWidth).attr('y2', y);
+      if (window._DEBUG) console.log('price horiz:', item.value, 'y=', y, 'w=', item.contentWidth);
+    });
+    this.indicatorLines.forEach(item => item.path.attr('d', item.line));
+    for (const item of this.indicatorArrows) {
+      item.arrow.width(arrowWidth).height(arrowHeight);
+      item.path.attr('d', item.arrow);
+    }
+    if (this.yAxisLeft) this.groupAxisLeft.call(this.yAxisLeft);
+    if (this.yAxisRight) this.groupAxisRight.call(this.yAxisRight);
+    drawAnnotations(this.annotations, timeScale, this.yPrice, lh.content.width, lv.pricePane.height);
+    setupDraggableAnnotations(this.annotations, timeScale, this.yPrice, lh.content.width, lv.pricePane.height, onDragEnd);
+  };
+
+  pane.setIndicatorDatum = function() {
+    this.indicatorBands.forEach(item => item.path.datum(item.data));
+    this.indicatorLineAreas.forEach(item => item.path.datum(item.data));
+    this.indicatorLines.forEach(item => item.path.datum(item.data));
+  };
+
+  return pane;
+}
+
+function createIndicatorPane(index, cfg, lh, lv, timeScale, timeAxisBottom, svg, useCrosshair, id, onDragEnd) {
+  const block = lv.indicatorPanes[index];
+  const cf = cfg.indicatorPanes[index];
+  const pane = {
+    group: null, groupAxisLeft: null, groupAxisRight: null,
+    yValue: d3.scaleLinear().range([block.height, 0]),
+    yMarginFactorTop: 1, yMarginFactorBottom: 1,
+    yAxisLeft: null, yAxisRight: null,
+    indicatorHeatmap: undefined,
+    indicatorBands: [], indicatorLineAreas: [], indicatorHorizontals: [], indicatorLines: []
+  };
+  const factor = cf.valueMarginPercentageFactor || 0;
+  pane.yMarginFactorTop = 1 + factor;
+  pane.yMarginFactorBottom = 1 - factor;
+
+  const clip = `indicator-clip-${index}-${id}`;
+  const clipUrl = `url(#${clip})`;
+  pane.group = svg.append('g').attr('class', 'indicator-pane').attr('transform', `translate(${lh.content.left}, ${block.top})`);
+  pane.group.append('clipPath').attr('id', clip).append('rect').attr('x', 0).attr('y', 0)
+    .attr('width', lh.content.width).attr('height', block.height);
+
+  // Heatmap
+  if (cf.heatmap) {
+    pane.indicatorHeatmap = {
+      path: pane.group.append('g').attr('class', 'heatmap').attr('clip-path', clipUrl),
+      invertGradient: cf.heatmap.invertGradient,
+      gradient: convertGradient(cf.heatmap.gradient),
+      data: cf.heatmap.data,
+      height: block.height
+    };
+  }
+
+  // Bands
+  for (let i = 0; i < (cf.bands || []).length; ++i) {
+    const band = cf.bands[i];
+    const ib = { path: null, area: null, data: band.data };
+    ib.path = pane.group.append('g').attr('class', `band-${i}`).attr('clip-path', clipUrl).append('path')
+      .attr('fill', band.color);
+    ib.area = d3.area()
+      .curve(convertInterpolation(band.interpolation))
+      .defined(d => !isNaN(d.lower) && !isNaN(d.upper))
+      .x(d => timeScale(d.time))
+      .y0(d => pane.yValue(d.lower))
+      .y1(d => pane.yValue(d.upper));
+    pane.indicatorBands.push(ib);
+  }
+
+  // Line areas
+  for (let i = 0; i < (cf.lineAreas || []).length; ++i) {
+    const la = cf.lineAreas[i];
+    const value = la.value;
+    const ila = { path: null, area: null, data: la.data, value: value };
+    ila.path = pane.group.append('g').attr('class', `linearea-${i}`).attr('clip-path', clipUrl).append('path')
+      .attr('fill', la.color);
+    ila.area = d3.area()
+      .curve(convertInterpolation(la.interpolation))
+      .defined(d => !isNaN(d.value))
+      .x(d => timeScale(d.time))
+      .y0(d => pane.yValue(d.value))
+      .y1(() => pane.yValue(value));
+    pane.indicatorLineAreas.push(ila);
+  }
+
+  // Horizontals (drawn as simple lines spanning content width)
+  for (let i = 0; i < (cf.horizontals || []).length; ++i) {
+    const h = cf.horizontals[i];
+    const ih = { path: null, value: h.value, contentWidth: lh.content.width, yScale: pane.yValue };
+    ih.path = pane.group.append('line').attr('class', `horizontal-${i}`)
+      .attr('stroke', h.color || '#999').attr('stroke-width', h.width || 1)
+      .attr('stroke-dasharray', h.dash || '').attr('fill', 'none');
+    pane.indicatorHorizontals.push(ih);
+  }
+
+  // Lines
+  for (let i = 0; i < (cf.lines || []).length; ++i) {
+    const line = cf.lines[i];
+    const il = { path: null, line: null, data: line.data };
+    il.path = pane.group.append('g').attr('class', `line-${i}`).attr('clip-path', clipUrl).append('path')
+      .attr('stroke', line.color).attr('stroke-width', line.width).attr('stroke-dasharray', line.dash)
+      .attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('fill', 'none');
+    il.line = d3.line()
+      .curve(convertInterpolation(line.interpolation))
+      .defined(d => !isNaN(d.value))
+      .x(d => timeScale(d.time))
+      .y(d => pane.yValue(d.value));
+    pane.indicatorLines.push(il);
+  }
+
+  // Annotations
+  pane.annotations = [];
+  const gAnnotations = pane.group.append('g').attr('class', 'annotations').attr('clip-path', clipUrl);
+  for (let ai = 0; ai < (cf.annotations || []).length; ai++) {
+    const ann = cf.annotations[ai];
+    pane.annotations.push({ ...ann, group: gAnnotations, _dragId: `ind${index}-${ai}`, _layoutRef: ann });
+  }
+
+  // Axes
+  if (cfg.axisLeft) {
+    pane.yAxisLeft = d3.axisLeft(pane.yValue).tickSizeOuter(0).tickFormat(d3.format(cf.valueFormat || ',.2f'));
+    if (cf.valueTicks) pane.yAxisLeft.ticks(cf.valueTicks);
+    else pane.yAxisLeft.ticks(estimateNumberOfVerticalTicks(block.height));
+    pane.groupAxisLeft = pane.group.append('g').attr('class', 'y axis left');
+  }
+  if (cfg.axisRight) {
+    pane.yAxisRight = d3.axisRight(pane.yValue).tickSizeOuter(0).tickFormat(d3.format(cf.valueFormat || ',.2f'));
+    if (cf.valueTicks) pane.yAxisRight.ticks(cf.valueTicks);
+    else pane.yAxisRight.ticks(estimateNumberOfVerticalTicks(block.height));
+    pane.groupAxisRight = pane.group.append('g').attr('class', 'y axis right')
+      .attr('transform', `translate(${lh.content.width}, 0)`);
+  }
+
+  // Crosshair
+  if (useCrosshair) {
+    const delta = lv.timeAxis.top - block.top;
+    const annotationWidth = measureTimeAnnotationWidth(svg, cfg.timeAnnotationFormat || cfg.timeTicksFormat);
+    const timeAnnotation = primitives.plot.axisannotation().axis(timeAxisBottom).orient('bottom')
+      .width(annotationWidth).translate([0, delta]);
+    if (cfg.timeAnnotationFormat !== undefined) timeAnnotation.format(d3.timeFormat(cfg.timeAnnotationFormat));
+    let crosshair = primitives.plot.crosshair().xScale(timeScale).yScale(pane.yValue).xAnnotation(timeAnnotation)
+      .verticalWireRange([lv.pricePane.top - block.top, delta]);
+    if (cfg.axisLeft && cfg.axisRight) {
+      const aL = primitives.plot.axisannotation().axis(pane.yAxisLeft).orient('left').format(d3.format(cf.valueFormat || ',.2f'));
+      const aR = primitives.plot.axisannotation().axis(pane.yAxisRight).orient('right')
+        .format(d3.format(cf.valueFormat || ',.2f')).translate([timeScale(1), 0]);
+      crosshair = crosshair.yAnnotation([aL, aR]);
+    } else if (cfg.axisLeft) {
+      crosshair = crosshair.yAnnotation(
+        primitives.plot.axisannotation().axis(pane.yAxisLeft).orient('left').format(d3.format(cf.valueFormat || ',.2f')));
+    } else if (cfg.axisRight) {
+      crosshair = crosshair.yAnnotation(
+        primitives.plot.axisannotation().axis(pane.yAxisRight).orient('right')
+          .format(d3.format(cf.valueFormat || ',.2f')).translate([timeScale(1), 0]));
+    }
+    pane.group.append('g').attr('class', 'crosshair').call(crosshair);
+  }
+
+  // draw method
+  pane.draw = function(timePane, pricePane) {
+    const datum = pricePane.groupPrice.datum();
+    if (!datum || datum.length === 0) return;
+    const datumLastIndex = datum.length - 1;
+    const timeDomain = timePane.timeScale.zoomable().domain();
+    let mn = Math.round(timeDomain[0]);
+    let mx = Math.round(timeDomain[1]);
+    if (mn < 0) mn = 0;
+    if (mx > datumLastIndex) mx = datumLastIndex;
+    let mnTime = datum[mn] !== undefined ? +datum[mn].time : 0;
+    let mxTime = datum[mx] !== undefined ? +datum[mx].time : 0;
+    let minValue = Number.MAX_VALUE;
+    let maxValue = -Number.MAX_VALUE;
+    let minIntensity = Number.MAX_VALUE;
+    let maxIntensity = -Number.MAX_VALUE;
+
+    if (this.indicatorHeatmap) {
+      const data = this.indicatorHeatmap.data;
+      if (data.length > 0) {
+        const pF = data[0].parameterFirst;
+        const pL = data[0].parameterLast;
+        minValue = Math.min(pF, pL);
+        maxValue = Math.max(pF, pL);
+        for (const d of data) {
+          const t = +d.time;
+          if (mnTime <= t && t <= mxTime && d.values.length > 0) {
+            if (minIntensity > d.valueMin) minIntensity = d.valueMin;
+            if (maxIntensity < d.valueMax) maxIntensity = d.valueMax;
+          }
+        }
+        if (maxIntensity === -Number.MAX_VALUE || minIntensity === Number.MAX_VALUE) {
+          minIntensity = 0; maxIntensity = 0;
+        }
+      }
+    }
+
+    for (const item of this.indicatorBands) {
+      for (const d of item.data) {
+        const t = +d.time;
+        if (mnTime <= t && t <= mxTime) {
+          if (minValue > d.lower) minValue = d.lower;
+          if (maxValue < d.upper) maxValue = d.upper;
+        }
+      }
+    }
+    for (const item of this.indicatorLineAreas) {
+      const value = item.value;
+      for (const d of item.data) {
+        const t = +d.time;
+        if (mnTime <= t && t <= mxTime) {
+          if (minValue > d.value) minValue = d.value;
+          if (maxValue < d.value) maxValue = d.value;
+          if (minValue > value) minValue = value;
+          if (maxValue < value) maxValue = value;
+        }
+      }
+    }
+    for (const item of this.indicatorHorizontals) {
+      if (minValue > item.value) minValue = item.value;
+      if (maxValue < item.value) maxValue = item.value;
+    }
+    for (const item of this.indicatorLines) {
+      for (const d of item.data) {
+        const t = +d.time;
+        if (mnTime <= t && t <= mxTime) {
+          if (minValue > d.value) minValue = d.value;
+          if (maxValue < d.value) maxValue = d.value;
+        }
+      }
+    }
+
+    if (minValue === maxValue) {
+      const pad = minValue === 0 ? 1 : Math.abs(minValue) * 0.01;
+      minValue -= pad; maxValue += pad;
+    }
+    if (this.indicatorHeatmap) {
+      this.yValue.domain([minValue, maxValue]).nice();
+    } else {
+      const margin = (maxValue - minValue) * (this.yMarginFactorTop - 1);
+      minValue -= margin; maxValue += margin;
+      this.yValue.domain([minValue, maxValue]).nice();
+    }
+
+    // Heatmap rendering
+    if (this.indicatorHeatmap) {
+      this.indicatorHeatmap.path.selectAll('image').remove();
+      const data = this.indicatorHeatmap.data;
+      if (data.length > 0) {
+        const slotWidth = 1 + (data.length > 1 ?
+          timePane.timeScale(data[1].time) - timePane.timeScale(data[0].time) :
+          pricePane.priceShape.width()(timePane.timeScale));
+        const h = this.indicatorHeatmap.height;
+        const gradient = this.indicatorHeatmap.gradient;
+        const invertGradient = this.indicatorHeatmap.invertGradient;
+        const periodFirst = data[0].parameterFirst;
+        const periodLast = data[0].parameterLast;
+        const periodInverted = periodFirst > periodLast;
+        const periodMin = Math.min(periodFirst, periodLast);
+        const periodMax = Math.max(periodFirst, periodLast);
+        const ref = data.find(d => d.values.length > 0) || data[0];
+        const periodRes = ref.parameterResolution !== undefined
+          ? ref.parameterResolution
+          : (ref.values.length - 1) / (periodMax - periodMin || 1);
+        for (const d of data) {
+          const t = +d.time;
+          if (mnTime <= t && t <= mxTime && d.values.length > 0) {
+            const xMid = timePane.timeScale(t);
+            const xMin = xMid - slotWidth / 2;
+            const img = heatColumn(this.yValue, d, periodMin, periodRes, periodInverted, d.valueMin, d.valueMax,
+              gradient, invertGradient, slotWidth, h);
+            this.indicatorHeatmap.path.append('image').attr('x', xMin).attr('width', slotWidth)
+              .attr('y', 0).attr('height', h).attr('preserveAspectRatio', 'none')
+              .attr('xlink:href', img.toDataURL());
+          }
+        }
+      }
+    }
+
+    this.indicatorBands.forEach(item => item.path.attr('d', item.area));
+    this.indicatorLineAreas.forEach(item => item.path.attr('d', item.area));
+    this.indicatorHorizontals.forEach(item => {
+      const y = item.yScale(item.value);
+      item.path.attr('x1', 0).attr('y1', y).attr('x2', item.contentWidth).attr('y2', y);
+      if (window._DEBUG) console.log('indicator horiz:', item.value, 'y=', y, 'w=', item.contentWidth);
+    });
+    this.indicatorLines.forEach(item => item.path.attr('d', item.line));
+    if (this.yAxisLeft) this.groupAxisLeft.call(this.yAxisLeft);
+    if (this.yAxisRight) this.groupAxisRight.call(this.yAxisRight);
+    drawAnnotations(this.annotations, timeScale, this.yValue, lh.content.width, block.height);
+    setupDraggableAnnotations(this.annotations, timeScale, this.yValue, lh.content.width, block.height, onDragEnd);
+  };
+
+  pane.setIndicatorDatum = function() {
+    this.indicatorBands.forEach(item => item.path.datum(item.data));
+    this.indicatorLineAreas.forEach(item => item.path.datum(item.data));
+    this.indicatorLines.forEach(item => item.path.datum(item.data));
+  };
+
+  return pane;
+}
+
+function heatColumn(yValue, heatmap, periodMin, periodRes, periodInverted, min, max, color, invertColor, width, height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+  canvas.style.imageRendering = 'pixelated';
+  const context = canvas.getContext('2d');
+  if (!context) return canvas;
+  const heat = heatmap.values;
+  if (min !== 0 || max !== 1) {
+    const delta = max - min || 1;
+    for (let i = 0; i < height; ++i) {
+      const index = Math.round((yValue.invert(i) - periodMin) * periodRes);
+      if (index < 0 || index >= heat.length) continue;
+      if (isNaN(heat[index])) continue;
+      const value = (heat[index] - min) / delta;
+      context.fillStyle = color(invertColor ? 1 - value : value);
+      context.fillRect(0, periodInverted ? height - i : i, width, 1);
+    }
+  } else {
+    for (let i = 0; i < height; ++i) {
+      const index = Math.round((yValue.invert(i) - periodMin) * periodRes);
+      if (index < 0 || index >= heat.length) continue;
+      if (isNaN(heat[index])) continue;
+      const value = heat[index];
+      context.fillStyle = color(invertColor ? 1 - value : value);
+      context.fillRect(0, periodInverted ? height - i : i, width, 1);
+    }
+  }
+  return canvas;
+}
+
+function createNavPane(cfg, lh, lv, svg) {
+  const width = lh.content.width;
+  const height = lv.navigationPane.height;
+  const kind = cfg._primaryKind || LINEAR_BAR;
+  const pane = {
+    group: null, priceScale: null, timeScale: null, brush: null,
+    area: null, line: null, timeAxis: null,
+    lineSelection: null, timeAxisSelection: null, areaSelection: null, paneSelection: null
+  };
+  if (cfg.navigationPane !== undefined) {
+    const nav = cfg.navigationPane;
+    const heightWithoutTimeAxis = nav.hasTimeAxis ? height - timeAxisHeight : height;
+    pane.timeScale = primitives.scale.financetime().range([0, width]);
+    pane.priceScale = d3.scaleLinear().range([heightWithoutTimeAxis, 0]);
+    pane.brush = d3.brushX().extent([[0, 0], [width, heightWithoutTimeAxis]]);
+    if (nav.hasArea) pane.area = getLinearNavArea(kind).xScale(pane.timeScale).yScale(pane.priceScale);
+    if (nav.hasLine) pane.line = getLinearNavLine(kind).xScale(pane.timeScale).yScale(pane.priceScale);
+    if (nav.hasTimeAxis) {
+      pane.timeAxis = d3.axisBottom(pane.timeScale).tickSizeOuter(0);
+      if (nav.timeTicksFormat !== undefined) pane.timeAxis.tickFormat(d3.timeFormat(nav.timeTicksFormat));
+      if (nav.timeTicks !== undefined) pane.timeAxis.ticks(nav.timeTicks);
+      else pane.timeAxis.ticks(lh.content.width / defaultWhitespaceBetweenTimeTicks);
+    }
+    pane.group = svg.append('g').attr('class', 'nav').attr('transform', `translate(${lh.content.left}, ${lv.navigationPane.top})`)
+      .attr('height', height);
+    if (nav.hasArea) pane.areaSelection = pane.group.append('g').attr('class', 'area').attr('height', heightWithoutTimeAxis);
+    if (nav.hasLine) pane.lineSelection = pane.group.append('g').attr('class', 'line').attr('fill', 'none').attr('stroke-width', 0.5)
+      .attr('height', heightWithoutTimeAxis);
+    pane.paneSelection = pane.group.append('g').attr('class', 'pane').attr('height', heightWithoutTimeAxis);
+    if (nav.hasTimeAxis) pane.timeAxisSelection = pane.group.append('g').attr('class', 'x axis').attr('height', timeAxisHeight)
+      .attr('transform', `translate(0, ${heightWithoutTimeAxis})`);
+  }
+  return pane;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  LINEAR VIEW CONTROLS
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function updateLinearViewControls(kind) {
+  const effectiveKind = kind || LINEAR_BAR;
+  const select = document.getElementById('linear-view-select');
+  const candleToggle = document.getElementById('candlestick-toggle').parentElement;
+  const volLabel = document.getElementById('volume-label');
+  const volToggle = document.getElementById('volume-toggle').parentElement;
+  candleToggle.style.display = 'none';
+  select.style.display = '';
+  // Show/hide volume toggle based on whether data has volume
+  const hasVolume = effectiveKind === LINEAR_BAR || effectiveKind === LINEAR_TRADE || effectiveKind === LINEAR_QUOTE;
+  volToggle.style.display = hasVolume ? '' : 'none';
+  const volumeLabel = config?.volumeLogScale === true ? 'Volume (log)' : 'Volume';
+  volLabel.textContent = effectiveKind === LINEAR_QUOTE ? 'Sizes' : volumeLabel;
+  select.innerHTML = '';
+  const options = {
+    bar: [['candlesticks', 'Candlesticks'], ['bars', 'OHLC Bars'], ['line', 'Line'], ['area', 'Area']],
+    quote: [['bars', 'Spread'], ['dots', 'Dots']],
+    trade: [['line', 'Line'], ['dots', 'Dots'], ['area', 'Area']],
+    scalar: [['line', 'Line'], ['dots', 'Dots'], ['area', 'Area']]
+  };
+  for (const [val, label] of (options[effectiveKind] || options.bar)) {
+    const opt = document.createElement('option');
+    opt.value = val; opt.textContent = label;
+    if (val === linearViewMode) opt.selected = true;
+    select.appendChild(opt);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  ENTITY PLOT HELPERS (Bar/Quote/Trade/Scalar)
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/** Get the primary plot shape for a given entity kind and view mode */
+function getLinearPriceShape(kind, viewMode) {
+  switch (kind) {
+    case LINEAR_BAR:
+      switch (viewMode) {
+        case 'candlesticks': return primitives.plot.candlestick();
+        case 'bars': return primitives.plot.ohlc();
+        case 'line': return primitives.plot.closeline();
+        case 'area': return primitives.plot.ohlcarea();
+        default: return primitives.plot.candlestick();
+      }
+    case LINEAR_QUOTE:
+      switch (viewMode) {
+        case 'dots': return primitives.plot.quotepoint();
+        case 'bars': return primitives.plot.quotebar();
+        default: return primitives.plot.quotebar();
+      }
+    case LINEAR_TRADE:
+      switch (viewMode) {
+        case 'dots': return primitives.plot.tradepoint();
+        case 'line': return primitives.plot.tradeline();
+        case 'area': return primitives.plot.tradearea();
+        default: return primitives.plot.tradeline();
+      }
+    case LINEAR_SCALAR:
+      switch (viewMode) {
+        case 'dots': return primitives.plot.valuepoint();
+        case 'line': return primitives.plot.valueline();
+        case 'area': return primitives.plot.valuearea();
+        default: return primitives.plot.valueline();
+      }
+  }
+  return primitives.plot.valueline();
+}
+
+/** Get nav area for a given entity kind */
+function getLinearNavArea(kind) {
+  switch (kind) {
+    case LINEAR_BAR: return primitives.plot.ohlcarea();
+    case LINEAR_QUOTE: return primitives.plot.quotearea();
+    case LINEAR_TRADE: return primitives.plot.tradearea();
+    case LINEAR_SCALAR: return primitives.plot.valuearea();
+  }
+  return primitives.plot.valuearea();
+}
+
+/** Get nav line for a given entity kind */
+function getLinearNavLine(kind) {
+  switch (kind) {
+    case LINEAR_BAR: return primitives.plot.closeline();
+    case LINEAR_QUOTE: return primitives.plot.valueline().accessor(primitives.plot.quotearea().accessor());
+    case LINEAR_TRADE: return primitives.plot.tradeline();
+    case LINEAR_SCALAR: return primitives.plot.valueline();
+  }
+  return primitives.plot.valueline();
+}
+
+/** Get y-domain for linear data */
+function getLinearYDomain(kind, data, accessor) {
+  let domain;
+  switch (kind) {
+    case LINEAR_BAR:
+      domain = primitives.scale.plot.ohlc(data, accessor).domain();
+      break;
+    case LINEAR_QUOTE:
+      domain = primitives.scale.plot.quotebar(data, accessor).domain();
+      break;
+    case LINEAR_TRADE:
+      domain = primitives.scale.plot.tradeline(data, accessor).domain();
+      break;
+    case LINEAR_SCALAR:
+      domain = primitives.scale.plot.valueline(data, accessor).domain();
+      break;
+    default:
+      domain = [0, 1];
+  }
+  if (!domain || domain.length < 2 || !Number.isFinite(domain[0]) || !Number.isFinite(domain[1])) {
+    return [0, 1];
+  }
+  if (domain[0] === domain[1]) {
+    const pad = domain[0] === 0 ? 1 : Math.abs(domain[0]) * 0.01;
+    return [domain[0] - pad, domain[1] + pad];
+  }
+  return domain;
+}
+
+/** Draw stacked bid/ask size bars for quote data */
+function drawQuoteSizeBars(g, data, xScale, yScale, chartHeight) {
+  g.selectAll('*').remove();
+  if (!data || data.length === 0) return;
+  const zeroY = yScale._zeroY;
+  const bandwidth = Math.max(1, (xScale.range()[1] / data.length) * 0.6);
+  const halfW = bandwidth / 2;
+
+  // Ask bars (above zero line, going up)
+  data.forEach(d => {
+    const askH = yScale(d.askSize || 0);
+    if (askH > 0) {
+      const cx = xScale(d.time);
+      if (cx === undefined || isNaN(cx)) return;
+      g.append('rect')
+        .attr('class', 'quote-ask')
+        .attr('x', cx - halfW)
+        .attr('y', zeroY - askH)
+        .attr('width', bandwidth)
+        .attr('height', askH);
+    }
+  });
+
+  // Bid bars (below zero line, going down)
+  data.forEach(d => {
+    const bidH = yScale(d.bidSize || 0);
+    if (bidH > 0) {
+      const cx = xScale(d.time);
+      if (cx === undefined || isNaN(cx)) return;
+      g.append('rect')
+        .attr('class', 'quote-bid')
+        .attr('x', cx - halfW)
+        .attr('y', zeroY)
+        .attr('width', bandwidth)
+        .attr('height', bidH);
+    }
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  RENDER
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function render() {
+  const cfg = config;
+  if (!cfg) return;
+  const kind = cfg._primaryKind || LINEAR_BAR;
+
+  if (!cfg.width) return;
+  if (!cfg.ohlcv || !cfg.ohlcv.data || cfg.ohlcv.data.length === 0) {
+    d3.select('#chart-svg').select('svg').remove();
+    setStatus(formatCountStatus(0, fullData ? fullData.length : null, kind));
+    return;
+  }
+
+  const id = Math.random().toString(36).substring(2);
+  const e = document.getElementById('chart-width');
+  if (!e) return;
+  const w = e.offsetWidth;
+  const lh = layoutHorizontal(cfg, w);
+
+  const container = d3.select('#chart-svg');
+  container.select('svg').remove();
+  const svg = container.append('svg')
+    .attr('preserveAspectRatio', 'xMinYMin meet').attr('width', lh.width);
+
+  const lv = layoutVertical(svg, cfg, lh);
+  svg.attr('height', lv.height).attr('viewBox', `0 0 ${lh.width} ${lv.height}`);
+
+  const timePane = createTimePane(cfg, lh, lv, svg);
+
+  function onDragEnd() {
+    if (typeof window._forceSyncEditor === 'function') window._forceSyncEditor();
+  }
+
+  const pricePane = createPricePane(cfg, lh, lv, timePane.timeScale, timePane.timeAnnotation,
+    svg, linearViewMode, isVolume, isCrosshair, id, onDragEnd);
+
+  const indicatorPanes = [];
+  for (let i = 0; i < (cfg.indicatorPanes || []).length; ++i) {
+    indicatorPanes.push(createIndicatorPane(i, cfg, lh, lv, timePane.timeScale, timePane.timeAxis, svg, isCrosshair, id, onDragEnd));
+  }
+
+  const navPane = createNavPane(cfg, lh, lv, svg);
+
+  function draw() {
+    timePane.draw();
+    pricePane.draw(timePane);
+    indicatorPanes.forEach(item => item.draw(timePane, pricePane));
+  }
+
+  function brushed(event) {
+    if (!event.sourceEvent) return;
+    lastSelectionWarning = null;
+    const zoomable = timePane.timeScale.zoomable();
+    const zoomableNav = navPane.timeScale.zoomable();
+    zoomable.domain(zoomableNav.domain());
+    if (!event.selection) {
+      currentSelectionDomain = null;
+      draw();
+    } else {
+      currentSelectionDomain = event.selection.map(zoomableNav.invert);
+      zoomable.domain(currentSelectionDomain);
+      if (!smoothBrushing) draw();
+    }
+  }
+
+  function brushing(event) {
+    if (event.selection) {
+      const sel = event.selection;
+      if (sel[1] - sel[0] > minSelection) {
+        const zoomable = timePane.timeScale.zoomable();
+        const zoomableNav = navPane.timeScale.zoomable();
+        zoomable.domain(zoomableNav.domain());
+        zoomable.domain(event.selection.map(zoomable.invert));
+        draw();
+      }
+    }
+  }
+
+  if (navPane.brush) {
+    if (smoothBrushing) navPane.brush.on('brush', brushing);
+    navPane.brush.on('end', brushed);
+  }
+
+  const fullOhlcvDomain = cfg.ohlcv.data.map(pricePane.priceAccessor.time);
+  timePane.timeScale.domain(fullOhlcvDomain);
+  timePane.timeScale._fullDomain = fullOhlcvDomain;
+  if (navPane.timeScale) navPane.timeScale.domain(timePane.timeScale.domain());
+  pricePane.yPrice.domain(getLinearYDomain(kind, cfg.ohlcv.data, pricePane.priceAccessor));
+  if (navPane.priceScale) navPane.priceScale.domain(pricePane.yPrice.domain());
+  if (pricePane.yVolume) {
+    pricePane.yVolume.domain(primitives.scale.plot.volume(cfg.ohlcv.data).domain());
+  }
+  pricePane.groupPrice.datum(cfg.ohlcv.data);
+  if (isVolume && pricePane.groupVolume) pricePane.groupVolume.datum(cfg.ohlcv.data);
+
+  pricePane.setIndicatorDatum();
+  indicatorPanes.forEach(item => item.setIndicatorDatum());
+
+  if (navPane.area) navPane.areaSelection.datum(cfg.ohlcv.data).call(navPane.area);
+  if (navPane.line) navPane.lineSelection.datum(cfg.ohlcv.data).call(navPane.line);
+  if (navPane.timeAxis) navPane.timeAxisSelection.call(navPane.timeAxis);
+
+  const fullZoomDomain = timePane.timeScale.zoomable().domain().slice();
+  if (pendingSelection !== undefined) {
+    const resolved = resolveSelectionIndices(pendingSelection, cfg.ohlcv.data, pricePane.priceAccessor.time);
+    pendingSelection = undefined;
+    lastSelectionWarning = resolved.warning;
+    currentSelectionDomain = resolved.indices
+      ? indicesToZoomDomain(resolved.indices, cfg.ohlcv.data.length, fullZoomDomain)
+      : null;
+  }
+  if (currentSelectionDomain != null) {
+    timePane.timeScale.zoomable().domain(currentSelectionDomain);
+  }
+
+  if (navPane.brush) {
+    navPane.paneSelection.call(navPane.brush);
+    if (currentSelectionDomain != null) {
+      const zoomableNav = navPane.timeScale.zoomable();
+      const navRange = zoomableNav.range();
+      const px0 = Math.max(navRange[0], Math.min(navRange[1], zoomableNav(currentSelectionDomain[0])));
+      const px1 = Math.max(navRange[0], Math.min(navRange[1], zoomableNav(currentSelectionDomain[1])));
+      if (px1 > px0) {
+        navPane.brush.move(navPane.paneSelection, [px0, px1]);
+      }
+    }
+    navPane.paneSelection.selectAll('rect').attr('height', lv.navigationPane.height);
+  }
+  draw();
+  setStatus(lastSelectionWarning || formatCountStatus(cfg.ohlcv.data.length, fullData ? fullData.length : null, kind));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  CONFIG LOADING + DATE PARSING
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function parseDates(obj) {
+  if (obj === null || obj === undefined) return obj;
+  if (typeof obj === 'string') {
+    if (/^\d{4}-\d{2}-\d{2}/.test(obj)) {
+      const d = new Date(obj);
+      if (!isNaN(d)) return d;
+    }
+    return obj;
+  }
+  if (Array.isArray(obj)) return obj.map(parseDates);
+  if (typeof obj === 'object') {
+    for (const key of Object.keys(obj)) {
+      obj[key] = parseDates(obj[key]);
+    }
+  }
+  return obj;
+}
+
+/** Convert JSON nulls to NaN in numeric data fields. */
+function nullsToNaN(obj) {
+  if (obj === null || obj === undefined) return obj;
+  if (Array.isArray(obj)) {
+    for (const item of obj) {
+      if (typeof item !== 'object' || item === null) continue;
+      for (const key of Object.keys(item)) {
+        if (key === 'time') continue;
+        if (item[key] === null) item[key] = NaN;
+        if (key === 'values' && Array.isArray(item[key])) {
+          const arr = item[key];
+          for (let i = 0; i < arr.length; i++) {
+            if (arr[i] === null) arr[i] = NaN;
+          }
+        }
+      }
+    }
+  }
+  if (typeof obj === 'object' && !Array.isArray(obj)) {
+    for (const key of Object.keys(obj)) {
+      if (Array.isArray(obj[key])) nullsToNaN(obj[key]);
+      else if (typeof obj[key] === 'object') nullsToNaN(obj[key]);
+    }
+  }
+  return obj;
+}
+
+function applyDefaults(cfg) {
+  const def = defaultConfig();
+  if (!cfg.width) cfg.width = def.width;
+  cfg.margin = { ...def.margin, ...(cfg.margin || {}) };
+  cfg.pricePane = { ...defaultPane(), ...(cfg.pricePane || {}) };
+  if (!cfg.pricePane.height) cfg.pricePane.height = 300;
+  if (!cfg.ohlcv) cfg.ohlcv = def.ohlcv || { data: [] };
+  // Normalize: if ohlcv is an array, wrap it
+  if (Array.isArray(cfg.ohlcv)) cfg.ohlcv = { data: cfg.ohlcv };
+  if (cfg.axisLeft === undefined) cfg.axisLeft = def.axisLeft;
+  if (cfg.axisRight === undefined) cfg.axisRight = def.axisRight;
+  if (cfg.crosshair === undefined) cfg.crosshair = def.crosshair;
+  if (cfg.volumeInPricePane === undefined) cfg.volumeInPricePane = def.volumeInPricePane;
+  if (cfg.volumeLogScale === undefined) cfg.volumeLogScale = def.volumeLogScale;
+  if (!cfg.indicatorPanes) cfg.indicatorPanes = [];
+  for (let i = 0; i < cfg.indicatorPanes.length; i++) {
+    cfg.indicatorPanes[i] = { ...defaultPane(), ...cfg.indicatorPanes[i] };
+  }
+  if (cfg.nav === false) cfg.navigationPane = undefined;
+  else if (!cfg.navigationPane) cfg.navigationPane = defaultNavPane();
+  else cfg.navigationPane = { ...defaultNavPane(), ...cfg.navigationPane };
+  if (!cfg._primaryKind) {
+    cfg._primaryKind = (cfg.ohlcv && Array.isArray(cfg.ohlcv.data) && cfg.ohlcv.data.length > 0)
+      ? detectEntityKindFromData(cfg.ohlcv.data)
+      : LINEAR_BAR;
+  }
+  return cfg;
+}
+
+/**
+ * Detects if a JSON object is a "data file" — new format: has `series` map
+ * where values have { type, mnemonic?, data } structure.
+ */
+function isDataFile(obj) {
+  if (!obj || typeof obj.series !== 'object') return false;
+  // New format: series values are { type, data } objects
+  const keys = Object.keys(obj.series);
+  if (keys.length === 0) return true; // empty data file is valid
+  const first = obj.series[keys[0]];
+  // New format: each series has type+data
+  if (first && first.type && Array.isArray(first.data)) return true;
+  // Legacy format: series values are plain arrays (indicator data)
+  if (first && Array.isArray(first)) return true;
+  return false;
+}
+
+function isLayoutFile(obj) {
+  return Boolean(
+    obj && typeof obj === 'object' && !obj.series && !obj.ohlcv &&
+    (obj.pricePane || obj.indicatorPanes || obj.selection !== undefined || obj.navigationPane || obj.nav !== undefined)
+  );
+}
+
+/**
+ * Resolves series references in a layout against a data store.
+ * New format: dataStore.series = { name: { type, mnemonic, data } }
+ * Layout pricePane.series = ["name1"] or indicatorPanes[].series = ["name"]
+ * Returns a config ready for the renderer.
+ */
+function mergeDataAndLayout(dataStore, layout) {
+  const cfg = JSON.parse(JSON.stringify(layout)); // deep clone layout
+  const allSeries = dataStore.series || {};
+  const unresolvedRefs = [];
+
+  // Normalize legacy series entries (plain arrays → { type: auto, data: array })
+  for (const [name, entry] of Object.entries(allSeries)) {
+    if (Array.isArray(entry)) {
+      allSeries[name] = { type: detectEntityKindFromData(entry), data: entry, mnemonic: name };
+    }
+  }
+
+  // Find primary series for price pane
+  let priceSeries = [];
+  if (cfg.pricePane && Array.isArray(cfg.pricePane.series) && cfg.pricePane.series.length > 0) {
+    priceSeries = cfg.pricePane.series;
+  } else {
+    // Auto-detect: find first by type priority (bar > trade > quote > scalar)
+    const byType = { bar: [], trade: [], quote: [], scalar: [] };
+    for (const [name, entry] of Object.entries(allSeries)) {
+      const t = entry.type || detectEntityKindFromData(entry.data);
+      if (byType[t]) byType[t].push(name);
+    }
+    if (byType.bar.length > 0) priceSeries = [byType.bar[0]];
+    else if (byType.trade.length > 0) priceSeries = [byType.trade[0]];
+    else if (byType.quote.length > 0) priceSeries = [byType.quote[0]];
+    else if (byType.scalar.length > 0) priceSeries = [byType.scalar[0]];
+  }
+
+  // Build internal config from primary price series
+  if (priceSeries.length > 0) {
+    const primaryName = priceSeries[0];
+    const primaryEntry = allSeries[primaryName];
+    if (primaryEntry) {
+      const type = primaryEntry.type || detectEntityKindFromData(primaryEntry.data);
+      const data = primaryEntry.data || [];
+      const mnemonic = primaryEntry.mnemonic || primaryName;
+
+      if (!cfg.ohlcv) cfg.ohlcv = {};
+      cfg.ohlcv.data = data;
+      cfg.ohlcv.name = mnemonic;
+      cfg._primaryKind = type;
+    } else {
+      unresolvedRefs.push(primaryName);
+      if (!cfg.ohlcv) cfg.ohlcv = { data: [] };
+      cfg._primaryKind = LINEAR_BAR;
+    }
+  } else {
+    if (!cfg.ohlcv) cfg.ohlcv = { data: [] };
+    cfg._primaryKind = LINEAR_BAR;
+  }
+
+  // Resolve indicator pane series references
+  const defaultColors = ['#9C27B0', '#FF9800', '#2196F3', '#4CAF50', '#F44336', '#00BCD4', '#795548', '#607D8B'];
+  let colorIdx = 0;
+  if (cfg.indicatorPanes) {
+    for (const pane of cfg.indicatorPanes) {
+      if (Array.isArray(pane.series)) {
+        if (!pane.lines) pane.lines = [];
+        for (const name of pane.series) {
+          const entry = allSeries[name];
+          if (entry) {
+            const color = entry.color || defaultColors[colorIdx++ % defaultColors.length];
+            const mnemonic = (pane.series.length === 1 && pane.mnemonic) ? pane.mnemonic : (entry.mnemonic || name);
+            pane.lines.push({ data: entry.data || [], color, width: 1, mnemonic });
+          } else {
+            unresolvedRefs.push(name);
+          }
+        }
+        delete pane.series;
+        if (pane.mnemonic) delete pane.mnemonic;
+      }
+      resolveOldStylePane(pane, allSeries);
+    }
+  }
+
+  // Resolve price pane refs
+  if (!cfg.pricePane) cfg.pricePane = {};
+  // Additional price series as overlay lines
+  if (priceSeries.length > 1) {
+    if (!cfg.pricePane.lines) cfg.pricePane.lines = [];
+    for (let i = 1; i < priceSeries.length; i++) {
+      const entry = allSeries[priceSeries[i]];
+      if (entry) {
+        cfg.pricePane.lines.push({ data: entry.data || [], color: entry.color, mnemonic: entry.mnemonic || priceSeries[i] });
+      }
+    }
+  }
+  resolveOldStylePane(cfg.pricePane, allSeries);
+
+  // Resolve annotation series references in all panes
+  resolveAnnotationSeries(cfg.pricePane, allSeries);
+  if (cfg.indicatorPanes) {
+    for (const pane of cfg.indicatorPanes) {
+      resolveAnnotationSeries(pane, allSeries);
+    }
+  }
+
+  // Propagate display hints from data store
+  if (dataStore.crosshair !== undefined && cfg.crosshair === undefined) cfg.crosshair = dataStore.crosshair;
+  if (dataStore.width !== undefined && cfg.width === undefined) cfg.width = dataStore.width;
+
+  cfg._unresolvedRefs = unresolvedRefs;
+  return cfg;
+}
+
+/** Resolve old-style "series": "name" string refs in pane items */
+function resolveOldStylePane(pane, allSeries) {
+  for (const line of (pane.lines || [])) {
+    if (line.series && typeof line.series === 'string') {
+      const entry = allSeries[line.series];
+      line.data = entry ? (entry.data || []) : [];
+      if (entry && entry.mnemonic && !line.mnemonic) line.mnemonic = entry.mnemonic;
+      delete line.series;
+    }
+  }
+  for (const band of (pane.bands || [])) {
+    if (band.series && typeof band.series === 'string') {
+      const entry = allSeries[band.series];
+      band.data = entry ? (entry.data || []) : [];
+      if (entry && entry.mnemonic && !band.mnemonic && !band.name) band.mnemonic = entry.mnemonic;
+      delete band.series;
+    }
+  }
+  for (const la of (pane.lineAreas || [])) {
+    if (la.series && typeof la.series === 'string') {
+      const entry = allSeries[la.series];
+      la.data = entry ? (entry.data || []) : [];
+      if (entry && entry.mnemonic && !la.mnemonic) la.mnemonic = entry.mnemonic;
+      delete la.series;
+    }
+  }
+  if (pane.heatmap && pane.heatmap.series && typeof pane.heatmap.series === 'string') {
+    const entry = allSeries[pane.heatmap.series];
+    pane.heatmap.data = entry ? (entry.data || []) : [];
+    if (entry && entry.mnemonic && !pane.heatmap.mnemonic && !pane.heatmap.name) {
+      pane.heatmap.mnemonic = entry.mnemonic;
+    }
+    delete pane.heatmap.series;
+  }
+}
+
+/**
+ * Resolve annotation series references in a pane.
+ * Layout annotations with "series": "name" get their data from the data store.
+ * The annotation type is inferred from the series' annotationType field,
+ * or from the annotation entry's own type field.
+ */
+function resolveAnnotationSeries(pane, allSeries) {
+  if (!pane.annotations) return;
+  const resolved = [];
+  for (const ann of pane.annotations) {
+    if (ann.series && typeof ann.series === 'string') {
+      const entry = allSeries[ann.series];
+      if (entry && entry.data) {
+        // Map annotation type from series annotationType or ann.type
+        const annType = ann.type || entry.annotationType || 'arrow';
+        resolved.push({ ...ann, type: annType, data: entry.data, series: undefined });
+      }
+    } else {
+      resolved.push(ann);
+    }
+  }
+  pane.annotations = resolved;
+}
+
+/** Detect entity kind from data array (fallback when type not specified) */
+function detectEntityKindFromData(data) {
+  if (!data || data.length === 0) return 'scalar';
+  const d = data[0];
+  if (d.open !== undefined || d.close !== undefined) return 'bar';
+  if (d.askPrice !== undefined) return 'quote';
+  if (d.price !== undefined) return 'trade';
+  return 'scalar';
+}
+
+/** Loaded data store (persists across layout reloads) */
+let dataStore = null;
+/** Loaded layout (persists across data reloads) */
+let layoutStore = null;
+
+function defaultLinearViewForKind(kind, cfg) {
+  if (cfg && cfg.linearView) return cfg.linearView;
+  if (kind === LINEAR_QUOTE) return 'bars';
+  if (kind === LINEAR_TRADE || kind === LINEAR_SCALAR) return 'line';
+  return (cfg && cfg.ohlcv && cfg.ohlcv.candlesticks === false) ? 'bars' : 'candlesticks';
+}
+
+function loadConfig(raw) {
+  const cfg = applyDefaults(nullsToNaN(parseDates(raw)));
+  const kind = cfg._primaryKind || LINEAR_BAR;
+  linearViewMode = defaultLinearViewForKind(kind, cfg);
+  isCandlestick = linearViewMode === 'candlesticks';
+  config = cfg;
+  fullData = (cfg.ohlcv && cfg.ohlcv.data || []).slice();
+  replayIndex = fullData.length;
+  isVolume = cfg.volumeInPricePane !== false;
+  isCrosshair = cfg.crosshair === true;
+  document.getElementById('volume-toggle').checked = isVolume;
+  document.getElementById('crosshair-toggle').checked = isCrosshair;
+  updateLinearViewControls(kind);
+  currentSelectionDomain = null;
+  pendingSelection = cfg.selection;
+  lastSelectionWarning = null;
+  render();
+  showDataControls();
+}
+
+/**
+ * Smart loader: accepts data file or layout file.
+ * Data file: { series: { name: { type, mnemonic?, data } } }
+ * Layout file: { pricePane: {...}, indicatorPanes: [...] }
+ */
+function loadFile(raw, filename) {
+  const parsed = parseDates(raw);
+  nullsToNaN(parsed);
+  if (isDataFile(parsed)) {
+    dataStore = parsed;
+    document.getElementById('file-label-data').textContent = filename || '';
+    const layout = layoutStore || {};
+    const merged = mergeDataAndLayout(dataStore, layout);
+    loadConfig(merged);
+    updateBarCount();
+    warnUnresolved(merged);
+  } else if (isLayoutFile(parsed)) {
+    layoutStore = parsed;
+    document.getElementById('file-label-layout').textContent = filename || '';
+    if (dataStore) {
+      const merged = mergeDataAndLayout(dataStore, layoutStore);
+      loadConfig(merged);
+      updateBarCount();
+      warnUnresolved(merged);
+    } else {
+      setStatus('Layout loaded. Now load a data file, or pass ?data=url');
+    }
+  } else {
+    setStatus('Error: unrecognized file format. Expected { "series": {...} } or { "pricePane": {...} }');
+  }
+}
+
+function warnUnresolved(cfg) {
+  const refs = cfg._unresolvedRefs;
+  const warnings = [];
+  if (refs && refs.length > 0) {
+    const unique = [...new Set(refs)];
+    warnings.push('Warning: layout references series not found in data: ' + unique.join(', '));
+  }
+  if (lastSelectionWarning) {
+    warnings.push(lastSelectionWarning);
+  }
+  if (warnings.length > 0) {
+    setStatus(warnings.join(' | '));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  EXPORT (SVG + PNG)
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function getThemeCSS() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    return `
+      text { fill: #e0e0e0; font-family: Arial, Helvetica, sans-serif; }
+      .axis path, .axis line { stroke: #aaa; }
+      .axis text { fill: #aaa; }
+      path.candle.up { fill: #1e1e1e; stroke: #26a69a; }
+      path.candle.down { fill: #ef5350; stroke: #ef5350; }
+      path.candle.equal { fill: #1e1e1e; stroke: #26a69a; }
+      path.ohlc.up { fill: none; stroke: #26a69a; }
+      path.ohlc.down { fill: none; stroke: #ef5350; }
+      path.ohlc.equal { fill: none; stroke: #26a69a; }
+      path.volume.up { fill: rgba(38,166,154,0.3); }
+      path.volume.down { fill: rgba(239,83,80,0.3); }
+      path.volume.equal { fill: rgba(38,166,154,0.3); }
+      path.volume { fill: rgba(150,150,150,0.3); }
+      rect.quote-ask { fill: rgba(239,83,80,0.4); }
+      rect.quote-bid { fill: rgba(38,166,154,0.4); }
+      path.quotebar { fill: none; stroke: #ce93d8; stroke-width: 1.5; }
+      path.area { fill: rgba(255,255,255,0.06); }
+      path.line { fill: none; stroke: #4fc3f7; stroke-width: 1.5; }
+      .nav path.line { stroke: #888; stroke-width: 1; }
+      path.point { fill: #4fc3f7; stroke: none; }
+      rect.selection { fill: rgba(255,255,255,0.25); stroke: #aaa; stroke-width: 0.5; }
+      .crosshair .wire { stroke: #888; stroke-dasharray: 5,5; }
+      svg { background: #1e1e1e; }`;
+  }
+  return `
+      text { fill: #1a1a1a; font-family: Arial, Helvetica, sans-serif; }
+      .axis path, .axis line { stroke: #666; }
+      .axis text { fill: #666; }
+      path.candle.up { fill: #ffffff; stroke: #26a69a; }
+      path.candle.down { fill: #ef5350; stroke: #ef5350; }
+      path.candle.equal { fill: #ffffff; stroke: #26a69a; }
+      path.ohlc.up { fill: none; stroke: #26a69a; }
+      path.ohlc.down { fill: none; stroke: #ef5350; }
+      path.ohlc.equal { fill: none; stroke: #26a69a; }
+      path.volume.up { fill: rgba(38,166,154,0.25); }
+      path.volume.down { fill: rgba(239,83,80,0.25); }
+      path.volume.equal { fill: rgba(38,166,154,0.25); }
+      path.volume { fill: rgba(100,100,100,0.25); }
+      rect.quote-ask { fill: rgba(239,83,80,0.35); }
+      rect.quote-bid { fill: rgba(38,166,154,0.35); }
+      path.quotebar { fill: none; stroke: #7b1fa2; stroke-width: 1.5; }
+      path.area { fill: rgba(0,0,0,0.06); }
+      path.line { fill: none; stroke: #1976d2; stroke-width: 1.5; }
+      .nav path.line { stroke: #999; stroke-width: 1; }
+      path.point { fill: #1976d2; stroke: none; }
+      rect.selection { fill: rgba(0,0,0,0.25); stroke: #666; stroke-width: 0.5; }
+      .crosshair .wire { stroke: #999; stroke-dasharray: 5,5; }
+      svg { background: #ffffff; }`;
+}
+
+function serializeSvg() {
+  const svgEl = document.querySelector('#chart-svg svg');
+  if (!svgEl) return null;
+  const clone = svgEl.cloneNode(true);
+  // Remove drag interaction elements (not for export)
+  clone.querySelectorAll('.drag-interaction, .drag-endpoint').forEach(el => el.remove());
+  // Inject style
+  const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+  style.textContent = getThemeCSS();
+  clone.insertBefore(style, clone.firstChild);
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+  return new XMLSerializer().serializeToString(clone);
+}
+
+function saveSvg() {
+  const svgStr = serializeSvg();
+  if (!svgStr) { setStatus('No chart to save'); return; }
+  const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+  const d = new Date();
+  const filename = `indicator-study_${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}_${d.getHours()}-${d.getMinutes()}-${d.getSeconds()}.svg`;
+  downloadBlob(blob, filename);
+  setStatus('SVG saved');
+}
+
+function savePng() {
+  const svgStr = serializeSvg();
+  if (!svgStr) { setStatus('No chart to save'); return; }
+  const svgEl = document.querySelector('#chart-svg svg');
+  const w = +svgEl.getAttribute('width');
+  const h = +svgEl.getAttribute('height');
+  const scale = 2; // retina
+  const canvas = document.createElement('canvas');
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.onload = function() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    ctx.fillStyle = isDark ? '#1e1e1e' : '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(function(blob) {
+      const d = new Date();
+      const filename = `indicator-study_${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}_${d.getHours()}-${d.getMinutes()}-${d.getSeconds()}.png`;
+      downloadBlob(blob, filename);
+      setStatus('PNG saved (2x)');
+    }, 'image/png');
+  };
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
+}
+
+function downloadBlob(blob, filename) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function setStatus(msg) {
+  document.getElementById('status').textContent = msg;
+}
+
+function showDataControls() {
+  document.getElementById('data-controls').style.display = '';
+  document.getElementById('replay-controls').style.display = '';
+  document.getElementById('export-controls').style.display = '';
+}
+
+function updateBarCount() {
+  if (!fullData) { setStatus(''); return; }
+  const kind = (config && config._primaryKind) || LINEAR_BAR;
+  const current = config && config.ohlcv && config.ohlcv.data ? config.ohlcv.data.length : 0;
+  setStatus(formatCountStatus(current, fullData.length, kind));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  REPLAY CONTROLS
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function setReplayData(slice) {
+  config.ohlcv.data = slice;
+}
+
+function replayClear() {
+  if (!fullData) return;
+  replayIndex = 0;
+  setReplayData([]);
+  currentSelectionDomain = null;
+  lastSelectionWarning = null;
+  render();
+  updateBarCount();
+}
+
+function replayForward() {
+  if (!fullData || replayIndex >= fullData.length) return;
+  replayIndex++;
+  setReplayData(fullData.slice(0, replayIndex));
+  currentSelectionDomain = null;
+  lastSelectionWarning = null;
+  render();
+  updateBarCount();
+}
+
+function replayForward10() {
+  if (!fullData || replayIndex >= fullData.length) return;
+  replayIndex = Math.min(replayIndex + 10, fullData.length);
+  setReplayData(fullData.slice(0, replayIndex));
+  currentSelectionDomain = null;
+  lastSelectionWarning = null;
+  render();
+  updateBarCount();
+}
+
+function replayAll() {
+  if (!fullData) return;
+  replayIndex = fullData.length;
+  setReplayData(fullData.slice());
+  currentSelectionDomain = null;
+  lastSelectionWarning = null;
+  render();
+  updateBarCount();
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  EVENT WIRING
+ * ═══════════════════════════════════════════════════════════════════ */
+
+document.getElementById('candlestick-toggle').addEventListener('change', function() {
+  isCandlestick = this.checked;
+  linearViewMode = this.checked ? 'candlesticks' : 'bars';
+  render();
+});
+
+document.getElementById('linear-view-select').addEventListener('change', function() {
+  linearViewMode = this.value;
+  isCandlestick = this.value === 'candlesticks';
+  render();
+});
+
+document.getElementById('volume-toggle').addEventListener('change', function() {
+  isVolume = this.checked;
+  render();
+});
+
+document.getElementById('crosshair-toggle').addEventListener('change', function() {
+  isCrosshair = this.checked;
+  render();
+});
+
+document.getElementById('theme-select').addEventListener('change', function() {
+  document.documentElement.setAttribute('data-theme', this.value);
+});
+
+document.getElementById('file-input').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      loadFile(JSON.parse(ev.target.result), file.name);
+    } catch (err) {
+      setStatus('Error: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('btn-replay-reset').addEventListener('click', replayClear);
+document.getElementById('btn-replay-fwd').addEventListener('click', replayForward);
+document.getElementById('btn-replay-fwd10').addEventListener('click', replayForward10);
+document.getElementById('btn-replay-all').addEventListener('click', replayAll);
+document.getElementById('btn-choose-file').addEventListener('click', function() {
+  document.getElementById('file-input').click();
+});
+document.getElementById('btn-save-svg').addEventListener('click', saveSvg);
+document.getElementById('btn-save-png').addEventListener('click', savePng);
+
+/* ── Layout editor ─────────────────────────────────────────────── */
+(function initLayoutEditor() {
+  const editor = document.getElementById('layout-editor');
+  const header = document.getElementById('layout-editor-header');
+  const textarea = document.getElementById('layout-textarea');
+  const errorEl = document.getElementById('layout-error');
+
+  header.addEventListener('click', function() {
+    editor.classList.toggle('collapsed');
+    if (!editor.classList.contains('collapsed')) autoResize();
+  });
+
+  document.getElementById('btn-layout-apply').addEventListener('click', function() {
+    errorEl.textContent = '';
+    const text = textarea.value.trim();
+    if (!text) { errorEl.textContent = 'Empty'; return; }
+    try {
+      const obj = JSON.parse(text);
+      if (isLayoutFile(obj)) {
+        layoutStore = obj;
+        if (dataStore) {
+          const merged = mergeDataAndLayout(dataStore, layoutStore);
+          loadConfig(merged);
+          render();
+        } else {
+          loadConfig(applyDefaults(nullsToNaN(parseDates(obj))));
+          render();
+        }
+      } else if (isDataFile(obj)) {
+        errorEl.textContent = 'This looks like a data file, not a layout. Use Load JSON for data.';
+      } else {
+        // Try as legacy full config
+        loadConfig(applyDefaults(parseDates(obj)));
+        render();
+      }
+    } catch (e) {
+      errorEl.textContent = e.message;
+    }
+  });
+
+  document.getElementById('btn-layout-format').addEventListener('click', function() {
+    errorEl.textContent = '';
+    const text = textarea.value.trim();
+    if (!text) return;
+    try {
+      const obj = JSON.parse(text);
+      textarea.value = JSON.stringify(obj, null, 2);
+      autoResize();
+    } catch (e) {
+      errorEl.textContent = e.message;
+    }
+  });
+
+  document.getElementById('btn-layout-copy').addEventListener('click', function() {
+    navigator.clipboard.writeText(textarea.value).then(() => {
+      errorEl.textContent = '';
+      const btn = document.getElementById('btn-layout-copy');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 5000);
+    });
+  });
+
+  document.getElementById('btn-layout-save').addEventListener('click', function() {
+    const text = textarea.value.trim();
+    if (!text) return;
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'layout.json'; a.click();
+    URL.revokeObjectURL(url);
+    const btn = document.getElementById('btn-layout-save');
+    btn.textContent = 'Saved to layout.json';
+    setTimeout(() => { btn.textContent = 'Save'; }, 5000);
+  });
+
+  // Populate textarea when a layout is loaded via file
+  var origLoadFile = window._loadFileForEditor;
+  // Hook into loadFile to sync editor
+  var _origLayoutStore = null;
+  var _origDataStore = null;
+  const seriesInfoEl = document.getElementById('series-info');
+
+  function syncSeriesInfo() {
+    if (dataStore && dataStore !== _origDataStore) {
+      _origDataStore = dataStore;
+      const series = dataStore.series || {};
+      const entries = Object.entries(series);
+      if (entries.length === 0) { seriesInfoEl.innerHTML = ''; return; }
+      let html = '';
+      if (dataStore.description) {
+        html += `<span class="si-desc">${dataStore.description}</span>`;
+      }
+      html += entries.map(([name, entry]) => {
+        const type = entry.type || '?';
+        const mnemonic = entry.mnemonic || '';
+        const count = (entry.data || []).length;
+        const annType = entry.annotationType ? ` [${entry.annotationType}]` : '';
+        let line = `<span class="si-name">${name}</span> <span class="si-type">${type}${annType}</span> <span class="si-count">(${count})</span>${mnemonic ? ' <span class="si-mnemonic">' + mnemonic + '</span>' : ''}`;
+        if (entry.description) {
+          line += ` <span class="si-series-desc">— ${entry.description}</span>`;
+        }
+        return line;
+      }).join('<br>');
+      seriesInfoEl.innerHTML = html;
+    }
+  }
+
+  function syncEditor() {
+    if (layoutStore && layoutStore !== _origLayoutStore) {
+      _origLayoutStore = layoutStore;
+      textarea.value = JSON.stringify(layoutStore, null, 2);
+      errorEl.textContent = '';
+      autoResize();
+    }
+    syncSeriesInfo();
+  }
+
+  // Expose force-sync for drag-end callbacks
+  window._forceSyncEditor = function() {
+    if (layoutStore) {
+      _origLayoutStore = layoutStore;
+      textarea.value = JSON.stringify(layoutStore, null, 2);
+      autoResize();
+    }
+  };
+  // Observe layoutStore changes via polling (simple, non-invasive)
+  setInterval(syncEditor, 500);
+
+  // Auto-size textarea to fit content
+  function autoResize() {
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+  }
+  textarea.addEventListener('input', autoResize);
+
+  // Ctrl+Enter shortcut to apply
+  textarea.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('btn-layout-apply').click();
+    }
+    // Tab inserts 2 spaces
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const start = this.selectionStart;
+      const end = this.selectionEnd;
+      this.value = this.value.substring(0, start) + '  ' + this.value.substring(end);
+      this.selectionStart = this.selectionEnd = start + 2;
+    }
+  });
+})();
+
+/* ── Theme editor ─────────────────────────────────────────────── */
+(function initThemeEditor() {
+  const themeEditor = document.getElementById('theme-editor');
+  const themeHeader = document.getElementById('theme-editor-header');
+  const themeTextarea = document.getElementById('theme-textarea');
+  const themeErrorEl = document.getElementById('theme-error');
+
+  // Extract original embedded themes from the stylesheet
+  const styleSheet = document.querySelector('head style');
+  const cssText = styleSheet.textContent;
+
+  function extractTokens(css, selector) {
+    const re = selector === ':root'
+      ? /:root\s*\{([^}]+)\}/
+      : /\[data-theme="dark"\]\s*\{([^}]+)\}/;
+    const m = css.match(re);
+    if (!m) return {};
+    const tokens = {};
+    m[1].replace(/--([\w-]+)\s*:\s*([^;]+)/g, (_, k, v) => { tokens['--' + k] = v.trim(); });
+    return tokens;
+  }
+
+  const originalLight = extractTokens(cssText, ':root');
+  const originalDark = extractTokens(cssText, '[data-theme="dark"]');
+
+  function getCurrentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function getOriginalTokens() {
+    return getCurrentTheme() === 'dark' ? { ...originalDark } : { ...originalLight };
+  }
+
+  function tokensToText(tokens) {
+    return Object.entries(tokens).map(([k, v]) => `${k}: ${v};`).join('\n');
+  }
+
+  function textToTokens(text) {
+    const tokens = {};
+    for (const line of text.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('/*')) continue;
+      const m = trimmed.match(/^(--[\w-]+)\s*:\s*(.+?);?\s*$/);
+      if (m) tokens[m[1]] = m[2];
+    }
+    return tokens;
+  }
+
+  function populateEditor() {
+    const tokens = getOriginalTokens();
+    // Overlay any currently applied overrides
+    const el = document.documentElement;
+    for (const key of Object.keys(tokens)) {
+      const inline = el.style.getPropertyValue(key);
+      if (inline) tokens[key] = inline;
+    }
+    themeTextarea.value = tokensToText(tokens);
+    themeErrorEl.textContent = '';
+    autoResizeTheme();
+  }
+
+  function autoResizeTheme() {
+    themeTextarea.style.height = 'auto';
+    themeTextarea.style.height = themeTextarea.scrollHeight + 'px';
+  }
+
+  themeTextarea.addEventListener('input', autoResizeTheme);
+
+  themeHeader.addEventListener('click', function() {
+    themeEditor.classList.toggle('collapsed');
+    if (!themeEditor.classList.contains('collapsed')) populateEditor();
+  });
+
+  // When theme dropdown changes, refresh editor
+  document.getElementById('theme-select').addEventListener('change', function() {
+    setTimeout(populateEditor, 50);
+  });
+
+  document.getElementById('btn-theme-apply').addEventListener('click', function() {
+    themeErrorEl.textContent = '';
+    const tokens = textToTokens(themeTextarea.value);
+    if (Object.keys(tokens).length === 0) { themeErrorEl.textContent = 'No valid tokens found'; return; }
+    const el = document.documentElement;
+    for (const [k, v] of Object.entries(tokens)) {
+      el.style.setProperty(k, v);
+    }
+  });
+
+  document.getElementById('btn-theme-reset').addEventListener('click', function() {
+    themeErrorEl.textContent = '';
+    const el = document.documentElement;
+    const tokens = getOriginalTokens();
+    for (const k of Object.keys(tokens)) {
+      el.style.removeProperty(k);
+    }
+    populateEditor();
+  });
+
+  document.getElementById('btn-theme-copy').addEventListener('click', function() {
+    navigator.clipboard.writeText(themeTextarea.value).then(() => {
+      themeErrorEl.textContent = '';
+      const btn = document.getElementById('btn-theme-copy');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 5000);
+    });
+  });
+
+  document.getElementById('btn-theme-save').addEventListener('click', function() {
+    const text = themeTextarea.value.trim();
+    if (!text) return;
+    const theme = getCurrentTheme();
+    const filename = `theme-${theme}.css`;
+    const blob = new Blob([text], { type: 'text/css' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+    const btn = document.getElementById('btn-theme-save');
+    btn.textContent = `Saved to ${filename}`;
+    setTimeout(() => { btn.textContent = 'Save'; }, 5000);
+  });
+
+  // Ctrl+Enter shortcut
+  themeTextarea.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('btn-theme-apply').click();
+    }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const start = this.selectionStart;
+      const end = this.selectionEnd;
+      this.value = this.value.substring(0, start) + '  ' + this.value.substring(end);
+      this.selectionStart = this.selectionEnd = start + 2;
+    }
+  });
+})();
+
+window.addEventListener('resize', function() {
+  if (config) render();
+});
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  INIT — load config from URL param, inline CONFIG, or wait for file
+ * ═══════════════════════════════════════════════════════════════════ */
+
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+
+  // Load from URL params
+  const dataUrl = params.get('data') || params.get('config');
+  const layoutUrl = params.get('layout');
+  if (dataUrl || layoutUrl) {
+    const promises = [];
+    if (dataUrl) promises.push(fetch(dataUrl).then(r => r.json()).then(json => { loadFile(json, dataUrl); }));
+    if (layoutUrl) promises.push(fetch(layoutUrl).then(r => r.json()).then(json => { loadFile(json, layoutUrl); }));
+    Promise.all(promises).catch(err => setStatus('Failed to load: ' + err.message));
+    return;
+  }
+
+  // Mode 3: inline CONFIG variable
+  if (typeof CONFIG !== 'undefined') {
+    loadFile(CONFIG, 'inline');
+    return;
+  }
+
+  setStatus('Load JSON: ?data=url | ?data=url&layout=url | file input');
+})();
+</script>
+</body>
+</html>

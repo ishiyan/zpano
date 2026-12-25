@@ -1,0 +1,15 @@
+{
+  "description": "Anthropic (ANT) NASDAQ 1-minute closing price, including global session",
+  "include": "../../../shared/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "goertzelCycleSpectrum",
+      "params": {"window": 128, "minPeriod": 5, "maxPeriod": 48, "step": 1, "smoothing": 1600.0},
+      "outputs": {
+        "0": { "gradient": ["#030712","#121D3E","#233671","#236289","#139E89","#3D9EA9","#7194D0","#9FB0E3","#DFE6FB"], "invertGradient": false },
+        "1": { "gradient": ["#100300","#3d0d00","#721d00","#a93600","#d95700","#f47b00","#ffb52e","#fff0a3"], "invertGradient": false },
+        "2": { "gradient": ["#10000f","#3b0040","#700078","#a800a8","#d000c8","#f000d8","#ff65e8","#ffe6fb"], "invertGradient": false }
+      }
+    }
+  ]
+}

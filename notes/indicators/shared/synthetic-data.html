@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Data Generator</title>
+<!--script src="https://d3js.org/d3.v7.min.js"></script-->
+<script src="./d3/d3.v7.min.js"></script>
+<script src="./d3/d3-primitives.js"></script>
+<script src="generators.js"></script>
+<style>
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+/* ── Theme tokens (compatible with indicator-study) ────────────── */
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --bg2: #f5f5f5; --border: #ddd;
+  --candle-up-fill: #ffffff; --candle-up-stroke: #26a69a;
+  --candle-down-fill: #ef5350; --candle-down-stroke: #ef5350;
+  --volume-up: rgba(38,166,154,0.25); --volume-down: rgba(239,83,80,0.25);
+  --volume-neutral: rgba(100,100,100,0.25);
+  --quote-ask-fill: rgba(239,83,80,0.35); --quote-bid-fill: rgba(38,166,154,0.35);
+  --area-fill: rgba(0,0,0,0.06); --nav-line: #999; --axis: #666;
+  --line-stroke: #1976d2; --point-fill: #1976d2; --point-radius: 2.5;
+  --quotebar-stroke: #7b1fa2; --quotebar-width: 1.5;
+  --crosshair: #999; --selection: rgba(0,0,0,0.25);
+  --annotation-bg: #1a1a1a; --annotation-fg: #ffffff;
+  --btn-bg: #e8e8e8; --btn-hover: #d0d0d0;
+  --accent: #1976d2; --accent-fg: #ffffff;
+}
+[data-theme="dark"] {
+  --bg: #1e1e1e; --fg: #e0e0e0; --bg2: #2a2a2a; --border: #444;
+  --candle-up-fill: #1e1e1e; --candle-up-stroke: #26a69a;
+  --candle-down-fill: #ef5350; --candle-down-stroke: #ef5350;
+  --volume-up: rgba(38,166,154,0.3); --volume-down: rgba(239,83,80,0.3);
+  --volume-neutral: rgba(150,150,150,0.3);
+  --quote-ask-fill: rgba(239,83,80,0.4); --quote-bid-fill: rgba(38,166,154,0.4);
+  --area-fill: rgba(255,255,255,0.06); --nav-line: #888; --axis: #aaa;
+  --line-stroke: #4fc3f7; --point-fill: #4fc3f7; --point-radius: 2.5;
+  --quotebar-stroke: #ce93d8; --quotebar-width: 1.5;
+  --crosshair: #888; --selection: rgba(255,255,255,0.25);
+  --annotation-bg: #e0e0e0; --annotation-fg: #1a1a1a;
+  --btn-bg: #3a3a3a; --btn-hover: #4a4a4a;
+  --accent: #2979ff; --accent-fg: #ffffff;
+}
+
+body { background: var(--bg); color: var(--fg); }
+
+/* ── Controls bar ──────────────────────────────────────────────── */
+#controls {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px;
+  background: var(--bg2); border-bottom: 1px solid var(--border); align-items: center;
+}
+#controls .ctrl-group {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--axis);
+}
+#controls label { font-size: 13px; cursor: pointer; user-select: none; color: var(--fg); display: inline-flex; align-items: center; gap: 4px; }
+#controls button, #controls select {
+  font-size: 13px; padding: 4px 10px; border: 1px solid var(--border);
+  background: var(--btn-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+}
+#controls button:hover { background: var(--btn-hover); }
+#controls button.primary-btn {
+  background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 500;
+}
+#controls button.primary-btn:hover { filter: brightness(1.08); }
+#controls .spacer { flex: 1; }
+
+/* ── Info / status bar ─────────────────────────────────────────── */
+#info-line {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline;
+  font-size: 12px; color: var(--axis); padding: 4px 12px 0;
+}
+#moniker-display {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  color: var(--fg); font-weight: 500;
+}
+#status { color: var(--axis); }
+#zoom-status { color: var(--accent); }
+#zoom-status:empty { display: none; }
+
+/* ── Chart container & SVG theme rules ─────────────────────────── */
+#chart-container { padding: 8px 12px 10px; }
+#chart-svg { overflow-x: auto; }
+
+#chart-container svg text { fill: var(--fg); font-family: Arial, Helvetica, sans-serif; }
+#chart-container svg .axis path, #chart-container svg .axis line { stroke: var(--axis); }
+#chart-container svg .axis text { fill: var(--axis); font-size: 10px; }
+
+#chart-container svg path.candle.up { fill: var(--candle-up-fill); stroke: var(--candle-up-stroke); }
+#chart-container svg path.candle.down { fill: var(--candle-down-fill); stroke: var(--candle-down-stroke); }
+#chart-container svg path.candle.equal { fill: var(--candle-up-fill); stroke: var(--candle-up-stroke); }
+
+#chart-container svg path.ohlc.up { fill: none; stroke: var(--candle-up-stroke); }
+#chart-container svg path.ohlc.down { fill: none; stroke: var(--candle-down-stroke); }
+#chart-container svg path.ohlc.equal { fill: none; stroke: var(--candle-up-stroke); }
+
+#chart-container svg path.volume.up { fill: var(--volume-up); }
+#chart-container svg path.volume.down { fill: var(--volume-down); }
+#chart-container svg path.volume.equal { fill: var(--volume-up); }
+#chart-container svg path.volume { fill: var(--volume-neutral); }
+
+#chart-container svg rect.quote-ask { fill: var(--quote-ask-fill); }
+#chart-container svg rect.quote-bid { fill: var(--quote-bid-fill); }
+#chart-container svg path.quotebar { fill: none; stroke: var(--quotebar-stroke); stroke-width: var(--quotebar-width); }
+
+#chart-container svg path.area { fill: var(--area-fill); }
+#chart-container svg path.line { fill: none; stroke: var(--line-stroke); stroke-width: 1.5; }
+#chart-container svg .nav path.line { stroke: var(--nav-line); stroke-width: 1; }
+#chart-container svg path.point { fill: var(--point-fill); stroke: none; }
+#chart-container svg rect.selection { fill: var(--selection); stroke: var(--axis); stroke-width: 0.5; }
+
+#chart-container svg .crosshair .wire { stroke: var(--crosshair); stroke-dasharray: 5,5; }
+#chart-container svg .axisannotation path { fill: var(--annotation-bg); }
+#chart-container svg .axisannotation text { fill: var(--annotation-fg); font-size: 10px; }
+
+/* ── Collapsible Sections ──────────────────────────────────────── */
+.panel-section { border-top: 1px solid var(--border); }
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 12px; background: var(--bg2); cursor: pointer; user-select: none;
+  font-size: 13px; font-weight: 500;
+}
+.panel-header button.toggle-btn {
+  background: none; border: none; color: var(--fg); font-size: 14px; cursor: pointer;
+  transition: transform 0.2s;
+}
+.panel-section.collapsed .panel-header button.toggle-btn { transform: rotate(-90deg); }
+.panel-section.collapsed .panel-body { display: none; }
+.panel-body { padding: 10px 12px; }
+
+/* ── Parameter Cards Grid ──────────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.param-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+.param-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--axis);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.formula-hint {
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 11px;
+  color: var(--axis);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.field.span-2 { grid-column: span 2; }
+.field label {
+  font-size: 11px;
+  color: var(--axis);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.field input[type="number"],
+.field input[type="text"],
+.field input[type="date"],
+.field input[type="time"],
+.field select {
+  width: 100%;
+  font-size: 12px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+.field input:disabled, .field select:disabled { opacity: 0.45; cursor: not-allowed; }
+.field-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.field-row input { flex: 1; }
+.mini-btn {
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: var(--fg);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mini-btn:hover { background: var(--btn-hover); }
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding-top: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+.hidden { display: none !important; }
+
+/* ── Multi-sinusoid component rows ─────────────────────────────── */
+.sin-components-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 26px;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--axis);
+  margin: 6px 0 4px;
+}
+.sin-component-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 26px;
+  gap: 6px;
+  margin-bottom: 5px;
+  align-items: center;
+}
+.sin-component-row input {
+  width: 100%;
+  font-size: 12px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.sin-component-row button {
+  padding: 2px 0;
+  font-size: 13px;
+  line-height: 1.2;
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: var(--fg);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.sin-component-row button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── CSV Export & Preview ──────────────────────────────────────── */
+.csv-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+.csv-controls-bar .field { min-width: 130px; }
+.csv-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 4px;
+}
+.csv-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-bottom: 1px;
+}
+.csv-actions button {
+  font-size: 13px; padding: 4px 12px; border: 1px solid var(--border);
+  background: var(--btn-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+}
+.csv-actions button:hover { background: var(--btn-hover); }
+.csv-actions button.primary-btn {
+  background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 500;
+}
+.csv-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .csv-preview-grid { grid-template-columns: 1fr; }
+}
+.code-box-label {
+  font-size: 11px;
+  color: var(--axis);
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+}
+pre.code-box {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.42;
+  background: var(--bg2);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ── Theme Editor ──────────────────────────────────────────────── */
+#theme-textarea {
+  width: 100%; resize: vertical; overflow: hidden; min-height: 76px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px; line-height: 1.4; tab-size: 2;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 4px; padding: 8px; outline: none;
+}
+#theme-textarea:focus { border-color: var(--axis); }
+#theme-editor-controls {
+  display: flex; gap: 8px; align-items: center; margin-top: 6px;
+}
+#theme-editor-controls button {
+  font-size: 13px; padding: 4px 12px; border: 1px solid var(--border);
+  background: var(--btn-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+}
+#theme-editor-controls button:hover { background: var(--btn-hover); }
+#theme-error { font-size: 12px; color: #ef5350; }
+</style>
+</head>
+<body>
+
+<div id="controls">
+  <span class="ctrl-group">Entity:
+    <select id="entity-select">
+      <option value="bar">Bar (OHLCV)</option>
+      <option value="quote">Quote</option>
+      <option value="trade">Trade</option>
+      <option value="scalar">Scalar</option>
+    </select>
+  </span>
+  <span class="ctrl-group">Generator:
+    <select id="generator-select">
+      <option value="chirp">Chirp</option>
+      <option value="fbm">Fractional Brownian Motion</option>
+      <option value="gbm">Geometric Brownian Motion</option>
+      <option value="step">Step Up</option>
+      <option value="square">Square</option>
+      <option value="sawtooth">Sawtooth</option>
+      <option value="sinusoid">Single Sinusoid</option>
+      <option value="multiSinusoid">Multiple Sinusoids</option>
+    </select>
+  </span>
+  <span class="ctrl-group">View:
+    <select id="view-select"></select>
+  </span>
+  <label id="volume-toggle-wrap"><input type="checkbox" id="volume-toggle" checked> <span id="volume-label">Volume</span></label>
+  <label><input type="checkbox" id="crosshair-toggle" checked> Crosshair</label>
+  <span class="ctrl-group">Height:
+    <select id="height-select">
+      <option value="240">240px</option>
+      <option value="320" selected>320px</option>
+      <option value="420">420px</option>
+      <option value="540">540px</option>
+    </select>
+  </span>
+  <select id="theme-select">
+    <option value="light">Light</option>
+    <option value="dark" selected>Dark</option>
+  </select>
+  <div class="spacer"></div>
+  <button id="btn-reset-zoom" class="hidden" title="Clear navigation brush zoom">Reset Zoom</button>
+  <button id="btn-random-seed" title="Randomize generator/noise seed">New Seed</button>
+  <button id="btn-reset-defaults" title="Restore default parameters">Reset</button>
+  <button id="btn-copy-csv" title="Copy CSV to clipboard">Copy CSV</button>
+  <button id="btn-save-csv" class="primary-btn" title="Download CSV file">Save CSV</button>
+</div>
+
+<div id="info-line">
+  <span id="moniker-display"></span>
+  <span id="status"></span>
+  <span id="zoom-status"></span>
+</div>
+
+<div id="chart-container">
+  <div id="chart-width"></div>
+  <div id="chart-svg"></div>
+</div>
+
+<!-- ── Parameters Panel ──────────────────────────────────────── -->
+<div id="params-panel" class="panel-section">
+  <div class="panel-header" data-toggle="params-panel">
+    <span>Generator, Waveform, Time &amp; Entity Parameters</span>
+    <button class="toggle-btn" title="Collapse/expand">&#9660;</button>
+  </div>
+  <div class="panel-body">
+    <div class="cards-grid">
+
+      <!-- Card 1: Active Generator Parameters -->
+      <div class="param-card">
+        <div class="param-card-title">
+          <span id="active-gen-title">Chirp Parameters</span>
+        </div>
+        <div id="active-gen-formula" class="formula-hint"></div>
+
+        <!-- 1. Chirp -->
+        <div id="gen-form-chirp" class="gen-form fields-grid">
+          <div class="field">
+            <label for="chirp-amplitude">Amplitude (&alpha;)</label>
+            <input type="number" id="chirp-amplitude" min="0.0001" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="chirp-min">Minimum (&beta;)</label>
+            <input type="number" id="chirp-min" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="chirp-init-period">Initial period (&lambda;&#8321;)</label>
+            <input type="number" id="chirp-init-period" min="2" step="1" value="128">
+          </div>
+          <div class="field">
+            <label for="chirp-final-period">Final period (&lambda;&#8343;)</label>
+            <input type="number" id="chirp-final-period" min="2" step="1" value="16">
+          </div>
+          <div class="field">
+            <label for="chirp-sweep-samples">Sweep samples (L)</label>
+            <input type="number" id="chirp-sweep-samples" min="2" step="1" value="128">
+          </div>
+          <div class="field">
+            <label for="chirp-phase">Phase / &pi; (&phi; &isin; [-1, 1])</label>
+            <input type="number" id="chirp-phase" min="-1" max="1" step="0.05" value="0">
+          </div>
+          <div class="field span-2">
+            <label for="chirp-sweep">Sweep law</label>
+            <select id="chirp-sweep">
+              <option value="linearPeriod">Linear period</option>
+              <option value="linearFrequency">Linear frequency</option>
+              <option value="quadraticPeriod">Quadratic period</option>
+              <option value="quadraticFrequency">Quadratic frequency</option>
+              <option value="logarithmicPeriod">Logarithmic period</option>
+              <option value="logarithmicFrequency">Logarithmic frequency</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chirp-warmup">Warm-up periods</label>
+            <input type="number" id="chirp-warmup" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <label class="checkbox-field"><input type="checkbox" id="chirp-bidir" checked> Bi-directional</label>
+          </div>
+        </div>
+
+        <!-- 2. fBm -->
+        <div id="gen-form-fbm" class="gen-form fields-grid hidden">
+          <div class="field">
+            <label for="fbm-amplitude">Amplitude (&alpha;)</label>
+            <input type="number" id="fbm-amplitude" min="0.0001" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="fbm-min">Minimum (&beta;)</label>
+            <input type="number" id="fbm-min" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="fbm-hurst">Hurst exponent (H)</label>
+            <input type="number" id="fbm-hurst" min="0.01" max="0.99" step="0.01" value="0.63">
+          </div>
+          <div class="field">
+            <label for="fbm-algo">Algorithm</label>
+            <select id="fbm-algo">
+              <option value="hosking">Hosking (exact)</option>
+              <option value="circulant">Circulant FFT (Davies-Harte)</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label for="fbm-seed">Random seed</label>
+            <div class="field-row">
+              <input type="number" id="fbm-seed" min="0" step="1" value="123456789">
+              <button type="button" class="mini-btn" id="btn-fbm-seed">Random</button>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label class="checkbox-field"><input type="checkbox" id="fbm-normalize" checked> Normalize path to [&beta;, &beta; + &alpha;]</label>
+          </div>
+        </div>
+
+        <!-- 3. gBm -->
+        <div id="gen-form-gbm" class="gen-form fields-grid hidden">
+          <div class="field">
+            <label for="gbm-amplitude">Amplitude (&alpha;)</label>
+            <input type="number" id="gbm-amplitude" min="0.0001" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="gbm-min">Minimum (&beta;)</label>
+            <input type="number" id="gbm-min" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="gbm-drift">Drift (&mu;)</label>
+            <input type="number" id="gbm-drift" step="0.01" value="0.05">
+          </div>
+          <div class="field">
+            <label for="gbm-vol">Volatility (&sigma;)</label>
+            <input type="number" id="gbm-vol" min="0" step="0.01" value="0.2">
+          </div>
+          <div class="field span-2">
+            <label for="gbm-seed">Random seed</label>
+            <div class="field-row">
+              <input type="number" id="gbm-seed" min="0" step="1" value="123456789">
+              <button type="button" class="mini-btn" id="btn-gbm-seed">Random</button>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label class="checkbox-field"><input type="checkbox" id="gbm-normalize" checked> Normalize path to [&beta;, &beta; + &alpha;]</label>
+          </div>
+        </div>
+
+        <!-- 4. Step Up -->
+        <div id="gen-form-step" class="gen-form fields-grid hidden">
+          <div class="field">
+            <label for="step-val1">Initial level (v&#8321;)</label>
+            <input type="number" id="step-val1" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="step-len1">Initial samples (L&#8321;)</label>
+            <input type="number" id="step-len1" min="1" step="1" value="64">
+          </div>
+          <div class="field">
+            <label for="step-val2">Step level (v&#8322;)</label>
+            <input type="number" id="step-val2" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="step-len2">Step samples (L&#8322;)</label>
+            <input type="number" id="step-len2" min="1" step="1" value="192">
+          </div>
+          <div class="field span-2">
+            <div class="field-row">
+              <button type="button" class="mini-btn" id="btn-step-swap">Swap v&#8321; &harr; v&#8322;</button>
+              <button type="button" class="mini-btn" id="btn-step-sync-n">Set N = L&#8321; + L&#8322;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Square -->
+        <div id="gen-form-square" class="gen-form fields-grid hidden">
+          <div class="field">
+            <label for="square-amplitude">Amplitude (&alpha;)</label>
+            <input type="number" id="square-amplitude" min="0.0001" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="square-min">Minimum (&beta;)</label>
+            <input type="number" id="square-min" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="square-period">Period (&lambda; samples)</label>
+            <input type="number" id="square-period" min="2" step="1" value="64">
+          </div>
+          <div class="field">
+            <label for="square-duty">Duty cycle (0.05..0.95)</label>
+            <input type="number" id="square-duty" min="0.05" max="0.95" step="0.05" value="0.5">
+          </div>
+        </div>
+
+        <!-- 6. Sawtooth -->
+        <div id="gen-form-sawtooth" class="gen-form fields-grid hidden">
+          <div class="field">
+            <label for="saw-amplitude">Amplitude (&alpha;)</label>
+            <input type="number" id="saw-amplitude" min="0.0001" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="saw-min">Minimum (&beta;)</label>
+            <input type="number" id="saw-min" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="saw-shape">Shape</label>
+            <select id="saw-shape">
+              <option value="linear">Linear</option>
+              <option value="quadratic">Quadratic</option>
+              <option value="logarithmic">Logarithmic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="saw-samples">Ramp samples (L)</label>
+            <input type="number" id="saw-samples" min="2" step="1" value="128">
+          </div>
+          <div class="field span-2">
+            <label class="checkbox-field"><input type="checkbox" id="saw-bidir"> Bi-directional (triangle reflection)</label>
+          </div>
+        </div>
+
+        <!-- 7. Single Sinusoid -->
+        <div id="gen-form-sinusoid" class="gen-form fields-grid hidden">
+          <div class="field">
+            <label for="sin-amplitude">Amplitude (&alpha;)</label>
+            <input type="number" id="sin-amplitude" min="0.0001" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="sin-min">Minimum (&beta;)</label>
+            <input type="number" id="sin-min" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="sin-period">Period (&lambda; samples)</label>
+            <input type="number" id="sin-period" min="2" step="1" value="32">
+          </div>
+          <div class="field">
+            <label for="sin-phase">Phase / &pi; (&phi; &isin; [-1, 1])</label>
+            <input type="number" id="sin-phase" min="-1" max="1" step="0.05" value="0">
+          </div>
+        </div>
+
+        <!-- 8. Multiple Sinusoids -->
+        <div id="gen-form-multiSinusoid" class="gen-form hidden">
+          <div class="fields-grid">
+            <div class="field">
+              <label for="msin-min">Minimum (&beta;)</label>
+              <input type="number" id="msin-min" step="1" value="10">
+            </div>
+            <div class="field" style="justify-content: end;">
+              <button type="button" class="mini-btn" id="btn-add-sin">+ Add Component</button>
+            </div>
+          </div>
+          <div class="sin-components-header">
+            <span>Amplitude (&alpha;&#8342;)</span>
+            <span>Period (&lambda;&#8342;)</span>
+            <span>Phase / &pi; (&phi;&#8342;)</span>
+            <span></span>
+          </div>
+          <div id="msin-rows"></div>
+        </div>
+      </div>
+
+      <!-- Card 2: General & Waveform Framing -->
+      <div class="param-card">
+        <div class="param-card-title">
+          <span>Sampling, Framing &amp; Noise</span>
+        </div>
+        <div class="formula-hint">sample[t] = mid[t] &middot; (1 + &rho;&#8345; &middot; U(-1, 1))</div>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="sample-count">Total samples (N)</label>
+            <input type="number" id="sample-count" min="4" max="100000" step="1" value="256">
+          </div>
+          <div class="field">
+            <label for="wf-samples">Waveform samples (L)</label>
+            <input type="number" id="wf-samples" min="2" step="1" value="128">
+          </div>
+          <div class="field">
+            <label for="wf-offset">Offset samples (N&#8320;)</label>
+            <input type="number" id="wf-offset" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="wf-reps">Repetitions (0 = &infin;)</label>
+            <input type="number" id="wf-reps" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="wf-noise">Noise fraction (&rho;&#8345;)</label>
+            <input type="number" id="wf-noise" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="field">
+            <label for="wf-noise-seed">Noise seed</label>
+            <div class="field-row">
+              <input type="number" id="wf-noise-seed" min="0" step="1" value="12345678">
+              <button type="button" class="mini-btn" id="btn-noise-seed">Rnd</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Time Schedule -->
+      <div class="param-card">
+        <div class="param-card-title">
+          <span>Time Schedule (UTC)</span>
+        </div>
+        <div class="formula-hint">Strictly increasing timestamps across sessions/business days</div>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="time-start">Start date</label>
+            <input type="date" id="time-start" value="2025-01-02">
+          </div>
+          <div class="field">
+            <label for="time-granularity">Time granularity</label>
+            <select id="time-granularity">
+              <option value="day1">1 Day</option>
+              <option value="week1">1 Week</option>
+              <option value="month1">1 Month</option>
+              <option value="hour4">4 Hours</option>
+              <option value="hour1">1 Hour</option>
+              <option value="minute30">30 Minutes</option>
+              <option value="minute15">15 Minutes</option>
+              <option value="minute5">5 Minutes</option>
+              <option value="minute1">1 Minute</option>
+              <option value="second1">1 Second</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label for="time-calendar">Business day calendar</label>
+            <select id="time-calendar">
+              <option value="weekendsOnly">Weekends only (Mon&ndash;Fri)</option>
+              <option value="noHolidays">No holidays (7 days/week)</option>
+              <option value="target">TARGET / Euronext holidays</option>
+              <option value="unitedStates">United States (NYSE) holidays</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="time-session-start">Session start</label>
+            <input type="time" id="time-session-start" step="1" value="09:00:00" disabled>
+          </div>
+          <div class="field">
+            <label for="time-session-end">Session end</label>
+            <input type="time" id="time-session-end" step="1" value="18:00:00" disabled>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Entity Parameters -->
+      <div class="param-card">
+        <div class="param-card-title">
+          <span id="entity-card-title">Bar (OHLCV) Parameters</span>
+        </div>
+        <div id="entity-card-formula" class="formula-hint"></div>
+
+        <!-- Bar -->
+        <div id="entity-form-bar" class="entity-form fields-grid">
+          <div class="field span-2">
+            <label for="bar-mode">OHLC synthesis mode</label>
+            <select id="bar-mode">
+              <option value="midFraction">Mid-price fractions (Mbs: mid &middot; (1 &plusmn; &rho;b, &rho;s))</option>
+              <option value="continuous">Continuous bars (open[t] = close[t-1])</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bar-shadow">Shadow fraction (&rho;s)</label>
+            <input type="number" id="bar-shadow" min="0" max="1" step="0.005" value="0.03">
+          </div>
+          <div class="field">
+            <label for="bar-body">Body fraction (&rho;b &le; &rho;s)</label>
+            <input type="number" id="bar-body" min="0" max="1" step="0.005" value="0.01">
+          </div>
+          <div class="field span-2">
+            <label for="bar-volume">Volume (&nu;)</label>
+            <input type="number" id="bar-volume" min="0" step="1" value="100">
+          </div>
+        </div>
+
+        <!-- Quote -->
+        <div id="entity-form-quote" class="entity-form fields-grid hidden">
+          <div class="field span-2">
+            <label for="quote-spread">Half-spread fraction (&rho;s)</label>
+            <input type="number" id="quote-spread" min="0" max="1" step="0.005" value="0.02">
+          </div>
+          <div class="field">
+            <label for="quote-ask-size">Ask size (&alpha;s)</label>
+            <input type="number" id="quote-ask-size" min="0" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="quote-bid-size">Bid size (&beta;s)</label>
+            <input type="number" id="quote-bid-size" min="0" step="1" value="100">
+          </div>
+        </div>
+
+        <!-- Trade -->
+        <div id="entity-form-trade" class="entity-form fields-grid hidden">
+          <div class="field span-2">
+            <label for="trade-volume">Trade volume (&nu;)</label>
+            <input type="number" id="trade-volume" min="0" step="1" value="100">
+          </div>
+        </div>
+
+        <!-- Scalar -->
+        <div id="entity-form-scalar" class="entity-form hidden">
+          <div class="formula-hint" style="margin-bottom:0">
+            Scalar output writes two columns (<code>time;value</code>) directly from <code>sample[t]</code> with no extra entity parameters.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── CSV Export & Preview Panel ────────────────────────────── -->
+<div id="csv-panel" class="panel-section">
+  <div class="panel-header" data-toggle="csv-panel">
+    <span>CSV Export &amp; <code>istudy</code> Compatibility</span>
+    <button class="toggle-btn" title="Collapse/expand">&#9660;</button>
+  </div>
+  <div class="panel-body">
+    <div class="csv-controls-bar">
+      <div class="field" style="min-width: 210px;">
+        <label for="csv-filename">Filename</label>
+        <input type="text" id="csv-filename" placeholder="chirp-bar-256.csv">
+      </div>
+      <div class="field">
+        <label for="csv-delimiter">Delimiter</label>
+        <select id="csv-delimiter">
+          <option value=";" selected>Semicolon (;) &mdash; istudy default</option>
+          <option value=",">Comma (,)</option>
+          <option value="&#9;">Tab (\t)</option>
+        </select>
+      </div>
+      <div class="field" style="min-width: 210px;">
+        <label for="csv-time-format">Timestamp format</label>
+        <select id="csv-time-format">
+          <option value="auto" selected>Auto (YYYY-MM-DD / HH:mm:ss)</option>
+          <option value="date">YYYY-MM-DD</option>
+          <option value="datetime">YYYY-MM-DD HH:mm:ss</option>
+          <option value="ticks">YYYY/MM/DD HH:mm:ss.0000000</option>
+          <option value="iso">YYYY-MM-DDTHH:mm:ssZ</option>
+        </select>
+      </div>
+      <div class="field" style="min-width: 105px;">
+        <label for="csv-decimals">Max decimals</label>
+        <select id="csv-decimals">
+          <option value="all" selected>All</option>
+          <option value="2">2</option>
+          <option value="4">4</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+      <div class="csv-checks">
+        <label class="checkbox-field"><input type="checkbox" id="csv-comments" checked> Metadata comments (<code>#</code>)</label>
+        <label class="checkbox-field"><input type="checkbox" id="csv-header"> Header row</label>
+        <label class="checkbox-field" id="csv-volume-wrap"><input type="checkbox" id="csv-volume" checked> <span id="csv-volume-label">Include volume</span></label>
+        <label class="checkbox-field"><input type="checkbox" id="csv-bom"> UTF-8 BOM</label>
+      </div>
+      <div class="csv-actions">
+        <button type="button" id="btn-panel-copy-csv">Copy CSV</button>
+        <button type="button" id="btn-panel-save-csv" class="primary-btn">Save CSV</button>
+      </div>
+    </div>
+
+    <div class="csv-preview-grid">
+      <div>
+        <div class="code-box-label">
+          <span>CSV Preview</span>
+          <span id="csv-columns-hint"></span>
+        </div>
+        <pre id="csv-preview" class="code-box"></pre>
+      </div>
+      <div>
+        <div class="code-box-label">
+          <span>Matching <code>istudy</code> <code>settings.json</code> snippet</span>
+          <button type="button" class="mini-btn" id="btn-copy-istudy">Copy JSON</button>
+        </div>
+        <pre id="istudy-snippet" class="code-box"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Theme Editor Panel ────────────────────────────────────── -->
+<div id="theme-editor" class="panel-section collapsed">
+  <div class="panel-header" id="theme-editor-header">
+    <span>Theme Editor</span>
+    <button class="toggle-btn" id="btn-theme-toggle" title="Collapse/expand">&#9660;</button>
+  </div>
+  <div class="panel-body" id="theme-editor-body">
+    <textarea id="theme-textarea" spellcheck="false" placeholder="CSS custom properties..."></textarea>
+    <div id="theme-editor-controls">
+      <button type="button" id="btn-theme-apply">Apply</button>
+      <button type="button" id="btn-theme-reset">Reset</button>
+      <button type="button" id="btn-theme-copy">Copy</button>
+      <button type="button" id="btn-theme-save">Save</button>
+      <span id="theme-error"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  STATE & METADATA
+ * ═══════════════════════════════════════════════════════════════════ */
+
+const SD = window.SyntheticData;
+
+const VIEW_OPTIONS = {
+  bar: [
+    ['candlesticks', 'Candlesticks'],
+    ['bars', 'OHLC Bars'],
+    ['line', 'Close Line'],
+    ['area', 'Close Area'],
+  ],
+  quote: [
+    ['bars', 'Spread Bars'],
+    ['dots', 'Bid/Ask Dots'],
+  ],
+  trade: [
+    ['line', 'Price Line'],
+    ['dots', 'Price Dots'],
+    ['area', 'Price Area'],
+  ],
+  scalar: [
+    ['line', 'Value Line'],
+    ['dots', 'Value Dots'],
+    ['area', 'Value Area'],
+  ],
+};
+
+const GEN_META = {
+  chirp: {
+    title: 'Chirp Parameters',
+    formula: 'mid[t] = \u03b2 + \u03b1 + \u03b1\u00b7cos(\u03b8[t]), period \u03bb\u2081 \u279c \u03bbL',
+  },
+  fbm: {
+    title: 'Fractional Brownian Motion Parameters',
+    formula: 'mid[t] = \u03b2 + \u03b1\u00b7fBm(H, seed), H \u2208 (0, 1)',
+  },
+  gbm: {
+    title: 'Geometric Brownian Motion Parameters',
+    formula: 'S[t] = S[t-1]\u00b7exp((\u03bc - \u03c3\u00b2/2)dt + \u03c3\u221adt\u00b7Z)',
+  },
+  step: {
+    title: 'Step Up / Step Parameters',
+    formula: 'mid[t] = v\u2081 for t < L\u2081, v\u2082 for t \u2265 L\u2081',
+  },
+  square: {
+    title: 'Square Wave Parameters',
+    formula: 'mid[t] = \u03b2 + \u03b1 (active duty) else \u03b2',
+  },
+  sawtooth: {
+    title: 'Sawtooth Impulse Parameters',
+    formula: 'mid[t] = \u03b2 + \u03b1\u00b7shape(t / (L - 1))',
+  },
+  sinusoid: {
+    title: 'Single Sinusoid Parameters',
+    formula: 'mid[t] = \u03b2 + \u03b1 + \u03b1\u00b7cos(2\u03c0t/\u03bb + \u03c6\u03c0)',
+  },
+  multiSinusoid: {
+    title: 'Multiple Sinusoids Parameters',
+    formula: 'mid[t] = \u03b2 + \u03a3 \u03b1\u2096\u00b7(1 + cos(2\u03c0t/\u03bb\u2096 + \u03c6\u2096\u03c0))',
+  },
+};
+
+const ENTITY_META = {
+  bar: {
+    title: 'Bar (OHLCV) Parameters',
+    formula: 'high/low = mid\u00b7(1 \u00b1 \u03c1s), open/close = mid\u00b7(1 \u00b1 \u03c1b)',
+  },
+  quote: {
+    title: 'Quote Parameters',
+    formula: 'ask = mid\u00b7(1 + \u03c1s), bid = mid\u00b7(1 - \u03c1s)',
+  },
+  trade: {
+    title: 'Trade Parameters',
+    formula: 'price = sample[t], volume = \u03bd',
+  },
+  scalar: {
+    title: 'Scalar Parameters',
+    formula: 'value = sample[t]',
+  },
+};
+
+let state = SD.defaultConfig();
+let currentDataset = null;
+let currentViewByEntity = {
+  bar: 'candlesticks',
+  quote: 'bars',
+  trade: 'line',
+  scalar: 'line',
+};
+let isVolumeVisible = true;
+let isCrosshairVisible = true;
+let chartPaneHeight = 320;
+let currentSelectionDomain = null;
+let lastRenderedCount = 0;
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  DOM HELPERS & FORM SYNC
+ * ═══════════════════════════════════════════════════════════════════ */
+
+const $ = id => document.getElementById(id);
+
+function readFloat(id, fallback) {
+  const raw = $(id).value;
+  if (raw === '' || raw === null || raw === undefined) return fallback;
+  const v = parseFloat(raw);
+  return Number.isFinite(v) ? v : fallback;
+}
+
+function readInt(id, fallback, minVal) {
+  const v = Math.floor(readFloat(id, fallback));
+  return minVal !== undefined ? Math.max(minVal, v) : v;
+}
+
+function renderMultiSinusoidRows() {
+  const container = $('msin-rows');
+  container.innerHTML = '';
+  const comps = state.multiSinusoid.components;
+  comps.forEach((comp, idx) => {
+    const row = document.createElement('div');
+    row.className = 'sin-component-row';
+
+    const ampInput = document.createElement('input');
+    ampInput.type = 'number';
+    ampInput.min = '0.0001';
+    ampInput.step = '1';
+    ampInput.value = String(comp.amplitude);
+    ampInput.addEventListener('input', () => {
+      const v = parseFloat(ampInput.value);
+      if (Number.isFinite(v) && v > 0) {
+        state.multiSinusoid.components[idx].amplitude = v;
+        regenerate();
+      }
+    });
+
+    const perInput = document.createElement('input');
+    perInput.type = 'number';
+    perInput.min = '2';
+    perInput.step = '1';
+    perInput.value = String(comp.period);
+    perInput.addEventListener('input', () => {
+      const v = parseFloat(perInput.value);
+      if (Number.isFinite(v) && v >= 2) {
+        state.multiSinusoid.components[idx].period = v;
+        regenerate();
+      }
+    });
+
+    const phInput = document.createElement('input');
+    phInput.type = 'number';
+    phInput.min = '-1';
+    phInput.max = '1';
+    phInput.step = '0.05';
+    phInput.value = String(comp.phaseInPi);
+    phInput.addEventListener('input', () => {
+      const v = parseFloat(phInput.value);
+      if (Number.isFinite(v)) {
+        state.multiSinusoid.components[idx].phaseInPi = Math.max(-1, Math.min(1, v));
+        regenerate();
+      }
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.textContent = '\u00d7';
+    delBtn.title = 'Remove component';
+    delBtn.disabled = comps.length <= 1;
+    delBtn.addEventListener('click', () => {
+      if (state.multiSinusoid.components.length > 1) {
+        state.multiSinusoid.components.splice(idx, 1);
+        renderMultiSinusoidRows();
+        regenerate();
+      }
+    });
+
+    row.appendChild(ampInput);
+    row.appendChild(perInput);
+    row.appendChild(phInput);
+    row.appendChild(delBtn);
+    container.appendChild(row);
+  });
+}
+
+function populateViewSelect(entityKind) {
+  const sel = $('view-select');
+  const opts = VIEW_OPTIONS[entityKind] || VIEW_OPTIONS.scalar;
+  sel.innerHTML = '';
+  for (const [val, label] of opts) {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = label;
+    sel.appendChild(opt);
+  }
+  const desired = currentViewByEntity[entityKind] || opts[0][0];
+  sel.value = desired;
+}
+
+function syncVisibilityFromState() {
+  const gen = state.generatorKind;
+  const ent = state.entityKind;
+
+  // Generator form visibility
+  for (const k of SD.GENERATOR_KINDS) {
+    const el = $('gen-form-' + k);
+    if (el) el.classList.toggle('hidden', k !== gen);
+  }
+  $('active-gen-title').textContent = GEN_META[gen].title;
+  $('active-gen-formula').textContent = GEN_META[gen].formula;
+
+  // Entity form visibility
+  for (const k of SD.ENTITY_KINDS) {
+    const el = $('entity-form-' + k);
+    if (el) el.classList.toggle('hidden', k !== ent);
+  }
+  $('entity-card-title').textContent = ENTITY_META[ent].title;
+  $('entity-card-formula').textContent = ent === 'bar' && state.ohlcv.mode === 'continuous'
+    ? 'open[t] = close[t-1], close[t] = sample[t], high/low padded by \u03c1s'
+    : ENTITY_META[ent].formula;
+
+  // Toolbar & CSV volume controls
+  const hasVol = ent !== 'scalar';
+  $('volume-toggle-wrap').classList.toggle('hidden', !hasVol);
+  $('volume-label').textContent = ent === 'quote' ? 'Sizes' : 'Volume';
+  $('csv-volume-wrap').classList.toggle('hidden', !hasVol);
+  $('csv-volume-label').textContent = ent === 'quote' ? 'Include bid/ask sizes' : 'Include volume';
+
+  // Intraday session fields
+  const intraday = SD.isIntradayGranularity(state.time.timeGranularity);
+  $('time-session-start').disabled = !intraday;
+  $('time-session-end').disabled = !intraday;
+}
+
+function writeStateToInputs() {
+  $('entity-select').value = state.entityKind;
+  $('generator-select').value = state.generatorKind;
+  populateViewSelect(state.entityKind);
+
+  $('sample-count').value = state.sampleCount;
+  $('wf-samples').value = state.waveform.waveformSamples;
+  $('wf-offset').value = state.waveform.offsetSamples;
+  $('wf-reps').value = state.waveform.repetitionsCount;
+  $('wf-noise').value = state.waveform.noiseAmplitudeFraction;
+  $('wf-noise-seed').value = state.waveform.noiseSeed;
+
+  $('time-start').value = state.time.startDate;
+  $('time-granularity').value = state.time.timeGranularity;
+  $('time-calendar').value = state.time.businessDayCalendar;
+  $('time-session-start').value = state.time.sessionStartTime;
+  $('time-session-end').value = state.time.sessionEndTime;
+
+  $('bar-mode').value = state.ohlcv.mode;
+  $('bar-shadow').value = state.ohlcv.candlestickShadowFraction;
+  $('bar-body').value = state.ohlcv.candlestickBodyFraction;
+  $('bar-volume').value = state.ohlcv.volume;
+
+  $('quote-spread').value = state.quote.spreadFraction;
+  $('quote-ask-size').value = state.quote.askSize;
+  $('quote-bid-size').value = state.quote.bidSize;
+
+  $('trade-volume').value = state.trade.volume;
+
+  $('chirp-amplitude').value = state.chirp.amplitude;
+  $('chirp-min').value = state.chirp.minimalValue;
+  $('chirp-init-period').value = state.chirp.initialPeriod;
+  $('chirp-final-period').value = state.chirp.finalPeriod;
+  $('chirp-sweep-samples').value = state.chirp.chirpSweepSamples;
+  $('chirp-phase').value = state.chirp.phaseInPi;
+  $('chirp-sweep').value = state.chirp.chirpSweep;
+  $('chirp-warmup').value = state.chirp.warmUpPeriods;
+  $('chirp-bidir').checked = state.chirp.isBiDirectional;
+
+  $('fbm-amplitude').value = state.fbm.amplitude;
+  $('fbm-min').value = state.fbm.minimalValue;
+  $('fbm-hurst').value = state.fbm.hurstExponent;
+  $('fbm-algo').value = state.fbm.algorithm;
+  $('fbm-seed').value = state.fbm.seed;
+  $('fbm-normalize').checked = state.fbm.normalize;
+
+  $('gbm-amplitude').value = state.gbm.amplitude;
+  $('gbm-min').value = state.gbm.minimalValue;
+  $('gbm-drift').value = state.gbm.drift;
+  $('gbm-vol').value = state.gbm.volatility;
+  $('gbm-seed').value = state.gbm.seed;
+  $('gbm-normalize').checked = state.gbm.normalize;
+
+  $('step-val1').value = state.step.value1;
+  $('step-len1').value = state.step.length1;
+  $('step-val2').value = state.step.value2;
+  $('step-len2').value = state.step.length2;
+
+  $('square-amplitude').value = state.square.amplitude;
+  $('square-min').value = state.square.minimalValue;
+  $('square-period').value = state.square.period;
+  $('square-duty').value = state.square.dutyCycle;
+
+  $('saw-amplitude').value = state.sawtooth.amplitude;
+  $('saw-min').value = state.sawtooth.minimalValue;
+  $('saw-shape').value = state.sawtooth.sawtoothShape;
+  $('saw-samples').value = state.waveform.waveformSamples;
+  $('saw-bidir').checked = state.sawtooth.isBiDirectional;
+
+  $('sin-amplitude').value = state.sinusoid.amplitude;
+  $('sin-min').value = state.sinusoid.minimalValue;
+  $('sin-period').value = state.sinusoid.period;
+  $('sin-phase').value = state.sinusoid.phaseInPi;
+
+  $('msin-min').value = state.multiSinusoid.minimalValue;
+  renderMultiSinusoidRows();
+
+  $('csv-delimiter').value = state.csv.delimiter;
+  $('csv-time-format').value = state.csv.timeFormat;
+  $('csv-decimals').value = state.csv.decimals;
+  $('csv-comments').checked = state.csv.includeComments;
+  $('csv-header').checked = state.csv.includeHeader;
+  $('csv-volume').checked = state.csv.includeVolume;
+  $('csv-bom').checked = state.csv.includeBom;
+  $('csv-filename').value = state.csv.filename || '';
+
+  syncVisibilityFromState();
+}
+
+function readInputsIntoState(sourceId) {
+  state.entityKind = $('entity-select').value;
+  state.generatorKind = $('generator-select').value;
+
+  const prevStepTotal = state.waveform.offsetSamples + state.step.length1 + state.step.length2;
+  state.step.value1 = readFloat('step-val1', 10);
+  state.step.length1 = readInt('step-len1', 64, 1);
+  state.step.value2 = readFloat('step-val2', 100);
+  state.step.length2 = readInt('step-len2', 192, 1);
+
+  if (sourceId === 'saw-samples') {
+    $('wf-samples').value = $('saw-samples').value;
+  } else if (sourceId === 'wf-samples') {
+    $('saw-samples').value = $('wf-samples').value;
+  }
+
+  state.sampleCount = readInt('sample-count', 256, 4);
+  state.waveform.waveformSamples = readInt('wf-samples', 128, 2);
+  state.waveform.offsetSamples = readInt('wf-offset', 0, 0);
+  state.waveform.repetitionsCount = readInt('wf-reps', 0, 0);
+  state.waveform.noiseAmplitudeFraction = Math.max(0, Math.min(1, readFloat('wf-noise', 0)));
+  state.waveform.noiseSeed = readInt('wf-noise-seed', 12345678, 0);
+
+  if ((sourceId === 'step-len1' || sourceId === 'step-len2') && state.sampleCount === prevStepTotal) {
+    state.sampleCount = Math.max(4, state.waveform.offsetSamples + state.step.length1 + state.step.length2);
+    $('sample-count').value = state.sampleCount;
+  }
+
+  state.time.startDate = $('time-start').value || '2025-01-02';
+  state.time.timeGranularity = $('time-granularity').value;
+  state.time.businessDayCalendar = $('time-calendar').value;
+  state.time.sessionStartTime = $('time-session-start').value || '09:00:00';
+  state.time.sessionEndTime = $('time-session-end').value || '18:00:00';
+
+  state.ohlcv.mode = $('bar-mode').value;
+  state.ohlcv.candlestickShadowFraction = Math.max(0, Math.min(1, readFloat('bar-shadow', 0.03)));
+  let bodyFrac = Math.max(0, Math.min(1, readFloat('bar-body', 0.01)));
+  if (bodyFrac > state.ohlcv.candlestickShadowFraction) {
+    bodyFrac = state.ohlcv.candlestickShadowFraction;
+    if (sourceId !== 'bar-body') $('bar-body').value = bodyFrac;
+  }
+  state.ohlcv.candlestickBodyFraction = bodyFrac;
+  state.ohlcv.volume = Math.max(0, readFloat('bar-volume', 100));
+
+  state.quote.spreadFraction = Math.max(0, Math.min(1, readFloat('quote-spread', 0.02)));
+  state.quote.askSize = Math.max(0, readFloat('quote-ask-size', 100));
+  state.quote.bidSize = Math.max(0, readFloat('quote-bid-size', 100));
+
+  state.trade.volume = Math.max(0, readFloat('trade-volume', 100));
+
+  state.chirp.amplitude = Math.max(0.0001, readFloat('chirp-amplitude', 100));
+  state.chirp.minimalValue = readFloat('chirp-min', 10);
+  state.chirp.initialPeriod = Math.max(2, readFloat('chirp-init-period', 128));
+  state.chirp.finalPeriod = Math.max(2, readFloat('chirp-final-period', 16));
+  state.chirp.chirpSweepSamples = readInt('chirp-sweep-samples', 128, 2);
+  state.chirp.phaseInPi = Math.max(-1, Math.min(1, readFloat('chirp-phase', 0)));
+  state.chirp.chirpSweep = $('chirp-sweep').value;
+  state.chirp.warmUpPeriods = Math.max(0, readFloat('chirp-warmup', 0));
+  state.chirp.isBiDirectional = $('chirp-bidir').checked;
+
+  state.fbm.amplitude = Math.max(0.0001, readFloat('fbm-amplitude', 100));
+  state.fbm.minimalValue = readFloat('fbm-min', 10);
+  state.fbm.hurstExponent = Math.max(0.01, Math.min(0.99, readFloat('fbm-hurst', 0.63)));
+  state.fbm.algorithm = $('fbm-algo').value;
+  state.fbm.seed = readInt('fbm-seed', 123456789, 0);
+  state.fbm.normalize = $('fbm-normalize').checked;
+
+  state.gbm.amplitude = Math.max(0.0001, readFloat('gbm-amplitude', 100));
+  state.gbm.minimalValue = readFloat('gbm-min', 10);
+  state.gbm.drift = readFloat('gbm-drift', 0.05);
+  state.gbm.volatility = Math.max(0, readFloat('gbm-vol', 0.2));
+  state.gbm.seed = readInt('gbm-seed', 123456789, 0);
+  state.gbm.normalize = $('gbm-normalize').checked;
+
+  state.square.amplitude = Math.max(0.0001, readFloat('square-amplitude', 100));
+  state.square.minimalValue = readFloat('square-min', 10);
+  state.square.period = readInt('square-period', 64, 2);
+  state.square.dutyCycle = Math.max(0.05, Math.min(0.95, readFloat('square-duty', 0.5)));
+
+  state.sawtooth.amplitude = Math.max(0.0001, readFloat('saw-amplitude', 100));
+  state.sawtooth.minimalValue = readFloat('saw-min', 10);
+  state.sawtooth.sawtoothShape = $('saw-shape').value;
+  state.sawtooth.isBiDirectional = $('saw-bidir').checked;
+
+  state.sinusoid.amplitude = Math.max(0.0001, readFloat('sin-amplitude', 100));
+  state.sinusoid.minimalValue = readFloat('sin-min', 10);
+  state.sinusoid.period = Math.max(2, readFloat('sin-period', 32));
+  state.sinusoid.phaseInPi = Math.max(-1, Math.min(1, readFloat('sin-phase', 0)));
+
+  state.multiSinusoid.minimalValue = readFloat('msin-min', 10);
+
+  state.csv.delimiter = $('csv-delimiter').value;
+  state.csv.timeFormat = $('csv-time-format').value;
+  state.csv.decimals = $('csv-decimals').value;
+  state.csv.includeComments = $('csv-comments').checked;
+  state.csv.includeHeader = $('csv-header').checked;
+  state.csv.includeVolume = $('csv-volume').checked;
+  state.csv.includeBom = $('csv-bom').checked;
+  state.csv.filename = $('csv-filename').value.trim();
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  EMBEDDED SINGLE-PANE CHART + NAVIGATION PANE
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function createPlotShape(entityKind, viewMode) {
+  switch (entityKind) {
+    case 'bar':
+      switch (viewMode) {
+        case 'candlesticks': return primitives.plot.candlestick();
+        case 'bars': return primitives.plot.ohlc();
+        case 'line': return primitives.plot.closeline();
+        case 'area': return primitives.plot.ohlcarea();
+        default: return primitives.plot.candlestick();
+      }
+    case 'quote':
+      return viewMode === 'dots' ? primitives.plot.quotepoint() : primitives.plot.quotebar();
+    case 'trade':
+      switch (viewMode) {
+        case 'dots': return primitives.plot.tradepoint();
+        case 'area': return primitives.plot.tradearea();
+        default: return primitives.plot.tradeline();
+      }
+    case 'scalar':
+    default:
+      switch (viewMode) {
+        case 'dots': return primitives.plot.valuepoint();
+        case 'area': return primitives.plot.valuearea();
+        default: return primitives.plot.valueline();
+      }
+  }
+}
+
+function createNavAreaShape(entityKind) {
+  switch (entityKind) {
+    case 'bar': return primitives.plot.ohlcarea();
+    case 'quote': return primitives.plot.quotearea();
+    case 'trade': return primitives.plot.tradearea();
+    default: return primitives.plot.valuearea();
+  }
+}
+
+function createNavLineShape(entityKind) {
+  switch (entityKind) {
+    case 'bar': return primitives.plot.closeline();
+    case 'quote': return primitives.plot.quotebar();
+    case 'trade': return primitives.plot.tradeline();
+    default: return primitives.plot.valueline();
+  }
+}
+
+function computeYDomain(entityKind, slice, accessor) {
+  if (!slice || slice.length === 0) return [0, 1];
+  let domain;
+  switch (entityKind) {
+    case 'bar':
+      domain = primitives.scale.plot.ohlc(slice, accessor).domain();
+      break;
+    case 'quote':
+      domain = primitives.scale.plot.quotebar(slice, accessor).domain();
+      break;
+    case 'trade':
+      domain = primitives.scale.plot.tradeline(slice, accessor).domain();
+      break;
+    default:
+      domain = primitives.scale.plot.valueline(slice, accessor).domain();
+      break;
+  }
+  let lo = domain[0];
+  let hi = domain[1];
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return [0, 1];
+  if (hi - lo <= 1e-12) {
+    const pad = Math.abs(lo) * 0.05 || 1;
+    lo -= pad;
+    hi += pad;
+  }
+  return [lo, hi];
+}
+
+function drawQuoteSizeBars(g, visibleData, xScale, yQuoteSize) {
+  g.selectAll('*').remove();
+  if (!visibleData || visibleData.length === 0) return;
+  const zeroY = yQuoteSize._zeroY;
+  const bandwidth = Math.max(1, Math.min(18, (xScale.range()[1] / visibleData.length) * 0.6));
+  const halfW = bandwidth / 2;
+
+  for (let i = 0; i < visibleData.length; i++) {
+    const d = visibleData[i];
+    const cx = xScale(d.time);
+    if (cx === undefined || isNaN(cx)) continue;
+
+    const askH = yQuoteSize(d.askSize || 0);
+    if (askH > 0) {
+      g.append('rect')
+        .attr('class', 'quote-ask')
+        .attr('x', cx - halfW)
+        .attr('y', zeroY - askH)
+        .attr('width', bandwidth)
+        .attr('height', askH);
+    }
+    const bidH = yQuoteSize(d.bidSize || 0);
+    if (bidH > 0) {
+      g.append('rect')
+        .attr('class', 'quote-bid')
+        .attr('x', cx - halfW)
+        .attr('y', zeroY)
+        .attr('width', bandwidth)
+        .attr('height', bidH);
+    }
+  }
+}
+
+function updateZoomStatus(totalCount, visibleSlice) {
+  const el = $('zoom-status');
+  const resetBtn = $('btn-reset-zoom');
+  if (!currentSelectionDomain || !visibleSlice || visibleSlice.length >= totalCount) {
+    el.textContent = '';
+    resetBtn.classList.add('hidden');
+  } else {
+    el.textContent = `zoom: ${visibleSlice.length} / ${totalCount}`;
+    resetBtn.classList.remove('hidden');
+  }
+}
+
+function renderChart() {
+  if (!currentDataset) return;
+  const data = currentDataset.data;
+  const entityKind = currentDataset.entityKind;
+  const viewMode = currentViewByEntity[entityKind] || VIEW_OPTIONS[entityKind][0][0];
+
+  const widthEl = $('chart-width');
+  if (!widthEl) return;
+  const totalWidth = Math.max(360, widthEl.offsetWidth || 800);
+
+  const container = d3.select('#chart-svg');
+  container.select('svg').remove();
+
+  if (!data || data.length === 0) {
+    $('status').textContent = 'No samples';
+    return;
+  }
+
+  if (data.length !== lastRenderedCount) {
+    currentSelectionDomain = null;
+    lastRenderedCount = data.length;
+  }
+
+  const leftAxisWidth = 58;
+  const rightMargin = 18;
+  const legendTopHeight = 18;
+  const timeAxisHeight = 22;
+  const gapBeforeNav = 6;
+  const navPlotHeight = 32;
+  const navTimeAxisHeight = 20;
+  const bottomMargin = 4;
+
+  const contentLeft = leftAxisWidth;
+  const contentWidth = Math.max(120, totalWidth - contentLeft - rightMargin);
+  const paneTop = legendTopHeight;
+  const paneHeight = chartPaneHeight;
+  const timeAxisTop = paneTop + paneHeight;
+  const navTop = timeAxisTop + timeAxisHeight + gapBeforeNav;
+  const totalHeight = navTop + navPlotHeight + navTimeAxisHeight + bottomMargin;
+
+  const svg = container.append('svg')
+    .attr('preserveAspectRatio', 'xMinYMin meet')
+    .attr('width', totalWidth)
+    .attr('height', totalHeight)
+    .attr('viewBox', `0 0 ${totalWidth} ${totalHeight}`);
+
+  // Legend header
+  svg.append('text')
+    .attr('x', contentLeft + 6)
+    .attr('y', 12)
+    .attr('font-size', '11px')
+    .text(`${entityKind.toUpperCase()}  \u2022  ${currentDataset.moniker}`);
+
+  // Scales
+  const x = primitives.scale.financetime.utc().range([0, contentWidth]);
+  const y = d3.scaleLinear().range([paneHeight, 0]);
+  const xNav = primitives.scale.financetime.utc().range([0, contentWidth]);
+  const yNav = d3.scaleLinear().range([navPlotHeight, 0]);
+
+  const tickCount = Math.max(3, Math.floor(contentWidth / 110));
+  const xAxis = d3.axisBottom(x).ticks(tickCount).tickSizeOuter(0);
+  const yAxis = d3.axisLeft(y).ticks(Math.max(4, Math.floor(paneHeight / 28))).tickSizeOuter(0).tickFormat(d3.format(',.2f'));
+  const xNavAxis = d3.axisBottom(xNav).ticks(tickCount).tickSizeOuter(0);
+
+  const priceShape = createPlotShape(entityKind, viewMode).xScale(x).yScale(y);
+  const accessor = priceShape.accessor();
+  const navArea = createNavAreaShape(entityKind).xScale(xNav).yScale(yNav);
+  const navLine = entityKind !== 'quote' ? createNavLineShape(entityKind).xScale(xNav).yScale(yNav) : null;
+
+  // Main pane group
+  const clipId = 'synth-clip-' + Math.random().toString(36).slice(2);
+  const focus = svg.append('g')
+    .attr('class', 'price-pane')
+    .attr('transform', `translate(${contentLeft}, ${paneTop})`);
+
+  focus.append('clipPath')
+    .attr('id', clipId)
+    .append('rect')
+    .attr('x', 0)
+    .attr('y', 0)
+    .attr('width', contentWidth)
+    .attr('height', paneHeight);
+
+  const showVol = isVolumeVisible && entityKind !== 'scalar';
+  let yVolume = null;
+  let volumePlot = null;
+  let yQuoteSize = null;
+
+  if (showVol && (entityKind === 'bar' || entityKind === 'trade')) {
+    yVolume = d3.scaleLinear().range([paneHeight, paneHeight * 0.72]);
+    volumePlot = primitives.plot.volume().xScale(x).yScale(yVolume);
+    focus.append('g').attr('class', 'volume').attr('clip-path', `url(#${clipId})`);
+  } else if (showVol && entityKind === 'quote') {
+    yQuoteSize = d3.scaleLinear();
+    focus.append('g').attr('class', 'quote-size').attr('clip-path', `url(#${clipId})`);
+  }
+
+  const groupPrice = focus.append('g')
+    .attr('class', 'price')
+    .attr('clip-path', `url(#${clipId})`);
+
+  const groupYAxis = focus.append('g').attr('class', 'y axis left');
+
+  const groupXAxis = svg.append('g')
+    .attr('class', 'x axis')
+    .attr('transform', `translate(${contentLeft}, ${timeAxisTop})`);
+
+  if (isCrosshairVisible) {
+    const yAnnotation = primitives.plot.axisannotation()
+      .axis(yAxis)
+      .orient('left')
+      .format(d3.format(',.2f'));
+    const timeFmt = currentDataset.isIntraday
+      ? d3.utcFormat('%Y-%m-%d %H:%M:%S')
+      : d3.utcFormat('%Y-%m-%d');
+    const xAnnotation = primitives.plot.axisannotation()
+      .axis(xAxis)
+      .orient('bottom')
+      .format(timeFmt)
+      .width(currentDataset.isIntraday ? 120 : 68)
+      .translate([0, paneHeight]);
+    const crosshair = primitives.plot.crosshair()
+      .xScale(x)
+      .yScale(y)
+      .xAnnotation(xAnnotation)
+      .yAnnotation(yAnnotation);
+    focus.append('g').attr('class', 'crosshair').call(crosshair);
+  }
+
+  // Navigation pane
+  const navGroup = svg.append('g')
+    .attr('class', 'nav')
+    .attr('transform', `translate(${contentLeft}, ${navTop})`);
+  const navAreaSel = navGroup.append('g').attr('class', 'area');
+  const navLineSel = navLine ? navGroup.append('g').attr('class', 'line') : null;
+  const navBrushSel = navGroup.append('g').attr('class', 'pane');
+  const navAxisSel = navGroup.append('g')
+    .attr('class', 'x axis')
+    .attr('transform', `translate(0, ${navPlotHeight})`);
+
+  // Domains
+  x.domain(data.map(accessor.time));
+  xNav.domain(x.domain());
+  const fullYDomain = computeYDomain(entityKind, data, accessor);
+  y.domain(fullYDomain);
+  yNav.domain(fullYDomain);
+
+  if (yVolume) {
+    const vDom = primitives.scale.plot.volume(data).domain();
+    yVolume.domain(vDom[1] > 0 ? vDom : [0, 1]);
+    focus.select('g.volume').datum(data);
+  }
+  if (yQuoteSize) {
+    const maxSize = d3.max(data, d => Math.max(d.bidSize || 0, d.askSize || 0)) || 1;
+    const zeroY = paneHeight * 0.82;
+    const maxBarH = paneHeight * 0.14;
+    yQuoteSize.domain([0, maxSize * 1.1]).range([0, maxBarH]);
+    yQuoteSize._zeroY = zeroY;
+  }
+
+  groupPrice.datum(data);
+  navAreaSel.datum(data).call(navArea);
+  if (navLineSel) navLineSel.datum(data).call(navLine);
+  navAxisSel.call(xNavAxis);
+
+  function drawFocus() {
+    const zoomDom = x.zoomable().domain();
+    const mn = Math.max(0, Math.min(data.length - 1, Math.ceil(zoomDom[0] - 0.5)));
+    const mx = Math.max(mn, Math.min(data.length - 1, Math.floor(zoomDom[1] + 0.5)));
+    const visible = data.slice(mn, mx + 1);
+    y.domain(computeYDomain(entityKind, visible, accessor));
+    groupPrice.call(priceShape);
+    if (volumePlot) {
+      focus.select('g.volume').call(volumePlot);
+    }
+    if (yQuoteSize) {
+      drawQuoteSizeBars(focus.select('g.quote-size'), visible, x, yQuoteSize);
+    }
+    groupXAxis.call(xAxis);
+    groupYAxis.call(yAxis);
+    updateZoomStatus(data.length, visible);
+  }
+
+  const brush = d3.brushX()
+    .extent([[0, 0], [contentWidth, navPlotHeight]])
+    .on('brush', function(event) {
+      if (!event.sourceEvent) return;
+      if (event.selection && event.selection[1] - event.selection[0] >= 6) {
+        const zoomableNav = xNav.zoomable();
+        currentSelectionDomain = event.selection.map(zoomableNav.invert);
+        x.zoomable().domain(currentSelectionDomain);
+        drawFocus();
+      }
+    })
+    .on('end', function(event) {
+      if (!event.sourceEvent) return;
+      const zoomableNav = xNav.zoomable();
+      if (!event.selection || event.selection[1] - event.selection[0] < 6) {
+        currentSelectionDomain = null;
+        x.zoomable().domain(zoomableNav.domain().slice());
+      } else {
+        currentSelectionDomain = event.selection.map(zoomableNav.invert);
+        x.zoomable().domain(currentSelectionDomain);
+      }
+      drawFocus();
+    });
+
+  navBrushSel.call(brush);
+
+  if (currentSelectionDomain) {
+    x.zoomable().domain(currentSelectionDomain);
+    const zoomableNav = xNav.zoomable();
+    const navRange = zoomableNav.range();
+    const px0 = Math.max(navRange[0], Math.min(navRange[1], zoomableNav(currentSelectionDomain[0])));
+    const px1 = Math.max(navRange[0], Math.min(navRange[1], zoomableNav(currentSelectionDomain[1])));
+    if (px1 - px0 >= 6) {
+      brush.move(navBrushSel, [px0, px1]);
+    } else {
+      currentSelectionDomain = null;
+    }
+  }
+
+  navBrushSel.selectAll('rect').attr('height', navPlotHeight);
+  drawFocus();
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  STATUS, CSV PREVIEW & DOWNLOAD
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function updateStatusAndCsvPreview() {
+  if (!currentDataset) return;
+  const ds = currentDataset;
+  const n = ds.data.length;
+
+  $('moniker-display').textContent = ds.moniker;
+
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i < ds.samples.length; i++) {
+    const v = ds.samples[i];
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  const tStart = SD.formatTimestampUtc(ds.data[0].time, 'auto', ds.isIntraday);
+  const tEnd = SD.formatTimestampUtc(ds.data[n - 1].time, 'auto', ds.isIntraday);
+  const unit = ds.entityKind === 'bar' ? 'bars' : ds.entityKind + 's';
+  $('status').textContent = `${n} ${unit}  |  ${tStart} .. ${tEnd}  |  sample range [${lo.toFixed(2)}, ${hi.toFixed(2)}]`;
+
+  // Filename placeholder
+  $('csv-filename').placeholder = ds.filename;
+
+  // CSV preview (avoid formatting full 100k rows just for preview)
+  const cols = SD.getCsvColumns(ds.entityKind, state.csv.includeVolume);
+  const delimLabel = state.csv.delimiter === '\t' ? '\\t' : state.csv.delimiter;
+  $('csv-columns-hint').textContent = `columns: ${cols.join(delimLabel)}`;
+
+  const headCount = Math.min(n, 8);
+  const previewRows = ds.data.slice(0, headCount);
+  const previewDataset = { ...ds, data: previewRows };
+  let previewText = SD.formatCsv(previewDataset, { ...state.csv, includeBom: false }).trimEnd();
+  if (n > headCount) {
+    const tailCount = Math.min(2, n - headCount);
+    const tailDataset = { ...ds, data: ds.data.slice(n - tailCount) };
+    const tailCsv = SD.formatCsv(tailDataset, {
+      ...state.csv,
+      includeComments: false,
+      includeHeader: false,
+      includeBom: false,
+    }).trimEnd();
+    previewText += `\n... (${n - headCount - tailCount} more rows) ...\n` + tailCsv;
+  }
+  $('csv-preview').textContent = previewText;
+
+  // istudy settings.json snippet
+  const effectiveFilename = resolveExportFilename();
+  const istudyType = ds.entityKind === 'bar' ? 'ohlcv' : ds.entityKind;
+  const snippet = {
+    description: ds.name,
+    data: {
+      file: effectiveFilename,
+      type: istudyType,
+      delimiter: state.csv.delimiter,
+      hasHeader: Boolean(state.csv.includeHeader),
+      key: ds.generatorKind,
+      mnemonic: ds.moniker,
+    },
+    indicators: [],
+  };
+  $('istudy-snippet').textContent = JSON.stringify(snippet, null, 2);
+}
+
+function resolveExportFilename() {
+  const custom = (state.csv.filename || '').trim();
+  if (!custom) return currentDataset ? currentDataset.filename : 'synthetic-data.csv';
+  return custom.toLowerCase().endsWith('.csv') ? custom : custom + '.csv';
+}
+
+function downloadCsv() {
+  if (!currentDataset) return;
+  const csv = SD.formatCsv(currentDataset, state.csv);
+  const filename = resolveExportFilename();
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function copyCsv(buttonEl) {
+  if (!currentDataset) return;
+  const csv = SD.formatCsv(currentDataset, { ...state.csv, includeBom: false });
+  navigator.clipboard.writeText(csv).then(() => {
+    const orig = buttonEl.textContent;
+    buttonEl.textContent = 'Copied!';
+    setTimeout(() => { buttonEl.textContent = orig; }, 2000);
+  });
+}
+
+function regenerate() {
+  syncVisibilityFromState();
+  currentDataset = SD.generateDataset(state);
+  renderChart();
+  updateStatusAndCsvPreview();
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  EVENT WIRING
+ * ═══════════════════════════════════════════════════════════════════ */
+
+function randomSeed32() {
+  return Math.floor(Math.random() * 900000000) + 10000000;
+}
+
+$('entity-select').addEventListener('change', function() {
+  state.entityKind = this.value;
+  populateViewSelect(state.entityKind);
+  regenerate();
+});
+
+$('generator-select').addEventListener('change', function() {
+  state.generatorKind = this.value;
+  regenerate();
+});
+
+$('view-select').addEventListener('change', function() {
+  currentViewByEntity[state.entityKind] = this.value;
+  renderChart();
+});
+
+$('volume-toggle').addEventListener('change', function() {
+  isVolumeVisible = this.checked;
+  renderChart();
+});
+
+$('crosshair-toggle').addEventListener('change', function() {
+  isCrosshairVisible = this.checked;
+  renderChart();
+});
+
+$('height-select').addEventListener('change', function() {
+  chartPaneHeight = parseInt(this.value, 10) || 320;
+  renderChart();
+});
+
+$('theme-select').addEventListener('change', function() {
+  if (this.value === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+});
+
+$('btn-reset-zoom').addEventListener('click', function() {
+  currentSelectionDomain = null;
+  renderChart();
+});
+
+$('btn-random-seed').addEventListener('click', function() {
+  const newSeed = randomSeed32();
+  if (state.generatorKind === 'fbm') {
+    state.fbm.seed = newSeed;
+    $('fbm-seed').value = newSeed;
+  } else if (state.generatorKind === 'gbm') {
+    state.gbm.seed = newSeed;
+    $('gbm-seed').value = newSeed;
+  }
+  if (state.waveform.noiseAmplitudeFraction > 0 || (state.generatorKind !== 'fbm' && state.generatorKind !== 'gbm')) {
+    state.waveform.noiseSeed = randomSeed32();
+    $('wf-noise-seed').value = state.waveform.noiseSeed;
+    if (state.waveform.noiseAmplitudeFraction === 0 && state.generatorKind !== 'fbm' && state.generatorKind !== 'gbm') {
+      state.waveform.noiseAmplitudeFraction = 0.02;
+      $('wf-noise').value = '0.02';
+    }
+  }
+  regenerate();
+});
+
+$('btn-fbm-seed').addEventListener('click', function() {
+  state.fbm.seed = randomSeed32();
+  $('fbm-seed').value = state.fbm.seed;
+  regenerate();
+});
+
+$('btn-gbm-seed').addEventListener('click', function() {
+  state.gbm.seed = randomSeed32();
+  $('gbm-seed').value = state.gbm.seed;
+  regenerate();
+});
+
+$('btn-noise-seed').addEventListener('click', function() {
+  state.waveform.noiseSeed = randomSeed32();
+  $('wf-noise-seed').value = state.waveform.noiseSeed;
+  regenerate();
+});
+
+$('btn-step-swap').addEventListener('click', function() {
+  const tmp = state.step.value1;
+  state.step.value1 = state.step.value2;
+  state.step.value2 = tmp;
+  $('step-val1').value = state.step.value1;
+  $('step-val2').value = state.step.value2;
+  regenerate();
+});
+
+$('btn-step-sync-n').addEventListener('click', function() {
+  state.sampleCount = Math.max(4, state.waveform.offsetSamples + state.step.length1 + state.step.length2);
+  $('sample-count').value = state.sampleCount;
+  regenerate();
+});
+
+$('btn-add-sin').addEventListener('click', function() {
+  state.multiSinusoid.components.push({ amplitude: 20, period: 8, phaseInPi: 0 });
+  renderMultiSinusoidRows();
+  regenerate();
+});
+
+$('btn-reset-defaults').addEventListener('click', function() {
+  state = SD.defaultConfig();
+  currentSelectionDomain = null;
+  writeStateToInputs();
+  regenerate();
+});
+
+$('btn-save-csv').addEventListener('click', downloadCsv);
+$('btn-panel-save-csv').addEventListener('click', downloadCsv);
+$('btn-copy-csv').addEventListener('click', function() { copyCsv(this); });
+$('btn-panel-copy-csv').addEventListener('click', function() { copyCsv(this); });
+
+$('btn-copy-istudy').addEventListener('click', function() {
+  const btn = this;
+  navigator.clipboard.writeText($('istudy-snippet').textContent).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy JSON'; }, 2000);
+  });
+});
+
+// Wire all parameter and CSV inputs cleanly
+document.querySelectorAll('#params-panel input, #params-panel select').forEach(el => {
+  if (el.closest('#msin-rows') && el.id !== 'msin-min') return;
+  const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+  el.addEventListener(evt, function() {
+    readInputsIntoState(this.id);
+    regenerate();
+  });
+});
+
+document.querySelectorAll('#csv-panel input, #csv-panel select').forEach(el => {
+  const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+  el.addEventListener(evt, function() {
+    readInputsIntoState(this.id);
+    updateStatusAndCsvPreview();
+  });
+});
+
+// Collapsible panels
+document.querySelectorAll('.panel-header[data-toggle]').forEach(header => {
+  header.addEventListener('click', function() {
+    const target = $(this.getAttribute('data-toggle'));
+    if (target) target.classList.toggle('collapsed');
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  THEME EDITOR (matching indicator-study)
+ * ═══════════════════════════════════════════════════════════════════ */
+
+(function initThemeEditor() {
+  const themeEditor = $('theme-editor');
+  const themeHeader = $('theme-editor-header');
+  const themeTextarea = $('theme-textarea');
+  const themeErrorEl = $('theme-error');
+
+  const LIGHT_TOKENS = {
+    '--bg': '#ffffff', '--fg': '#1a1a1a', '--bg2': '#f5f5f5', '--border': '#ddd',
+    '--candle-up-fill': '#ffffff', '--candle-up-stroke': '#26a69a',
+    '--candle-down-fill': '#ef5350', '--candle-down-stroke': '#ef5350',
+    '--volume-up': 'rgba(38,166,154,0.25)', '--volume-down': 'rgba(239,83,80,0.25)',
+    '--volume-neutral': 'rgba(100,100,100,0.25)',
+    '--quote-ask-fill': 'rgba(239,83,80,0.35)', '--quote-bid-fill': 'rgba(38,166,154,0.35)',
+    '--area-fill': 'rgba(0,0,0,0.06)', '--nav-line': '#999', '--axis': '#666',
+    '--line-stroke': '#1976d2', '--point-fill': '#1976d2', '--point-radius': '2.5',
+    '--quotebar-stroke': '#7b1fa2', '--quotebar-width': '1.5',
+    '--crosshair': '#999', '--selection': 'rgba(0,0,0,0.25)',
+    '--annotation-bg': '#1a1a1a', '--annotation-fg': '#ffffff',
+    '--btn-bg': '#e8e8e8', '--btn-hover': '#d0d0d0',
+  };
+  const DARK_TOKENS = {
+    '--bg': '#1e1e1e', '--fg': '#e0e0e0', '--bg2': '#2a2a2a', '--border': '#444',
+    '--candle-up-fill': '#1e1e1e', '--candle-up-stroke': '#26a69a',
+    '--candle-down-fill': '#ef5350', '--candle-down-stroke': '#ef5350',
+    '--volume-up': 'rgba(38,166,154,0.3)', '--volume-down': 'rgba(239,83,80,0.3)',
+    '--volume-neutral': 'rgba(150,150,150,0.3)',
+    '--quote-ask-fill': 'rgba(239,83,80,0.4)', '--quote-bid-fill': 'rgba(38,166,154,0.4)',
+    '--area-fill': 'rgba(255,255,255,0.06)', '--nav-line': '#888', '--axis': '#aaa',
+    '--line-stroke': '#4fc3f7', '--point-fill': '#4fc3f7', '--point-radius': '2.5',
+    '--quotebar-stroke': '#ce93d8', '--quotebar-width': '1.5',
+    '--crosshair': '#888', '--selection': 'rgba(255,255,255,0.25)',
+    '--annotation-bg': '#e0e0e0', '--annotation-fg': '#1a1a1a',
+    '--btn-bg': '#3a3a3a', '--btn-hover': '#4a4a4a',
+  };
+
+  function getCurrentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function getOriginalTokens() {
+    return getCurrentTheme() === 'dark' ? { ...DARK_TOKENS } : { ...LIGHT_TOKENS };
+  }
+
+  function tokensToText(tokens) {
+    return Object.entries(tokens).map(([k, v]) => `${k}: ${v};`).join('\n');
+  }
+
+  function textToTokens(text) {
+    const trimmedAll = text.trim();
+    if (trimmedAll.startsWith('{')) {
+      try {
+        const parsed = JSON.parse(trimmedAll);
+        const out = {};
+        for (const [k, v] of Object.entries(parsed)) {
+          out[k.startsWith('--') ? k : '--' + k] = String(v);
+        }
+        return out;
+      } catch (_err) {
+        return {};
+      }
+    }
+    const tokens = {};
+    for (const line of text.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('/*')) continue;
+      const m = trimmed.match(/^(--[\w-]+)\s*:\s*(.+?);?\s*$/);
+      if (m) tokens[m[1]] = m[2];
+    }
+    return tokens;
+  }
+
+  function autoResizeTheme() {
+    themeTextarea.style.height = 'auto';
+    themeTextarea.style.height = themeTextarea.scrollHeight + 'px';
+  }
+
+  function populateEditor() {
+    const tokens = getOriginalTokens();
+    const el = document.documentElement;
+    for (const key of Object.keys(tokens)) {
+      const inline = el.style.getPropertyValue(key);
+      if (inline) tokens[key] = inline.trim();
+    }
+    themeTextarea.value = tokensToText(tokens);
+    themeErrorEl.textContent = '';
+    autoResizeTheme();
+  }
+
+  themeTextarea.addEventListener('input', autoResizeTheme);
+
+  themeHeader.addEventListener('click', function() {
+    themeEditor.classList.toggle('collapsed');
+    if (!themeEditor.classList.contains('collapsed')) populateEditor();
+  });
+
+  $('theme-select').addEventListener('change', function() {
+    setTimeout(populateEditor, 30);
+  });
+
+  $('btn-theme-apply').addEventListener('click', function() {
+    themeErrorEl.textContent = '';
+    const tokens = textToTokens(themeTextarea.value);
+    if (Object.keys(tokens).length === 0) {
+      themeErrorEl.textContent = 'No valid tokens found';
+      return;
+    }
+    const el = document.documentElement;
+    for (const [k, v] of Object.entries(tokens)) {
+      el.style.setProperty(k, v);
+    }
+  });
+
+  $('btn-theme-reset').addEventListener('click', function() {
+    themeErrorEl.textContent = '';
+    const el = document.documentElement;
+    for (const k of Object.keys(getOriginalTokens())) {
+      el.style.removeProperty(k);
+    }
+    populateEditor();
+  });
+
+  $('btn-theme-copy').addEventListener('click', function() {
+    navigator.clipboard.writeText(themeTextarea.value).then(() => {
+      const btn = $('btn-theme-copy');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2500);
+    });
+  });
+
+  $('btn-theme-save').addEventListener('click', function() {
+    const text = themeTextarea.value.trim();
+    if (!text) return;
+    const filename = `theme-${getCurrentTheme()}.css`;
+    const blob = new Blob([text], { type: 'text/css' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+})();
+
+window.addEventListener('resize', function() {
+  if (currentDataset) renderChart();
+});
+
+/* ═══════════════════════════════════════════════════════════════════
+ *  INIT (with optional URL query params)
+ * ═══════════════════════════════════════════════════════════════════ */
+
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const ent = params.get('entity');
+  if (ent && SD.ENTITY_KINDS.includes(ent)) state.entityKind = ent;
+
+  const gen = params.get('generator');
+  if (gen && SD.GENERATOR_KINDS.includes(gen)) state.generatorKind = gen;
+
+  const samples = parseInt(params.get('samples') || '', 10);
+  if (Number.isFinite(samples) && samples >= 4) state.sampleCount = samples;
+
+  if (params.get('theme') === 'light') {
+    document.documentElement.removeAttribute('data-theme');
+    $('theme-select').value = 'light';
+  }
+
+  writeStateToInputs();
+  regenerate();
+})();
+</script>
+</body>
+</html>
