@@ -229,7 +229,7 @@ interface PaneState {
     annotations: Array<Record<string, unknown>>;
 }
 
-function isPlainObject(val: unknown): val is Record<string, unknown> {
+export function isPlainObject(val: unknown): val is Record<string, unknown> {
     return typeof val === 'object' && val !== null && !Array.isArray(val);
 }
 
@@ -386,6 +386,10 @@ function parseOutputOverride(rawObj: unknown, context: string): OutputOverride {
 }
 
 export function parseStudyConfig(rawJson: string): StudyConfig {
+    return parseStudySettings(decodeStudySettings(rawJson));
+}
+
+export function decodeStudySettings(rawJson: string): Record<string, unknown> {
     let root: unknown;
     try {
         root = JSON.parse(rawJson);
@@ -396,6 +400,10 @@ export function parseStudyConfig(rawJson: string): StudyConfig {
     if (!isPlainObject(root)) {
         throw new Error('decode config: top-level JSON value must be an object');
     }
+    return root;
+}
+
+export function parseStudySettings(root: Record<string, unknown>): StudyConfig {
     checkAllowedKeys(root, TOP_KEYS, 'root');
 
     const description = expectStr(root, 'description', '');

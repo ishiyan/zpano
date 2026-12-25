@@ -1,5 +1,6 @@
 const std = @import("std");
 const csv = @import("csv.zig");
+const settings = @import("settings.zig");
 const study = @import("study.zig");
 
 const Io = std.Io;
@@ -112,18 +113,15 @@ pub fn runWithArgs(
         return error.InvalidCliUsage;
     }
 
-    const settings_path = args[0];
-    const raw_settings = try Io.Dir.cwd().readFileAlloc(io, settings_path, allocator, .unlimited);
-    defer allocator.free(raw_settings);
-
     var cfg_arena_state = std.heap.ArenaAllocator.init(allocator);
     defer cfg_arena_state.deinit();
-    const cfg = try study.parseStudyConfig(cfg_arena_state.allocator(), raw_settings);
+    const loaded = try settings.loadStudySettings(cfg_arena_state.allocator(), io, args[0]);
+    const cfg = loaded.cfg;
 
     const delimiter = try study.resolveDelimiter(cfg.data.delimiter);
     const kind = try csv.parseDataKind(cfg.data.data_type);
 
-    const csv_path = try resolveInputFileAlloc(allocator, io, settings_path, cfg.data.file);
+    const csv_path = try resolveInputFileAlloc(allocator, io, loaded.data_settings_path, cfg.data.file);
     defer allocator.free(csv_path);
 
     const records = try csv.loadCsvFile(allocator, io, csv_path, kind, delimiter, cfg.data.has_header);

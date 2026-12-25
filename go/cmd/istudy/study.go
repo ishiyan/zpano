@@ -314,12 +314,8 @@ func parseStudyConfig(rawJSON []byte) (*studyConfig, error) {
 	decoder.DisallowUnknownFields()
 
 	var cfg studyConfig
-	if err := decoder.Decode(&cfg); err != nil {
-		return nil, fmt.Errorf("decode config: %w", err)
-	}
-	var trailing any
-	if err := decoder.Decode(&trailing); !errors.Is(err, io.EOF) {
-		return nil, errors.New("decode config: unexpected trailing JSON content")
+	if err := decodeStudyJSON(decoder, &cfg); err != nil {
+		return nil, err
 	}
 
 	if strings.TrimSpace(cfg.Data.File) == "" {
@@ -339,6 +335,17 @@ func parseStudyConfig(rawJSON []byte) (*studyConfig, error) {
 	}
 
 	return &cfg, nil
+}
+
+func decodeStudyJSON(decoder *json.Decoder, dst any) error {
+	if err := decoder.Decode(dst); err != nil {
+		return fmt.Errorf("decode config: %w", err)
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); !errors.Is(err, io.EOF) {
+		return errors.New("decode config: unexpected trailing JSON content")
+	}
+	return nil
 }
 
 func resolveDelimiter(raw string) (rune, error) {

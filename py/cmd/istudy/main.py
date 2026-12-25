@@ -4,10 +4,10 @@ import os
 import sys
 
 from .csv_parser import load_csv_file, parse_data_kind
+from .settings import load_study_settings
 from .study import (
     build_study,
     marshal_indented_json,
-    parse_study_config,
     resolve_delimiter,
 )
 
@@ -64,21 +64,10 @@ def run(args: list[str]) -> None:
     if len(args) < 1 or len(args) > 2:
         raise ValueError("usage: istudy <settings.json> [output-prefix-or-dir]")
 
-    settings_path = args[0]
-    try:
-        with open(settings_path, "r", encoding="utf-8") as handle:
-            raw_settings = handle.read()
-    except OSError as err:
-        raise ValueError(f'read settings "{settings_path}": {err}') from err
-
-    try:
-        cfg = parse_study_config(raw_settings)
-    except ValueError as err:
-        raise ValueError(f"{settings_path}: {err}") from err
-
+    cfg, data_settings_path = load_study_settings(args[0])
     delimiter = resolve_delimiter(cfg.data.delimiter)
     kind = parse_data_kind(cfg.data.type)
-    csv_path = resolve_input_file(settings_path, cfg.data.file)
+    csv_path = resolve_input_file(data_settings_path, cfg.data.file)
     records = load_csv_file(csv_path, kind, delimiter, cfg.data.has_header)
     data_doc, layout_doc = build_study(cfg, records)
 

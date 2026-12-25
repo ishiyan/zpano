@@ -1,5 +1,6 @@
 mod csv;
 mod layout;
+mod settings;
 mod study;
 mod timezone;
 
@@ -9,7 +10,10 @@ use std::path::{MAIN_SEPARATOR, Path, PathBuf};
 use std::process;
 
 use crate::csv::{load_csv_file, parse_data_kind};
-use crate::study::{build_study, parse_study_config, resolve_delimiter};
+use crate::settings::load_study_settings;
+#[cfg(test)]
+use crate::study::parse_study_config;
+use crate::study::{build_study, resolve_delimiter};
 
 const STRIP_SUFFIXES: &[&str] = &[
     "-data.json",
@@ -79,16 +83,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         return Err("usage: istudy <settings.json> [output-prefix-or-dir]".to_string());
     }
 
-    let settings_path = &args[0];
-    let raw_settings = fs::read_to_string(settings_path)
-        .map_err(|err| format!("read settings \"{}\": {}", settings_path, err))?;
-
-    let cfg =
-        parse_study_config(&raw_settings).map_err(|err| format!("{}: {}", settings_path, err))?;
-
+    let (cfg, data_settings_path) = load_study_settings(&args[0])?;
     let delimiter = resolve_delimiter(&cfg.data.delimiter)?;
     let kind = parse_data_kind(&cfg.data.data_type)?;
-    let csv_path = resolve_input_file(settings_path, &cfg.data.file);
+    let csv_path = resolve_input_file(&data_settings_path.to_string_lossy(), &cfg.data.file);
     let records = load_csv_file(&csv_path, kind, delimiter, cfg.data.has_header)?;
     let (data_doc, layout_doc) = build_study(&cfg, &records)?;
 

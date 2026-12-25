@@ -418,6 +418,10 @@ pub fn parseStudyConfig(arena: std.mem.Allocator, raw_json: []const u8) !StudyCo
         .object => |map| map,
         else => return error.InvalidConfigType,
     };
+    return parseStudySettings(arena, root);
+}
+
+pub fn parseStudySettings(arena: std.mem.Allocator, root: std.json.ObjectMap) !StudyConfig {
     try checkAllowedKeys(root, &top_keys);
 
     const description = try expectStrDup(arena, root, "description", "");

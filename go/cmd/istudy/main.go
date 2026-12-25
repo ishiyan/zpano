@@ -26,15 +26,9 @@ func run(args []string) error {
 		return fmt.Errorf("usage: istudy <settings.json> [output-prefix-or-dir]")
 	}
 
-	settingsPath := args[0]
-	rawSettings, err := os.ReadFile(settingsPath)
+	cfg, dataSettingsPath, err := loadStudySettings(args[0])
 	if err != nil {
-		return fmt.Errorf("read settings %q: %w", settingsPath, err)
-	}
-
-	cfg, err := parseStudyConfig(rawSettings)
-	if err != nil {
-		return fmt.Errorf("%s: %w", settingsPath, err)
+		return err
 	}
 
 	delimiter, err := resolveDelimiter(cfg.Data.Delimiter)
@@ -47,7 +41,7 @@ func run(args []string) error {
 		return err
 	}
 
-	csvPath := resolveInputFile(settingsPath, cfg.Data.File)
+	csvPath := resolveInputFile(dataSettingsPath, cfg.Data.File)
 	records, err := loadCSVFile(csvPath, kind, delimiter, cfg.Data.HasHeader)
 	if err != nil {
 		return err

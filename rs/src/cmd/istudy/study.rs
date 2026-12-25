@@ -826,12 +826,16 @@ fn parse_output_override(raw_val: &StrictJson, context: &str) -> Result<OutputOv
     })
 }
 
+#[cfg(test)]
 pub fn parse_study_config(raw_json: &str) -> Result<StudyConfig, String> {
     let parsed = StrictJson::parse(raw_json)?;
-    let root = match &parsed {
-        StrictJson::Object(entries) => entries,
-        _ => return Err("decode config: top-level JSON value must be an object".to_string()),
+    let StrictJson::Object(root) = parsed else {
+        return Err("decode config: top-level JSON value must be an object".to_string());
     };
+    parse_study_settings(&root)
+}
+
+pub fn parse_study_settings(root: &[(String, StrictJson)]) -> Result<StudyConfig, String> {
     check_allowed_keys(root, TOP_KEYS, "root")?;
 
     let description = expect_str(root, "description", "")?;

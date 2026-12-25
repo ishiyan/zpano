@@ -335,12 +335,20 @@ def _parse_output_override(raw_obj: Any, context: str) -> OutputOverride:
 
 
 def parse_study_config(raw_json: str | bytes) -> StudyConfig:
+    return parse_study_settings(decode_study_settings(raw_json))
+
+
+def _reject_json_constant(constant: str) -> None:
+    raise ValueError(f"decode config: invalid JSON constant {constant}")
+
+
+def decode_study_settings(raw_json: str | bytes) -> dict[str, Any]:
     text = raw_json.decode("utf-8") if isinstance(raw_json, bytes) else raw_json
     stripped = text.lstrip()
     if stripped == "":
         raise ValueError("decode config: empty JSON input")
 
-    decoder = json.JSONDecoder()
+    decoder = json.JSONDecoder(parse_constant=_reject_json_constant)
     try:
         root, end_idx = decoder.raw_decode(stripped, 0)
     except json.JSONDecodeError as err:
@@ -351,6 +359,10 @@ def parse_study_config(raw_json: str | bytes) -> StudyConfig:
 
     if not isinstance(root, dict):
         raise ValueError("decode config: top-level JSON value must be an object")
+    return root
+
+
+def parse_study_settings(root: dict[str, Any]) -> StudyConfig:
     _check_allowed_keys(root, _TOP_KEYS, "root")
 
     description = _expect_str(root, "description", "")

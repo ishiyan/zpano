@@ -19,7 +19,7 @@ istudy <settings.json> [output-prefix-or-dir]
 - **Zig**: `cd zig && zig build istudy -- src/cmd/istudy/settings.json src/cmd/istudy/`
 - **Rust**: `cd rs && cargo run --release --bin istudy -- src/cmd/istudy/settings.json src/cmd/istudy/`
 
-> **JSON parsing**: Tool settings outside `layout` are validated against the known schema in all five implementations. Unknown tool properties and trailing JSON tokens fail fast. `layout` accepts additional viewer settings, including new annotation types, and copies them into the generated layout.
+All five implementations parse each settings file as a JSON object and validate the resolved settings against the tool schema, including checks for unknown tool properties. `layout` accepts additional viewer settings, including new annotation types, and copies them into the generated layout.
 
 ---
 
@@ -36,10 +36,39 @@ istudy <settings.json> [output-prefix-or-dir]
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
+| `include` | `string` | No | omitted | Path to a shared JSON settings file. Each file can include one other file. |
 | `description` | `string` | No | `""` | Study description copied to `study-data.json` and `study-layout.json`. |
-| `data` | `object` | **Yes** | — | Input CSV path, entity type, series metadata, and optional windowing. |
+| `data` | `object` | **Yes, after includes** | — | Input CSV path, entity type, series metadata, and optional windowing. |
 | `layout` | `object` | No | `{}` | Chart-level presentation defaults and pane heights. |
-| `indicators` | `array` | **Yes** | — | Ordered list of indicators to evaluate (`[]` is valid; `null` or omitted is rejected). |
+| `indicators` | `array` | **Yes, after includes** | — | Ordered list of indicators to evaluate. `[]` is valid and an effective value of `null` is invalid. |
+
+### Shared Settings
+
+Keep common data and layout in `common.json`.
+
+```json
+{
+  "data": { "file": "./data/ant.csv", "type": "trade", "last": 2048 },
+  "layout": { "margin": { "left": 0, "right": 35 }, "axisRight": false }
+}
+```
+
+An individual study can use these settings and provide its own indicators and overrides.
+
+```json
+{
+  "include": "./common.json",
+  "data": { "last": 1024 },
+  "layout": { "margin": { "right": 45 } },
+  "indicators": [
+    { "identifier": "simpleMovingAverage", "params": { "length": 20 } }
+  ]
+}
+```
+
+The resolved study keeps `data.file`, `data.type`, `layout.margin.left`, and `layout.axisRight` from `common.json`. Its own `data.last` and `layout.margin.right` take precedence. Nested objects merge field by field. Arrays, scalars, and explicit `null` replace inherited values in full. For example, `"annotations": []` clears inherited annotations. The resolved layout then applies to the generated chart using the overlay rules below.
+
+An `include` must be a nonblank path string. Relative paths resolve from the directory of the settings file declaring them. Absolute paths work as well. A shared file can include another shared file, with the nearest value taking precedence. Cycles are rejected. Each file can supply part of the settings, and the required fields are checked after all includes are merged.
 
 ---
 
@@ -49,7 +78,7 @@ Configures the primary market data series read from CSV.
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `file` | `string` | **Yes** | — | Path to the CSV file. Relative paths resolve relative to the directory containing `settings.json` first, falling back to the current working directory. |
+| `file` | `string` | **Yes** | — | Path to the CSV file. Relative paths resolve from the directory of the settings file that supplies `data.file`, then fall back to the current working directory. |
 | `dataTimeZone` | `string \| null` | No | `"local"` | CSV clock-time zone: `"local"`, `"UTC"`/`"Z"`, a fixed offset, or an IANA name such as `"America/New_York"`. Replaces any CSV zone while keeping its clock time. |
 | `type` | `string` | **Yes** | — | Case-insensitive entity kind: `"ohlcv"` (alias `"bar"`), `"trade"`, `"quote"`, or `"scalar"`. |
 | `delimiter` | `string` | No | `";"` | Single UTF-8 character used to split CSV columns (e.g. `";"`, `","`, `"\t"`). |
@@ -339,5 +368,14 @@ python3 testdata/istudy/verify_timezones.py --go /tmp/istudy_go \
 
 ```bash
 python3 testdata/istudy/verify_layouts.py --go /tmp/istudy_layout_go \
+  --rust rs/target/debug/istudy --zig zig/zig-out/bin/istudy
+```
+
+### Shared Settings Regression Checks
+
+After building the three native executables and running `npm run build` in `ts`, run the include checks from the repository root. The checks compare both generated JSON documents with equivalent standalone studies and verify that invalid include chains produce an error.
+
+```bash
+python3 testdata/istudy/verify_includes.py --go /tmp/istudy-go \
   --rust rs/target/debug/istudy --zig zig/zig-out/bin/istudy
 ```

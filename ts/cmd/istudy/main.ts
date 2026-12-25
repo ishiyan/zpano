@@ -1,10 +1,10 @@
-import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCsvFile, parseDataKind } from './csv.js';
+import { loadStudySettings } from './settings.js';
 import {
     buildStudy,
-    parseStudyConfig,
     resolveDelimiter,
     serializeStudyData,
     serializeStudyLayout,
@@ -64,26 +64,10 @@ export function run(args: string[], quiet = false): void {
         throw new Error('usage: istudy <settings.json> [output-prefix-or-dir]');
     }
 
-    const settingsPath = args[0];
-    let rawSettings: string;
-    try {
-        rawSettings = readFileSync(settingsPath, 'utf8');
-    } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        throw new Error(`read settings "${settingsPath}": ${msg}`);
-    }
-
-    let cfg;
-    try {
-        cfg = parseStudyConfig(rawSettings);
-    } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        throw new Error(`${settingsPath}: ${msg}`);
-    }
-
+    const { cfg, dataSettingsPath } = loadStudySettings(args[0]);
     const delimiter = resolveDelimiter(cfg.data.delimiter);
     const kind = parseDataKind(cfg.data.type);
-    const csvPath = resolveInputFile(settingsPath, cfg.data.file);
+    const csvPath = resolveInputFile(dataSettingsPath, cfg.data.file);
     const records = loadCsvFile(csvPath, kind, delimiter, cfg.data.hasHeader);
     const { dataFile, layoutFile } = buildStudy(cfg, records);
 
