@@ -1,0 +1,13 @@
+{
+  "description": "Roofed Auto-Correlation Heatmap Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "roofedAutoCorrelationHeatmap",
+      "params": { "minLag": 3, "maxLag": 48, "averagingLength": 0, "highpassPeriod": 48, "smoothingPeriod": 10 },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#100300","#3a0b00","#701700","#a52b00","#d94b00","#f47700","#ffad00","#fff0c7"], "invertGradient": false }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "description": "Anthropic (ANT) NASDAQ 1-minute closing price, including global session",
-  "include": "../../../shared/ant-settings.json",
+  "description": "Goertzel Cycle Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
   "indicators": [
     {
       "identifier": "goertzelCycleSpectrum",

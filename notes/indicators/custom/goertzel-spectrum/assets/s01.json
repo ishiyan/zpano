@@ -1,0 +1,13 @@
+{
+  "description": "Goertzel Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "goertzelSpectrum",
+      "params": { "length": 128, "minPeriod": 5, "maxPeriod": 50, "spectrumResolution": 1 },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#020b06","#07351d","#087443","#16a05a","#65c95f","#c5ed83","#f1f7c8"], "invertGradient": false }
+      }
+    }
+  ]
+}

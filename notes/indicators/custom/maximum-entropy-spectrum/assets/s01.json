@@ -1,0 +1,13 @@
+{
+  "description": "Maximum Entropy Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "maximumEntropySpectrum",
+      "params": { "length": 60, "degree": 30, "minPeriod": 2, "maxPeriod": 48, "spectrumResolution": 1, "automaticGainControlDecayFactor": 0.995, "disableAutomaticGainControl": false, "fixedNormalization": false },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#030014","#10104f","#123f9c","#087fc1","#00bfc4","#8be6c1","#fff7d6"], "invertGradient": false }
+      }
+    }
+  ]
+}

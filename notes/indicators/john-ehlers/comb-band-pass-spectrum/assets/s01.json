@@ -1,0 +1,14 @@
+{
+  "description": "Comb Band Pass Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "combBandPassSpectrum",
+      "params": { "minPeriod": 3, "maxPeriod": 48, "bandwidth": 0.3, "highpassPeriod": 48, "smoothingPeriod": 10, "spectralDilationCompensation": true, "enhanceResolution": false },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#100300","#3a0b00","#701700","#a52b00","#d94b00","#f47700","#ffad00","#fff0c7"], "invertGradient": false },
+        "1": { "enabled": true, "group": "spectrum", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" }
+      }
+    }
+  ]
+}

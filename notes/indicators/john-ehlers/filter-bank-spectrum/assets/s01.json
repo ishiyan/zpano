@@ -1,0 +1,16 @@
+{
+  "description": "Filter Bank Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "filterBankSpectrum",
+      "params": { "minPeriod": 8, "maxPeriod": 48, "centroidMinPeriod": 10, "highpassPeriod": 48, "medianLength": 10, "bandwidth": 0.15 },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#070014","#21004f","#4b008f","#7200c7","#a000e6","#d52cff","#f47cff","#f7e8f4"], "invertGradient": true },
+        "1": { "enabled": true, "group": "spectrum", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" },
+        "2": { "enabled": true, "group": "lines", "color": "#FF0000", "width": 0.5, "interpolation": "natural" },
+        "3": { "enabled": true, "group": "lines", "color": "#00FF00", "width": 0.5, "interpolation": "natural" }
+      }
+    }
+  ]
+}

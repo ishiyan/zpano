@@ -1,0 +1,107 @@
+{
+  "description": "Heatmap Gradients",
+  "include": "../../../shared/data/ant-settings.json",
+  "layout": {
+      "indicatorPanes": [
+      {
+        "heatmap": {
+          "gradient": ["#030712","#121D3E","#233671","#236289","#139E89","#3D9EA9","#7194D0","#9FB0E3","#DFE6FB"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#030712","#051226","#061d3b","#08294f","#093464","#0b3f78","#154587","#204c96","#2a52a6","#3559b5","#3f5fc4","#477acb","#4e94d2","#56afd8","#5dc9df","#65e4e6","#7ee9ea","#96efee","#aff4f3","#c7faf7","#e0fffb"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#020b06","#07351d","#087443","#16a05a","#65c95f","#c5ed83","#f1f7c8"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#030014","#10104f","#123f9c","#087fc1","#00bfc4","#8be6c1","#fff7d6"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#070014","#21004f","#4b008f","#7200c7","#a000e6","#d52cff","#f47cff","#f7e8f4"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#100300","#3a0b00","#701700","#a52b00","#d94b00","#f47700","#ffad00","#fff0c7"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#10000f","#3b0040","#700078","#a800a8","#d000c8","#f000d8","#ff65e8","#ffe6fb"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      },
+      {
+        "heatmap": {
+          "gradient": ["#100300","#3d0d00","#721d00","#a93600","#d95700","#f47b00","#ffb52e","#fff0a3"],
+          "invertGradient": false,
+          "series": "mespect-60-30-2-48-1-hl-2"
+        },
+        "height": 120,
+        "valueFormat": ",.0f",
+        "valueMarginPercentageFactor": 0.05
+      }
+    ]
+  },
+  "indicators": [
+    {
+      "identifier": "maximumEntropySpectrum",
+      "params": { "length": 60, "degree": 30, "minPeriod": 2, "maxPeriod": 48, "spectrumResolution": 1, "automaticGainControlDecayFactor": 0.995, "disableAutomaticGainControl": false, "fixedNormalization": false },
+      "outputs": {
+        "0": { "gradient": "magma", "invertGradient": false }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Discrete Fourier Transform Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "discreteFourierTransformSpectrum",
+      "params": { "minPeriod": 3, "maxPeriod": 48, "windowLength": 48, "highpassPeriod": 48, "smoothingPeriod": 10, "spectralDilationCompensation": true, "enhanceResolution": false },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#070014","#21004f","#4b008f","#7200c7","#a000e6","#d52cff","#f47cff","#f7e8f4"], "invertGradient": false },
+        "1": { "enabled": true, "group": "spectrum", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" }
+      }
+    }
+  ]
+}

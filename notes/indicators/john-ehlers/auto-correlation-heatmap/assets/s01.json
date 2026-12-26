@@ -1,0 +1,13 @@
+{
+  "description": "Auto Correlation Heatmap",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "autoCorrelationHeatmap",
+      "params": { "length": 20, "smoothingPeriod": 20.0, "maxLag": 50 },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#100300","#3a0b00","#701700","#a52b00","#d94b00","#f47700","#ffad00","#fff0c7"], "invertGradient": false }
+      }
+    }
+  ]
+}

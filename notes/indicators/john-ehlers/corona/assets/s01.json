@@ -1,0 +1,39 @@
+{
+  "description": "Corona",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "coronaSpectrum",
+      "params": {},
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum-1", "gradient": ["#030014","#10104f","#123f9c","#087fc1","#00bfc4","#8be6c1","#fff7d6"], "invertGradient": true },
+        "1": { "enabled": true, "group": "spectrum-1", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" },
+        "2": { "enabled": true, "group": "spectrum-1", "color": "#FF9800", "width": 0.5, "interpolation": "natural" }
+      }
+    },
+    {
+      "identifier": "coronaSignalToNoiseRatio",
+      "params": {"usePreviousValueForRange": true},
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum-2", "gradient": ["#020b06","#07351d","#087443","#16a05a","#65c95f","#c5ed83","#f1f7c8"], "invertGradient": true },
+        "1": { "enabled": true, "group": "spectrum-2", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" }
+      }
+    },
+    {
+      "identifier": "coronaSwingPosition",
+      "params": {},
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum-3", "gradient": ["#070014","#21004f","#4b008f","#7200c7","#a000e6","#d52cff","#f47cff","#f7e8f4"], "invertGradient": true },
+        "1": { "enabled": true, "group": "spectrum-3", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" }
+      }
+    },
+    {
+      "identifier": "coronaTrendVigor",
+      "params": {},
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum-4", "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"], "invertGradient": true },
+        "1": { "enabled": true, "group": "spectrum-4", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" }
+      }
+    }
+  ]
+}

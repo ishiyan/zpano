@@ -1,0 +1,14 @@
+{
+  "description": "Transformed Discrete Fourier Transform Spectrum",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "transformedDiscreteFourierTransformSpectrum",
+      "params": { "minPeriod": 8, "maxPeriod": 48, "windowLength": 48, "highpassPeriod": 48 },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#030712","#121D3E","#233671","#236289","#139E89","#3D9EA9","#7194D0","#9FB0E3","#DFE6FB"], "invertGradient": true },
+        "1": { "enabled": true, "group": "spectrum", "color": "#FFFFFF", "width": 0.5, "interpolation": "natural" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Complete Cycle Scanner",
+  "include": "../../../shared/data/ant-settings.json",
+  "indicators": [
+    {
+      "identifier": "completeCycleScanner",
+      "params": {"window": 256, "minPeriod": 5, "maxPeriod": 48, "smoothing": 1600.0, "genuineThreshold": 49.0, "phaseCycles": 2.0, "topK": 3, "peakDistance": 2, "maxSegments": 5},
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#100300","#3d0d00","#721d00","#a93600","#d95700","#f47b00","#ffb52e","#fff0a3"], "invertGradient": false },
+        "1": { "enabled": true, "gradient": ["#10000f","#3b0040","#700078","#a800a8","#d000c8","#f000d8","#ff65e8","#ffe6fb"], "invertGradient": false },
+        "2": { "enabled": true, "group": "spectrum", "color": "#FF0000", "width": 1.5 },
+        "3": { "enabled": false }
+      }
+    }
+  ]
+}
