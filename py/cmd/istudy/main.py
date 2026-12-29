@@ -34,20 +34,20 @@ def resolve_input_file(settings_path: str, configured_path: str) -> str:
     return from_settings_dir
 
 
-def resolve_output_paths(output_arg: str) -> tuple[str, str]:
+def resolve_output_paths(output_arg: str, name: str = "study") -> tuple[str, str]:
     trimmed = output_arg.strip()
     if trimmed == "":
-        return "study-data.json", "study-layout.json"
+        return f"{name}-data.json", f"{name}-layout.json"
 
     if trimmed.endswith("/") or trimmed.endswith(os.sep):
         return (
-            os.path.join(trimmed, "study-data.json"),
-            os.path.join(trimmed, "study-layout.json"),
+            os.path.join(trimmed, f"{name}-data.json"),
+            os.path.join(trimmed, f"{name}-layout.json"),
         )
     if os.path.isdir(trimmed):
         return (
-            os.path.join(trimmed, "study-data.json"),
-            os.path.join(trimmed, "study-layout.json"),
+            os.path.join(trimmed, f"{name}-data.json"),
+            os.path.join(trimmed, f"{name}-layout.json"),
         )
 
     for suffix in _STRIP_SUFFIXES:

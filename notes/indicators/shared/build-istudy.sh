@@ -1,21 +1,7 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-cd ../../../go/
-go build ./cmd/istudy
-ls -al ./istudy*
-
-cd ../rs/
-cargo build --release --bin istudy
-ls -al ./target/release/istudy*
-
-cd ../zig/
-zig build istudy -Doptimize=ReleaseSafe
-ls -al ./zig-out/bin/istudy*
-
-cd ../notes/indicators/shared/
-ls -al ../../../go/istudy*
-ls -al ../../../rs/target/release/istudy*
-ls -al ../../../zig/zig-out/bin/istudy*
-../../../go/istudy
-../../../rs/target/release/istudy
-../../../zig/zig-out/bin/istudy
+root=$(cd "$(dirname "$0")/../../.." && pwd)
+(cd "$root/go" && go build ./cmd/istudy)
+(cd "$root/rs" && cargo build --release --bin istudy)
+(cd "$root/zig" && zig build istudy-exe -Doptimize=ReleaseSafe)

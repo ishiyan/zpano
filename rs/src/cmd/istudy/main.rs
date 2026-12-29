@@ -1,3 +1,5 @@
+#[path = "../chart.rs"]
+mod chart;
 mod csv;
 mod layout;
 mod settings;
@@ -6,7 +8,7 @@ mod timezone;
 
 use std::env;
 use std::fs;
-use std::path::{MAIN_SEPARATOR, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::process;
 
 use crate::csv::{load_csv_file, parse_data_kind};
@@ -14,14 +16,6 @@ use crate::settings::load_study_settings;
 #[cfg(test)]
 use crate::study::parse_study_config;
 use crate::study::{build_study, resolve_delimiter};
-
-const STRIP_SUFFIXES: &[&str] = &[
-    "-data.json",
-    "-layout.json",
-    ".data.json",
-    ".layout.json",
-    ".json",
-];
 
 pub fn resolve_input_file(settings_path: &str, configured_path: &str) -> String {
     let cfg_path = Path::new(configured_path);
@@ -45,37 +39,7 @@ pub fn resolve_input_file(settings_path: &str, configured_path: &str) -> String 
 }
 
 pub fn resolve_output_paths(output_arg: &str) -> (String, String) {
-    let mut trimmed = output_arg.trim();
-    if trimmed.is_empty() {
-        return (
-            "study-data.json".to_string(),
-            "study-layout.json".to_string(),
-        );
-    }
-
-    let trimmed_path = Path::new(trimmed);
-    if trimmed.ends_with('/') || trimmed.ends_with(MAIN_SEPARATOR) || trimmed_path.is_dir() {
-        let data_out = trimmed_path.join("study-data.json");
-        let layout_out = trimmed_path.join("study-layout.json");
-        return (
-            data_out.to_string_lossy().into_owned(),
-            layout_out.to_string_lossy().into_owned(),
-        );
-    }
-
-    for suffix in STRIP_SUFFIXES {
-        if let Some(base) = trimmed.strip_suffix(suffix) {
-            if !base.is_empty() {
-                trimmed = base;
-                break;
-            }
-        }
-    }
-
-    (
-        format!("{}-data.json", trimmed),
-        format!("{}-layout.json", trimmed),
-    )
+    chart::resolve_output_paths(output_arg, "study")
 }
 
 pub fn run(args: &[String]) -> Result<(), String> {

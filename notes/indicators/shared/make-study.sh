@@ -1,17 +1,11 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-UP=$1
-NAME=$2
-
-# Select which istudy binary to use
-ISTUDY=../../../go/istudy
-# ISTUDY=../../../rs/target/release/istudy
-# ISTUDY=../../../zig/zig-out/bin/istudy
-
-$ISTUDY $UP/$NAME.json tmp
-ls -al tmp-*
-node ./make-study.cjs tmp-data.json tmp-layout.json $UP/$NAME.html
-ls -al $UP/$NAME.html
-
-rm -rf tmp-data.json
-rm -rf tmp-layout.json
+shared=$(cd "$(dirname "$0")" && pwd)
+assets=${1:?expected assets directory}
+name=${2:?expected settings basename}
+binary=${ISTUDY:-"$shared/../../../go/istudy"}
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/chart-data.json" "$tmp/chart-layout.json"; rmdir "$tmp"' EXIT
+"$binary" "$assets/$name.json" "$tmp/chart"
+node "$shared/make-study.cjs" "$tmp/chart-data.json" "$tmp/chart-layout.json" "$assets/$name.html"

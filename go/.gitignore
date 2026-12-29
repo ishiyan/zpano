@@ -7,5 +7,5 @@
 *.out
 vendor/
 
-ifres
-istudy
+/ifres
+/istudy

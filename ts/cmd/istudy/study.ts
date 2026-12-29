@@ -647,7 +647,7 @@ function updateIndicatorWithRecord(
     }
 }
 
-function slugifyIdentifier(raw: string): string {
+export function slugifyIdentifier(raw: string): string {
     const parts: string[] = [];
     let prevDash = false;
     for (const char of raw.trim().toLowerCase()) {
@@ -710,7 +710,7 @@ function deriveOutputKey(
     return slug !== '' ? slug : `series-${outputIdx}`;
 }
 
-function allocateUniqueKey(candidate: string, used: Set<string>): string {
+export function allocateUniqueKey(candidate: string, used: Set<string>): string {
     if (!used.has(candidate)) {
         used.add(candidate);
         return candidate;

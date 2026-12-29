@@ -1,0 +1,11 @@
+{
+    "entityKind": "scalar",
+    "generatorKind": "chirp",
+    "sampleCount": 1120,
+    "waveform": { "noiseAmplitudeFraction": 0, "repetitionsCount": 0 },
+    "chirp": {
+        "minimalValue": 95, "amplitude": 5, "initialPeriod": 8, "finalPeriod": 40,
+        "chirpSweepSamples": 1024, "chirpSweep": "linearPeriod", "isBiDirectional": false,
+        "warmUpPeriods": 12, "phaseInPi": 0
+    }
+}

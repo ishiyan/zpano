@@ -14,6 +14,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"zpano/cmd/internal/chart"
 	"zpano/entities"
 	"zpano/indicators/core"
 	"zpano/indicators/core/outputs"
@@ -441,7 +442,7 @@ func buildStudy(cfg *studyConfig, records []csvRecord) (*studyDataFile, *studyLa
 
 	usedKeys := make(map[string]bool)
 	primaryKey := derivePrimaryKey(cfg.Data)
-	primaryKey = allocateUniqueKey(primaryKey, usedKeys)
+	primaryKey = chart.UniqueKey(primaryKey, usedKeys)
 	primaryMnemonic := cmp.Or(strings.TrimSpace(cfg.Data.Mnemonic), primaryKey)
 
 	specs, err := resolveOutputSpecs(cfg.Indicators, indicators, usedKeys)
@@ -747,7 +748,7 @@ func resolveOutputSpecs(
 			}
 
 			baseKey := deriveOutputKey(cfg.Key, meta.Mnemonic, item.mnemonic, item.outputIdx, outputCount, item.override)
-			seriesKey := allocateUniqueKey(baseKey, usedKeys)
+			seriesKey := chart.UniqueKey(baseKey, usedKeys)
 
 			groupKey := ""
 			if item.dest == destOwn {
@@ -852,7 +853,7 @@ func derivePrimaryKey(cfg dataConfig) string {
 	base := filepath.Base(cfg.File)
 	ext := filepath.Ext(base)
 	stem := strings.TrimSuffix(base, ext)
-	slug := slugifyIdentifier(stem)
+	slug := chart.Slug(stem)
 	return cmp.Or(slug, "price")
 }
 
@@ -869,56 +870,14 @@ func deriveOutputKey(
 			return trimmedIndKey
 		}
 		suffix, hasPrefix := strings.CutPrefix(outputMnemonic, indicatorMnemonic)
-		suffix = slugifyIdentifier(suffix)
+		suffix = chart.Slug(suffix)
 		if hasPrefix && suffix != "" {
 			return trimmedIndKey + "-" + suffix
 		}
 		return fmt.Sprintf("%s-%d", trimmedIndKey, outputIdx)
 	}
-	slug := slugifyIdentifier(outputMnemonic)
+	slug := chart.Slug(outputMnemonic)
 	return cmp.Or(slug, fmt.Sprintf("series-%d", outputIdx))
-}
-
-func slugifyIdentifier(raw string) string {
-	var builder strings.Builder
-	prevDash := false
-
-	for _, ch := range strings.ToLower(strings.TrimSpace(raw)) {
-		switch {
-		case (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_':
-			builder.WriteRune(ch)
-			prevDash = false
-		case ch == '%':
-			if builder.Len() > 0 && !prevDash {
-				builder.WriteByte('-')
-			}
-			builder.WriteString("pct")
-			prevDash = false
-		default:
-			if builder.Len() > 0 && !prevDash {
-				builder.WriteByte('-')
-				prevDash = true
-			}
-		}
-	}
-
-	return strings.Trim(builder.String(), "-")
-}
-
-func allocateUniqueKey(candidate string, used map[string]bool) string {
-	if !used[candidate] {
-		used[candidate] = true
-		return candidate
-	}
-	counter := 2
-	for {
-		suffixed := fmt.Sprintf("%s-%d", candidate, counter)
-		if !used[suffixed] {
-			used[suffixed] = true
-			return suffixed
-		}
-		counter++
-	}
 }
 
 func buildPrimarySeriesData(

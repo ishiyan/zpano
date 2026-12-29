@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
-
-go run main.go settings.json >output.txt
+set -euo pipefail
+cd "$(dirname "$0")"
+go run . --summary settings.json >output.txt

@@ -654,31 +654,7 @@ fn updateIndicatorWithRecord(ind: Indicator, kind: DataKind, rec: *const CsvReco
     };
 }
 
-fn slugifyIdentifier(arena: std.mem.Allocator, raw: []const u8) ![]const u8 {
-    const trimmed = std.mem.trim(u8, raw, " \t\r\n");
-    var buf = std.ArrayList(u8).empty;
-    var prev_dash = false;
-
-    for (trimmed) |raw_ch| {
-        const ch = std.ascii.toLower(raw_ch);
-        if ((ch >= 'a' and ch <= 'z') or (ch >= '0' and ch <= '9') or ch == '_') {
-            try buf.append(arena, ch);
-            prev_dash = false;
-        } else if (ch == '%') {
-            if (buf.items.len > 0 and !prev_dash) {
-                try buf.append(arena, '-');
-            }
-            try buf.appendSlice(arena, "pct");
-            prev_dash = false;
-        } else if (buf.items.len > 0 and !prev_dash) {
-            try buf.append(arena, '-');
-            prev_dash = true;
-        }
-    }
-
-    const stripped = std.mem.trim(u8, buf.items, "-");
-    return arena.dupe(u8, stripped);
-}
+const slugifyIdentifier = @import("chart").slugifyIdentifier;
 
 fn derivePrimaryKey(arena: std.mem.Allocator, cfg: DataConfig) ![]const u8 {
     const trimmed = std.mem.trim(u8, cfg.key, " \t\r\n");
@@ -721,25 +697,7 @@ fn deriveOutputKey(
     return std.fmt.allocPrint(arena, "series-{d}", .{output_idx});
 }
 
-fn allocateUniqueKey(
-    arena: std.mem.Allocator,
-    candidate: []const u8,
-    used_keys: *std.StringHashMapUnmanaged(void),
-) ![]const u8 {
-    if (!used_keys.contains(candidate)) {
-        const dup = try arena.dupe(u8, candidate);
-        try used_keys.put(arena, dup, {});
-        return dup;
-    }
-    var counter: usize = 2;
-    while (true) : (counter += 1) {
-        const suffixed = try std.fmt.allocPrint(arena, "{s}-{d}", .{ candidate, counter });
-        if (!used_keys.contains(suffixed)) {
-            try used_keys.put(arena, suffixed, {});
-            return suffixed;
-        }
-    }
-}
+const allocateUniqueKey = @import("chart").allocateUniqueKey;
 
 fn resolveOwnPaneGroupKey(
     arena: std.mem.Allocator,

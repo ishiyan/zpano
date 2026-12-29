@@ -1,16 +1,18 @@
-/// ifres — command-line indicator frequency response calculator.
-///
-/// Reads a JSON settings file containing indicator definitions,
-/// creates indicator instances, determines each indicator's warmup period,
-/// and calculates the frequency response with signal length 1024.
-///
-/// Usage: ifres <settings.json>
+#[path = "../chart.rs"]
+mod chart;
+
+use chart::StrictJson as Json;
+use std::collections::HashSet;
+use std::path::Path;
 use zpano::entities::scalar::Scalar;
+use zpano::indicators::core::descriptor::descriptor_of;
 use zpano::indicators::core::frequency_response::{self, Component, FrequencyResponse, Updater};
 use zpano::indicators::core::identifier::Identifier;
 use zpano::indicators::core::indicator::Indicator;
+use zpano::indicators::core::input_requirement::InputRequirement;
 use zpano::indicators::core::metadata::Metadata;
-use zpano::indicators::factory::{create_indicator, JsonValue};
+use zpano::indicators::core::outputs::shape::Shape;
+use zpano::indicators::factory::create_indicator;
 
 use std::env;
 use std::fs;
@@ -94,105 +96,164 @@ fn print_frequency_response(fr: &FrequencyResponse, warmup: usize) {
     println!();
 }
 
-fn main() {
-    let args: Vec<String> = env::args().collect();
-    if args.len() < 2 {
-        eprintln!("usage: ifres <settings.json>");
-        process::exit(1);
-    }
+fn component(source: &Component) -> Json {
+    Json::Object(vec![
+        ("min".into(), Json::Float(source.min)),
+        ("max".into(), Json::Float(source.max)),
+        (
+            "data".into(),
+            Json::Array(source.data.iter().copied().map(Json::Float).collect()),
+        ),
+    ])
+}
 
-    let data = fs::read_to_string(&args[1]).unwrap_or_else(|e| {
-        eprintln!("error reading settings file: {}", e);
-        process::exit(1);
-    });
-
-    let parsed = JsonValue::parse(&data).unwrap_or_else(|e| {
-        eprintln!("error parsing settings file: {}", e);
-        process::exit(1);
-    });
-
-    let entries = parsed.as_array().unwrap_or_else(|| {
-        eprintln!("error: settings file must be a JSON array");
-        process::exit(1);
-    });
-
-    for entry in entries {
-        let id_str = entry
-            .get("identifier")
-            .and_then(|v| v.as_str_val())
-            .unwrap_or_else(|| {
-                eprintln!("error: entry missing 'identifier' string");
-                process::exit(1);
-            });
-
-        let ident = Identifier::from_str(id_str).unwrap_or_else(|| {
-            eprintln!("error: unknown indicator identifier: {}", id_str);
-            process::exit(1);
-        });
-
-        let params_json = match entry.get("params") {
-            Some(p) => json_value_to_string(p),
-            None => "{}".to_string(),
-        };
-
-        // Create a probe instance to determine warmup period.
-        let probe = create_indicator(ident, &params_json).unwrap_or_else(|e| {
-            eprintln!("error creating indicator {}: {}", id_str, e);
-            process::exit(1);
-        });
-
-        let mut probe_updater = IndicatorUpdater { ind: probe };
-        let warmup = detect_warmup(&mut probe_updater);
-
-        // Create a fresh instance for actual calculation.
-        let ind = create_indicator(ident, &params_json).unwrap_or_else(|e| {
-            eprintln!("error creating indicator {}: {}", id_str, e);
-            process::exit(1);
-        });
-
-        let mut updater = IndicatorUpdater { ind };
-
-        let fr = frequency_response::calculate(
-            SIGNAL_LENGTH,
-            &mut updater,
-            warmup,
-            PHASE_DEGREES_UNWRAPPING_LIMIT,
-        )
-        .unwrap_or_else(|e| {
-            eprintln!("error calculating frequency response for {}: {}", id_str, e);
-            process::exit(1);
-        });
-
-        print_frequency_response(&fr, warmup);
+fn string_field<'a>(object: &'a Json, key: &str) -> Result<&'a str, String> {
+    match object.get(key) {
+        None => Ok(""),
+        Some(Json::Str(value)) => Ok(value),
+        _ => Err(format!("{key} must be a string")),
     }
 }
 
-// ---------------------------------------------------------------------------
-// JSON value to string (for passing params to factory)
-// ---------------------------------------------------------------------------
-
-fn json_value_to_string(val: &JsonValue) -> String {
-    match val {
-        JsonValue::Null => "null".to_string(),
-        JsonValue::Bool(b) => b.to_string(),
-        JsonValue::Number(n) => {
-            if *n == (*n as i64) as f64 && n.abs() < 1e15 {
-                format!("{}", *n as i64)
-            } else {
-                format!("{}", n)
-            }
+fn run(args: &[String]) -> Result<(), String> {
+    let summary = args.first().is_some_and(|arg| arg == "--summary");
+    let args = &args[usize::from(summary)..];
+    if args.is_empty() || args.len() > 2 || (summary && args.len() != 1) {
+        return Err(
+            "usage: ifres <settings.json> [output-prefix-or-dir] | ifres --summary <settings.json>"
+                .into(),
+        );
+    }
+    let config = Json::parse(&fs::read_to_string(&args[0]).map_err(|err| err.to_string())?)?;
+    let description = string_field(&config, "description")?;
+    let length = match config.get("signalLength") {
+        None => SIGNAL_LENGTH,
+        Some(Json::Int(size)) if *size >= 4 && (*size as usize).is_power_of_two() => *size as usize,
+        _ => return Err("signalLength must be a power of two >= 4".into()),
+    };
+    let empty = Json::Object(Vec::new());
+    let layout = config.get("layout").unwrap_or(&empty);
+    if !matches!(layout, Json::Object(_)) {
+        return Err("layout must be an object".into());
+    }
+    let entries = match config.get("indicators").unwrap_or(&config) {
+        Json::Array(entries) if !entries.is_empty() => entries,
+        _ => return Err("expected a nonempty indicators array".into()),
+    };
+    let mut used = HashSet::new();
+    let mut series = Vec::new();
+    let mut frequencies = Vec::new();
+    for (index, entry) in entries.iter().enumerate() {
+        let name = string_field(entry, "identifier")?;
+        let ident = Identifier::from_str(name)
+            .ok_or_else(|| format!("indicators[{index}]: unknown identifier '{name}'"))?;
+        if !descriptor_of(ident)
+            .is_some_and(|descriptor| descriptor.input_requirement == InputRequirement::ScalarInput)
+        {
+            return Err(format!("{name} requires non-scalar input"));
         }
-        JsonValue::Str(s) => format!("{:?}", s),
-        JsonValue::Array(arr) => {
-            let items: Vec<String> = arr.iter().map(json_value_to_string).collect();
-            format!("[{}]", items.join(","))
+        let params = entry.get("params").unwrap_or(&empty);
+        if !matches!(params, Json::Object(_)) {
+            return Err(format!("{name}: params must be an object"));
         }
-        JsonValue::Object(pairs) => {
-            let items: Vec<String> = pairs
-                .iter()
-                .map(|(k, v)| format!("{:?}:{}", k, json_value_to_string(v)))
+        let params_json = params.to_compact_json();
+        let make = || create_indicator(ident, &params_json).map(|ind| IndicatorUpdater { ind });
+        let mut probe = make()?;
+        if !probe
+            .metadata()
+            .outputs
+            .first()
+            .is_some_and(|output| output.shape == Shape::Scalar)
+        {
+            return Err(format!("{name} requires a scalar first output"));
+        }
+        let warmup = detect_warmup(&mut probe);
+        let response = frequency_response::calculate(
+            length,
+            &mut make()?,
+            warmup,
+            PHASE_DEGREES_UNWRAPPING_LIMIT,
+        )?;
+        if summary {
+            print_frequency_response(&response, warmup);
+            continue;
+        }
+        let mut key = string_field(entry, "key")?.trim().to_owned();
+        if key.is_empty() {
+            key = chart::slugify_identifier(&response.label);
+        }
+        if key.is_empty() {
+            key = format!("series-{}", index + 1);
+        }
+        if index == 0 {
+            frequencies = response
+                .normalized_frequency
+                .into_iter()
+                .map(Json::Float)
                 .collect();
-            format!("{{{}}}", items.join(","))
         }
+        series.push((
+            chart::allocate_unique_key(&key, &mut used),
+            Json::Object(vec![
+                ("mnemonic".into(), Json::Str(response.label)),
+                ("warmup".into(), Json::Int(warmup as i64)),
+                ("powerPercent".into(), component(&response.power_percent)),
+                ("powerDecibel".into(), component(&response.power_decibel)),
+                (
+                    "amplitudePercent".into(),
+                    component(&response.amplitude_percent),
+                ),
+                (
+                    "amplitudeDecibel".into(),
+                    component(&response.amplitude_decibel),
+                ),
+                ("phaseDegrees".into(), component(&response.phase_degrees)),
+                (
+                    "phaseDegreesUnwrapped".into(),
+                    component(&response.phase_degrees_unwrapped),
+                ),
+            ]),
+        ));
+    }
+    if summary {
+        return Ok(());
+    }
+    let data = Json::Object(vec![
+        ("description".into(), Json::Str(description.into())),
+        ("signalLength".into(), Json::Int(length as i64)),
+        ("frequencies".into(), Json::Array(frequencies)),
+        ("series".into(), Json::Object(series)),
+    ]);
+    let (data_path, layout_path) =
+        chart::resolve_output_paths(args.get(1).map_or("", String::as_str), "fres");
+    if let Some(parent) = Path::new(&data_path).parent() {
+        fs::create_dir_all(parent).map_err(|err| err.to_string())?;
+    }
+    fs::write(data_path, data.to_compact_json()).map_err(|err| err.to_string())?;
+    fs::write(layout_path, layout.to_indented_json()).map_err(|err| err.to_string())
+}
+
+fn main() {
+    if let Err(error) = run(&env::args().skip(1).collect::<Vec<_>>()) {
+        eprintln!("ifres: {error}");
+        process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn component_gaps() {
+        let source = Component {
+            min: f64::NEG_INFINITY,
+            max: f64::INFINITY,
+            data: vec![0.0, f64::NAN, 1.25],
+        };
+        assert_eq!(
+            component(&source).to_compact_json(),
+            r#"{"min":null,"max":null,"data":[0,null,1.25]}"#
+        );
     }
 }

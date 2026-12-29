@@ -1,20 +1,18 @@
-#!/usr/bin/env python3
-"""ifres — command-line indicator frequency response calculator.
-
-Reads a JSON settings file containing indicator definitions,
-creates indicator instances, determines each indicator's warmup period,
-and calculates the frequency response with signal length 1024.
-
-Usage: python -m py.cmd.ifres <settings.json>
-"""
-
 from __future__ import annotations
 
 import json
+import math
 import sys
+from pathlib import Path
+
+from py.cmd.istudy.main import resolve_output_paths
+from py.cmd.istudy.study import _allocate_unique_key, _slugify_identifier
 
 from py.indicators.core.frequency_response import FrequencyResponse, Component, calculate
 from py.indicators.core.indicator import Indicator
+from py.indicators.core.descriptors import descriptor_of
+from py.indicators.core.input_requirement import InputRequirement
+from py.indicators.core.outputs.shape import Shape
 from py.indicators.factory.factory import create_indicator
 
 # Reuse the identifier map and param conversion from icalc.
@@ -79,39 +77,85 @@ def _print_frequency_response(fr: FrequencyResponse, warmup: int) -> None:
     print()
 
 
-def main() -> None:
-    if len(sys.argv) < 2:
-        print("usage: python -m py.cmd.ifres <settings.json>", file=sys.stderr)
-        sys.exit(1)
+def _component(source: Component) -> dict:
+    def finite(value: float) -> float | None:
+        return value if math.isfinite(value) else None
 
-    with open(sys.argv[1]) as f:
-        entries = json.load(f)
+    return {"min": finite(source.min), "max": finite(source.max),
+            "data": [finite(value) for value in source.data]}
 
-    for e in entries:
-        id_str = e['identifier']
-        ident = _IDENTIFIER_MAP.get(id_str)
+
+def run(args: list[str]) -> None:
+    summary = args[:1] == ['--summary']
+    if summary:
+        args = args[1:]
+    if not 1 <= len(args) <= 2 or (summary and len(args) != 1):
+        raise ValueError('usage: ifres <settings.json> [output-prefix-or-dir] | ifres --summary <settings.json>')
+    raw = json.loads(Path(args[0]).read_text(encoding='utf-8'))
+    config = {'indicators': raw} if isinstance(raw, list) else raw
+    if not isinstance(config, dict):
+        raise ValueError('expected settings object or array')
+    entries = config.get('indicators')
+    layout = config.get('layout', {})
+    length = config.get('signalLength', SIGNAL_LENGTH)
+    description = config.get('description', '')
+    if not isinstance(entries, list) or not entries or not isinstance(layout, dict):
+        raise ValueError('expected a nonempty indicators array and an optional layout object')
+    if not isinstance(description, str):
+        raise ValueError('description must be a string')
+    if not isinstance(length, int) or length < 4 or length & (length - 1):
+        raise ValueError('signalLength must be a power of two >= 4')
+
+    series = {}
+    used: set[str] = set()
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict) or not isinstance(entry.get('identifier'), str):
+            raise ValueError(f'indicators[{index}] requires an identifier string')
+        name = entry['identifier']
+        ident = _IDENTIFIER_MAP.get(name)
         if ident is None:
-            print(f"error: unknown indicator identifier: {id_str}", file=sys.stderr)
-            sys.exit(1)
-
-        params = _convert_params(e.get('params', {}))
-
-        # Create a probe instance to determine warmup period.
-        probe = create_indicator(ident, params if params else None)
-        if not hasattr(probe, 'update'):
-            print(f"indicator {id_str} does not support frequency response (no update method)",
-                  file=sys.stderr)
+            raise ValueError(f'unknown indicator identifier: {name}')
+        descriptor = descriptor_of(ident)
+        if descriptor is None or descriptor.input_requirement != InputRequirement.SCALAR_INPUT:
+            raise ValueError(f'{name} requires non-scalar input')
+        if not isinstance(entry.get('params', {}), dict) or not isinstance(entry.get('key', ''), str):
+            raise ValueError(f'{name}: expected object params and string key')
+        params = _convert_params(entry.get('params', {})) or None
+        probe = create_indicator(ident, params)
+        outputs = probe.metadata().outputs
+        if not hasattr(probe, 'update') or not outputs or outputs[0].shape != Shape.SCALAR:
+            raise ValueError(f'{name} requires a scalar update method')
+        warmup = _detect_warmup(_IndicatorUpdater(probe), probe)
+        updater = _IndicatorUpdater(create_indicator(ident, params))
+        response = calculate(length, updater, warmup, PHASE_DEGREES_UNWRAPPING_LIMIT)
+        if summary:
+            _print_frequency_response(response, warmup)
             continue
+        key = entry.get('key', '').strip() or _slugify_identifier(response.label) or f'series-{index + 1}'
+        series[_allocate_unique_key(key, used)] = {
+            'mnemonic': response.label, 'warmup': warmup,
+            'powerPercent': _component(response.power_percent),
+            'powerDecibel': _component(response.power_decibel),
+            'amplitudePercent': _component(response.amplitude_percent),
+            'amplitudeDecibel': _component(response.amplitude_decibel),
+            'phaseDegrees': _component(response.phase_degrees),
+            'phaseDegreesUnwrapped': _component(response.phase_degrees_unwrapped),
+        }
+    if summary:
+        return
+    data = {'description': description, 'signalLength': length,
+            'frequencies': response.normalized_frequency, 'series': series}
+    paths = resolve_output_paths(args[1] if len(args) == 2 else '', 'fres')
+    Path(paths[0]).parent.mkdir(parents=True, exist_ok=True)
+    for path, document in zip(paths, (data, layout)):
+        Path(path).write_text(json.dumps(document, allow_nan=False), encoding='utf-8')
 
-        probe_updater = _IndicatorUpdater(probe)
-        warmup = _detect_warmup(probe_updater, probe)
 
-        # Create a fresh instance for actual calculation.
-        ind = create_indicator(ident, params if params else None)
-        updater = _IndicatorUpdater(ind)
-
-        fr = calculate(SIGNAL_LENGTH, updater, warmup, PHASE_DEGREES_UNWRAPPING_LIMIT)
-        _print_frequency_response(fr, warmup)
+def main() -> None:
+    try:
+        run(sys.argv[1:])
+    except (ValueError, TypeError, OSError, ArithmeticError) as error:
+        sys.exit(f'ifres: {error}')
 
 
 if __name__ == '__main__':

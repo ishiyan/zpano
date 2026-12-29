@@ -33,17 +33,17 @@ export function resolveInputFile(settingsPath: string, configuredPath: string): 
     return fromSettingsDir;
 }
 
-export function resolveOutputPaths(outputArg: string): [string, string] {
+export function resolveOutputPaths(outputArg: string, name = 'study'): [string, string] {
     let trimmed = outputArg.trim();
     if (trimmed === '') {
-        return ['study-data.json', 'study-layout.json'];
+        return [`${name}-data.json`, `${name}-layout.json`];
     }
 
     if (trimmed.endsWith('/') || trimmed.endsWith(sep)) {
-        return [join(trimmed, 'study-data.json'), join(trimmed, 'study-layout.json')];
+        return [join(trimmed, `${name}-data.json`), join(trimmed, `${name}-layout.json`)];
     }
     if (existsSync(trimmed) && statSync(trimmed).isDirectory()) {
-        return [join(trimmed, 'study-data.json'), join(trimmed, 'study-layout.json')];
+        return [join(trimmed, `${name}-data.json`), join(trimmed, `${name}-layout.json`)];
     }
 
     for (const suffix of STRIP_SUFFIXES) {

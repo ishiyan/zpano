@@ -197,7 +197,7 @@ def _to_decibels(length: int, src: Component, tgt: Component) -> None:
         base = src.max
 
     for i in range(length):
-        val = src.data[i] / base
+        val = src.data[i] / base if base else math.nan
         if val <= 0.0:
             db = float('-inf')
         else:
@@ -249,7 +249,7 @@ def _to_percents(length: int, src: Component, tgt: Component) -> None:
         base = src.max
 
     for i in range(length):
-        pct = 100.0 * src.data[i] / base
+        pct = 100.0 * src.data[i] / base if base else math.nan
         pctmax = max(pctmax, pct)
         tgt.data[i] = pct
 

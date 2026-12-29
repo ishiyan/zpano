@@ -1,8 +1,3 @@
-/// ifres — command-line indicator frequency response calculator.
-///
-/// Reads a JSON settings file containing indicator definitions,
-/// creates indicator instances, determines each indicator's warmup period,
-/// and calculates the frequency response with signal length 1024.
 const std = @import("std");
 const indicators = @import("indicators");
 const entities = @import("entities");
@@ -12,137 +7,150 @@ const Io = std.Io;
 const Identifier = indicators.identifier.Identifier;
 const Indicator = indicators.indicator.Indicator;
 const Metadata = indicators.metadata.Metadata;
-const FactoryResult = indicators.factory.FactoryResult;
+const chart = @import("chart");
 const frequency_response = indicators.frequency_response;
 const FrequencyResponse = frequency_response.FrequencyResponse;
 const Component = frequency_response.Component;
 
-const signal_length: usize = 1024;
+const default_length: usize = 1024;
 const max_warmup: usize = 10000;
 const phase_degrees_unwrapping_limit: f64 = 179.0;
 
+fn stringField(object: std.json.Value, name: []const u8) ![]const u8 {
+    const field = object.object.get(name) orelse return "";
+    if (field != .string) return error.ExpectedString;
+    return field.string;
+}
+
+fn finite(value: f64) ?f64 {
+    return if (std.math.isFinite(value)) value else null;
+}
+
+fn writeComponent(json: *std.json.Stringify, name: []const u8, component: Component) !void {
+    try json.objectField(name);
+    try json.beginObject();
+    try json.objectField("min");
+    try json.write(finite(component.min));
+    try json.objectField("max");
+    try json.write(finite(component.max));
+    try json.objectField("data");
+    try json.beginArray();
+    for (component.data) |value| try json.write(finite(value));
+    try json.endArray();
+    try json.endObject();
+}
+
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
+    const arena = init.arena.allocator();
     const io = init.io;
-
-    // Parse command-line args
-    var args_iter = init.minimal.args.iterate();
-    _ = args_iter.next(); // skip program name
-    const settings_path = args_iter.next() orelse {
-        std.debug.print("usage: ifres <settings.json>\n", .{});
-        std.process.exit(1);
+    var args = init.minimal.args.iterate();
+    _ = args.next();
+    const first = args.next() orelse {
+        std.debug.print("usage: ifres <settings.json> [output-prefix-or-dir] | ifres --summary <settings.json>\n", .{});
+        return error.MissingSettings;
     };
-
-    const settings_data = Io.Dir.cwd().readFileAlloc(io, settings_path, allocator, .unlimited) catch |err| {
-        std.debug.print("error reading settings file: {}\n", .{err});
-        std.process.exit(1);
+    const summary = std.mem.eql(u8, first, "--summary");
+    const path = if (summary) args.next() orelse return error.MissingSettings else first;
+    const output = args.next();
+    if ((summary and output != null) or args.next() != null) return error.UnexpectedArgument;
+    const raw = try Io.Dir.cwd().readFileAlloc(io, path, arena, .unlimited);
+    const config = try std.json.parseFromSliceLeaky(std.json.Value, arena, raw, .{});
+    var length: usize = default_length;
+    var description: []const u8 = "";
+    var layout: []const u8 = "{}";
+    const list = switch (config) {
+        .array => config,
+        .object => |object| blk: {
+            description = try stringField(config, "description");
+            if (object.get("signalLength")) |size| {
+                if (size != .integer or size.integer < 4 or !std.math.isPowerOfTwo(@as(usize, @intCast(size.integer)))) return error.InvalidSignalLength;
+                length = @intCast(size.integer);
+            }
+            if (object.get("layout")) |value| {
+                if (value != .object) return error.InvalidLayout;
+                layout = try std.json.Stringify.valueAlloc(arena, value, .{});
+            }
+            break :blk object.get("indicators") orelse return error.MissingIndicators;
+        },
+        else => return error.InvalidSettings,
     };
-    defer allocator.free(settings_data);
-
-    // Set up stdout writer
+    if (list != .array or list.array.items.len == 0) return error.ExpectedNonemptyIndicators;
     var stdout_buf: [8192]u8 = undefined;
     var file_writer = Io.File.Writer.init(Io.File.stdout(), io, &stdout_buf);
     const stdout = &file_writer.interface;
-
-    // Parse settings JSON: array of { "identifier": "...", "params": {...} }
-    const parsed = std.json.parseFromSlice(std.json.Value, allocator, settings_data, .{}) catch |err| {
-        std.debug.print("error parsing settings file: {}\n", .{err});
-        std.process.exit(1);
-    };
-    defer parsed.deinit();
-
-    const entries = switch (parsed.value) {
-        .array => |a| a.items,
-        else => {
-            std.debug.print("error: settings file must be a JSON array\n", .{});
-            std.process.exit(1);
-        },
-    };
-
-    for (entries) |entry| {
-        const obj = switch (entry) {
-            .object => |o| o,
-            else => {
-                std.debug.print("error: each settings entry must be a JSON object\n", .{});
-                std.process.exit(1);
-            },
+    var buffer: Io.Writer.Allocating = .init(arena);
+    var json: std.json.Stringify = .{ .writer = &buffer.writer };
+    var used: std.StringHashMapUnmanaged(void) = .empty;
+    for (list.array.items, 0..) |entry, index| {
+        if (entry != .object) return error.InvalidIndicator;
+        const name = try stringField(entry, "identifier");
+        const id = Identifier.fromStr(name) orelse {
+            std.debug.print("indicators[{d}]: unknown identifier '{s}'\n", .{ index, name });
+            return error.UnknownIndicator;
         };
-
-        const id_val = obj.get("identifier") orelse {
-            std.debug.print("error: settings entry missing 'identifier' field\n", .{});
-            std.process.exit(1);
-        };
-        const id_str = switch (id_val) {
-            .string => |s| s,
-            else => {
-                std.debug.print("error: 'identifier' must be a string\n", .{});
-                std.process.exit(1);
-            },
-        };
-
-        const id = Identifier.fromStr(id_str) orelse {
-            std.debug.print("error: unknown indicator '{s}'\n", .{id_str});
-            std.process.exit(1);
-        };
-
-        // Stringify the params object back to JSON for the factory
-        const params_val = obj.get("params");
-        const params_json: []const u8 = blk: {
-            if (params_val) |pv| {
-                switch (pv) {
-                    .object => {
-                        var aw: Io.Writer.Allocating = .init(allocator);
-                        std.json.Stringify.value(pv, .{}, &aw.writer) catch {
-                            std.debug.print("error: failed to stringify params\n", .{});
-                            std.process.exit(1);
-                        };
-                        break :blk aw.toOwnedSlice() catch {
-                            std.debug.print("error: out of memory\n", .{});
-                            std.process.exit(1);
-                        };
-                    },
-                    else => break :blk "{}",
-                }
-            } else {
-                break :blk "{}";
-            }
-        };
-        defer if (params_val) |pv| switch (pv) {
-            .object => allocator.free(params_json),
-            else => {},
-        };
-
-        // Create a probe instance to detect warmup period.
-        const probe_result = indicators.factory.create(allocator, id, params_json) catch |err| {
-            std.debug.print("error creating indicator '{s}': {}\n", .{ id_str, err });
-            std.process.exit(1);
-        };
-        const warmup = detectWarmup(probe_result.indicator);
-        probe_result.deinit(allocator);
-
-        // Create a fresh instance for the actual calculation.
-        const result = indicators.factory.create(allocator, id, params_json) catch |err| {
-            std.debug.print("error creating indicator '{s}': {}\n", .{ id_str, err });
-            std.process.exit(1);
-        };
+        const descriptor = indicators.descriptorOf(id) orelse return error.UnknownIndicator;
+        if (descriptor.input_requirement != .scalar_input) return error.ExpectedScalarInput;
+        var params: []const u8 = "{}";
+        if (entry.object.get("params")) |value| {
+            if (value != .object) return error.InvalidParams;
+            params = try std.json.Stringify.valueAlloc(arena, value, .{});
+        }
+        const probe = try indicators.factory.create(allocator, id, params);
+        var metadata: Metadata = undefined;
+        probe.indicator.metadata(&metadata);
+        if (metadata.outputs_len == 0 or metadata.outputs_buf[0].shape != .scalar) {
+            probe.deinit(allocator);
+            return error.ExpectedScalarFirstOutput;
+        }
+        const warmup = detectWarmup(probe.indicator);
+        probe.deinit(allocator);
+        const result = try indicators.factory.create(allocator, id, params);
         defer result.deinit(allocator);
-
-        var fr = frequency_response.calculate(
-            allocator,
-            signal_length,
-            result.indicator,
-            warmup,
-            phase_degrees_unwrapping_limit,
-        ) catch |err| {
-            std.debug.print("error calculating frequency response for '{s}': {}\n", .{ id_str, err });
-            std.process.exit(1);
-        };
-        defer fr.deinit(allocator);
-
-        try printFrequencyResponse(stdout, &fr, warmup);
+        var response = try frequency_response.calculate(allocator, length, result.indicator, warmup, phase_degrees_unwrapping_limit);
+        defer response.deinit(allocator);
+        response.label = response.label_buf[0..response.label.len];
+        if (summary) {
+            try printFrequencyResponse(stdout, &response, warmup);
+            continue;
+        }
+        if (index == 0) {
+            try json.beginObject();
+            try json.objectField("description");
+            try json.write(description);
+            try json.objectField("signalLength");
+            try json.write(length);
+            try json.objectField("frequencies");
+            try json.write(response.normalized_frequency);
+            try json.objectField("series");
+            try json.beginObject();
+        }
+        var key = std.mem.trim(u8, try stringField(entry, "key"), " \t\r\n");
+        if (key.len == 0) key = try chart.slugifyIdentifier(arena, response.label);
+        if (key.len == 0) key = try std.fmt.allocPrint(arena, "series-{d}", .{index + 1});
+        try json.objectField(try chart.allocateUniqueKey(arena, key, &used));
+        try json.beginObject();
+        try json.objectField("mnemonic");
+        try json.write(response.label);
+        try json.objectField("warmup");
+        try json.write(warmup);
+        try writeComponent(&json, "powerPercent", response.power_percent);
+        try writeComponent(&json, "powerDecibel", response.power_decibel);
+        try writeComponent(&json, "amplitudePercent", response.amplitude_percent);
+        try writeComponent(&json, "amplitudeDecibel", response.amplitude_decibel);
+        try writeComponent(&json, "phaseDegrees", response.phase_degrees);
+        try writeComponent(&json, "phaseDegreesUnwrapped", response.phase_degrees_unwrapped);
+        try json.endObject();
     }
-
-    try stdout.flush();
+    if (summary) return stdout.flush();
+    try json.endObject();
+    try json.endObject();
+    const paths = try chart.resolveOutputPathsAlloc(arena, io, "fres", output orelse "");
+    if (std.fs.path.dirname(paths.data_path)) |parent| {
+        try Io.Dir.cwd().createDirPath(io, parent);
+    }
+    try chart.writeFileAll(io, paths.data_path, buffer.written());
+    try chart.writeFileAll(io, paths.layout_path, layout);
 }
 
 fn detectWarmup(ind: Indicator) usize {
@@ -200,4 +208,20 @@ fn printComponent(stdout: *Io.Writer, name: []const u8, c: Component) !void {
     }
 
     try stdout.writeByte('\n');
+}
+
+test "ifres non-finite values preserve component gaps" {
+    var buffer: Io.Writer.Allocating = .init(std.testing.allocator);
+    defer buffer.deinit();
+    var json: std.json.Stringify = .{ .writer = &buffer.writer };
+    var values = [_]f64{ 0, std.math.nan(f64), 1.25 };
+    try json.beginObject();
+    try writeComponent(&json, "test", .{ .min = -std.math.inf(f64), .max = std.math.inf(f64), .data = &values });
+    try json.endObject();
+    const parsed = try std.json.parseFromSlice(std.json.Value, std.testing.allocator, buffer.written(), .{});
+    defer parsed.deinit();
+    const response = parsed.value.object.get("test").?.object;
+    try std.testing.expect(response.get("min").? == .null and response.get("max").? == .null);
+    const data = response.get("data").?.array.items;
+    try std.testing.expect(data.len == 3 and data[1] == .null and data[2].float == 1.25);
 }

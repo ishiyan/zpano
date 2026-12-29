@@ -1,17 +1,11 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-UP=$1
-NAME=$2
-
-# Select which istudy binary to use
-IFRES=../../../go/ifres
-# IFRES=../../../rs/target/release/ifres
-# IFRES=../../../zig/zig-out/bin/ifres
-
-$ISTUDY $UP/$NAME.json tmp
-ls -al tmp-*
-node ./make-fres.cjs tmp-data.json tmp-layout.json $UP/$NAME.html
-ls -al $UP/$NAME.html
-
-rm -rf tmp-data.json
-rm -rf tmp-layout.json
+shared=$(cd "$(dirname "$0")" && pwd)
+assets=${1:?expected assets directory}
+name=${2:?expected settings basename}
+binary=${IFRES:-"$shared/../../../go/ifres"}
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/chart-data.json" "$tmp/chart-layout.json"; rmdir "$tmp"' EXIT
+"$binary" "$assets/$name.json" "$tmp/chart"
+node "$shared/make-fres.cjs" "$tmp/chart-data.json" "$tmp/chart-layout.json" "$assets/$name.html"

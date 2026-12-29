@@ -5,32 +5,12 @@ const study = @import("study.zig");
 
 const Io = std.Io;
 
-const strip_suffixes = [_][]const u8{
-    "-data.json",
-    "-layout.json",
-    ".data.json",
-    ".layout.json",
-    ".json",
-};
-
-pub const OutputPaths = struct {
-    data_path: []u8,
-    layout_path: []u8,
-
-    pub fn deinit(self: OutputPaths, allocator: std.mem.Allocator) void {
-        allocator.free(self.data_path);
-        allocator.free(self.layout_path);
-    }
-};
+const chart = @import("chart");
+pub const OutputPaths = chart.OutputPaths;
+const writeFileAll = chart.writeFileAll;
 
 fn pathExists(io: Io, path: []const u8) bool {
     Io.Dir.cwd().access(io, path, .{}) catch return false;
-    return true;
-}
-
-fn isExistingDir(io: Io, path: []const u8) bool {
-    const dir_handle = Io.Dir.cwd().openDir(io, path, .{}) catch return false;
-    dir_handle.close(io);
     return true;
 }
 
@@ -62,44 +42,7 @@ pub fn resolveOutputPathsAlloc(
     io: Io,
     output_arg: []const u8,
 ) !OutputPaths {
-    var trimmed = std.mem.trim(u8, output_arg, " \t\r\n");
-    if (trimmed.len == 0) {
-        const data_p = try allocator.dupe(u8, "study-data.json");
-        errdefer allocator.free(data_p);
-        const layout_p = try allocator.dupe(u8, "study-layout.json");
-        return .{ .data_path = data_p, .layout_path = layout_p };
-    }
-
-    if (std.mem.endsWith(u8, trimmed, "/") or
-        std.mem.endsWith(u8, trimmed, std.fs.path.sep_str) or
-        isExistingDir(io, trimmed))
-    {
-        const data_p = try std.fs.path.join(allocator, &.{ trimmed, "study-data.json" });
-        errdefer allocator.free(data_p);
-        const layout_p = try std.fs.path.join(allocator, &.{ trimmed, "study-layout.json" });
-        return .{ .data_path = data_p, .layout_path = layout_p };
-    }
-
-    for (strip_suffixes) |suffix| {
-        if (std.mem.endsWith(u8, trimmed, suffix)) {
-            const base = trimmed[0 .. trimmed.len - suffix.len];
-            if (base.len > 0) {
-                trimmed = base;
-                break;
-            }
-        }
-    }
-
-    const data_p = try std.fmt.allocPrint(allocator, "{s}-data.json", .{trimmed});
-    errdefer allocator.free(data_p);
-    const layout_p = try std.fmt.allocPrint(allocator, "{s}-layout.json", .{trimmed});
-    return .{ .data_path = data_p, .layout_path = layout_p };
-}
-
-fn writeFileAll(io: Io, path: []const u8, bytes: []const u8) !void {
-    const file = try Io.Dir.cwd().createFile(io, path, .{});
-    defer file.close(io);
-    try file.writePositionalAll(io, bytes, 0);
+    return chart.resolveOutputPathsAlloc(allocator, io, "study", output_arg);
 }
 
 pub fn runWithArgs(

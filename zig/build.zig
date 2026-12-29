@@ -204,6 +204,11 @@ pub fn build(b: *std.Build) void {
     run_lvt.addPassthruArgs();
     b.step("lvt", "Run Lars von Thienen research workflows").dependOn(&run_lvt.step);
 
+    const chart_mod = b.createModule(.{
+        .root_source_file = b.path("src/cmd/chart.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
     const ifres_exe = b.addExecutable(.{
         .name = "ifres",
         .root_module = b.createModule(.{
@@ -211,12 +216,15 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
             .imports = &.{
+                .{ .name = "chart", .module = chart_mod },
                 .{ .name = "indicators", .module = indicators_mod },
                 .{ .name = "entities", .module = entities_mod },
             },
         }),
     });
-    b.installArtifact(ifres_exe);
+    const install_ifres = b.addInstallArtifact(ifres_exe, .{});
+    b.getInstallStep().dependOn(&install_ifres.step);
+    b.step("ifres-exe", "Build and install the ifres executable").dependOn(&install_ifres.step);
 
     const run_ifres = b.addRunArtifact(ifres_exe);
     run_ifres.step.dependOn(b.getInstallStep());
@@ -251,6 +259,7 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
             .imports = &.{
+                .{ .name = "chart", .module = chart_mod },
                 .{ .name = "indicators", .module = indicators_mod },
                 .{ .name = "entities", .module = entities_mod },
             },
@@ -751,11 +760,13 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
         .imports = &.{
+            .{ .name = "chart", .module = chart_mod },
             .{ .name = "indicators", .module = indicators_mod },
             .{ .name = "entities", .module = entities_mod },
         },
     });
     const istudy_tests = b.addTest(.{ .root_module = istudy_test_mod, .filters = filters });
+    const ifres_tests = b.addTest(.{ .root_module = ifres_exe.root_module, .filters = filters });
 
     const run_conventions_tests = b.addRunArtifact(conventions_tests);
     const run_daycounting_tests = b.addRunArtifact(daycounting_tests);
@@ -829,6 +840,7 @@ pub fn build(b: *std.Build) void {
     test_step.dependOn(&run_central_moments_klein_kbn_tests.step);
     test_step.dependOn(&run_linear_regression_klein_kbn_tests.step);
     test_step.dependOn(&run_istudy_tests.step);
+    test_step.dependOn(&b.addRunArtifact(ifres_tests).step);
 
     const fmt_check = b.addFmt(.{
         .paths = &.{ b.path("src"), b.path("build.zig") },

@@ -1,15 +1,12 @@
-/**
- * ifres — command-line indicator frequency response calculator (TypeScript).
- *
- * Reads a JSON settings file containing indicator definitions, creates
- * indicator instances, determines each indicator's warmup period,
- * and calculates the frequency response with signal length 1024.
- *
- * Usage:  npx tsx cmd/ifres/main.ts <settings.json>
- */
-
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { resolveOutputPaths } from '../istudy/main.js';
+import { allocateUniqueKey, slugifyIdentifier } from '../istudy/study.js';
 import { type Indicator } from '../../indicators/core/indicator.js';
+import { Shape } from '../../indicators/core/outputs/shape/shape.js';
+import { descriptorOf } from '../../indicators/core/descriptors.js';
+import { InputRequirement } from '../../indicators/core/input-requirement.js';
 import { IndicatorIdentifier } from '../../indicators/core/indicator-identifier.js';
 import {
     FrequencyResponse,
@@ -23,7 +20,7 @@ import { createIndicator } from '../../indicators/factory/factory.js';
 // Constants
 // ---------------------------------------------------------------------------
 
-const signalLength = 1024;
+const defaultSignalLength = 1024;
 const maxWarmup = 10_000;
 const phaseDegreesUnwrappingLimit = 179;
 
@@ -33,7 +30,8 @@ const phaseDegreesUnwrappingLimit = 179;
 
 interface SettingsEntry {
     identifier: string;
-    params: Record<string, unknown>;
+    params?: Record<string, unknown>;
+    key?: string;
 }
 
 /** Map camelCase JSON identifier string to IndicatorIdentifier enum value. */
@@ -105,39 +103,71 @@ function printComponent(name: string, c: FrequencyResponseComponent): void {
 // Main
 // ---------------------------------------------------------------------------
 
-function main(): void {
-    const args = process.argv.slice(2);
-    if (args.length < 1) {
-        process.stderr.write('usage: ifres <settings.json>\n');
-        process.exit(1);
-    }
-
-    const data = readFileSync(args[0], 'utf-8');
-    const entries: SettingsEntry[] = JSON.parse(data);
-
-    for (const e of entries) {
-        const id = resolveIdentifier(e.identifier);
-        const params = Object.keys(e.params).length === 0 ? undefined : (e.params as Record<string, any>);
-
-        // Create a probe instance to determine warmup period.
-        let probe: Indicator;
-        try {
-            probe = createIndicator(id, params);
-        } catch (err) {
-            process.stderr.write(`error creating indicator ${e.identifier}: ${err}\n`);
-            process.exit(1);
-        }
-
-        const probeFilter = probe as unknown as FrequencyResponseFilter;
-        const warmup = detectWarmup(probeFilter, probe);
-
-        // Create a fresh instance for the actual calculation.
-        const ind = createIndicator(id, params);
-        const filter = ind as unknown as FrequencyResponseFilter;
-
-        const fr = FrequencyResponse.calculate(signalLength, filter, warmup, phaseDegreesUnwrappingLimit);
-        printFrequencyResponse(fr, warmup);
-    }
+function isObject(value: unknown): value is Record<string, unknown> {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
-main();
+export function run(args: string[]): void {
+    const summary = args[0] === '--summary';
+    if (summary) args = args.slice(1);
+    if (!args.length || args.length > 2 || (summary && args.length !== 1)) {
+        throw new Error('usage: ifres <settings.json> [output-prefix-or-dir] | ifres --summary <settings.json>');
+    }
+    const raw = JSON.parse(readFileSync(args[0], 'utf8'));
+    const config = Array.isArray(raw) ? { indicators: raw } : raw;
+    if (!isObject(config)) throw new Error('Expected settings object or array');
+    const { indicators, signalLength = defaultSignalLength, description = '', layout = {} } = config;
+    if (!Array.isArray(indicators) || !indicators.length || !isObject(layout) || typeof description !== 'string') {
+        throw new Error('Expected nonempty indicators, optional layout object and description string');
+    }
+    if (typeof signalLength !== 'number' || signalLength < 4 || !Number.isInteger(Math.log2(signalLength))) {
+        throw new Error('signalLength must be a power of two >= 4');
+    }
+    const used = new Set<string>();
+    const series: string[] = [];
+    let frequencies: number[] = [];
+    for (const [index, entry] of (indicators as SettingsEntry[]).entries()) {
+        if (!entry || typeof entry.identifier !== 'string' ||
+            (entry.params !== undefined && !isObject(entry.params)) ||
+            (entry.key !== undefined && typeof entry.key !== 'string')) {
+            throw new Error(`indicators[${index}] requires a string identifier, optional string key and object params`);
+        }
+        const id = resolveIdentifier(entry.identifier);
+        if (descriptorOf(id)?.inputRequirement !== InputRequirement.ScalarInput) {
+            throw new Error(`${entry.identifier} requires non-scalar input`);
+        }
+        const params = entry.params && Object.keys(entry.params).length ? entry.params : undefined;
+        const probe = createIndicator(id, params);
+        const probeFilter = probe as unknown as FrequencyResponseFilter;
+        if (typeof probeFilter.update !== 'function' || probe.metadata().outputs[0]?.shape !== Shape.Scalar) {
+            throw new Error(`${entry.identifier} requires a scalar update method`);
+        }
+        const warmup = detectWarmup(probeFilter, probe);
+        const filter = createIndicator(id, params) as unknown as FrequencyResponseFilter;
+        const result = FrequencyResponse.calculate(signalLength, filter, warmup, phaseDegreesUnwrappingLimit);
+        if (summary) {
+            printFrequencyResponse(result, warmup);
+            continue;
+        }
+        const { label, frequencies: grid, ...components } = result;
+        frequencies = grid;
+        const key = entry.key?.trim() || slugifyIdentifier(label) || `series-${index + 1}`;
+        const value = JSON.stringify({ mnemonic: label, warmup, ...components });
+        series.push(`${JSON.stringify(allocateUniqueKey(key, used))}:${value}`);
+    }
+    if (summary) return;
+    const [dataPath, layoutPath] = resolveOutputPaths(args[1] ?? '', 'fres');
+    mkdirSync(dirname(dataPath), { recursive: true });
+    const header = JSON.stringify({ description, signalLength, frequencies });
+    writeFileSync(dataPath, `${header.slice(0, -1)},"series":{${series.join(',')}}}`);
+    writeFileSync(layoutPath, JSON.stringify(layout));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+    try {
+        run(process.argv.slice(2));
+    } catch (error) {
+        process.stderr.write(`ifres: ${error instanceof Error ? error.message : error}\n`);
+        process.exitCode = 1;
+    }
+}

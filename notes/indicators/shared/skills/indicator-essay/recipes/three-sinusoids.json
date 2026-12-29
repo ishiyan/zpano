@@ -1,0 +1,14 @@
+{
+    "entityKind": "scalar",
+    "generatorKind": "multiSinusoid",
+    "sampleCount": 768,
+    "waveform": { "noiseAmplitudeFraction": 0, "repetitionsCount": 0 },
+    "multiSinusoid": {
+        "minimalValue": 94,
+        "components": [
+            { "amplitude": 2, "period": 8, "phaseInPi": 0 },
+            { "amplitude": 2, "period": 16, "phaseInPi": 0 },
+            { "amplitude": 2, "period": 32, "phaseInPi": 0 }
+        ]
+    }
+}

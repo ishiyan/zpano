@@ -11,7 +11,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strings"
+
+	"zpano/cmd/internal/chart"
 )
 
 func main() {
@@ -99,24 +100,5 @@ func resolveInputFile(settingsPath, configuredPath string) string {
 }
 
 func resolveOutputPaths(outputArg string) (string, string) {
-	trimmed := strings.TrimSpace(outputArg)
-	if trimmed == "" {
-		return "study-data.json", "study-layout.json"
-	}
-
-	if strings.HasSuffix(trimmed, "/") || strings.HasSuffix(trimmed, string(filepath.Separator)) {
-		return filepath.Join(trimmed, "study-data.json"), filepath.Join(trimmed, "study-layout.json")
-	}
-	if info, err := os.Stat(trimmed); err == nil && info.IsDir() {
-		return filepath.Join(trimmed, "study-data.json"), filepath.Join(trimmed, "study-layout.json")
-	}
-
-	for _, suffix := range []string{"-data.json", "-layout.json", ".data.json", ".layout.json", ".json"} {
-		if base, found := strings.CutSuffix(trimmed, suffix); found && base != "" {
-			trimmed = base
-			break
-		}
-	}
-
-	return trimmed + "-data.json", trimmed + "-layout.json"
+	return chart.OutputPaths(outputArg, "study")
 }
