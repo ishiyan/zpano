@@ -1,0 +1,22 @@
+{
+    "description": "SMA: smoothing and phase at three window lengths",
+    "signalLength": 1024,
+    "indicators": [
+        { "key": "sma-10", "identifier": "simpleMovingAverage", "params": { "length": 10 } },
+        { "key": "sma-20", "identifier": "simpleMovingAverage", "params": { "length": 20 } },
+        { "key": "sma-40", "identifier": "simpleMovingAverage", "params": { "length": 40 } }
+    ],
+    "layout": {
+        "xMode": "period", "xScale": "log", "minPeriod": 2, "maxPeriod": 256,
+        "interpolation": "linear", "legend": true,
+        "lines": [
+            { "series": "sma-10", "color": "#ffb74d" },
+            { "series": "sma-20", "color": "#81c784" },
+            { "series": "sma-40", "color": "#ce93d8" }
+        ],
+        "charts": [
+            { "title": "Amplitude relative to the first bin", "yMode": "amplitudeDb", "minDb": -65, "maxDb": 5 },
+            { "title": "Wrapped phase (ignore response nulls)", "yMode": "phaseDeg", "minDeg": -180, "maxDeg": 180 }
+        ]
+    }
+}

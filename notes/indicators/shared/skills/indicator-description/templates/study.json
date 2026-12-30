@@ -1,0 +1,10 @@
+{
+    "description": "SMA: 10, 20 and 40 samples on the same trades",
+    "include": "../../../shared/data/ant-settings.json",
+    "layout": { "linearView": "line", "interpolation": "linear", "timeTicksFormat": "%H:%M" },
+    "indicators": [
+        { "identifier": "simpleMovingAverage", "params": { "length": 10 }, "outputs": { "0": { "color": "#ffb74d" } } },
+        { "identifier": "simpleMovingAverage", "params": { "length": 20 }, "outputs": { "0": { "color": "#81c784" } } },
+        { "identifier": "simpleMovingAverage", "params": { "length": 40 }, "outputs": { "0": { "color": "#ce93d8" } } }
+    ]
+}
