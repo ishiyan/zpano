@@ -1,0 +1,15 @@
+{
+  "description": "Auto Correlation Periodogram",
+  "include": "../../../shared/data/ant-settings.json",
+  "layout": { "timeTicksFormat": "%H:%M" },
+  "indicators": [
+    {
+      "identifier": "autoCorrelationPeriodogram",
+      "params": { "source": "article", "minPeriod": 3, "maxPeriod": 48, "averagingLength": 3, "enhanceResolution": true },
+      "outputs": {
+        "0": { "enabled": true, "group": "spectrum", "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"], "invertGradient": false },
+        "1": { "enabled": true, "group": "spectrum", "color": "#FFFFFF", "width": 0.5, "interpolation": "cardinal" }
+      }
+    }
+  ]
+}

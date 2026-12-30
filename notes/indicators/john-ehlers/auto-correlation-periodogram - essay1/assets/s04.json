@@ -1,0 +1,15 @@
+{
+  "description": "Linear period sweep · article, 3–48 samples",
+  "include": "s03.json",
+  "data": { "file": "./linear-period-sweep.csv", "key": "sweep", "mnemonic": "8 to 40 samples per cycle" },
+  "indicators": [
+    {
+      "identifier": "autoCorrelationPeriodogram",
+      "params": { "source": "article", "minPeriod": 3, "maxPeriod": 48, "averagingLength": 3, "enhanceResolution": false },
+      "outputs": {
+        "0": { "group": "spectrum", "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"] },
+        "1": { "group": "spectrum", "color": "#FFFFFF", "width": 1, "interpolation": "linear" }
+      }
+    }
+  ]
+}

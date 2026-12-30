@@ -1,0 +1,5 @@
+{
+  "description": "Three tones · article, 3–48 samples",
+  "include": "s04.json",
+  "data": { "file": "./three-sinusoids.csv", "key": "mixture", "mnemonic": "8 + 16 + 32 samples per cycle" }
+}

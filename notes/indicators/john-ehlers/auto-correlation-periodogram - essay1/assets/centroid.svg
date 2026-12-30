@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-labelledby="title description">
+  <title id="title">Two ANT periodograms with the same balance point to two decimal places</title>
+  <desc id="description">Enhanced article scores, December 11, 2026. At 10:36 periods 10, 21, 22 and 23 qualify, leaving the centroid in a gap. At 12:23 periods 15 through 18 qualify, with the maximum at 16. Both centroids round to 16.37 bars.</desc>
+  <rect width="1080" height="610" fill="#171b22"/>
+  <defs>
+    <g id="axes" font-size="17" fill="#bdc9d6">
+      <path stroke="#415063" d="M76 -160H1004 M76 -80H1004 M76 0H1004"/>
+      <path stroke="#ffcb8c" stroke-dasharray="5 5" stroke-width="1.5" d="M76 -40H1004"/>
+      <g text-anchor="end">
+        <text x="64" y="-154">1.00</text><text x="64" y="-74">0.50</text>
+        <text x="64" y="-34" fill="#ffcb8c">0.25</text><text x="64" y="6">0</text>
+      </g>
+      <g text-anchor="middle" transform="translate(0 25)">
+        <text x="90">3</text><text x="150">6</text><text x="230">10</text><text x="350">16</text>
+        <text x="470">22</text><text x="590">28</text><text x="710">34</text><text x="830">40</text><text x="990">48</text>
+      </g>
+    </g>
+  </defs>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f6f8fa">
+    <text x="30" y="35" font-weight="bold">Enhanced score</text>
+    <path stroke="#8093a9" stroke-width="14" d="M243 36v-15"/><text x="260" y="35">Excluded</text>
+    <path stroke="#ff5979" stroke-width="14" d="M405 36v-15"/><text x="422" y="35">Included</text>
+    <path stroke="#ffdfac" stroke-width="14" d="M554 36v-15"/><text x="571" y="35">Peak</text>
+    <path stroke="#75eff2" stroke-width="3" d="M672 39v-21"/><text x="686" y="35">Centroid</text>
+    <path stroke="#ffcb8c" stroke-width="2" stroke-dasharray="5 5" d="M819 29h35"/><text x="864" y="35">Cutoff</text>
+    <g transform="translate(0 265)">
+      <use href="#axes"/>
+      <text x="76" y="-183" font-size="23" font-weight="bold">10:36</text>
+      <path stroke="#8093a9" stroke-width="15" d="M110 0v-.216 M150 0v-4.078 M210 0v-3.357 M250 0v-2.437 M270 0v-.008 M290 0v-.221 M310 0v-.991 M330 0v-.288 M350 0v-.080 M370 0v-.251 M390 0v-2.080 M410 0v-12.281 M430 0v-38.057 M510 0v-27.705 M530 0v-12.475 M550 0v-4.887 M570 0v-1.770 M590 0v-.629 M610 0v-.231 M630 0v-.092 M650 0v-.040 M670 0v-.020 M690 0v-.011"/>
+      <path stroke="#ff5979" stroke-width="15" d="M450 0v-64.935 M470 0v-68.631 M490 0v-50.139"/>
+      <path stroke="#ffdfac" stroke-width="15" d="M230 0v-160"/>
+      <path stroke="#75eff2" stroke-width="3" d="M357.415 -177V0"/>
+      <text x="368" y="-182" fill="#75eff2">16.37076</text>
+      <text x="650" y="-119" font-size="21">Peak at 10 bars</text>
+      <text x="650" y="-90" fill="#bdc9d6">Score at 16: 0.000501</text>
+    </g>
+    <g transform="translate(0 515)">
+      <use href="#axes"/>
+      <text x="76" y="-183" font-size="23" font-weight="bold">12:23</text>
+      <path stroke="#8093a9" stroke-width="15" d="M130 0v-.063 M150 0v-.047 M290 0v-.049 M310 0v-5.305 M410 0v-6.574 M430 0v-.498 M450 0v-.017 M630 0v-.017 M650 0v-.039 M670 0v-.074 M690 0v-.119 M710 0v-.168 M730 0v-.214 M750 0v-.251 M770 0v-.276 M790 0v-.288 M810 0v-.288 M830 0v-.279 M850 0v-.262 M870 0v-.241 M890 0v-.218 M910 0v-.195 M930 0v-.172 M950 0v-.151 M970 0v-.131 M990 0v-.114"/>
+      <path stroke="#ff5979" stroke-width="15" d="M330 0v-64.361 M370 0v-127.506 M390 0v-42.157"/>
+      <path stroke="#ffdfac" stroke-width="15" d="M350 0v-160"/>
+      <path stroke="#75eff2" stroke-width="3" d="M357.485 -177V0"/>
+      <text x="368" y="-182" fill="#75eff2">16.37424</text>
+      <text x="650" y="-119" font-size="21">Peak at 16 bars</text>
+      <text x="650" y="-90" fill="#bdc9d6">Score at 16: 1.000000</text>
+    </g>
+    <text x="540" y="584" text-anchor="middle" font-size="20">Candidate period (bars)</text>
+  </g>
+</svg>

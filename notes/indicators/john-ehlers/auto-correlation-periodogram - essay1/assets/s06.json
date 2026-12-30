@@ -1,0 +1,23 @@
+{
+  "description": "ANT · article (upper) and book (lower), 10–48 bars",
+  "include": "../../../shared/data/ant-settings.json",
+  "layout": { "timeTicksFormat": "%H:%M", "pricePaneHeight": 180, "heatmapPaneHeight": 190 },
+  "indicators": [
+    {
+      "identifier": "autoCorrelationPeriodogram",
+      "params": { "source": "article", "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "enhanceResolution": false },
+      "outputs": {
+        "0": { "group": "article", "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"] },
+        "1": { "group": "article", "color": "#FFFFFF", "width": 1, "interpolation": "linear" }
+      }
+    },
+    {
+      "identifier": "autoCorrelationPeriodogram",
+      "params": { "source": "book", "minPeriod": 10, "maxPeriod": 48, "averagingLength": 3, "enhanceResolution": false },
+      "outputs": {
+        "0": { "group": "book", "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"] },
+        "1": { "group": "book", "color": "#FFFFFF", "width": 1, "interpolation": "linear" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+    "description": "ANT: article and corrected book, matched bounds",
+    "include": "../../../shared/data/ant-settings.json",
+    "layout": {
+        "pricePaneHeight": 220,
+        "heatmapPaneHeight": 185,
+        "timeTicksFormat": "%H:%M",
+        "interpolation": "linear"
+    },
+    "indicators": [
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 10,
+                "maxPeriod": 48,
+                "averagingLength": 3,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "Article",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "Article",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        },
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "book",
+                "minPeriod": 10,
+                "maxPeriod": 48,
+                "averagingLength": 3,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "Book",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "Book",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        }
+    ]
+}

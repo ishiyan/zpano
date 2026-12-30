@@ -1,0 +1,71 @@
+{
+    "description": "Equal amplitudes at periods 16 and 29",
+    "data": {
+        "file": "./two-tones.csv",
+        "type": "scalar",
+        "key": "signal",
+        "mnemonic": "Equal amplitudes at periods 16 and 29",
+        "delimiter": ";",
+        "hasHeader": false
+    },
+    "layout": {
+        "pricePaneHeight": 145,
+        "heatmapPaneHeight": 185,
+        "timeTicksFormat": "%H:%M",
+        "selection": { "from": "2025-01-03 02:24", "to": "2025-01-03 10:07" },
+        "interpolation": "linear",
+        "nav": true,
+        "volumeInPricePane": false,
+        "margin": {
+            "right": 38
+        }
+    },
+    "indicators": [
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 8,
+                "maxPeriod": 48,
+                "averagingLength": 3,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "A",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "A",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        },
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 8,
+                "maxPeriod": 48,
+                "averagingLength": 3,
+                "enhanceResolution": true
+            },
+            "outputs": {
+                "0": {
+                    "group": "C",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "C",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        }
+    ]
+}

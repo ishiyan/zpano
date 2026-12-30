@@ -1,0 +1,6 @@
+{
+  "description": "Uniform noise · article, 8–48 samples",
+  "include": "s03.json",
+  "data": { "file": "./noise.csv", "key": "noise", "mnemonic": "Uniform noise around 100 · seed 1729" },
+  "layout": { "timeTicksFormat": "%Y-%m", "nav": true, "selection": { "from": "2028-03-01", "to": "2029-06-01" } }
+}

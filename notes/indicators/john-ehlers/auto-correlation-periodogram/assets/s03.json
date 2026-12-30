@@ -1,0 +1,70 @@
+{
+    "description": "Single step at index 512",
+    "data": {
+        "file": "./step-up.csv",
+        "type": "scalar",
+        "key": "signal",
+        "mnemonic": "Single step at index 512",
+        "delimiter": ";",
+        "hasHeader": false
+    },
+    "layout": {
+        "pricePaneHeight": 145,
+        "heatmapPaneHeight": 185,
+        "timeTicksFormat": "%H:%M",
+        "interpolation": "linear",
+        "nav": false,
+        "volumeInPricePane": false,
+        "margin": {
+            "right": 38
+        }
+    },
+    "indicators": [
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 8,
+                "maxPeriod": 48,
+                "averagingLength": 3,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "A",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "A",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        },
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 8,
+                "maxPeriod": 48,
+                "averagingLength": 6,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "B",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "B",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        }
+    ]
+}

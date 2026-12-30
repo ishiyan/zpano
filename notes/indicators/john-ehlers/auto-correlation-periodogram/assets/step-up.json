@@ -1,0 +1,6 @@
+{
+    "entityKind": "scalar", "generatorKind": "step", "sampleCount": 1024,
+    "time": { "startDate": "2025-01-02", "timeGranularity": "minute1", "sessionStartTime": "00:00:00", "sessionEndTime": "00:00:00" },
+    "waveform": { "noiseAmplitudeFraction": 0, "repetitionsCount": 0 },
+    "step": { "value1": 100, "length1": 512, "value2": 110, "length2": 512 }
+}

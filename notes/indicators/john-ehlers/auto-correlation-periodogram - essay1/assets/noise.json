@@ -1,0 +1,7 @@
+{
+    "entityKind": "scalar",
+    "generatorKind": "step",
+    "sampleCount": 2048,
+    "waveform": { "noiseAmplitudeFraction": 0.01, "noiseSeed": 1729, "repetitionsCount": 0 },
+    "step": { "value1": 100, "length1": 1024, "value2": 100, "length2": 1024 }
+}

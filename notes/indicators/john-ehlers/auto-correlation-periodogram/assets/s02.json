@@ -1,0 +1,58 @@
+{
+    "description": "ANT: short and long Pearson windows",
+    "include": "../../../shared/data/ant-settings.json",
+    "layout": {
+        "pricePaneHeight": 220,
+        "heatmapPaneHeight": 185,
+        "timeTicksFormat": "%H:%M",
+        "interpolation": "linear"
+    },
+    "indicators": [
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 8,
+                "maxPeriod": 48,
+                "averagingLength": 3,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "A",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "A",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        },
+        {
+            "identifier": "autoCorrelationPeriodogram",
+            "params": {
+                "source": "article",
+                "minPeriod": 8,
+                "maxPeriod": 48,
+                "averagingLength": 6,
+                "enhanceResolution": false
+            },
+            "outputs": {
+                "0": {
+                    "group": "B",
+                    "gradient": ["#100b21", "#543387", "#db4771", "#ffc857"],
+                    "invertGradient": false
+                },
+                "1": {
+                    "group": "B",
+                    "color": "#ffffff",
+                    "width": 1.5,
+                    "interpolation": "linear"
+                }
+            }
+        }
+    ]
+}

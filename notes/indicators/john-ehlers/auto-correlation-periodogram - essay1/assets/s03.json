@@ -1,0 +1,20 @@
+{
+  "description": "One tone · article, 8–48 samples",
+  "data": { "file": "./tone.csv", "type": "scalar", "key": "tone", "mnemonic": "20-sample cosine", "delimiter": ";", "hasHeader": false },
+  "layout": {
+    "width": "100%", "widthMin": 600, "margin": { "top": 5, "right": 35 },
+    "axisLeft": true, "axisRight": false, "crosshair": true, "nav": false,
+    "pricePaneHeight": 140, "heatmapPaneHeight": 240, "volumeInPricePane": false,
+    "timeTicksFormat": "%Y-%m", "timeAnnotationFormat": "%Y-%m-%d", "interpolation": "linear"
+  },
+  "indicators": [
+    {
+      "identifier": "autoCorrelationPeriodogram",
+      "params": { "source": "article", "minPeriod": 8, "maxPeriod": 48, "averagingLength": 3, "enhanceResolution": false },
+      "outputs": {
+        "0": { "group": "spectrum", "gradient": ["#120006","#3d0012","#72001d","#a9002b","#d4003d","#f0004f","#ff5270","#fbe4cf"] },
+        "1": { "group": "spectrum", "color": "#FFFFFF", "width": 1, "interpolation": "linear" }
+      }
+    }
+  ]
+}

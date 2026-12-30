@@ -1,0 +1,6 @@
+{
+    "entityKind": "scalar", "generatorKind": "sinusoid", "sampleCount": 1024,
+    "time": { "startDate": "2025-01-02", "timeGranularity": "minute1", "sessionStartTime": "00:00:00", "sessionEndTime": "00:00:00" },
+    "waveform": { "noiseAmplitudeFraction": 0, "repetitionsCount": 0 },
+    "sinusoid": { "minimalValue": 98, "amplitude": 2, "period": 24, "phaseInPi": 0 }
+}
