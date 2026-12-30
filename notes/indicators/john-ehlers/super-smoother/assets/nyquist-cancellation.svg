@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" aria-labelledby="title desc">
+  <title id="title">What survives an average of adjacent observations?</title>
+  <desc id="desc">The input mean keeps a constant of four, follows a ramp of two through seven half a sample behind, and removes a sequence alternating between one and minus one. The five means align with the later sample in each pair.</desc>
+  <rect width="1040" height="400" fill="#101923"/>
+  <g font-family="sans-serif" fill="#ebf3fb" text-anchor="middle" font-size="20">
+    <rect x="180" y="57" width="363" height="311" rx="12" fill="#192e3d"/>
+    <rect x="639" y="57" width="363" height="311" rx="12" fill="#19322f"/>
+    <text x="361" y="36" fill="#9edfff" font-weight="bold">Six inputs</text>
+    <text x="820" y="36" fill="#a6e8b1" font-weight="bold">Five adjacent means</text>
+    <g fill="#c4d3e2" font-size="16">
+      <text x="212" y="85">0</text><text x="272" y="85">1</text><text x="332" y="85">2</text>
+      <text x="392" y="85">3</text><text x="452" y="85">4</text><text x="512" y="85">5</text>
+      <text x="731" y="85">1</text><text x="791" y="85">2</text><text x="851" y="85">3</text>
+      <text x="911" y="85">4</text><text x="971" y="85">5</text>
+    </g>
+    <g text-anchor="start">
+      <text x="27" y="85" font-size="16" fill="#c4d3e2">Sample index</text>
+      <text x="27" y="143">Constant</text><text x="27" y="229">Ramp</text><text x="27" y="315">Alternating</text>
+    </g>
+    <path d="M195 178 H528 M195 264 H528 M654 178 H987 M654 264 H987" stroke="#435867"/>
+    <g stroke="#ffb74d" stroke-width="2" fill="none">
+      <rect x="244" y="193" width="116" height="58" rx="8"/>
+      <rect x="244" y="279" width="116" height="58" rx="8"/>
+      <rect x="763" y="193" width="56" height="58" rx="8"/>
+      <rect x="763" y="279" width="56" height="58" rx="8"/>
+    </g>
+    <g font-size="23">
+      <text y="144" x="212 272 332 392 452 512">444444</text>
+      <text y="230" x="212 272 332 392 452 512">234567</text>
+      <text x="212" y="316">+1</text><text x="272" y="316">−1</text><text x="332" y="316">+1</text>
+      <text x="392" y="316">−1</text><text x="452" y="316">+1</text><text x="512" y="316">−1</text>
+      <text y="144" x="731 791 851 911 971">44444</text>
+      <text x="731" y="230">2.5</text><text x="791" y="230">3.5</text><text x="851" y="230">4.5</text>
+      <text x="911" y="230">5.5</text><text x="971" y="230">6.5</text>
+      <text y="316" x="731 791 851 911 971">00000</text>
+    </g>
+    <path d="M563 136 H617 M607 126 L617 136 L607 146 M563 222 H617 M607 212 L617 222 L607 232 M563 308 H617 M607 298 L617 308 L607 318" stroke="#b6c9dc" stroke-width="3" fill="none"/>
+  </g>
+</svg>

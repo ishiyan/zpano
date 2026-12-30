@@ -1,0 +1,15 @@
+{
+    "description": "Super Smoother: a single change of level at sample 128",
+    "data": { "file": "./step-up.csv", "type": "scalar", "key": "step", "mnemonic": "100 to 110", "delimiter": ";", "hasHeader": false },
+    "layout": {
+        "nav": true, "linearView": "line", "volumeInPricePane": false, "interpolation": "linear",
+        "pricePaneHeight": 410, "margin": { "right": 36 }, "timeTicksFormat": "%b %d",
+        "selection": { "from": "2025-06-13", "to": "2025-09-03" },
+        "pricePane": { "annotations": [ { "type": "vline", "time": "2025-07-01", "color": "#adc1d4", "dash": "3,4", "width": 1.5 } ] }
+    },
+    "indicators": [
+        { "identifier": "superSmoother", "params": { "shortestCyclePeriod": 5 }, "outputs": { "0": { "color": "#ffb74d", "width": 1.8, "dash": "5,2" } } },
+        { "identifier": "superSmoother", "params": { "shortestCyclePeriod": 10 }, "outputs": { "0": { "color": "#81c784", "width": 2.2 } } },
+        { "identifier": "superSmoother", "params": { "shortestCyclePeriod": 20 }, "outputs": { "0": { "color": "#ce93d8", "width": 2, "dash": "10,3" } } }
+    ]
+}

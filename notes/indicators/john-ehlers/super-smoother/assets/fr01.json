@@ -1,0 +1,22 @@
+{
+    "description": "Super Smoother: attenuation and phase by critical period",
+    "signalLength": 1024,
+    "indicators": [
+        { "key": "ss-5", "identifier": "superSmoother", "params": { "shortestCyclePeriod": 5 } },
+        { "key": "ss-10", "identifier": "superSmoother", "params": { "shortestCyclePeriod": 10 } },
+        { "key": "ss-20", "identifier": "superSmoother", "params": { "shortestCyclePeriod": 20 } }
+    ],
+    "layout": {
+        "xMode": "period", "xScale": "log", "minPeriod": 2, "maxPeriod": 256,
+        "interpolation": "linear", "legend": "shared",
+        "lines": [
+            { "series": "ss-5", "color": "#ffb74d", "width": 2, "dash": "5,2" },
+            { "series": "ss-10", "color": "#81c784", "width": 2.2 },
+            { "series": "ss-20", "color": "#ce93d8", "width": 2, "dash": "10,3" }
+        ],
+        "charts": [
+            { "title": "Amplitude relative to the first bin", "yMode": "amplitudeDb", "minDb": -95, "maxDb": 5 },
+            { "title": "Wrapped phase", "yMode": "phaseDeg", "minDeg": -180, "maxDeg": 180 }
+        ]
+    }
+}

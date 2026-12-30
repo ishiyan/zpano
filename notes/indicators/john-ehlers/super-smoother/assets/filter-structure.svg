@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-labelledby="title desc">
+  <title id="title">Super Smoother: three contributions to each output</title>
+  <desc id="desc">The mean of the current and previous inputs is multiplied by c1. A sum adds the previous internal output times c2 and the output two samples ago times c3. The sum always feeds memory, but only becomes visible from the third accepted observation.</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#b6c9dc"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="420" fill="#101923"/>
+  <g font-family="sans-serif" fill="#eff6ff" font-size="20" text-anchor="middle">
+    <g fill="#1a3041" stroke="#77c9ef" stroke-width="1.6">
+      <rect x="175" y="48" width="162" height="90" rx="10"/>
+      <rect x="396" y="62" width="99" height="62" rx="10"/>
+    </g>
+    <g fill="#29263c" stroke="#ce93d8" stroke-width="1.6">
+      <rect x="175" y="200" width="162" height="58" rx="10"/>
+      <rect x="175" y="304" width="162" height="58" rx="10"/>
+      <rect x="396" y="200" width="99" height="58" rx="10"/>
+      <rect x="396" y="304" width="99" height="58" rx="10"/>
+    </g>
+    <g fill="none" stroke="#b6c9dc" stroke-width="2.4" marker-end="url(#tip)">
+      <path d="M111 72 H172"/><path d="M111 114 H172"/>
+      <path d="M337 93 H393"/><path d="M495 93 H576"/>
+      <path d="M337 229 H393"/><path d="M337 333 H393"/>
+      <path d="M495 229 H594 V120"/><path d="M495 333 H629 V120"/>
+      <path d="M646 93 H780"/>
+      <path d="M711 93 V392 H135 V229 H172"/>
+      <path d="M256 258 V301"/>
+    </g>
+    <circle cx="611" cy="93" r="34" fill="#1e3c36" stroke="#81c784" stroke-width="2"/>
+    <circle cx="711" cy="93" r="5" fill="#81c784"/>
+    <rect x="783" y="48" width="229" height="90" rx="10" fill="#1e3c36" stroke="#81c784" stroke-width="1.6"/>
+    <text x="62" y="79">xₜ</text><text x="62" y="121">xₜ₋₁</text>
+    <text x="256" y="84">Input mean</text><text x="256" y="115" fill="#9edfff">(xₜ + xₜ₋₁) / 2</text>
+    <text x="445" y="101">× c₁</text><text x="611" y="104" font-size="31">Σ</text>
+    <text x="711" y="69" fill="#a6e8b1">yₜ</text>
+    <text x="898" y="84">Report yₜ</text><text x="898" y="113" font-size="18" fill="#bdf0c5">from sample 3</text>
+    <text x="256" y="236">Delay 1</text><text x="256" y="340">Delay 1</text>
+    <text x="364" y="211" fill="#e6c4ef">yₜ₋₁</text><text x="364" y="315" fill="#e6c4ef">yₜ₋₂</text>
+    <text x="445" y="236">× c₂</text><text x="445" y="340">× c₃</text>
+    <g text-anchor="start" font-size="18">
+      <text x="743" y="231" fill="#a6e8b1" font-weight="bold">Internal history</text>
+      <text x="743" y="262">Store every result,</text>
+      <text x="743" y="288">including the first two.</text>
+      <text x="743" y="332" fill="#e6c4ef">Each delay holds back</text>
+      <text x="743" y="358" fill="#e6c4ef">one accepted sample.</text>
+    </g>
+  </g>
+</svg>

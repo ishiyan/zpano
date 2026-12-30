@@ -1,0 +1,22 @@
+{
+    "description": "SS(10), five-sample mean and exponential average matched to SS(10) at half power",
+    "signalLength": 1024,
+    "indicators": [
+        { "key": "ss-10", "identifier": "superSmoother", "params": { "shortestCyclePeriod": 10 } },
+        { "key": "sma-5", "identifier": "simpleMovingAverage", "params": { "length": 5 } },
+        { "key": "ema", "identifier": "exponentialMovingAverage", "params": { "smoothingFactor": 0.45065543409703324 } }
+    ],
+    "layout": {
+        "xMode": "period", "xScale": "log", "minPeriod": 2, "maxPeriod": 256,
+        "interpolation": "linear", "legend": "shared",
+        "lines": [
+            { "series": "ss-10", "color": "#81c784", "width": 2.2 },
+            { "series": "sma-5", "color": "#64b5f6", "width": 2, "dash": "5,2" },
+            { "series": "ema", "color": "#ff8a80", "width": 2, "dash": "10,3", "mnemonic": "EMA (α = 0.450655)" }
+        ],
+        "charts": [
+            { "title": "Amplitude relative to the first bin", "yMode": "amplitudeDb", "minDb": -95, "maxDb": 5 },
+            { "title": "Wrapped phase (undefined at nulls)", "yMode": "phaseDeg", "minDeg": -180, "maxDeg": 180 }
+        ]
+    }
+}

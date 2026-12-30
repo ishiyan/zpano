@@ -1,0 +1,13 @@
+{
+    "description": "Super Smoother: three critical periods on ANT one-minute prices",
+    "include": "../../../shared/data/ant-settings.json",
+    "layout": {
+        "linearView": "line", "interpolation": "linear", "timeTicksFormat": "%H:%M",
+        "pricePaneHeight": 430, "volumeInPricePane": false
+    },
+    "indicators": [
+        { "identifier": "superSmoother", "params": { "shortestCyclePeriod": 5 }, "outputs": { "0": { "color": "#ffb74d", "width": 1.8, "dash": "5,2" } } },
+        { "identifier": "superSmoother", "params": { "shortestCyclePeriod": 10 }, "outputs": { "0": { "color": "#81c784", "width": 2.2 } } },
+        { "identifier": "superSmoother", "params": { "shortestCyclePeriod": 20 }, "outputs": { "0": { "color": "#ce93d8", "width": 2, "dash": "10,3" } } }
+    ]
+}
