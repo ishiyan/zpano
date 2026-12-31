@@ -1,0 +1,46 @@
+{
+    "description": "SPY: varying the range period, with center period 20",
+    "data": {"file": "./spy-daily.csv", "type": "ohlcv", "key": "input", "mnemonic": "SPY daily", "delimiter": ";", "hasHeader": false, "dataTimeZone": "UTC", "last": 93, "warmup": true},
+    "layout": {
+        "nav": false,
+        "linearView": "candlesticks",
+        "volumeInPricePane": false,
+        "interpolation": "linear",
+        "pricePaneHeight": 340,
+        "indicatorPaneHeight": 178,
+        "margin": {"right": 45},
+        "timeTicksFormat": "%b %d"
+    },
+    "indicators": [
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 5, "numStrs": 1},
+            "outputs": {
+                "0": {"enabled": false},
+                "1": {"mnemonic": "STR 5", "color": "#ffb74d", "width": 1.8, "dash": "4,2", "group": "str"},
+                "2": {"enabled": false},
+                "3": {"enabled": false},
+                "4": {"enabled": false}
+            }
+        },
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 20, "numStrs": 1},
+            "outputs": {
+                "0": {"mnemonic": "Center 20", "color": "#81c784", "width": 2.1},
+                "1": {"mnemonic": "STR 20", "color": "#81c784", "width": 2.1, "group": "str"},
+                "2": {"enabled": false},
+                "3": {"enabled": false},
+                "4": {"enabled": false}
+            }
+        },
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 60, "numStrs": 1},
+            "outputs": {
+                "0": {"enabled": false},
+                "1": {"mnemonic": "STR 60", "color": "#ce93d8", "width": 1.8, "dash": "11,3", "group": "str"},
+                "2": {"enabled": false},
+                "3": {"enabled": false},
+                "4": {"enabled": false}
+            }
+        }
+    ]
+}

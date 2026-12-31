@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="368" viewBox="0 0 1120 368">
+  <title>Two independent filters and one signed displacement</title>
+  <desc>The center filter processes closes with period P. A separate filter processes true ranges with period R. Multiplying the latter output by m gives the displacement to add to and subtract from the center.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9c6d8"/></marker>
+  </defs>
+  <rect width="1120" height="368" fill="#191d24"/>
+  <g font-family="sans-serif" text-anchor="middle" font-size="19" fill="#f1f5fa">
+    <g fill="#232b36" stroke-width="2">
+      <rect x="26" y="49" width="222" height="94" rx="10" stroke="#7591ae"/>
+      <rect x="26" y="207" width="222" height="94" rx="10" stroke="#7591ae"/>
+      <rect x="312" y="49" width="244" height="94" rx="10" stroke="#81c784"/>
+      <rect x="312" y="207" width="244" height="94" rx="10" stroke="#ffb74d"/>
+      <rect x="624" y="216" width="124" height="76" rx="10" stroke="#ffb74d"/>
+      <rect x="839" y="49" width="253" height="252" rx="12" stroke="#8297b4"/>
+    </g>
+    <g fill="none" stroke="#b9c6d8" stroke-width="2.5" marker-end="url(#tip)">
+      <path d="M248 96H308"/><path d="M248 254H308"/><path d="M556 96H835"/>
+      <path d="M556 254H620"/><path d="M748 254H835"/>
+    </g>
+    <text x="137" y="91">Current close</text><text x="137" y="119" fill="#c4d9f5">C</text>
+    <text x="137" y="243">High, low and</text><text x="137" y="271">previous close</text>
+    <text x="434" y="89" fill="#a4dda7">Ultimate Smoother P</text><text x="434" y="118">Close history</text>
+    <text x="434" y="247" fill="#ffca7c">Ultimate Smoother R</text><text x="434" y="276">Range history</text>
+    <text x="280" y="239" fill="#ffca7c">TR</text><text x="589" y="239" fill="#ffca7c">S</text>
+    <text x="696" y="81" fill="#a4dda7">Center M</text><text x="686" y="262" font-size="24">× m</text>
+    <text x="794" y="239" fill="#ffca7c">mS</text>
+    <text x="965" y="100">Upper</text><text x="965" y="139" font-size="26"><tspan fill="#a4dda7">M</tspan> + <tspan fill="#ffca7c">mS</tspan></text>
+    <path d="M863 175H1068" stroke="#5c6879"/>
+    <text x="965" y="218">Lower</text><text x="965" y="257" font-size="26"><tspan fill="#a4dda7">M</tspan> − <tspan fill="#ffca7c">mS</tspan></text>
+    <text x="560" y="344" fill="#c3cfdf" font-size="17">Each filter advances once per valid bar. The current close becomes the next bar’s reference.</text>
+  </g>
+</svg>

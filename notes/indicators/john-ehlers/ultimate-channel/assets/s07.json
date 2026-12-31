@@ -1,0 +1,27 @@
+{
+    "description": "Range contraction: signed boundaries and sorted band",
+    "data": {"file": "./contraction.csv", "type": "ohlcv", "key": "input", "mnemonic": "Synthetic bars", "delimiter": ";", "hasHeader": false, "dataTimeZone": "UTC"},
+    "layout": {
+        "nav": true,
+        "linearView": "bars",
+        "volumeInPricePane": false,
+        "interpolation": "linear",
+        "pricePaneHeight": 340,
+        "indicatorPaneHeight": 178,
+        "margin": {"right": 45},
+        "timeTicksFormat": "%b %d",
+        "selection": {"from": "2025-02-10", "to": "2025-04-11"}
+    },
+    "indicators": [
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 20, "numStrs": 1},
+            "outputs": {
+                "0": {"mnemonic": "Center 20", "color": "#81c784", "width": 2.1},
+                "1": {"mnemonic": "STR 20", "color": "#81c784", "width": 2.1, "group": "str"},
+                "2": {"mnemonic": "Upper", "color": "#ffb74d", "width": 2.1, "dash": "6,2"},
+                "3": {"mnemonic": "Lower", "color": "#90caf9", "width": 2.1, "dash": "10,3"},
+                "4": {"mnemonic": "Sorted band", "color": "rgba(206,147,216,0.25)"}
+            }
+        }
+    ]
+}

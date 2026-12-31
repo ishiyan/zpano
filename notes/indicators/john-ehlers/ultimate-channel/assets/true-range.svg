@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="396" viewBox="0 0 1120 396">
+  <title>True range includes the previous close</title>
+  <desc>At a previous close of 100, a bar from 98 to 102 has true range 4. A bar from 110 to 112 and a bar from 88 to 90 each have true range 12, although both have a high minus low of 2.</desc>
+  <rect width="1120" height="396" fill="#191d24"/>
+  <g font-family="sans-serif" fill="#f1f5fa" font-size="18">
+    <g text-anchor="middle" font-weight="bold" font-size="22">
+      <text x="202" y="38">Inside the bar</text><text x="560" y="38">Gap up</text><text x="918" y="38">Gap down</text>
+    </g>
+    <path d="M381 20V377M739 20V377" stroke="#414956"/>
+    <path d="M28 206H1092" stroke="#aebacc" stroke-width="2" stroke-dasharray="6 6"/>
+    <g fill="#cad4e3" font-size="16">
+      <text x="32" y="230">Prior close</text><text x="32" y="250">100</text>
+      <text x="399" y="193">Prior close 100</text><text x="757" y="193">Prior close 100</text>
+    </g>
+    <path d="M550 106V206M908 206V306" stroke="#ffb74d" stroke-width="5" stroke-dasharray="7 4"/>
+    <path d="M192 186V226M550 86V106M908 306V326" stroke="#8ac9ff" stroke-width="12"/>
+    <path d="M173 186H211M173 226H211M531 86H569M531 106H569M889 306H927M889 326H927" stroke="#8ac9ff" stroke-width="3"/>
+    <g text-anchor="end" fill="#bfe0ff">
+      <text x="164" y="188">102</text><text x="164" y="236">98</text>
+      <text x="522" y="88">112</text><text x="522" y="116">110</text>
+      <text x="880" y="308">90</text><text x="880" y="336">88</text>
+    </g>
+    <path d="M231 186H246V226H231M589 86H604V206H589M947 206H962V326H947" fill="none" stroke="#81c784" stroke-width="3"/>
+    <g fill="#a4dda7" font-weight="bold">
+      <text x="258" y="198">TR = 4</text><text x="616" y="153">TR = 12</text><text x="974" y="273">TR = 12</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="202" y="369">4 within the bar</text>
+      <text x="560" y="369">2 within the bar <tspan fill="#ffbf60">+ 10 gap</tspan></text>
+      <text x="918" y="369">2 within the bar <tspan fill="#ffbf60">+ 10 gap</tspan></text>
+    </g>
+  </g>
+</svg>

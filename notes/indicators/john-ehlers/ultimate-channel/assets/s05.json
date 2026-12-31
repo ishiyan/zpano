@@ -1,0 +1,47 @@
+{
+    "description": "SPY: one center and three displacement multipliers",
+    "data": {"file": "./spy-daily.csv", "type": "ohlcv", "key": "input", "mnemonic": "SPY daily", "delimiter": ";", "hasHeader": false, "dataTimeZone": "UTC", "last": 93, "warmup": true},
+    "layout": {
+        "nav": true,
+        "selection": {"from": "2023-11-08", "to": "2023-12-01"},
+        "linearView": "candlesticks",
+        "volumeInPricePane": false,
+        "interpolation": "linear",
+        "pricePaneHeight": 340,
+        "indicatorPaneHeight": 178,
+        "margin": {"right": 45},
+        "timeTicksFormat": "%b %d"
+    },
+    "indicators": [
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 20, "numStrs": 0.5},
+            "outputs": {
+                "0": {"enabled": false},
+                "1": {"enabled": false},
+                "2": {"mnemonic": "Upper 0.5 STR", "color": "#ffb74d", "width": 1.8, "dash": "4,2"},
+                "3": {"mnemonic": "Lower 0.5 STR", "color": "#ffb74d", "width": 1.8, "dash": "4,2"},
+                "4": {"enabled": false}
+            }
+        },
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 20, "numStrs": 1},
+            "outputs": {
+                "0": {"mnemonic": "Center 20", "color": "#e0e7ef", "width": 1.7, "dash": "2,3"},
+                "1": {"mnemonic": "STR 20", "color": "#81c784", "width": 2.1, "group": "str"},
+                "2": {"mnemonic": "Upper 1 STR", "color": "#81c784", "width": 2.1},
+                "3": {"mnemonic": "Lower 1 STR", "color": "#81c784", "width": 2.1},
+                "4": {"enabled": false}
+            }
+        },
+        {
+            "identifier": "ultimateChannel", "params": {"length": 20, "strLength": 20, "numStrs": 2},
+            "outputs": {
+                "0": {"enabled": false},
+                "1": {"enabled": false},
+                "2": {"mnemonic": "Upper 2 STR", "color": "#ce93d8", "width": 1.8, "dash": "11,3"},
+                "3": {"mnemonic": "Lower 2 STR", "color": "#ce93d8", "width": 1.8, "dash": "11,3"},
+                "4": {"enabled": false}
+            }
+        }
+    ]
+}
