@@ -1,0 +1,5 @@
+{
+    "include":"s05.json",
+    "description":"Period 100 · amplitude 2 · final 200 samples · ULOSC in RMS units",
+    "data":{"file":"tone-100-a2.csv","mnemonic":"Period 100, A = 2"}
+}

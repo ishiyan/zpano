@@ -1,0 +1,6 @@
+{
+    "include":"edges.json",
+    "description":"Equal amplitudes at periods 8, 25 and 100 · final 200 samples · ULOSC in RMS units",
+    "data":{"file":"tone-8-25-100-a2.csv","type":"scalar","key":"input","mnemonic":"Three tones","delimiter":";","hasHeader":false,"last":200,"warmup":true},
+    "layout":{"nav":false,"interpolation":"linear","timeTicksFormat":"%H:%M","pricePaneHeight":180,"indicatorPaneHeight":245,"margin":{"right":45}}
+}

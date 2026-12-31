@@ -1,0 +1,6 @@
+{
+    "include":"edges.json",
+    "description":"Step at 02:08 (index 128) · varying edge · ULOSC in RMS units",
+    "data":{"file":"step-up.csv","type":"scalar","key":"input","mnemonic":"Step 100 to 110","delimiter":";","hasHeader":false},
+    "layout":{"nav":false,"interpolation":"linear","timeTicksFormat":"%H:%M","pricePaneHeight":155,"indicatorPaneHeight":270,"margin":{"right":45}}
+}

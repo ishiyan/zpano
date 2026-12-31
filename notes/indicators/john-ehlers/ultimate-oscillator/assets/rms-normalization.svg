@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310">
+  <title>The current signal contributes to its own divisor</title>
+  <desc>Two schematic 100-sample signal histories end at plus two. With 99 preceding zeros the reading is ten; with 99 preceding magnitudes of two the reading is one.</desc>
+  <defs>
+    <pattern id="cells" width="5" height="36" patternUnits="userSpaceOnUse"><rect width="4" height="36" fill="#74c3ff"/></pattern>
+    <pattern id="empty" width="5" height="36" patternUnits="userSpaceOnUse"><rect width="4" height="36" fill="#435263"/></pattern>
+  </defs>
+  <rect width="1000" height="310" fill="#101923"/>
+  <g font-family="Arial,sans-serif" fill="#dce8f4" font-size="19">
+    <text x="30" y="37" font-size="24">Same signal today, different histories</text>
+    <text x="30" y="78">99 earlier squares</text><text x="530" y="78" text-anchor="end" fill="#ffb74d">Today: 2²</text>
+    <text x="584" y="78">Sum</text><text x="735" y="78">RMS</text><text x="880" y="78">ULOSC</text>
+    <rect x="30" y="97" width="495" height="36" fill="url(#empty)"/><rect x="525" y="97" width="5" height="36" fill="#ffb74d"/>
+    <rect x="30" y="181" width="495" height="36" fill="url(#cells)"/><rect x="525" y="181" width="5" height="36" fill="#ffb74d"/>
+    <text x="30" y="157" font-size="17">All previous signals zero</text><text x="30" y="241" font-size="17">All previous signals of magnitude 2</text>
+    <text x="584" y="122">0 + 4</text><text x="584" y="206">396 + 4</text>
+    <text x="735" y="122">0.2</text><text x="735" y="206">2</text>
+    <g fill="#81e6c0" font-size="24"><text x="880" y="123">+10</text><text x="880" y="207">+1</text></g>
+    <text x="30" y="285" font-size="17" fill="#b1c4d5">Schematic signal windows, not price inputs. Each cell is one sample. The current square enters before division.</text>
+  </g>
+</svg>

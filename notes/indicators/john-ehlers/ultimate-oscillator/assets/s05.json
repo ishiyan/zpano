@@ -1,0 +1,6 @@
+{
+    "description":"Period 8 · amplitude 2 · final 200 samples · ULOSC in RMS units",
+    "data":{"file":"tone-8-a2.csv","type":"scalar","key":"input","mnemonic":"Period 8, A = 2","delimiter":";","hasHeader":false,"last":200,"warmup":true},
+    "layout":{"nav":false,"interpolation":"linear","timeTicksFormat":"%H:%M","pricePaneHeight":160,"indicatorPaneHeight":185,"margin":{"right":45}},
+    "indicators":[{"identifier":"ultimateOscillatorEhlers","params":{"bandEdge":20,"bandwidth":2},"outputs":{"0":{"group":"ulosc","mnemonic":"20 / 2","color":"#81e6c0","width":2.2,"horizontals":[{"value":0,"color":"#9ba8b7"}]}}}]
+}

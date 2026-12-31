@@ -1,0 +1,7 @@
+{
+    "indicators": [
+        {"identifier":"ultimateOscillatorEhlers", "params":{"bandEdge":20,"bandwidth":1.4}, "outputs":{"0":{"group":"ulosc","mnemonic":"20 / 1.4","color":"#ff96a8","width":1.9,"dash":"5,2"}}},
+        {"identifier":"ultimateOscillatorEhlers", "params":{"bandEdge":20,"bandwidth":2}, "outputs":{"0":{"group":"ulosc","mnemonic":"20 / 2","color":"#81e6c0","width":2.2,"horizontals":[{"value":0,"color":"#9ba8b7"}]}}},
+        {"identifier":"ultimateOscillatorEhlers", "params":{"bandEdge":20,"bandwidth":4}, "outputs":{"0":{"group":"ulosc","mnemonic":"20 / 4","color":"#74c3ff","width":1.9,"dash":"10,3"}}}
+    ]
+}

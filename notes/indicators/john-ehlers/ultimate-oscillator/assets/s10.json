@@ -1,0 +1,6 @@
+{
+    "include":"s05.json",
+    "description":"Period 25 · amplitude triples at 16:40 (index 1000) · ULOSC in RMS units",
+    "data":{"file":"amplitude-step.csv","mnemonic":"Amplitude 2 to 6","last":2000},
+    "layout":{"nav":true,"selection":{"from":"2025-01-01 15:00","to":"2025-01-01 20:00"}}
+}
