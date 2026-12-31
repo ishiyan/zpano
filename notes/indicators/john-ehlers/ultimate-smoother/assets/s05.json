@@ -1,0 +1,15 @@
+{
+    "description": "Ultimate Smoother: a slope of +0.25, one flat interval, then −0.25 per sample",
+    "include": "s02.json",
+    "data": {
+        "file": "./ramp-reversal.csv",
+        "key": "ramp",
+        "mnemonic": "Ramp reversal"
+    },
+    "layout": {
+        "selection": {
+            "from": "2025-06-09",
+            "to": "2025-07-31"
+        }
+    }
+}

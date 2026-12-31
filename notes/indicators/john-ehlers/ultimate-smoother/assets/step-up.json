@@ -1,0 +1,15 @@
+{
+    "entityKind": "scalar",
+    "generatorKind": "step",
+    "sampleCount": 384,
+    "waveform": {
+        "noiseAmplitudeFraction": 0,
+        "repetitionsCount": 0
+    },
+    "step": {
+        "value1": 100,
+        "length1": 128,
+        "value2": 110,
+        "length2": 256
+    }
+}

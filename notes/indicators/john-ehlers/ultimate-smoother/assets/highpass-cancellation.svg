@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="410" viewBox="0 0 1060 410" role="img" aria-labelledby="title desc">
+  <title id="title">Ultimate Smoother: two paths, one subtraction</title>
+  <desc id="desc">The present input goes directly to a positive terminal. Its second difference drives a two-pole high-pass filter whose output is subtracted. For a steady ramp the correction vanishes; for an alternating input it cancels the signal in steady state.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path fill="#c0cee0" d="M0 0 8 4 0 8Z"/></marker>
+  </defs>
+  <rect width="1060" height="410" rx="14" fill="#101824"/>
+  <g font-family="Arial, sans-serif" fill="#edf4ff">
+    <text x="38" y="46" font-size="25" font-weight="bold">Removing a component by subtraction</text>
+    <g fill="none" stroke="#c0cee0" stroke-width="2.6" marker-end="url(#arrow)">
+      <path d="M90 124H746"/>
+      <path d="M165 124V235H248"/>
+      <path d="M599 235H782V160"/>
+      <path d="M816 124H904"/>
+    </g>
+    <circle cx="165" cy="124" r="5" fill="#c0cee0"/>
+    <circle cx="782" cy="124" r="32" fill="#192838" stroke="#c0cee0" stroke-width="2"/>
+    <rect x="251" y="188" width="348" height="94" rx="12" fill="#29271f" stroke="#ffb74d" stroke-width="2"/>
+    <g text-anchor="middle" font-size="21">
+      <text x="60" y="131" font-style="italic">xₜ</text>
+      <text x="427" y="106">Unchanged input</text>
+      <text x="425" y="224" fill="#ffcf88" font-weight="bold">Two-pole high-pass filter</text>
+      <text x="425" y="258" font-size="19">Driven by the second difference</text>
+      <text x="685" y="221" fill="#ffcf88">hₜ</text>
+      <text x="782" y="133" font-size="28">Σ</text>
+      <text x="732" y="107" font-size="26">+</text>
+      <text x="805" y="185" font-size="28" fill="#ffcf88">−</text>
+      <text x="972" y="131" fill="#95dfaf" font-size="23">yₜ = xₜ − hₜ</text>
+    </g>
+    <path stroke="#3c4f64" d="M38 311H1022"/>
+    <g font-size="19">
+      <text x="40" y="346" fill="#95dfaf" font-weight="bold">Constant slope</text>
+      <text x="40" y="378">With aligned history, hₜ = 0 and yₜ = xₜ.</text>
+      <text x="538" y="346" fill="#95dfaf" font-weight="bold">Alternating +1 and −1</text>
+      <text x="538" y="378">After transients, hₜ follows xₜ and yₜ tends to 0.</text>
+    </g>
+  </g>
+</svg>

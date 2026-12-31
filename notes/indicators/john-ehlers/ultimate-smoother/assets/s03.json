@@ -1,0 +1,44 @@
+{
+    "description": "Three smoothers on ANT: ULSM(20), Super Smoother(20) and EMA with alpha 0.15",
+    "include": "s01.json",
+    "indicators": [
+        {
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 20
+            },
+            "outputs": {
+                "0": {
+                    "color": "#81c784",
+                    "width": 2.2
+                }
+            }
+        },
+        {
+            "identifier": "superSmoother",
+            "params": {
+                "shortestCyclePeriod": 20
+            },
+            "outputs": {
+                "0": {
+                    "color": "#64b5f6",
+                    "width": 2,
+                    "dash": "5,2"
+                }
+            }
+        },
+        {
+            "identifier": "exponentialMovingAverage",
+            "params": {
+                "smoothingFactor": 0.15
+            },
+            "outputs": {
+                "0": {
+                    "color": "#ff8a80",
+                    "width": 2,
+                    "dash": "10,3"
+                }
+            }
+        }
+    ]
+}

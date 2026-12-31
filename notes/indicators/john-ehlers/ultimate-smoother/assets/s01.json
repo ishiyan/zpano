@@ -1,0 +1,51 @@
+{
+    "description": "Ultimate Smoother: three critical periods on ANT one-minute trade prices",
+    "include": "../../../shared/data/ant-settings.json",
+    "layout": {
+        "linearView": "line",
+        "interpolation": "linear",
+        "timeTicksFormat": "%H:%M",
+        "pricePaneHeight": 430,
+        "volumeInPricePane": false
+    },
+    "indicators": [
+        {
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 10
+            },
+            "outputs": {
+                "0": {
+                    "color": "#ffb74d",
+                    "width": 2,
+                    "dash": "5,2"
+                }
+            }
+        },
+        {
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 20
+            },
+            "outputs": {
+                "0": {
+                    "color": "#81c784",
+                    "width": 2.2
+                }
+            }
+        },
+        {
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 40
+            },
+            "outputs": {
+                "0": {
+                    "color": "#ce93d8",
+                    "width": 2,
+                    "dash": "10,3"
+                }
+            }
+        }
+    ]
+}

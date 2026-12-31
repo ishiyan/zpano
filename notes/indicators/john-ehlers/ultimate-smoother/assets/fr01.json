@@ -1,0 +1,68 @@
+{
+    "description": "Ultimate Smoother: gain and phase at three critical periods",
+    "signalLength": 1024,
+    "indicators": [
+        {
+            "key": "us10",
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 10
+            }
+        },
+        {
+            "key": "us20",
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 20
+            }
+        },
+        {
+            "key": "us40",
+            "identifier": "ultimateSmoother",
+            "params": {
+                "period": 40
+            }
+        }
+    ],
+    "layout": {
+        "xMode": "period",
+        "xScale": "log",
+        "minPeriod": 2,
+        "maxPeriod": 256,
+        "interpolation": "linear",
+        "legend": "shared",
+        "lines": [
+            {
+                "series": "us10",
+                "color": "#ffb74d",
+                "width": 2,
+                "dash": "5,2"
+            },
+            {
+                "series": "us20",
+                "color": "#81c784",
+                "width": 2.2
+            },
+            {
+                "series": "us40",
+                "color": "#ce93d8",
+                "width": 2,
+                "dash": "10,3"
+            }
+        ],
+        "charts": [
+            {
+                "title": "Amplitude relative to bin 1 (dB)",
+                "yMode": "amplitudeDb",
+                "minDb": -75,
+                "maxDb": 5
+            },
+            {
+                "title": "Wrapped phase (degrees)",
+                "yMode": "phaseDeg",
+                "minDeg": -100,
+                "maxDeg": 10
+            }
+        ]
+    }
+}

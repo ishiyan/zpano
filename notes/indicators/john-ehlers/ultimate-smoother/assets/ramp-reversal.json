@@ -1,0 +1,16 @@
+{
+    "entityKind": "scalar",
+    "generatorKind": "sawtooth",
+    "sampleCount": 256,
+    "waveform": {
+        "waveformSamples": 128,
+        "noiseAmplitudeFraction": 0,
+        "repetitionsCount": 1
+    },
+    "sawtooth": {
+        "minimalValue": 100,
+        "amplitude": 31.75,
+        "sawtoothShape": "linear",
+        "isBiDirectional": true
+    }
+}
