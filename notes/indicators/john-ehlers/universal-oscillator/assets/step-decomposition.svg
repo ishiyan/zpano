@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="768" viewBox="0 0 1000 768" font-family="Arial, sans-serif">
+<title>Two pulses, then a damped reversal</title><desc>B = 20   /   Horizontal axes: observations from the change at the dotted line.</desc>
+<rect width="100%" height="100%" fill="#101c2b"/>
+<text x="34" y="42" font-size="27" text-anchor="start" fill="#eff5ff">Two pulses, then a damped reversal</text>
+<text x="34" y="75" font-size="19" text-anchor="start" fill="#b5c9dd">B = 20   /   Horizontal axes: observations from the change at the dotted line.</text>
+<polyline points="100.00,110.00 152.00,110.00" fill="none" stroke="#81e6c0" stroke-width="2.6" stroke-dasharray="none"/>
+<text x="165" y="116" font-size="18" text-anchor="start" fill="#eff5ff">Filtered change F</text>
+<polyline points="386.00,110.00 438.00,110.00" fill="none" stroke="#ffb74d" stroke-width="2.6" stroke-dasharray="8,4"/>
+<text x="451" y="116" font-size="18" text-anchor="start" fill="#eff5ff">Peak P</text>
+<polyline points="672.00,110.00 724.00,110.00" fill="none" stroke="#b3a5ff" stroke-width="2.6" stroke-dasharray="none"/>
+<text x="737" y="116" font-size="18" text-anchor="start" fill="#eff5ff">Ratio U</text>
+<text x="100" y="160" font-size="19" text-anchor="start" fill="#b5c9dd">Two-bar difference / 2  ·  points per bar</text>
+<text x="85" y="316.0" font-size="17" text-anchor="end" fill="#b5c9dd">0</text>
+<polyline points="100.00,310.00 945.00,310.00" fill="none" stroke="#637990" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="248.5" font-size="17" text-anchor="end" fill="#b5c9dd">2.5</text>
+<polyline points="100.00,242.50 945.00,242.50" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="181.0" font-size="17" text-anchor="end" fill="#b5c9dd">5</text>
+<polyline points="100.00,175.00 945.00,175.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="100.00,175.00 100.00,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.0" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">-5</text>
+<polyline points="193.89,175.00 193.89,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="193.88888888888889" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">0</text>
+<polyline points="287.78,175.00 287.78,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="287.77777777777777" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">5</text>
+<polyline points="381.67,175.00 381.67,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="381.6666666666667" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">10</text>
+<polyline points="475.56,175.00 475.56,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="475.55555555555554" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">15</text>
+<polyline points="569.44,175.00 569.44,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="569.4444444444445" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">20</text>
+<polyline points="663.33,175.00 663.33,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="663.3333333333334" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">25</text>
+<polyline points="757.22,175.00 757.22,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="757.2222222222222" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">30</text>
+<polyline points="851.11,175.00 851.11,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="851.1111111111111" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">35</text>
+<polyline points="945.00,175.00 945.00,310.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="945.0" y="334" font-size="17" text-anchor="middle" fill="#b5c9dd">40</text>
+<polyline points="193.89,175.00 193.89,310.00" fill="none" stroke="#eff5ff" stroke-width="1.5" stroke-dasharray="4,4"/>
+<polyline points="100.00,310.00 118.78,310.00 137.56,310.00 156.33,310.00 175.11,310.00 193.89,175.00 212.67,175.00 231.44,310.00 250.22,310.00 269.00,310.00 287.78,310.00 306.56,310.00 325.33,310.00 344.11,310.00 362.89,310.00 381.67,310.00 400.44,310.00 419.22,310.00 438.00,310.00 456.78,310.00 475.56,310.00 494.33,310.00 513.11,310.00 531.89,310.00 550.67,310.00 569.44,310.00 588.22,310.00 607.00,310.00 625.78,310.00 644.56,310.00 663.33,310.00 682.11,310.00 700.89,310.00 719.67,310.00 738.44,310.00 757.22,310.00 776.00,310.00 794.78,310.00 813.56,310.00 832.33,310.00 851.11,310.00 869.89,310.00 888.67,310.00 907.44,310.00 926.22,310.00 945.00,310.00" fill="none" stroke="#eff5ff" stroke-width="2.6" stroke-dasharray="none"/>
+<text x="100" y="370" font-size="19" text-anchor="start" fill="#b5c9dd">Filtered change and envelope  ·  points per bar</text>
+<text x="85" y="526.0" font-size="17" text-anchor="end" fill="#b5c9dd">-0.2</text>
+<polyline points="100.00,520.00 945.00,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="510.11764705882354" font-size="17" text-anchor="end" fill="#b5c9dd">0</text>
+<polyline points="100.00,504.12 945.00,504.12" fill="none" stroke="#637990" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="470.4117647058823" font-size="17" text-anchor="end" fill="#b5c9dd">0.5</text>
+<polyline points="100.00,464.41 945.00,464.41" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="430.70588235294116" font-size="17" text-anchor="end" fill="#b5c9dd">1</text>
+<polyline points="100.00,424.71 945.00,424.71" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="391.0" font-size="17" text-anchor="end" fill="#b5c9dd">1.5</text>
+<polyline points="100.00,385.00 945.00,385.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="100.00,385.00 100.00,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.0" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">-5</text>
+<polyline points="193.89,385.00 193.89,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="193.88888888888889" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">0</text>
+<polyline points="287.78,385.00 287.78,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="287.77777777777777" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">5</text>
+<polyline points="381.67,385.00 381.67,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="381.6666666666667" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">10</text>
+<polyline points="475.56,385.00 475.56,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="475.55555555555554" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">15</text>
+<polyline points="569.44,385.00 569.44,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="569.4444444444445" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">20</text>
+<polyline points="663.33,385.00 663.33,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="663.3333333333334" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">25</text>
+<polyline points="757.22,385.00 757.22,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="757.2222222222222" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">30</text>
+<polyline points="851.11,385.00 851.11,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="851.1111111111111" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">35</text>
+<polyline points="945.00,385.00 945.00,520.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="945.0" y="544" font-size="17" text-anchor="middle" fill="#b5c9dd">40</text>
+<polyline points="193.89,385.00 193.89,520.00" fill="none" stroke="#eff5ff" stroke-width="1.5" stroke-dasharray="4,4"/>
+<polyline points="100.00,504.12 118.78,504.12 137.56,504.12 156.33,504.12 175.11,504.12 193.89,488.43 212.67,448.22 231.44,411.17 250.22,394.75 269.00,392.87 287.78,400.45 306.56,413.51 325.33,429.04 344.11,444.94 362.89,459.81 381.67,472.85 400.44,483.68 419.22,492.24 438.00,498.67 456.78,503.23 475.56,506.22 494.33,507.97 513.11,508.79 531.89,508.94 550.67,508.66 569.44,508.12 588.22,507.46 607.00,506.77 625.78,506.12 644.56,505.54 663.33,505.06 682.11,504.68 700.89,504.39 719.67,504.18 738.44,504.04 757.22,503.96 776.00,503.92 794.78,503.91 813.56,503.92 832.33,503.94 851.11,503.97 869.89,504.00 888.67,504.03 907.44,504.05 926.22,504.07 945.00,504.09" fill="none" stroke="#81e6c0" stroke-width="2.6" stroke-dasharray="none"/>
+<polyline points="100.00,504.12 118.78,504.12 137.56,504.12 156.33,504.12 175.11,504.12 193.89,488.43 212.67,448.22 231.44,411.17 250.22,394.75 269.00,392.87 287.78,393.87 306.56,394.86 325.33,395.84 344.11,396.82 362.89,397.78 381.67,398.74 400.44,399.69 419.22,400.63 438.00,401.56 456.78,402.48 475.56,403.40 494.33,404.30 513.11,405.20 531.89,406.09 550.67,406.98 569.44,407.85 588.22,408.72 607.00,409.57 625.78,410.43 644.56,411.27 663.33,412.10 682.11,412.93 700.89,413.75 719.67,414.57 738.44,415.37 757.22,416.17 776.00,416.96 794.78,417.75 813.56,418.52 832.33,419.29 851.11,420.06 869.89,420.81 888.67,421.56 907.44,422.31 926.22,423.04 945.00,423.77" fill="none" stroke="#ffb74d" stroke-width="2.6" stroke-dasharray="8,4"/>
+<text x="100" y="580" font-size="19" text-anchor="start" fill="#b5c9dd">Normalized output  ·  dimensionless</text>
+<text x="85" y="736.0" font-size="17" text-anchor="end" fill="#b5c9dd">-0.1</text>
+<polyline points="100.00,730.00 945.00,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="662.3636363636364" font-size="17" text-anchor="end" fill="#b5c9dd">0.5</text>
+<polyline points="100.00,656.36 945.00,656.36" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="601.0" font-size="17" text-anchor="end" fill="#b5c9dd">1</text>
+<polyline points="100.00,595.00 945.00,595.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="100.00,595.00 100.00,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="100.0" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">-5</text>
+<polyline points="193.89,595.00 193.89,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="193.88888888888889" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">0</text>
+<polyline points="287.78,595.00 287.78,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="287.77777777777777" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">5</text>
+<polyline points="381.67,595.00 381.67,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="381.6666666666667" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">10</text>
+<polyline points="475.56,595.00 475.56,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="475.55555555555554" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">15</text>
+<polyline points="569.44,595.00 569.44,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="569.4444444444445" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">20</text>
+<polyline points="663.33,595.00 663.33,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="663.3333333333334" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">25</text>
+<polyline points="757.22,595.00 757.22,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="757.2222222222222" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">30</text>
+<polyline points="851.11,595.00 851.11,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="851.1111111111111" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">35</text>
+<polyline points="945.00,595.00 945.00,730.00" fill="none" stroke="#32465a" stroke-width="1" stroke-dasharray="none"/>
+<text x="945.0" y="754" font-size="17" text-anchor="middle" fill="#b5c9dd">40</text>
+<polyline points="193.89,595.00 193.89,730.00" fill="none" stroke="#eff5ff" stroke-width="1.5" stroke-dasharray="4,4"/>
+<polyline points="100.00,717.73 118.78,717.73 137.56,717.73 156.33,717.73 175.11,717.73 193.89,595.00 212.67,595.00 231.44,595.00 250.22,595.00 269.00,595.00 287.78,602.33 306.56,615.95 325.33,632.63 344.11,650.04 362.89,666.59 381.67,681.31 400.44,693.71 419.22,703.65 438.00,711.21 456.78,716.65 475.56,720.28 494.33,722.46 513.11,723.52 531.89,723.77 550.67,723.47 569.44,722.83 588.22,722.03 607.00,721.17 625.78,720.35 644.56,719.61 663.33,718.99 682.11,718.48 700.89,718.09 719.67,717.81 738.44,717.62 757.22,717.51 776.00,717.45 794.78,717.43 813.56,717.44 832.33,717.47 851.11,717.51 869.89,717.55 888.67,717.59 907.44,717.63 926.22,717.66 945.00,717.69" fill="none" stroke="#b3a5ff" stroke-width="2.6" stroke-dasharray="none"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+    "include": "s02.json",
+    "data": {
+        "file": "tone-64-a2.csv",
+        "mnemonic": "Period 64, A = 2",
+        "last": 256,
+        "warmup": true
+    },
+    "layout": {},
+    "description": "Period 64, A = 2 · Universal Oscillator · dimensionless"
+}

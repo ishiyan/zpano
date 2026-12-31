@@ -1,0 +1,9 @@
+{
+    "include": "s02.json",
+    "data": {
+        "file": "ramp.csv",
+        "mnemonic": "Ramp 100 to 116, slope 0.125"
+    },
+    "layout": {},
+    "description": "Ramp 100 to 116, slope 0.125 · Universal Oscillator · dimensionless"
+}

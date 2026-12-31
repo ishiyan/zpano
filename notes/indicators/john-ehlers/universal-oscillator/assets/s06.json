@@ -1,0 +1,11 @@
+{
+    "include": "s02.json",
+    "data": {
+        "file": "tone-20-a4.csv",
+        "mnemonic": "Period 20, A = 4",
+        "last": 100,
+        "warmup": true
+    },
+    "layout": {},
+    "description": "Period 20, A = 4 · Universal Oscillator · dimensionless"
+}

@@ -1,0 +1,11 @@
+{
+    "include": "s02.json",
+    "data": {
+        "file": "alternating.csv",
+        "mnemonic": "Alternating 98 and 102",
+        "last": 32,
+        "warmup": true
+    },
+    "layout": {},
+    "description": "Alternating 98 and 102 · Universal Oscillator · dimensionless"
+}

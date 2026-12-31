@@ -1,0 +1,11 @@
+{
+    "include": "s02.json",
+    "data": {
+        "file": "mixture.csv",
+        "mnemonic": "Periods 8 and 64, A = 2 each",
+        "last": 256,
+        "warmup": true
+    },
+    "layout": {},
+    "description": "Periods 8 and 64, A = 2 each · Universal Oscillator · dimensionless"
+}

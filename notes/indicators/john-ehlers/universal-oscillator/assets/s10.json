@@ -1,0 +1,59 @@
+{
+    "include": "s01.json",
+    "indicators": [
+        {
+            "identifier": "universalOscillator",
+            "key": "unosc-50",
+            "params": {
+                "bandEdge": 50
+            },
+            "outputs": {
+                "0": {
+                    "group": "unosc",
+                    "mnemonic": "B = 50",
+                    "color": "#b3a5ff",
+                    "width": 1.9,
+                    "dash": "10,3"
+                }
+            }
+        },
+        {
+            "identifier": "universalOscillator",
+            "key": "unosc-150",
+            "params": {
+                "bandEdge": 150
+            },
+            "outputs": {
+                "0": {
+                    "group": "unosc",
+                    "mnemonic": "B = 150",
+                    "color": "#68d8ff",
+                    "width": 1.9,
+                    "horizontals": [
+                        {
+                            "value": 0,
+                            "color": "#9ba8b7"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "identifier": "universalOscillator",
+            "key": "unosc-200",
+            "params": {
+                "bandEdge": 200
+            },
+            "outputs": {
+                "0": {
+                    "group": "unosc",
+                    "mnemonic": "B = 200",
+                    "color": "#ff9caa",
+                    "width": 1.9,
+                    "dash": "3,3"
+                }
+            }
+        }
+    ],
+    "description": "ANT one-minute closes · longer periods · Universal Oscillator · dimensionless"
+}

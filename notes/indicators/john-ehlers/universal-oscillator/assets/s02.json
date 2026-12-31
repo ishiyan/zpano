@@ -1,0 +1,76 @@
+{
+    "data": {
+        "file": "step-up.csv",
+        "mnemonic": "Step 100 to 110 at 02:08",
+        "type": "scalar",
+        "key": "input",
+        "delimiter": ";",
+        "hasHeader": false
+    },
+    "layout": {
+        "nav": false,
+        "interpolation": "linear",
+        "timeTicksFormat": "%H:%M",
+        "pricePaneHeight": 155,
+        "indicatorPaneHeight": 230,
+        "margin": {
+            "right": 48
+        }
+    },
+    "indicators": [
+        {
+            "identifier": "universalOscillator",
+            "key": "unosc-10",
+            "params": {
+                "bandEdge": 10
+            },
+            "outputs": {
+                "0": {
+                    "group": "unosc",
+                    "mnemonic": "B = 10",
+                    "color": "#ffb74d",
+                    "width": 1.9,
+                    "dash": "5,2"
+                }
+            }
+        },
+        {
+            "identifier": "universalOscillator",
+            "key": "unosc-20",
+            "params": {
+                "bandEdge": 20
+            },
+            "outputs": {
+                "0": {
+                    "group": "unosc",
+                    "mnemonic": "B = 20",
+                    "color": "#81e6c0",
+                    "width": 1.9,
+                    "horizontals": [
+                        {
+                            "value": 0,
+                            "color": "#9ba8b7"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "identifier": "universalOscillator",
+            "key": "unosc-50",
+            "params": {
+                "bandEdge": 50
+            },
+            "outputs": {
+                "0": {
+                    "group": "unosc",
+                    "mnemonic": "B = 50",
+                    "color": "#b3a5ff",
+                    "width": 1.9,
+                    "dash": "10,3"
+                }
+            }
+        }
+    ],
+    "description": "Step 100 to 110 at 02:08 · Universal Oscillator · dimensionless"
+}

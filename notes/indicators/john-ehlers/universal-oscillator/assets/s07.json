@@ -1,0 +1,14 @@
+{
+    "include": "s02.json",
+    "data": {
+        "file": "amplitude-step.csv",
+        "mnemonic": "Period 20, A = 4 to 1 at 17:04"
+    },
+    "layout": {
+        "selection": {
+            "from": "2000-01-01 16:00",
+            "to": "2000-01-01 21:20"
+        }
+    },
+    "description": "Period 20, A = 4 to 1 at 17:04 · Universal Oscillator · dimensionless"
+}
