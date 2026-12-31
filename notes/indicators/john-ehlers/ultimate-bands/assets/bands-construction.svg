@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
+  <title id="title">How Ultimate Bands combine a recursive center with a finite window</title>
+  <desc id="desc">The same input goes to the Ultimate Smoother and to a subtraction. The squared differences are summed over N observations. At a nonzero sum, take the square root of the mean, otherwise retain the previous scale. Add and subtract the scaled result at the current center.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#afc2d6"/></marker>
+  </defs>
+  <rect fill="#101923" width="1120" height="430" rx="12"/>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 19px; fill: #edf4fd; text-anchor: middle }
+    .label { font-size: 17px; fill: #b6c8da }
+    .math { font-weight: bold; font-size: 22px }
+    .box { fill: #18293a; stroke: #50718c; stroke-width: 1.6 }
+    .trace { fill: none; stroke: #afc2d6; stroke-width: 2.5; marker-end: url(#arrow) }
+  </style>
+  <g class="box">
+    <rect x="28" y="55" width="140" height="98" rx="12"/>
+    <rect x="226" y="55" width="244" height="98" rx="12" stroke="#81c784"/>
+    <rect x="226" y="239" width="244" height="109" rx="12"/>
+    <rect x="534" y="239" width="262" height="109" rx="12" stroke="#ffbd71"/>
+    <rect x="859" y="239" width="232" height="109" rx="12" stroke="#ffbd71"/>
+    <rect x="859" y="39" width="232" height="130" rx="12" stroke="#81c784"/>
+  </g>
+  <path class="trace" d="M168 104H222"/><path class="trace" d="M98 153V293H222"/>
+  <path class="trace" d="M348 153V235"/><path class="trace" d="M470 104H855"/>
+  <path class="trace" d="M470 293H530"/><path class="trace" d="M796 293H855"/>
+  <path class="trace" d="M975 239V173"/>
+  <text x="98" y="94">Input</text><text class="math" x="98" y="127">xₜ</text>
+  <text x="348" y="92">Ultimate Smoother</text><text class="math" x="348" y="128" style="fill:#98e1af">Period N</text>
+  <text class="math" x="654" y="87" style="fill:#98e1af">Current center Mₜ</text>
+  <text class="label" x="654" y="136">Recursive history</text>
+  <text x="975" y="71">Boundaries</text><text class="math" x="975" y="108">Mₜ + mσₜ</text><text class="math" x="975" y="143">Mₜ − mσₜ</text>
+  <text x="348" y="279">Same-sample error</text><text class="math" x="348" y="319">eₜ = xₜ − Mₜ</text>
+  <text x="665" y="279">Sum the last N squares</text><text class="math" x="665" y="319" style="fill:#ffca89">Qₜ = Σ e²</text>
+  <text x="975" y="276">If Qₜ &gt; 0</text><text class="math" x="975" y="318" style="fill:#ffca89">σₜ = √(Qₜ / N)</text>
+  <text class="label" x="560" y="397">First N − 1 samples: center only.   •   Full window with Qₜ = 0: keep the preceding σ, initially zero.</text>
+</svg>

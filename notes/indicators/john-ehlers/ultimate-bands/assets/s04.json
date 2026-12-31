@@ -1,0 +1,33 @@
+{
+    "description": "ANT: nested boundaries at 0.5, 1 and 2 times the same 20-sample residual RMS",
+    "include": "s01.json",
+    "layout": { "selection": { "from": "2026-12-11 13:40", "to": "2026-12-11 14:05" }, "volumeInPricePane": false },
+    "indicators": [
+        {
+            "identifier": "ultimateBands", "params": { "length": 20, "numStandardDeviations": 0.5 },
+            "outputs": {
+                "0": { "enabled": false }, "1": { "enabled": false }, "4": { "enabled": false },
+                "2": { "mnemonic": "+0.5", "color": "#ffb74d", "dash": "3,3", "width": 1.5 },
+                "3": { "mnemonic": "−0.5", "color": "#ffb74d", "dash": "3,3", "width": 1.5 }
+            }
+        },
+        {
+            "identifier": "ultimateBands", "params": { "length": 20, "numStandardDeviations": 1 },
+            "outputs": {
+                "0": { "mnemonic": "Center 20", "color": "#eeeeee", "width": 1.5 },
+                "1": { "mnemonic": "Shared RMS 20", "color": "#81c784", "width": 2 },
+                "2": { "mnemonic": "+1", "color": "#81c784", "width": 1.5 },
+                "3": { "mnemonic": "−1", "color": "#81c784", "width": 1.5 },
+                "4": { "enabled": false }
+            }
+        },
+        {
+            "identifier": "ultimateBands", "params": { "length": 20, "numStandardDeviations": 2 },
+            "outputs": {
+                "0": { "enabled": false }, "1": { "enabled": false }, "4": { "enabled": false },
+                "2": { "mnemonic": "+2", "color": "#ce93d8", "dash": "10,3", "width": 1.8 },
+                "3": { "mnemonic": "−2", "color": "#ce93d8", "dash": "10,3", "width": 1.8 }
+            }
+        }
+    ]
+}

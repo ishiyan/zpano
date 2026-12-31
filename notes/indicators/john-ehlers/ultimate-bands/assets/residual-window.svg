@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title desc">
+  <title id="title">Four observations, two ways to measure distance</title>
+  <desc id="desc">A ramp from 100 to 103 is tracked exactly. Pairing prices with their own centers gives zero error. Measuring all prices from the final center, 103, gives errors of minus three, minus two, minus one and zero.</desc>
+  <rect width="1120" height="470" rx="12" fill="#101923"/>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 19px; fill: #d7e3ef }
+    .heading { font-weight: bold; font-size: 23px; fill: #f3f7fb }
+    .result { font-weight: bold; font-size: 22px; fill: #98e1af }
+    .grid { stroke: #304153; stroke-width: 1 }
+    .ticks text { fill: #aebfd0; font-size: 17px; text-anchor: middle }
+  </style>
+  <defs>
+    <g id="plot">
+      <path class="grid" d="M68 99H470 M68 159H470 M68 219H470 M68 279H470"/>
+      <g class="ticks">
+        <text x="36" y="105">103</text><text x="36" y="165">102</text>
+        <text x="36" y="225">101</text><text x="36" y="285">100</text>
+        <text x="90" y="317">t − 3</text><text x="210" y="317">t − 2</text>
+        <text x="330" y="317">t − 1</text><text x="450" y="317">t</text>
+      </g>
+      <path d="M90 279L450 99" stroke="#81bfff" stroke-width="3"/>
+      <g fill="#81bfff">
+        <circle cx="90" cy="279" r="6"/><circle cx="210" cy="219" r="6"/>
+        <circle cx="330" cy="159" r="6"/><circle cx="450" cy="99" r="6"/>
+      </g>
+    </g>
+  </defs>
+  <path stroke="#364a5e" d="M560 30V404 M34 411H1086"/>
+  <g transform="translate(35,0)">
+    <text class="heading" x="10" y="45">Ultimate Bands: center at each sample</text>
+    <use href="#plot"/>
+    <g fill="none" stroke="#98e1af" stroke-width="3">
+      <circle cx="90" cy="279" r="11"/><circle cx="210" cy="219" r="11"/>
+      <circle cx="330" cy="159" r="11"/><circle cx="450" cy="99" r="11"/>
+    </g>
+    <text x="16" y="358">Errors:  0,  0,  0,  0</text>
+    <text class="result" x="16" y="391">RMS = 0</text>
+  </g>
+  <g transform="translate(589,0)">
+    <text class="heading" x="10" y="45">Alternative: only the final center</text>
+    <use href="#plot"/>
+    <path d="M90 271V99 M210 211V99 M330 151V99" stroke="#ffc47d" stroke-width="3" stroke-dasharray="6 4"/>
+    <path d="M90 99H450" stroke="#98e1af" stroke-width="2.5"/>
+    <g stroke="#98e1af" fill="none" stroke-width="3">
+      <circle cx="90" cy="99" r="11"/><circle cx="210" cy="99" r="11"/>
+      <circle cx="330" cy="99" r="11"/><circle cx="450" cy="99" r="11"/>
+    </g>
+    <text x="16" y="358">Errors:  −3,  −2,  −1,  0</text>
+    <text x="16" y="391" style="fill:#ffc47d;font-size:22px;font-weight:bold">RMS = √(14 / 4) ≈ 1.871</text>
+  </g>
+  <circle cx="303" cy="440" r="6" fill="#81bfff"/><text x="321" y="447">Price</text>
+  <circle cx="439" cy="440" r="10" stroke="#98e1af" stroke-width="3" fill="none"/><text x="462" y="447">Reference center</text>
+  <path d="M677 440h40" stroke="#ffc47d" stroke-width="3" stroke-dasharray="6 4"/><text x="729" y="447">Distance</text>
+</svg>

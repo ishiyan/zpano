@@ -1,0 +1,6 @@
+{
+    "include": "s02.json",
+    "description": "Period 8 at a fixed mean: amplitude increases from 1 to 4 at sample 512",
+    "data": { "file": "./amplitude-change.csv", "mnemonic": "Amplitude change" },
+    "layout": { "selection": { "from": "2022-05-04", "to": "2022-08-08" } }
+}

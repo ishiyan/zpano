@@ -1,0 +1,6 @@
+{
+    "include": "s02.json",
+    "description": "Sixty-four-sample sinusoid: tracking error and the changing width",
+    "data": { "file": "./tone-64.csv", "mnemonic": "Period 64" },
+    "layout": { "selection": { "from": "2023-06-16", "to": "2023-10-21" } }
+}

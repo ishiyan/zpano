@@ -1,0 +1,35 @@
+{
+    "description": "Permanent step at sample 128: center above, residual RMS below",
+    "data": { "file": "./step-up.csv", "type": "scalar", "key": "input", "mnemonic": "Step", "delimiter": ";", "hasHeader": false },
+    "layout": {
+        "nav": true, "linearView": "line", "volumeInPricePane": false, "interpolation": "linear",
+        "pricePaneHeight": 315, "indicatorPaneHeight": 185, "margin": { "right": 36 }, "timeTicksFormat": "%b %d",
+        "selection": { "from": "2025-06-13", "to": "2025-10-10" }
+    },
+    "indicators": [
+        {
+            "identifier": "ultimateBands", "params": { "length": 10, "numStandardDeviations": 1 },
+            "outputs": {
+                "0": { "mnemonic": "Center 10", "color": "#ffb74d", "width": 2, "dash": "5,2" },
+                "1": { "mnemonic": "RMS 10", "group": "rms", "color": "#ffb74d", "width": 2, "dash": "5,2" },
+                "2": { "enabled": false }, "3": { "enabled": false }, "4": { "enabled": false }
+            }
+        },
+        {
+            "identifier": "ultimateBands", "params": { "length": 20, "numStandardDeviations": 1 },
+            "outputs": {
+                "0": { "mnemonic": "Center 20", "color": "#81c784", "width": 2.2 },
+                "1": { "mnemonic": "RMS 20", "group": "rms", "color": "#81c784", "width": 2.2 },
+                "2": { "enabled": false }, "3": { "enabled": false }, "4": { "enabled": false }
+            }
+        },
+        {
+            "identifier": "ultimateBands", "params": { "length": 40, "numStandardDeviations": 1 },
+            "outputs": {
+                "0": { "mnemonic": "Center 40", "color": "#ce93d8", "width": 2, "dash": "10,3" },
+                "1": { "mnemonic": "RMS 40", "group": "rms", "color": "#ce93d8", "width": 2, "dash": "10,3" },
+                "2": { "enabled": false }, "3": { "enabled": false }, "4": { "enabled": false }
+            }
+        }
+    ]
+}

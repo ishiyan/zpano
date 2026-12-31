@@ -1,0 +1,17 @@
+{
+    "description": "Ultimate Bands on ANT: price, center and one residual RMS on either side",
+    "include": "../../../shared/data/ant-settings.json",
+    "layout": { "linearView": "line", "timeTicksFormat": "%H:%M", "pricePaneHeight": 360, "indicatorPaneHeight": 155 },
+    "indicators": [
+        {
+            "identifier": "ultimateBands", "params": { "length": 20, "numStandardDeviations": 1 },
+            "outputs": {
+                "0": { "mnemonic": "Center 20", "color": "#81c784", "width": 2 },
+                "1": { "mnemonic": "Residual RMS 20", "color": "#81c784", "width": 2 },
+                "2": { "mnemonic": "Upper", "color": "#ffcc80", "width": 1.6, "dash": "6,2" },
+                "3": { "mnemonic": "Lower", "color": "#ffcc80", "width": 1.6, "dash": "6,2" },
+                "4": { "enabled": false }
+            }
+        }
+    ]
+}

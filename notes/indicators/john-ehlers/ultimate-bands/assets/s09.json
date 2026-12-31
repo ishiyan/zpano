@@ -1,0 +1,6 @@
+{
+    "include": "s02.json",
+    "description": "A ramp reverses after two equal highs: the residual responds to the change in slope",
+    "data": { "file": "./ramp-reversal.csv", "mnemonic": "Reversal" },
+    "layout": { "selection": { "from": "2025-05-30", "to": "2025-10-10" } }
+}

@@ -1,0 +1,6 @@
+{
+    "include": "s02.json",
+    "description": "Eight-sample sinusoid: residual RMS over whole and partial cycles",
+    "data": { "file": "./tone-8.csv", "mnemonic": "Period 8" },
+    "layout": { "selection": { "from": "2023-08-19", "to": "2023-10-21" } }
+}

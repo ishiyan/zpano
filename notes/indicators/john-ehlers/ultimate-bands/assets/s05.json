@@ -1,0 +1,6 @@
+{
+    "include": "s02.json",
+    "description": "A single observation at 110: the price returns before the width contracts",
+    "data": { "file": "./impulse.csv", "mnemonic": "Impulse" },
+    "layout": { "selection": { "from": "2021-04-25", "to": "2021-07-18" } }
+}
