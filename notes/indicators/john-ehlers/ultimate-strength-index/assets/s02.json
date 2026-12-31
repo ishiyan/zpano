@@ -1,0 +1,8 @@
+{
+    "include":"s01.json",
+    "description":"ANT · one-minute closes · USI versus Hann-weighted RSI",
+    "indicators":[
+        {"identifier":"ultimateStrengthIndex","params":{"length":28},"outputs":{"0":{"key":"usi28","group":"balance","mnemonic":"USI 28","color":"#81e6c0","width":2.1,"horizontals":[{"value":-1,"color":"#546273"},{"value":0,"color":"#9ba8b7"},{"value":1,"color":"#546273"}]}}},
+        {"identifier":"rsiHann","params":{"length":14},"outputs":{"0":{"key":"hann","group":"balance","mnemonic":"RSIH 14","color":"#ff95a8","width":1.9,"dash":"6,3"}}}
+    ]
+}

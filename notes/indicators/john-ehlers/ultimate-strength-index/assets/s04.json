@@ -1,0 +1,6 @@
+{
+    "include":"lengths.json",
+    "description":"Isolated step · index 128 at 02:08 · all three readings coincide",
+    "data":{"file":"step-up.csv","type":"scalar","key":"input","mnemonic":"Step 100 to 110","delimiter":";","hasHeader":false},
+    "layout":{"nav":false,"interpolation":"linear","timeTicksFormat":"%H:%M","pricePaneHeight":155,"indicatorPaneHeight":200,"margin":{"right":45}}
+}

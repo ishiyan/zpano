@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" font-family="Arial, sans-serif">
+<title>Which strength pairs refresh the display?</title><desc>Only points strictly above and right of the dashed threshold lines update USI.</desc>
+<rect width="1000" height="465" fill="#101923"/>
+<text x="35" y="39" text-anchor="start" font-size="24" fill="#e6edf5">Which strength pairs refresh the display?</text>
+<rect x="115" y="80" width="350" height="300" fill="#492d3a"/>
+<rect x="215" y="80" width="250" height="200" fill="#183f3c"/>
+<text x="115" y="405" text-anchor="middle" font-size="15" fill="#bacadc">-0.01</text>
+<text x="101" y="385" text-anchor="end" font-size="15" fill="#bacadc">-0.01</text>
+<text x="165" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.00</text>
+<text x="101" y="335" text-anchor="end" font-size="15" fill="#bacadc">0.00</text>
+<text x="215" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.01</text>
+<text x="101" y="285" text-anchor="end" font-size="15" fill="#bacadc">0.01</text>
+<text x="265" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.02</text>
+<text x="101" y="235" text-anchor="end" font-size="15" fill="#bacadc">0.02</text>
+<text x="315" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.03</text>
+<text x="101" y="185" text-anchor="end" font-size="15" fill="#bacadc">0.03</text>
+<text x="365" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.04</text>
+<text x="101" y="135" text-anchor="end" font-size="15" fill="#bacadc">0.04</text>
+<text x="415" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.05</text>
+<text x="101" y="85" text-anchor="end" font-size="15" fill="#bacadc">0.05</text>
+<text x="465" y="405" text-anchor="middle" font-size="15" fill="#bacadc">0.06</text>
+<polyline points="215.00,80.00 215.00,380.00" fill="none" stroke="#ffbb63" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="115.00,280.00 465.00,280.00" fill="none" stroke="#ffbb63" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="215.00,280.00 415.00,80.00" fill="none" stroke="#bacadc" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="290" y="441" text-anchor="middle" font-size="18" fill="#e6edf5">Upward strength U</text>
+<text x="115" y="70" text-anchor="start" font-size="16" fill="#e6edf5">Downward strength D</text>
+<text x="279" y="128" text-anchor="middle" font-size="18" fill="#81e6c0">USI &lt; 0</text>
+<text x="402" y="238" text-anchor="middle" font-size="18" fill="#81e6c0">USI &gt; 0</text>
+<text x="295" y="341" text-anchor="middle" font-size="21" fill="#ff95a8">HOLD</text>
+<text x="516" y="112" text-anchor="start" font-size="22" fill="#81e6c0">Refresh</text>
+<text x="516" y="147" text-anchor="start" font-size="18" fill="#bacadc">U &gt; 0.01 and D &gt; 0.01</text>
+<text x="516" y="218" text-anchor="start" font-size="22" fill="#e6edf5">Balance</text>
+<text x="516" y="253" text-anchor="start" font-size="18" fill="#bacadc">U = D inside the refresh region</text>
+<text x="516" y="324" text-anchor="start" font-size="22" fill="#ff95a8">Hold the previous reading</text>
+<text x="516" y="359" text-anchor="start" font-size="18" fill="#bacadc">Either strength ≤ 0.01, including equality</text>
+</svg>

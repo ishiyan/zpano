@@ -1,0 +1,8 @@
+{
+    "include":"s01.json",
+    "description":"ANT · one-minute closes · USI and its value two observations earlier",
+    "indicators":[
+        {"identifier":"ultimateStrengthIndex","params":{"length":28},"outputs":{"0":{"key":"usi28","group":"balance","mnemonic":"USI 28","color":"#81e6c0","width":2.1,"horizontals":[{"value":-1,"color":"#546273"},{"value":0,"color":"#9ba8b7"},{"value":1,"color":"#546273"}]}}},
+        {"identifier":"ultimateStrengthIndex","params":{"length":28},"outputs":{"0":{"key":"lagged","group":"balance","mnemonic":"USI 28, t−2","color":"#83c9ff","width":1.9,"dash":"5,3"}}}
+    ]
+}

@@ -1,0 +1,5 @@
+{
+    "include":"s07.json",
+    "description":"128-sample oscillation · final two cycles",
+    "data":{"file":"tone-128-a2.csv","mnemonic":"Period 128, A = 2","last":256}
+}

@@ -1,0 +1,5 @@
+{
+    "include":"s08.json",
+    "description":"Double amplitude · final four cycles",
+    "data":{"file":"tone-32-a4.csv","mnemonic":"Period 32, A = 4"}
+}

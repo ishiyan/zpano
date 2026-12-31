@@ -1,0 +1,5 @@
+{
+    "include":"s08.json",
+    "description":"Small amplitude · final four cycles · all three readings coincide",
+    "data":{"file":"tone-32-a0.05.csv","mnemonic":"Period 32, A = 0.05"}
+}

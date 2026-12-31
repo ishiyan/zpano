@@ -1,0 +1,5 @@
+{
+    "include":"s04.json",
+    "description":"Slope reversal at 12:48 · last 544 samples",
+    "data":{"file":"reversal.csv","mnemonic":"±0.25 per sample","last":544,"warmup":true}
+}

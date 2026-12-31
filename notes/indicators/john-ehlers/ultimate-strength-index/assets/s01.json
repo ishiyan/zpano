@@ -1,0 +1,10 @@
+{
+    "include":"../../../shared/data/ant-settings.json",
+    "description":"ANT · one-minute closes · directional balance by critical period",
+    "layout":{"linearView":"line","interpolation":"linear","timeTicksFormat":"%H:%M","pricePaneHeight":225,"indicatorPaneHeight":265,"volumeInPricePane":false},
+    "indicators":[
+        {"identifier":"ultimateStrengthIndex","params":{"length":14},"outputs":{"0":{"key":"usi14","group":"balance","mnemonic":"USI 14","color":"#ffbb63","width":1.8,"dash":"5,2"}}},
+        {"identifier":"ultimateStrengthIndex","params":{"length":28},"outputs":{"0":{"key":"usi28","group":"balance","mnemonic":"USI 28","color":"#81e6c0","width":2.1,"horizontals":[{"value":-1,"color":"#546273"},{"value":0,"color":"#9ba8b7"},{"value":1,"color":"#546273"}]}}},
+        {"identifier":"ultimateStrengthIndex","params":{"length":112},"outputs":{"0":{"key":"usi112","group":"balance","mnemonic":"USI 112","color":"#bbaaff","width":1.9,"dash":"11,4"}}}
+    ]
+}

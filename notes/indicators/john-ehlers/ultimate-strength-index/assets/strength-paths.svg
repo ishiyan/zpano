@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" font-family="Arial, sans-serif">
+<title>Two strength paths, one stored reading</title><desc>Up and down magnitudes enter separate filters. Only the reading can be held.</desc>
+<rect width="1000" height="340" fill="#101923"/>
+<text x="35" y="39" text-anchor="start" font-size="24" fill="#e6edf5">Two strength paths, one stored reading</text>
+<polyline points="105.00,148.00 105.00,104.00 699.00,104.00" fill="none" stroke="#81e6c0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="142" y="78" width="121" height="52" fill="#1e3043"/>
+<text x="202.5" y="110" text-anchor="middle" font-size="18" fill="#81e6c0">max(Δ, 0)</text>
+<polyline points="131.00,99.00 139.00,104.00 131.00,109.00" fill="none" stroke="#81e6c0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="300" y="78" width="130" height="52" fill="#1e3043"/>
+<text x="365.0" y="110" text-anchor="middle" font-size="18" fill="#81e6c0">4-bar mean</text>
+<polyline points="289.00,99.00 297.00,104.00 289.00,109.00" fill="none" stroke="#81e6c0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="467" y="78" width="174" height="52" fill="#1e3043"/>
+<text x="554.0" y="110" text-anchor="middle" font-size="18" fill="#81e6c0">Ultimate (P)</text>
+<polyline points="456.00,99.00 464.00,104.00 456.00,109.00" fill="none" stroke="#81e6c0" stroke-width="2" stroke-dasharray="none"/>
+<text x="669" y="94" text-anchor="middle" font-size="18" fill="#81e6c0">U</text>
+<polyline points="690.00,99.00 699.00,104.00 690.00,109.00" fill="none" stroke="#81e6c0" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="105.00,148.00 105.00,192.00 699.00,192.00" fill="none" stroke="#ff95a8" stroke-width="2" stroke-dasharray="none"/>
+<rect x="142" y="166" width="121" height="52" fill="#1e3043"/>
+<text x="202.5" y="198" text-anchor="middle" font-size="18" fill="#ff95a8">max(−Δ, 0)</text>
+<polyline points="131.00,187.00 139.00,192.00 131.00,197.00" fill="none" stroke="#ff95a8" stroke-width="2" stroke-dasharray="none"/>
+<rect x="300" y="166" width="130" height="52" fill="#1e3043"/>
+<text x="365.0" y="198" text-anchor="middle" font-size="18" fill="#ff95a8">4-bar mean</text>
+<polyline points="289.00,187.00 297.00,192.00 289.00,197.00" fill="none" stroke="#ff95a8" stroke-width="2" stroke-dasharray="none"/>
+<rect x="467" y="166" width="174" height="52" fill="#1e3043"/>
+<text x="554.0" y="198" text-anchor="middle" font-size="18" fill="#ff95a8">Ultimate (P)</text>
+<polyline points="456.00,187.00 464.00,192.00 456.00,197.00" fill="none" stroke="#ff95a8" stroke-width="2" stroke-dasharray="none"/>
+<text x="669" y="182" text-anchor="middle" font-size="18" fill="#ff95a8">D</text>
+<polyline points="690.00,187.00 699.00,192.00 690.00,197.00" fill="none" stroke="#ff95a8" stroke-width="2" stroke-dasharray="none"/>
+<text x="68" y="155" text-anchor="middle" font-size="23" fill="#e6edf5">Δ</text>
+<polyline points="83.00,148.00 105.00,148.00" fill="none" stroke="#e6edf5" stroke-width="2" stroke-dasharray="none"/>
+<rect x="700" y="78" width="260" height="140" fill="#1e3043"/>
+<text x="830" y="108" text-anchor="middle" font-size="20" fill="#e6edf5">Both above 0.01?</text>
+<text x="830" y="151" text-anchor="middle" font-size="18" fill="#81e6c0">Yes: (U − D) / (U + D)</text>
+<text x="830" y="193" text-anchor="middle" font-size="18" fill="#ffbb63">No: keep prior USI</text>
+<polyline points="35.00,254.00 960.00,254.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="500" y="299" text-anchor="middle" font-size="20" fill="#e6edf5">Every accepted sample advances both filters, even when the display stays fixed.</text>
+</svg>

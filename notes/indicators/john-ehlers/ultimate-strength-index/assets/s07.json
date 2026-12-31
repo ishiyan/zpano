@@ -1,0 +1,5 @@
+{
+    "include":"s04.json",
+    "description":"Eight-sample oscillation · final eight cycles",
+    "data":{"file":"tone-8-a2.csv","mnemonic":"Period 8, A = 2","last":64,"warmup":true}
+}

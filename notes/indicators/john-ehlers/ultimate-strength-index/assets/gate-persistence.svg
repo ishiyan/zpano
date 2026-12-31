@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="565" viewBox="0 0 1000 565" font-family="Arial, sans-serif">
+<title>USI(28) after the step from 100 to 110</title><desc>The last update is at offset five. At six the downward filter turns negative.</desc>
+<rect width="1000" height="565" fill="#101923"/>
+<text x="35" y="39" text-anchor="start" font-size="24" fill="#e6edf5">USI(28) after the step from 100 to 110</text>
+<text x="86" y="80" text-anchor="start" font-size="18" fill="#e6edf5">Upward U (solid) and downward D (dashed) · price units</text>
+<text x="86" y="342" text-anchor="start" font-size="18" fill="#e6edf5">Displayed USI · dimensionless</text>
+<rect x="285" y="98" width="680" height="195" fill="#263041"/>
+<polyline points="85.00,293.00 965.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="299.0" text-anchor="end" font-size="16" fill="#bacadc">-0.5</text>
+<polyline points="85.00,260.50 965.00,260.50" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="266.5" text-anchor="end" font-size="16" fill="#bacadc">0</text>
+<polyline points="85.00,228.00 965.00,228.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="234.0" text-anchor="end" font-size="16" fill="#bacadc">0.5</text>
+<polyline points="85.00,195.50 965.00,195.50" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="201.5" text-anchor="end" font-size="16" fill="#bacadc">1</text>
+<polyline points="85.00,163.00 965.00,163.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="169.0" text-anchor="end" font-size="16" fill="#bacadc">1.5</text>
+<polyline points="85.00,130.50 965.00,130.50" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="136.5" text-anchor="end" font-size="16" fill="#bacadc">2</text>
+<polyline points="85.00,98.00 965.00,98.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="104.0" text-anchor="end" font-size="16" fill="#bacadc">2.5</text>
+<polyline points="85.00,98.00 85.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="165.00,98.00 165.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="245.00,98.00 245.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="325.00,98.00 325.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="405.00,98.00 405.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="485.00,98.00 485.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="565.00,98.00 565.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="645.00,98.00 645.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="725.00,98.00 725.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="805.00,98.00 805.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="885.00,98.00 885.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="965.00,98.00 965.00,293.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="285.00,98.00 285.00,293.00" fill="none" stroke="#e6edf5" stroke-width="1.5" stroke-dasharray="3 3"/>
+<polyline points="85.00,259.85 965.00,259.85" fill="none" stroke="#ffbb63" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="933" y="149" text-anchor="end" font-size="21" fill="#e6edf5">Hold from offset 6</text>
+<text x="933" y="181" text-anchor="end" font-size="17" fill="#ffbb63">D = −0.0178 at 6; threshold = 0.01</text>
+<polyline points="85.00,228.00 105.00,228.00 125.00,228.00 145.00,228.00 165.00,204.16 185.00,162.88 205.00,131.38 225.00,108.69 245.00,117.59 265.00,150.55 285.00,179.28 305.00,203.68 325.00,223.89 345.00,240.18 365.00,252.91 385.00,262.51 405.00,269.41 425.00,274.05 445.00,276.85 465.00,278.18 485.00,278.39 505.00,277.78 525.00,276.59 545.00,275.03 565.00,273.27 585.00,271.44 605.00,269.64 625.00,267.94 645.00,266.38 665.00,264.99 685.00,263.78 705.00,262.77 725.00,261.93 745.00,261.26 765.00,260.73 785.00,260.34 805.00,260.07 825.00,259.88 845.00,259.78 865.00,259.73 885.00,259.73 905.00,259.76 925.00,259.82 945.00,259.89 965.00,259.96" fill="none" stroke="#81e6c0" stroke-width="3" stroke-dasharray="none"/>
+<polyline points="85.00,228.00 105.00,228.00 125.00,228.00 145.00,228.00 165.00,230.38 185.00,234.75 205.00,240.72 225.00,247.95 245.00,253.76 265.00,258.27 285.00,261.66 305.00,264.07 325.00,265.68 345.00,266.62 365.00,267.05 385.00,267.07 405.00,266.81 425.00,266.35 445.00,265.76 465.00,265.11 485.00,264.43 505.00,263.78 525.00,263.15 545.00,262.59 565.00,262.09 585.00,261.65 605.00,261.29 625.00,260.99 645.00,260.75 665.00,260.56 685.00,260.43 705.00,260.33 725.00,260.27 745.00,260.23 765.00,260.22 785.00,260.22 805.00,260.23 825.00,260.25 845.00,260.28 865.00,260.31 885.00,260.34 905.00,260.36 925.00,260.39 945.00,260.41 965.00,260.44" fill="none" stroke="#ff95a8" stroke-width="3" stroke-dasharray="7 4"/>
+<rect x="285" y="360" width="680" height="120" fill="#263041"/>
+<polyline points="85.00,480.00 965.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="486.0" text-anchor="end" font-size="16" fill="#bacadc">0</text>
+<polyline points="85.00,450.00 965.00,450.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="456.0" text-anchor="end" font-size="16" fill="#bacadc">0.25</text>
+<polyline points="85.00,420.00 965.00,420.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="426.0" text-anchor="end" font-size="16" fill="#bacadc">0.5</text>
+<polyline points="85.00,390.00 965.00,390.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="396.0" text-anchor="end" font-size="16" fill="#bacadc">0.75</text>
+<polyline points="85.00,360.00 965.00,360.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="73" y="366.0" text-anchor="end" font-size="16" fill="#bacadc">1</text>
+<polyline points="85.00,360.00 85.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="85" y="507" text-anchor="middle" font-size="17" fill="#bacadc">-4</text>
+<polyline points="165.00,360.00 165.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="165" y="507" text-anchor="middle" font-size="17" fill="#bacadc">0</text>
+<polyline points="245.00,360.00 245.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="245" y="507" text-anchor="middle" font-size="17" fill="#bacadc">4</text>
+<polyline points="325.00,360.00 325.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="325" y="507" text-anchor="middle" font-size="17" fill="#bacadc">8</text>
+<polyline points="405.00,360.00 405.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="405" y="507" text-anchor="middle" font-size="17" fill="#bacadc">12</text>
+<polyline points="485.00,360.00 485.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="485" y="507" text-anchor="middle" font-size="17" fill="#bacadc">16</text>
+<polyline points="565.00,360.00 565.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="565" y="507" text-anchor="middle" font-size="17" fill="#bacadc">20</text>
+<polyline points="645.00,360.00 645.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="645" y="507" text-anchor="middle" font-size="17" fill="#bacadc">24</text>
+<polyline points="725.00,360.00 725.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="725" y="507" text-anchor="middle" font-size="17" fill="#bacadc">28</text>
+<polyline points="805.00,360.00 805.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="805" y="507" text-anchor="middle" font-size="17" fill="#bacadc">32</text>
+<polyline points="885.00,360.00 885.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="885" y="507" text-anchor="middle" font-size="17" fill="#bacadc">36</text>
+<polyline points="965.00,360.00 965.00,480.00" fill="none" stroke="#344457" stroke-width="1" stroke-dasharray="none"/>
+<text x="965" y="507" text-anchor="middle" font-size="17" fill="#bacadc">40</text>
+<polyline points="285.00,360.00 285.00,480.00" fill="none" stroke="#e6edf5" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="933" y="418" text-anchor="end" font-size="20" fill="#ffbb63">USI remains at +0.9603</text>
+<polyline points="85.00,480.00 105.00,480.00 125.00,480.00 145.00,480.00 165.00,443.60 185.00,410.09 205.00,391.88 225.00,378.32 245.00,370.81 265.00,364.76 285.00,364.76 305.00,364.76 325.00,364.76 345.00,364.76 365.00,364.76 385.00,364.76 405.00,364.76 425.00,364.76 445.00,364.76 465.00,364.76 485.00,364.76 505.00,364.76 525.00,364.76 545.00,364.76 565.00,364.76 585.00,364.76 605.00,364.76 625.00,364.76 645.00,364.76 665.00,364.76 685.00,364.76 705.00,364.76 725.00,364.76 745.00,364.76 765.00,364.76 785.00,364.76 805.00,364.76 825.00,364.76 845.00,364.76 865.00,364.76 885.00,364.76 905.00,364.76 925.00,364.76 945.00,364.76 965.00,364.76" fill="none" stroke="#ffbb63" stroke-width="3" stroke-dasharray="none"/>
+<text x="525" y="545" text-anchor="middle" font-size="18" fill="#e6edf5">Samples from the jump</text>
+</svg>

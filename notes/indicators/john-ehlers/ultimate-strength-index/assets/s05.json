@@ -1,0 +1,5 @@
+{
+    "include":"s04.json",
+    "description":"Step after two-sided movement · index 512 at 08:32 · last 544 samples",
+    "data":{"file":"active-step.csv","mnemonic":"Alternation, then 110","last":544,"warmup":true}
+}
