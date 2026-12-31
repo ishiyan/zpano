@@ -1,0 +1,5 @@
+{
+    "include":"s02.json",
+    "description":"Period 8 · final 64 samples · Elegant Oscillator · dimensionless",
+    "data":{"file":"tone-8-a2.csv","mnemonic":"Period 8, A = 2","last":64,"warmup":true}
+}

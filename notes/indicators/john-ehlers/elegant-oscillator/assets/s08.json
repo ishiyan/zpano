@@ -1,0 +1,5 @@
+{
+    "include":"s06.json",
+    "description":"Doubled amplitude · final 120 samples · Elegant Oscillator · dimensionless",
+    "data":{"file":"tone-20-a4.csv","mnemonic":"Period 20, A = 4"}
+}

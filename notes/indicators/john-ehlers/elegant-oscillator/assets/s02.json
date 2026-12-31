@@ -1,0 +1,10 @@
+{
+    "description":"Step at 02:08 (index 128) · Elegant Oscillator · dimensionless",
+    "data":{"file":"step-up.csv","type":"scalar","key":"input","mnemonic":"Step 100 to 110","delimiter":";","hasHeader":false},
+    "layout":{"nav":false,"interpolation":"linear","timeTicksFormat":"%H:%M","pricePaneHeight":155,"indicatorPaneHeight":225,"margin":{"right":48}},
+    "indicators":[
+        {"identifier":"elegantOscillator","params":{"bandEdge":10},"outputs":{"0":{"group":"elosc","mnemonic":"P = 10","color":"#ffb74d","width":1.8,"dash":"5,2"}}},
+        {"identifier":"elegantOscillator","params":{"bandEdge":20},"outputs":{"0":{"group":"elosc","mnemonic":"P = 20","color":"#81e6c0","width":2.2,"horizontals":[{"value":0,"color":"#9ba8b7"}]}}},
+        {"identifier":"elegantOscillator","params":{"bandEdge":30},"outputs":{"0":{"group":"elosc","mnemonic":"P = 30","color":"#b3a5ff","width":1.9,"dash":"10,3"}}}
+    ]
+}

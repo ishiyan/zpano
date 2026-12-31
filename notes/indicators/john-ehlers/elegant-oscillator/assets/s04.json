@@ -1,0 +1,5 @@
+{
+    "include":"s02.json",
+    "description":"Alternating input · final 32 samples · all outputs coincide at zero",
+    "data":{"file":"alternating.csv","mnemonic":"Alternating 98 and 102","last":32,"warmup":true}
+}

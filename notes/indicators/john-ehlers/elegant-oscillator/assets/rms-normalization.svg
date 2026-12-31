@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="343" viewBox="0 0 1080 343">
+<title>The same +2 move after two different histories</title><desc>Each row has 49 equal-magnitude prior differences followed by +2.</desc>
+<rect width="100%" height="100%" fill="#101925"/>
+<text x="36" y="43" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#edf4fc">The same +2 move after two different histories</text>
+<text x="40" y="96" font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#b0c2d6">Previous 49 differences</text>
+<text x="428" y="96" font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#b0c2d6">Now</text>
+<text x="575" y="96" font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#b0c2d6">RMS</text>
+<text x="733" y="96" font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#b0c2d6">Ratio</text>
+<text x="928" y="96" font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#b0c2d6">Soft limit</text>
+<polyline points="42.00,164.00 42.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="49.00,164.00 49.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="56.00,164.00 56.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="63.00,164.00 63.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="70.00,164.00 70.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="77.00,164.00 77.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="84.00,164.00 84.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="91.00,164.00 91.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="98.00,164.00 98.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="105.00,164.00 105.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="112.00,164.00 112.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="119.00,164.00 119.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="126.00,164.00 126.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="133.00,164.00 133.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="140.00,164.00 140.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="147.00,164.00 147.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="154.00,164.00 154.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="161.00,164.00 161.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="168.00,164.00 168.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="175.00,164.00 175.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="182.00,164.00 182.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="189.00,164.00 189.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="196.00,164.00 196.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="203.00,164.00 203.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="210.00,164.00 210.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="217.00,164.00 217.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="224.00,164.00 224.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="231.00,164.00 231.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="238.00,164.00 238.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="245.00,164.00 245.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="252.00,164.00 252.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="259.00,164.00 259.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="266.00,164.00 266.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="273.00,164.00 273.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="280.00,164.00 280.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="287.00,164.00 287.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="294.00,164.00 294.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="301.00,164.00 301.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="308.00,164.00 308.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="315.00,164.00 315.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="322.00,164.00 322.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="329.00,164.00 329.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="336.00,164.00 336.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="343.00,164.00 343.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="350.00,164.00 350.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="357.00,164.00 357.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="364.00,164.00 364.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="371.00,164.00 371.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="378.00,164.00 378.00,159.00" fill="none" stroke="#81e6c0" stroke-width="4"/>
+<polyline points="443.00,164.00 443.00,144.00" fill="none" stroke="#77cfff" stroke-width="10"/>
+<text x="40" y="188" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#81e6c0">Magnitude 0.5</text>
+<text x="443" y="188" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#77cfff">+2</text>
+<text x="595" y="160" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#81e6c0">0.570</text>
+<text x="755" y="160" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#81e6c0">3.508</text>
+<text x="960" y="160" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#81e6c0">0.998</text>
+<polyline points="42.00,261.00 42.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="49.00,261.00 49.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="56.00,261.00 56.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="63.00,261.00 63.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="70.00,261.00 70.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="77.00,261.00 77.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="84.00,261.00 84.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="91.00,261.00 91.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="98.00,261.00 98.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="105.00,261.00 105.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="112.00,261.00 112.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="119.00,261.00 119.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="126.00,261.00 126.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="133.00,261.00 133.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="140.00,261.00 140.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="147.00,261.00 147.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="154.00,261.00 154.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="161.00,261.00 161.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="168.00,261.00 168.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="175.00,261.00 175.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="182.00,261.00 182.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="189.00,261.00 189.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="196.00,261.00 196.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="203.00,261.00 203.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="210.00,261.00 210.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="217.00,261.00 217.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="224.00,261.00 224.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="231.00,261.00 231.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="238.00,261.00 238.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="245.00,261.00 245.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="252.00,261.00 252.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="259.00,261.00 259.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="266.00,261.00 266.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="273.00,261.00 273.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="280.00,261.00 280.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="287.00,261.00 287.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="294.00,261.00 294.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="301.00,261.00 301.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="308.00,261.00 308.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="315.00,261.00 315.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="322.00,261.00 322.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="329.00,261.00 329.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="336.00,261.00 336.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="343.00,261.00 343.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="350.00,261.00 350.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="357.00,261.00 357.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="364.00,261.00 364.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="371.00,261.00 371.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="378.00,261.00 378.00,221.00" fill="none" stroke="#ffb74d" stroke-width="4"/>
+<polyline points="443.00,261.00 443.00,241.00" fill="none" stroke="#77cfff" stroke-width="10"/>
+<text x="40" y="285" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#ffb74d">Magnitude 4</text>
+<text x="443" y="285" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#77cfff">+2</text>
+<text x="595" y="257" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#ffb74d">3.970</text>
+<text x="755" y="257" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#ffb74d">0.504</text>
+<text x="960" y="257" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#ffb74d">0.465</text>
+<text x="40" y="322" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#b0c2d6">Bar height represents magnitude in price units. The ratio and soft limit have no units.</text>
+</svg>

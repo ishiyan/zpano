@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="308" viewBox="0 0 1080 308">
+<title>From price to a dimensionless swing</title><desc>Schematic: the current difference also enters its own RMS divisor.</desc>
+<rect width="100%" height="100%" fill="#101925"/>
+<text x="36" y="43" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#edf4fc">From price to a dimensionless swing</text>
+<rect x="32" y="83" width="180" height="112" rx="9" fill="#1b2c40"/>
+<text x="122" y="113" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#81e6c0">Price</text>
+<text x="122" y="145" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#edf4fc">current sample</text>
+<text x="122" y="174" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#b0c2d6">price units</text>
+<rect x="241" y="83" width="180" height="112" rx="9" fill="#1b2c40"/>
+<text x="331" y="113" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#81e6c0">Difference</text>
+<text x="331" y="145" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#edf4fc">now − two ago</text>
+<text x="331" y="174" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#b0c2d6">price units</text>
+<text x="227" y="146" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#77cfff">→</text>
+<rect x="450" y="83" width="180" height="112" rx="9" fill="#1b2c40"/>
+<text x="540" y="113" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#81e6c0">Normalize</text>
+<text x="540" y="145" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#edf4fc">divide by RMS</text>
+<text x="540" y="174" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#b0c2d6">dimensionless</text>
+<text x="436" y="146" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#77cfff">→</text>
+<rect x="659" y="83" width="180" height="112" rx="9" fill="#1b2c40"/>
+<text x="749" y="113" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#81e6c0">Soft limit</text>
+<text x="749" y="145" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#edf4fc">inverse Fisher</text>
+<text x="749" y="174" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#b0c2d6">inside ±1</text>
+<text x="645" y="146" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#77cfff">→</text>
+<rect x="868" y="83" width="180" height="112" rx="9" fill="#1b2c40"/>
+<text x="958" y="113" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#81e6c0">Smooth</text>
+<text x="958" y="145" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#edf4fc">two-pole filter</text>
+<text x="958" y="174" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#b0c2d6">unclipped</text>
+<text x="854" y="146" font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#77cfff">→</text>
+<polyline points="331.00,195.00 331.00,246.00 540.00,246.00 540.00,199.00" fill="none" stroke="#77cfff" stroke-width="2"/>
+<polyline points="533.00,208.00 540.00,199.00 547.00,208.00" fill="none" stroke="#77cfff" stroke-width="2"/>
+<text x="436" y="278" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#77cfff">RMS of the latest 50 differences, including the current one</text>
+</svg>

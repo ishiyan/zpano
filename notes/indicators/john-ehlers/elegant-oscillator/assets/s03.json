@@ -1,0 +1,5 @@
+{
+    "include":"s02.json",
+    "description":"Ramp from 02:08 · Elegant Oscillator · dimensionless",
+    "data":{"file":"ramp.csv","mnemonic":"Ramp +0.1 per sample"}
+}

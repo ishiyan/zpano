@@ -1,0 +1,6 @@
+{
+    "include":"s05.json",
+    "description":"Amplitude 2 to 8 at 08:32 · Elegant Oscillator · dimensionless",
+    "data":{"file":"amplitude-step.csv","mnemonic":"Period 20, A = 2 then 8","last":572},
+    "layout":{"selection":{"from":"2025-01-01 07:32","to":"2025-01-01 10:52"}}
+}

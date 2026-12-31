@@ -1,0 +1,5 @@
+{
+    "include":"s07.json",
+    "description":"Two tones · final 256 samples · Elegant Oscillator · dimensionless",
+    "data":{"file":"mixture.csv","mnemonic":"Periods 8 and 64, A = 2 each"}
+}
