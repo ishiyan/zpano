@@ -8,6 +8,8 @@ dist/
 *.d.ts
 *.d.ts.map
 
+!loader.js
+
 # Exclude spec files from being built as JS
 !*.spec.js
 
