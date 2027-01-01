@@ -1,4 +1,4 @@
-# Codex conversation
+# Conversation
 
 ## User
 
@@ -4590,14 +4590,6 @@ The numerical checks passed. I found one generator detail worth documenting: the
     No unrelated changes
     ?? notes/indicators/shared/skills/indicator-description/
     ✓ • 154ms
-
-## Activity
-
-    $ ps -u "$(id -u)" -o pid,ppid,etime,stat,comm,args | rg 'cat /home/dev/.codex/skills/.system/skill-creator/SKILL|rg --files --hidden -g AGENTS.md|docker|login' | cut -c1-155 | head -16
-          1       0       00:00 Ss   codex           codex-linux-sandbox --sandbox-policy-cwd /home/dev/repos/chi/zpano --command-cwd /home/dev/repos/chi/zpano
-          2       1       00:00 S    bash            /bin/bash -c ps -u "$(id -u)" -o pid,ppid,etime,stat,comm,args | rg 'cat /home/dev/.codex/skills/.system/s
-          4       2       00:00 S    rg              rg cat /home/dev/.codex/skills/.system/skill-creator/SKILL|rg --files --hidden -g AGENTS.md|docker|login
-    ✓ • 0ms
 
 ## Assistant
 
